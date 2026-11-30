@@ -63,6 +63,7 @@ def _handle(event,context):
     resources={'/':('home.html','text/html; charset=utf-8'),'/desk.js':('desk.js','text/javascript'),'/geography':('geography.json','application/json'),'/market-data':('market.json','application/json')}
     resources.update({'/research':('research.html','text/html; charset=utf-8'),'/research/':('research.html','text/html; charset=utf-8'),'/research.js':('research.js','text/javascript')})
     resources.update({'/beta':('beta.html','text/html; charset=utf-8'),'/beta/':('beta.html','text/html; charset=utf-8'),'/beta.js':('beta.js','text/javascript')})
+    resources.update({'/tools':('tools.html','text/html; charset=utf-8'),'/tools/':('tools.html','text/html; charset=utf-8'),'/tools.js':('tools.js','text/javascript')})
     if path in resources:
         filename,mime=resources[path]
         return reply(200,(portal/filename).read_bytes(),mime)
@@ -81,7 +82,7 @@ def _handle(event,context):
         data=wire()
         if path=='/wire':return reply(200,json.dumps(data).encode(),'application/json')
         return reply(200,syndicate(combined(data),'json' if path.endswith('json') else 'rss'),'application/feed+json' if path.endswith('json') else 'application/rss+xml')
-    if path in ['/static/'+name for name in ('favicon.svg','lab.js','lab.css','lab2.css','ratios.js','track.js','peers.js','exceljs.min.js','jspdf.umd.min.js','jspdf.plugin.autotable.min.js')]:
+    if path in ['/static/'+name for name in ('favicon.svg','lab.js','lab.css','lab2.css','ratios.js','track.js','peers.js','techan.min.js','exceljs.min.js','jspdf.umd.min.js','jspdf.plugin.autotable.min.js')]:
         f=root/path.lstrip('/')
         return reply(200,f.read_bytes(),{'.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css'}[f.suffix])
     auth=headers.get('authorization','')
@@ -96,7 +97,9 @@ def _handle(event,context):
         auth='Basic '+base64.b64encode(credentials.encode()).decode()
         if hmac.compare_digest(hashlib.sha256(auth.encode()).hexdigest(),secret):
             expiry=str(int(time.time())+3600)
-            return {'statusCode':303,'headers':{'Location':'/lab','Cache-Control':'no-store'},'cookies':['lab_session='+expiry+'.'+signed(expiry)+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=3600'],'body':''}
+            nxt=form.get('next',['/lab'])[0]
+            if nxt not in ('/lab','/indices','/tools'): nxt='/lab'
+            return {'statusCode':303,'headers':{'Location':nxt,'Cache-Control':'no-store'},'cookies':['lab_session='+expiry+'.'+signed(expiry)+'; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=3600'],'body':''}
     authorized=hmac.compare_digest(hashlib.sha256(auth.encode()).hexdigest(),secret)
     for cookie in event.get('cookies',[]):
         if cookie.startswith('lab_session='):
@@ -104,9 +107,11 @@ def _handle(event,context):
             if expiry.isascii() and expiry.isdigit() and len(expiry)<=11 and int(expiry)>time.time():
                 authorized |= hmac.compare_digest(signature,signed(expiry))
     if not authorized:
-        if path=='/industries': return reply(401,json.dumps({'error':'Sign in to the Analysis Lab to load SIC industry portfolios.','signin':'/lab'}).encode(),'application/json')
+        if path in ('/industries','/securities','/prices','/index-catalog') or path.startswith('/index-series/'): return reply(401,json.dumps({'error':'Sign in to the Analysis Lab to load licensed market data.','signin':'/signin'}).encode(),'application/json')
         if path in ('/lab','/indices','/signin'):
-            return reply(401,b'<!doctype html><meta name="viewport" content="width=device-width"><title>GAAPMinder sign in</title><main style="max-width:32rem;margin:12vh auto;font:1.2rem Georgia"><h1>GAAPMinder</h1><form method="post" action="/signin"><p><label>Username <input name="username" autocomplete="username" required></label></p><p><label>Password <input type="password" name="password" autocomplete="current-password" required></label></p><button>Sign in to the Analysis Lab</button></form></main>','text/html')
+            nxt=parse_qs(event.get('rawQueryString','')).get('next',[path])[0]
+            if nxt not in ('/lab','/indices','/tools'): nxt='/lab'
+            return reply(401,b'<!doctype html><meta name="viewport" content="width=device-width"><title>GAAPMinder sign in</title><main style="max-width:32rem;margin:12vh auto;font:1.2rem Georgia"><h1>GAAPMinder</h1><form method="post" action="/signin"><input type="hidden" name="next" value="'+nxt.encode()+b'"><p><label>Username <input name="username" autocomplete="username" required></label></p><p><label>Password <input type="password" name="password" autocomplete="current-password" required></label></p><button>Sign in to the Analysis Lab</button></form></main>','text/html')
         return reply(401,b'Authorized Analysis Lab access required.','text/plain')
     if path=='/industries':
         from portal.factors import sic_catalog,sic_series
@@ -119,6 +124,19 @@ def _handle(event,context):
         except FileNotFoundError as exc:
             return reply(503,json.dumps({'error':'SIC industry portfolios are not loaded yet.'}).encode(),'application/json')
         return reply(200,json.dumps(data).encode(),'application/json')
+    if path in ('/securities','/prices'):
+        from portal.prices import search,prices
+        q=parse_qs(event.get('rawQueryString',''))
+        try:
+            data=prices(q.get('gvkey',[''])[0],q.get('iid',['01'])[0]) if path=='/prices' else search(q.get('q',[''])[0],q.get('sic',[''])[0],q.get('fic',[''])[0],q.get('limit',['40'])[0])
+        except ValueError as exc:
+            return reply(400,json.dumps({'error':str(exc)}).encode(),'application/json')
+        except FileNotFoundError as exc:
+            return reply(503,json.dumps({'error':str(exc)}).encode(),'application/json')
+        body=json.dumps(data,separators=(',',':')).encode()
+        if 'gzip' in headers.get('accept-encoding','') and len(body)>1024:
+            return reply(200,gzip.compress(body,compresslevel=3),'application/json',{'Content-Encoding':'gzip'})
+        return reply(200,body,'application/json')
     if path=='/indices':return reply(200,(portal/'indices.html').read_bytes(),'text/html; charset=utf-8')
     if path=='/index-catalog':return reply(200,(portal/'indices.json').read_bytes(),'application/json')
     if path.startswith('/index-series/') and path.split('/')[-1].isdigit():

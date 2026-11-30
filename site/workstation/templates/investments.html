@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Investment tools · GAAPMinder</title>
+  <link rel="stylesheet" href="/static/equities/investments.css?v=issuer3">
+  <link rel="stylesheet" href="/static/equities/techan-theme.css?v=techan1">
+</head>
+<body>
+<a class="skip" href="#workspace" id="skip-link">Skip to workspace</a>
+<header class="topbar">
+  <a class="brand" href="#home"><span class="seal" aria-hidden="true">λ<sup>3</sup></span> GAAPMinder</a>
+  <nav aria-label="Research" class="toplinks"><a href="#home" aria-current="page">Investment tools</a><a href="/technical/">Equity charts</a><a href="/forecast/">Statement forecasts</a>{% if has_account %}<a href="/account/">Account</a>{% endif %}</nav>
+  <button type="button" id="mobile-nav" aria-controls="sidebar" aria-expanded="false">Browse tools</button>
+</header>
+<div class="shell">
+  <aside id="sidebar" aria-label="Workspace navigation">
+    <a class="overview-link" href="#home"><span data-icon="overview"></span> Workspace overview</a>
+    <label class="searchbox"><span data-icon="search"></span><span class="sr-only">Find a tool</span><input type="search" id="find" placeholder="Find a tool" autocomplete="off"><kbd>/</kbd></label>
+    <div class="side-label">Tool library</div><nav id="tools" aria-label="Investment tool directory"></nav>
+    <div id="saved-nav"></div><div class="mobile-related"><a href="/technical/">Equity charts</a><a href="/forecast/">Statement forecasts</a>{% if has_account %}<a href="/account/">Account</a>{% endif %}</div>
+  </aside>
+  <main id="workspace" tabindex="-1">
+    <div class="breadcrumb"><a href="#home">Analysis Lab</a><span aria-hidden="true">/</span><span id="group">Investment tools</span></div>
+    <div class="tool-heading"><h1 id="title" tabindex="-1">Investment workspace</h1><button type="button" id="pin" aria-pressed="false" hidden></button></div>
+    <div id="panel"></div><p id="status" role="status" aria-live="polite"></p><div id="output"></div>
+    <noscript>Enable JavaScript to explore investment tools and run analyses.</noscript>
+  </main>
+</div>
+<script src="/static/equities/investment_catalog.js?v=issuer3"></script>
+<script src="/static/equities/investment_ui.js?v=issuer3"></script>
+<script src="/static/equities/investment_tables.js?v=issuer3"></script>
+<script src="/static/equities/d3.v4.min.js"></script>
+<script src="/static/equities/techan.min.js"></script>
+<script>window.d3v4=window.d3;</script>
+<script src="/static/equities/investment_charts.js?v=techan1"></script>
+<script src="/static/equities/investment_holdings.js?v=issuer3"></script>
+<script src="/static/equities/investment_portfolio.js?v=issuer3"></script>
+<script src="/static/equities/investment_research.js?v=issuer3"></script>
+<script src="/static/equities/d3.v3.min.js"></script>
+<script src="/static/equities/investment_data.js?v=issuer3"></script>
+<script src="/static/equities/investment_studies.js?v=issuer3"></script>
+<script src="/static/equities/investment_workspace.js?v=issuer3"></script>
+<script src="/static/equities/investment_company.js?v=issuer3"></script>
+<script src="/static/equities/investment_app.js?v=issuer3"></script>
+</body></html>

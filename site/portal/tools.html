@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Investment Tools | GAAPMinder Research Applications</title><meta name="description" content="Technical analysis charts for every covered security, SIC industry portfolio and index history: candlestick, OHLC and Heikin-Ashi bars with moving averages, Bollinger Bands, Ichimoku, VWAP, MACD, RSI, ATR, Stochastic, Williams %R, Aroon and ADX, drawn with TechanJS on D3."><link rel="icon" href="/static/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#172d31;font:17px/1.5 system-ui}main,header{max-width:1240px;margin:auto;padding:22px}header{border-bottom:1px solid #bac6bc;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}header nav a{margin-right:16px}a{color:#125951}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.1}h1{font-size:clamp(44px,7vw,84px);letter-spacing:-.05em;margin:28px 0 4px}h2{font-size:30px;margin:26px 0 8px}h3{font-size:20px;margin:18px 0 6px}.lede{font-size:21px;max-width:60rem;color:#2f4a4e}
+button,select,textarea,input{font:inherit}button,select,input{padding:8px 12px;border:1px solid #94aaa4;background:white;color:inherit;border-radius:4px;max-width:100%}button{cursor:pointer}button.primary{background:#217169;color:white;border-color:#217169}button[aria-pressed=true]{background:#172d31;color:white;border-color:#172d31}button:disabled{opacity:.5;cursor:not-allowed}label{display:block;font-weight:600;margin-top:10px}label small{font-weight:400;color:#53686a}select{width:100%}
+.panel{background:white;border-top:4px solid #217169;padding:16px 18px;margin-top:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px 28px;align-items:start}.grid>div{min-width:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.tabs button{border-radius:999px}
+#results{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto;border:1px solid #dde3df}#results li{padding:8px 12px;border-bottom:1px solid #eef1ee;cursor:pointer;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}#results li:hover,#results li[aria-selected=true]{background:#e3efea}#results li small{color:#53686a}#results li:last-child{border-bottom:0}
+#status{margin:12px 0;padding:10px 14px;background:#e3efea;border-left:4px solid #217169}#status[data-bad="1"]{background:#f7e4e1;border-color:#a33}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chips label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:6px 10px;border:1px solid #c7d2cd;border-radius:999px;font-weight:500;font-size:15px;background:white;cursor:pointer}.chips label:has(input:checked){background:#172d31;color:white;border-color:#172d31}.chips input{margin:0}
+.range{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.range button{padding:6px 10px}
+#chartWrap{position:relative;margin-top:10px;background:white;border:1px solid #dde3df;overflow-x:auto}#chart{display:block;font:12px system-ui}#chart text{fill:#172d31}#chart .axis path,#chart .axis line{stroke:#b9c6c0}#chart .grid line{stroke:#eef1ee}#chart .grid path{display:none}
+#chart path{fill:none}
+#chart path.candle{stroke:#172d31}#chart path.candle.body{stroke-width:0;fill:#172d31}#chart path.candle.up{fill:#217169;stroke:#217169}#chart path.candle.down{fill:#b7362c;stroke:#b7362c}#chart path.candle.equal{fill:#53686a;stroke:#53686a}#chart path.ohlc{stroke-width:1.5;stroke:#53686a}#chart path.ohlc.up{stroke:#217169}#chart path.ohlc.down{stroke:#b7362c}
+#chart path.volume{fill:#9fb5ae}#chart path.volume.up{fill:#9fc9bf}#chart path.volume.down{fill:#d9a6a0}#chart path.volume.equal{fill:#b9c6c0}
+#chart path.line{stroke-width:1.5}#chart .sma.s0 path.line{stroke:#1f77b4}#chart .sma.s1 path.line{stroke:#ff7f0e}#chart .sma.s2 path.line{stroke:#9467bd}#chart .ema.e0 path.line{stroke:#2ca02c}#chart .ema.e1 path.line{stroke:#d62728}#chart .vwap path.line{stroke:#8c564b;stroke-dasharray:4 3}#chart .close path.line{stroke:#172d31}
+#chart .bollinger path{stroke:#1f77b4;stroke-width:1}#chart .bollinger path.middle{stroke-dasharray:4 3}
+#chart .ichimoku path.tenkansen{stroke:#d62728}#chart .ichimoku path.kijunsen{stroke:#1f77b4}#chart .ichimoku path.chikouspan{stroke:#2ca02c}#chart .ichimoku path.senkouspana{stroke:#217169;stroke-width:1}#chart .ichimoku path.senkouspanb{stroke:#b7362c;stroke-width:1}#chart .ichimoku path.kumo{stroke:none;fill:#9fc9bf;opacity:.35}#chart .ichimoku path.kumo.down{fill:#d9a6a0}
+#chart .atrtrailingstop path.up{stroke:#217169;stroke-width:1.5}#chart .atrtrailingstop path.down{stroke:#b7362c;stroke-width:1.5}
+#chart .macd path.macd{stroke:#1f77b4;stroke-width:1.5}#chart .macd path.signal{stroke:#ff7f0e;stroke-width:1.5}#chart .macd path.zero{stroke:#aaa;stroke-dasharray:2 2}#chart .macd path.difference{fill:#9fb5ae;stroke:none;opacity:.9}
+#chart .rsi path.rsi{stroke:#1f77b4;stroke-width:1.5}#chart .atr path.line{stroke:#9467bd}
+#chart .stochastic path.stochastic.up{stroke:#1f77b4;stroke-width:1.5}#chart .stochastic path.stochastic.down{stroke:#ff7f0e;stroke-width:1.5}#chart .williams path.williams{stroke:#1f77b4;stroke-width:1.5}
+#chart path.overbought,#chart path.oversold{stroke:#b7362c;stroke-dasharray:3 3}#chart path.middle{stroke:#aaa;stroke-dasharray:2 2}
+#chart .aroon path.aroon.up{stroke:#217169;stroke-width:1.5}#chart .aroon path.aroon.down{stroke:#b7362c;stroke-width:1.5}#chart .aroon path.aroon.oscillator{stroke:#1f77b4;stroke-dasharray:4 3}#chart .aroon path.aroon.oscillatorArea{fill:#1f77b4;stroke:none;opacity:.12}
+#chart .adx path.adx{stroke:#172d31;stroke-width:2}#chart .adx path.plusDi{stroke:#217169;stroke-width:1.5}#chart .adx path.minusDi{stroke:#b7362c;stroke-width:1.5}
+#chart .crosshair{cursor:crosshair}#chart .crosshair path.wire{stroke:#53686a;stroke-dasharray:2 2}#chart .axisannotation path{fill:#172d31;stroke:none}#chart .axisannotation text{fill:white;font-size:11px}
+#chart .trendline path.body{stroke:#1f77b4;stroke-width:2}#chart .trendline circle{stroke:#1f77b4;fill:white;stroke-width:1.5}#chart .trendline.mouseover path.body{stroke-width:3}#chart g.trendline.mouseover circle{r:4}
+#chart g.supstance path{stroke:#ff7f0e;stroke-width:1.5;stroke-dasharray:6 3}#chart g.supstance .axisannotation path{fill:#ff7f0e}#chart g.supstance .axisannotation text{fill:white}
+#chart g.tradearrow path.tradearrow{stroke:none}#chart g.tradearrow path.buy{fill:#217169}#chart g.tradearrow path.sell{fill:#b7362c}#chart g.tradearrow path.highlight{fill:none;stroke-width:2}#chart g.tradearrow path.highlight.buy{stroke:#217169}#chart g.tradearrow path.highlight.sell{stroke:#b7362c}
+#chart text.title{font:600 13px system-ui;fill:#53686a}
+#readout{font:14px/1.5 ui-monospace,monospace;background:#f1f4f1;padding:8px 12px;min-height:3.2em;margin:8px 0;white-space:pre-wrap}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.hint{font-size:14px;color:#53686a}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#53686a;margin:6px 0}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;border-radius:2px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:8px 0}dt{font-weight:600}dd{margin:0}.defs h3{margin-top:18px}.defs p{margin:4px 0 8px}small.note{display:block;color:#53686a;margin-top:12px;font-size:14px}
+@media (max-width:640px){main,header{padding:14px}h1{margin-top:16px}dl{grid-template-columns:1fr}#chart{font-size:11px}}
+</style>
+<header><strong>GAAAPMinder</strong><nav aria-label="Site"><a href="/">Financial reporting desk</a><a href="/research">Research applications</a><a href="/beta">Beta Suite</a><a href="/lab">Analysis Lab</a><a href="/tools" aria-current="page">Investment Tools</a></nav></header>
+<main>
+<h1>Investment Tools</h1>
+<p class="lede">Technical analysis for every covered security, SIC industry portfolio and index history. Every chart on this page is drawn with the complete <a href="https://github.com/andredumas/techan.js">TechanJS</a> library on D3: candlestick, OHLC and Heikin-Ashi bars, moving-average, Bollinger, Ichimoku, VWAP and ATR trailing-stop overlays, MACD, RSI, ATR, Stochastic, Williams %R, Aroon and ADX panels, a crosshair with axis annotations, zoom, and drawable trendlines, support and resistance levels and trade marks.</p>
+
+<section class="panel" aria-labelledby="s1">
+<h2 id="s1">1. Instrument</h2>
+<div class="tabs" role="tablist" aria-label="Instrument type">
+<button role="tab" data-kind="security" aria-pressed="true">Securities</button>
+<button role="tab" data-kind="industry" aria-pressed="false">SIC industry portfolios</button>
+<button role="tab" data-kind="index" aria-pressed="false">Index histories</button>
+</div>
+<div class="grid">
+<div id="pickSecurity">
+<label for="q">Search securities <small>company name, ticker or GVKEY</small></label>
+<input id="q" type="search" autocomplete="off" placeholder="e.g. Microsoft, MSFT or 012141" style="width:100%">
+<ul id="results" role="listbox" aria-label="Matching securities"></ul>
+</div>
+<div id="pickIndustry" hidden>
+<label for="sic">Industry <small>four-digit SIC, equal-weighted total-return portfolio</small></label>
+<select id="sic"></select>
+<p class="hint" id="sicNote">Loading the industry catalogue…</p>
+</div>
+<div id="pickIndex" hidden>
+<label for="idx">Index <small>monthly closing levels</small></label>
+<select id="idx"></select>
+</div>
+<div>
+<label>Bar period</label>
+<div class="range" id="periods">
+<button data-period="daily" aria-pressed="true">Daily</button><button data-period="weekly" aria-pressed="false">Weekly</button><button data-period="monthly" aria-pressed="false">Monthly</button><button data-period="quarterly" aria-pressed="false">Quarterly</button>
+</div>
+<label>Range</label>
+<div class="range" id="ranges">
+<button data-years="1">1Y</button><button data-years="3" aria-pressed="true">3Y</button><button data-years="5">5Y</button><button data-years="10">10Y</button><button data-years="0">Max</button>
+</div>
+<label><input id="adjusted" type="checkbox" checked> Adjust for splits and distributions <small>(ajexdi and trfd)</small></label>
+<label><input id="logscale" type="checkbox"> Logarithmic price axis</label>
+</div>
+</div>
+<p id="status">Choose an instrument to draw its chart.</p>
+</section>
+
+<section class="panel" aria-labelledby="s2">
+<h2 id="s2">2. Chart</h2>
+<div class="grid">
+<div>
+<label>Price plot</label>
+<div class="range" id="plots">
+<button data-plot="candlestick" aria-pressed="true">Candlestick</button><button data-plot="ohlc" aria-pressed="false">OHLC</button><button data-plot="heikinashi" aria-pressed="false">Heikin-Ashi</button><button data-plot="close" aria-pressed="false">Close line</button>
+</div>
+<label>Overlays</label>
+<div class="chips" id="overlays">
+<label><input type="checkbox" value="sma20" checked>SMA 20</label>
+<label><input type="checkbox" value="sma50" checked>SMA 50</label>
+<label><input type="checkbox" value="sma200">SMA 200</label>
+<label><input type="checkbox" value="ema12">EMA 12</label>
+<label><input type="checkbox" value="ema26">EMA 26</label>
+<label><input type="checkbox" value="bollinger">Bollinger 20, 2σ</label>
+<label><input type="checkbox" value="ichimoku">Ichimoku 9, 26, 52</label>
+<label><input type="checkbox" value="vwap">VWAP</label>
+<label><input type="checkbox" value="atrstop">ATR trailing stop 14, 3</label>
+</div>
+</div>
+<div>
+<label>Indicator panels</label>
+<div class="chips" id="panels">
+<label><input type="checkbox" value="volume" checked>Volume</label>
+<label><input type="checkbox" value="macd" checked>MACD 12, 26, 9</label>
+<label><input type="checkbox" value="rsi" checked>RSI 14</label>
+<label><input type="checkbox" value="atr">ATR 14</label>
+<label><input type="checkbox" value="stochastic">Stochastic 14, 3</label>
+<label><input type="checkbox" value="williams">Williams %R 14</label>
+<label><input type="checkbox" value="aroon">Aroon 25</label>
+<label><input type="checkbox" value="adx">ADX 14</label>
+</div>
+<label>Drawing</label>
+<div class="tools">
+<button id="drawTrend" aria-pressed="false">Trendline</button>
+<button id="drawLevel" aria-pressed="false">Support / resistance</button>
+<button id="drawBuy" aria-pressed="false">Buy mark</button>
+<button id="drawSell" aria-pressed="false">Sell mark</button>
+<button id="clearDraw">Clear drawings</button>
+<button id="resetZoom">Reset zoom</button>
+<button id="exportCsv">Export bars and indicators (CSV)</button>
+</div>
+<p class="hint">Scroll or pinch to zoom the time axis, drag to pan. With a drawing tool active, click twice for a trendline, once for a level or a trade mark. Drawn objects can be dragged.</p>
+</div>
+</div>
+<div id="readout" aria-live="polite">Move the pointer over the chart to read values.</div>
+<div id="chartWrap"><svg id="chart" height="300"></svg></div>
+<div class="legend" id="legend"></div>
+</section>
+
+<section class="panel defs" aria-labelledby="s3">
+<h2 id="s3">Definitions</h2>
+<p>Each plot and indicator is computed by TechanJS from the bars shown. Parameters in brackets are the defaults used here and can be read in the legend. <var>C</var> is the closing price, <var>H</var> the high, <var>L</var> the low, <var>V</var> the volume and <var>n</var> the look-back in bars.</p>
+<h3>Bars</h3>
+<p><b>Candlestick</b> and <b>OHLC</b> bars show the open, high, low and close of each period; a filled or coloured body marks a close below the open. <b>Heikin-Ashi</b> bars replace each open with the midpoint of the previous Heikin-Ashi bar and each close with the mean of open, high, low and close, which smooths noise at the cost of lag (Nison, 1991; Valcu, 2004).</p>
+<h3>Overlays</h3>
+<p><b>Simple moving average</b> (20, 50, 200): the arithmetic mean of the last <var>n</var> closes. <b>Exponential moving average</b> (12, 26): a recursively weighted mean with weight 2/(<var>n</var>+1) on the newest close. Trend-following rules based on moving-average crossings were tested by Brock, Lakonishok and LeBaron (1992).</p>
+<p><b>Bollinger Bands</b> (20, 2): a 20-bar simple moving average with bands two standard deviations above and below it (Bollinger, 2001). <b>Ichimoku Kinkō Hyō</b> (9, 26, 52): Tenkan-sen and Kijun-sen are midpoints of the 9- and 26-bar high-low ranges; Senkou Span A is their mean plotted 26 bars ahead, Senkou Span B the 52-bar midpoint plotted 26 bars ahead, and the Chikou Span is the close plotted 26 bars behind (Hosoda, 1969). <b>VWAP</b>: the cumulative volume-weighted average price, Σ<var>PV</var>/Σ<var>V</var>, over the bars shown. <b>ATR trailing stop</b> (14, 3): a stop placed three average true ranges away from the close, trailing in the direction of the trend (Wilder, 1978).</p>
+<h3>Panels</h3>
+<p><b>Volume</b>: shares traded in the period; for industry portfolios the panel shows the number of firms in the portfolio instead. <b>MACD</b> (12, 26, 9): the 12-bar EMA minus the 26-bar EMA, a 9-bar EMA signal line, and their difference as a histogram (Appel, 2005). <b>RSI</b> (14): 100 − 100/(1 + average gain / average loss) over 14 bars, with 70 and 30 as overbought and oversold references (Wilder, 1978). <b>ATR</b> (14): the average of the true range, the largest of <var>H</var>−<var>L</var>, |<var>H</var>−<var>C</var><sub>−1</sub>| and |<var>L</var>−<var>C</var><sub>−1</sub>| (Wilder, 1978).</p>
+<p><b>Stochastic oscillator</b> (14, 3): %K = 100 (<var>C</var> − <var>L</var><sub>14</sub>)/(<var>H</var><sub>14</sub> − <var>L</var><sub>14</sub>) and %D its 3-bar average (Lane, 1984). <b>Williams %R</b> (14): −100 (<var>H</var><sub>14</sub> − <var>C</var>)/(<var>H</var><sub>14</sub> − <var>L</var><sub>14</sub>) (Williams, 1979). <b>Aroon</b> (25): Aroon-up is 100 × (25 − bars since the 25-bar high)/25, Aroon-down the same for the low, and the oscillator their difference (Chande, 1995). <b>ADX</b> (14): the smoothed absolute difference between the +DI and −DI directional indicators, scaled by their sum; it measures trend strength without direction (Wilder, 1978).</p>
+<h3>Annotations</h3>
+<p><b>Trendlines</b> join two chosen points in date and price. <b>Support and resistance</b> levels are horizontal prices chosen by the reader; their predictive content was examined by Osler (2000). <b>Trade marks</b> record a hypothetical buy or sell at a date and price for discussion; they execute nothing.</p>
+<h3>References</h3>
+<p>Appel, G. (2005). <i>Technical Analysis: Power Tools for Active Investors</i>. FT Prentice Hall. · Bollinger, J. (2001). <i>Bollinger on Bollinger Bands</i>. McGraw-Hill. · Brock, W., Lakonishok, J. and LeBaron, B. (1992). Simple Technical Trading Rules and the Stochastic Properties of Stock Returns. <i>Journal of Finance</i> 47, 1731–1764. · Chande, T. (1995). A Time Price Oscillator. <i>Technical Analysis of Stocks &amp; Commodities</i> 13(9). · Hosoda, G. (1969). <i>Ichimoku Kinkō Hyō</i>. · Lane, G. (1984). Lane's Stochastics. <i>Technical Analysis of Stocks &amp; Commodities</i> 2(3). · Lo, A., Mamaysky, H. and Wang, J. (2000). Foundations of Technical Analysis. <i>Journal of Finance</i> 55, 1705–1765. · Nison, S. (1991). <i>Japanese Candlestick Charting Techniques</i>. · Osler, C. (2000). Support for Resistance: Technical Analysis and Intraday Exchange Rates. <i>FRBNY Economic Policy Review</i> 6(2). · Wilder, J. W. (1978). <i>New Concepts in Technical Trading Systems</i>. Trend Research. · Williams, L. (1979). <i>How I Made One Million Dollars Last Year Trading Commodities</i>. · Dumas, A. (2016). TechanJS 0.8.0, a D3-based technical analysis library.</p>
+<small class="note">Security prices, splits and distribution factors derive from Compustat daily security data licensed through WRDS and are available to signed-in users. Industry portfolios are equal-weighted total-return indices rebased to 100 at the first bar shown. Index histories are monthly closes from the supplied Compustat index extract. Nothing on this page is investment advice.</small>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/4.13.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/techan@0.8.0/dist/techan.min.js" onerror="var s=document.createElement('script');s.src='/static/techan.min.js';document.head.appendChild(s)"></script>
+<script src="/static/track.js"></script><script src="/tools.js"></script>
+</html>

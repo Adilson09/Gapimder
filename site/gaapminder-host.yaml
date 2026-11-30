@@ -1,6 +1,6 @@
 # CloudFormation template of stack gaapminder-host (us-east-1), as read from the
-# account on 2026-11-30. Code key: releases/research-beta3.zip. The role may read the
-# snapshot and the SIC industry portfolio file from the bucket.
+# account on 2026-11-30. Code key: releases/research-beta4.zip. The role may read the
+# snapshot, the SIC industry portfolio file and the daily price shards from the bucket.
 Resources:
   Role:
     Type: AWS::IAM::Role
@@ -16,6 +16,7 @@ Resources:
             Statement:
               - {Effect: Allow, Action: 's3:GetObject', Resource: 'arn:aws:s3:::geometric-financial-reporting-859609798136-use1/data/snapshot.duckdb'}
               - {Effect: Allow, Action: 's3:GetObject', Resource: 'arn:aws:s3:::geometric-financial-reporting-859609798136-use1/data/sic_industries.duckdb'}
+              - {Effect: Allow, Action: 's3:GetObject', Resource: 'arn:aws:s3:::geometric-financial-reporting-859609798136-use1/data/prices/*'}
   App:
     Type: AWS::Lambda::Function
     Properties:
@@ -26,7 +27,7 @@ Resources:
       MemorySize: 512
       Timeout: 600
       EphemeralStorage: {Size: 5120}
-      Code: {S3Bucket: geometric-financial-reporting-859609798136-use1, S3Key: releases/research-beta1.zip}
+      Code: {S3Bucket: geometric-financial-reporting-859609798136-use1, S3Key: releases/research-beta4.zip}
       Environment:
         Variables:
           BUCKET: geometric-financial-reporting-859609798136-use1

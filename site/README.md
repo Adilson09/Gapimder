@@ -134,3 +134,35 @@ SIC 7372 Prepackaged Software has 1,198 firms and 515 months from 1984-01 to
 2026-11. Browser walk (`tests/beta.sic.live.test.js`): catalogue in 1.3 s, monthly
 three-factor run gave 478 windows with a latest market beta of 0.95, SMB 0.53,
 HML -0.36; daily Scholes-Williams run gave 10,650 windows; zero console errors.
+
+## `research-beta4.zip` (Technical Analysis page with TechanJS, per-security prices)
+
+Deployed 2026-11-30 10:58 UTC by updating stack `gaapminder-host` (UPDATE_COMPLETE;
+CodeSize 36,767,442 bytes equals the object). Built from the package that was live
+at the time (the parallel session had deployed `app/portal-investments-350b282edb6b9847.zip`
+directly at 10:12 UTC with its company-research handoff in `lab.js`, `templates/index.html`
+and a home-page link to its Investment tools site), so those changes are kept.
+
+New: `/tools` (gated like the lab; the sign-in form now carries `next`) draws
+technical-analysis charts for every covered security (41,617 issues with at least
+60 priced days), every SIC industry portfolio and every monthly index history with
+the complete TechanJS 0.8.0 library on D3 v4: candlestick, OHLC, Heikin-Ashi and
+close bars; SMA, EMA, Bollinger, Ichimoku, VWAP and ATR trailing-stop overlays;
+volume, MACD, RSI, ATR, stochastic, Williams %R, Aroon and ADX panels; crosshair
+with axis annotations; zoom and pan; drawable trendlines, support and resistance
+levels and trade marks; split and distribution adjustment (ajexdi, trfd); daily,
+weekly, monthly and quarterly bars; CSV export; first-party analytics events.
+Routes `/securities` (catalogue search from `portal/securities.parquet`) and
+`/prices` (one security's daily bars) are gated. Daily prices are stored as 32
+Parquet shards `data/prices/<hash(gvkey) % 32>.parquet` (1,345,660,404 bytes,
+122,801,721 rows, `tools/build_price_shards.py`); the function downloads a shard
+on first use and keeps up to 1.5 GB of shards on its disk. The role may read
+`data/prices/*`. TechanJS is loaded from jsDelivr with a vendored fallback at
+`static/techan.min.js`.
+
+Live check, signed in (`tests/tools.browser.test.js` with `U` set): Microsoft loaded
+in 2.6 s including the first shard download; daily, weekly, Heikin-Ashi, log and
+10-year views; all nine overlays and eight panels; zoom; one trendline, one level
+and two trade marks; CSV with 522 rows; SIC 7372 daily (close only, bar plots
+disabled) and monthly candles; an index history monthly and quarterly; phone width
+without overflow; zero console errors.

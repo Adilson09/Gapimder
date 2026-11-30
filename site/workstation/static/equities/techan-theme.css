@@ -1,0 +1,33 @@
+/* TechanJS chart theme for the GAAPMinder investment tools (candles, indicators, crosshair, drawings). */
+.viz.techan svg{font:12px var(--sans,system-ui);overflow:visible}
+.viz.techan path{fill:none}
+.viz.techan .axis path,.viz.techan .axis line{stroke:#b9c6c0}.viz.techan .grid line{stroke:#e3eae5;stroke-dasharray:3 4}.viz.techan .grid path{display:none}
+.viz.techan .axis text{fill:#5d7067;font-size:11px}
+.viz.techan g.line path.line{stroke-width:2.2;stroke:inherit}
+.viz.techan path.candle{stroke:#172d31}.viz.techan path.candle.body{stroke-width:0;fill:#172d31}.viz.techan path.candle.up{fill:#217169;stroke:#217169}.viz.techan path.candle.down{fill:#b7362c;stroke:#b7362c}.viz.techan path.candle.equal{fill:#53686a;stroke:#53686a}
+.viz.techan path.ohlc{stroke-width:1.5;stroke:#53686a}.viz.techan path.ohlc.up{stroke:#217169}.viz.techan path.ohlc.down{stroke:#b7362c}
+.viz.techan path.volume{fill:#9fb5ae}.viz.techan path.volume.up{fill:#9fc9bf}.viz.techan path.volume.down{fill:#d9a6a0}.viz.techan path.volume.equal{fill:#b9c6c0}
+.viz.techan .sma.sma20 path.line{stroke:#1f77b4}.viz.techan .sma.sma50 path.line{stroke:#ff7f0e}.viz.techan .sma.sma200 path.line{stroke:#9467bd}.viz.techan .ema.ema12 path.line{stroke:#2ca02c}.viz.techan .ema.ema26 path.line{stroke:#d62728}.viz.techan .vwap path.line{stroke:#8c564b;stroke-dasharray:4 3}.viz.techan .close path.line{stroke:#172d31;stroke-width:1.6}
+.viz.techan .indicator path.line{stroke-width:1.5}
+.viz.techan .bollinger path{stroke:#1f77b4;stroke-width:1}.viz.techan .bollinger path.middle{stroke-dasharray:4 3}
+.viz.techan .ichimoku path.tenkansen{stroke:#d62728}.viz.techan .ichimoku path.kijunsen{stroke:#1f77b4}.viz.techan .ichimoku path.chikouspan{stroke:#2ca02c}.viz.techan .ichimoku path.senkouspana{stroke:#217169;stroke-width:1}.viz.techan .ichimoku path.senkouspanb{stroke:#b7362c;stroke-width:1}.viz.techan .ichimoku path.kumo{stroke:none;fill:#9fc9bf;opacity:.35}.viz.techan .ichimoku path.kumo.down{fill:#d9a6a0}
+.viz.techan .atrtrailingstop path.up{stroke:#217169;stroke-width:1.5}.viz.techan .atrtrailingstop path.down{stroke:#b7362c;stroke-width:1.5}
+.viz.techan .macd path.macd{stroke:#1f77b4;stroke-width:1.5}.viz.techan .macd path.signal{stroke:#ff7f0e;stroke-width:1.5}.viz.techan .macd path.zero{stroke:#aaa;stroke-dasharray:2 2}.viz.techan .macd path.difference{fill:#9fb5ae;stroke:none;opacity:.9}
+.viz.techan .rsi path.rsi{stroke:#1f77b4;stroke-width:1.5}.viz.techan .atr path.line{stroke:#9467bd}
+.viz.techan .stochastic path.stochastic.up{stroke:#1f77b4;stroke-width:1.5}.viz.techan .stochastic path.stochastic.down{stroke:#ff7f0e;stroke-width:1.5}.viz.techan .williams path.williams{stroke:#1f77b4;stroke-width:1.5}
+.viz.techan path.overbought,.viz.techan path.oversold{stroke:#b7362c;stroke-dasharray:3 3}.viz.techan path.middle{stroke:#aaa;stroke-dasharray:2 2}
+.viz.techan .aroon path.aroon.up{stroke:#217169;stroke-width:1.5}.viz.techan .aroon path.aroon.down{stroke:#b7362c;stroke-width:1.5}.viz.techan .aroon path.aroon.oscillator{stroke:#1f77b4;stroke-dasharray:4 3}.viz.techan .aroon path.aroon.oscillatorArea{fill:#1f77b4;stroke:none;opacity:.12}
+.viz.techan .adx path.adx{stroke:#172d31;stroke-width:2}.viz.techan .adx path.plusDi{stroke:#217169;stroke-width:1.5}.viz.techan .adx path.minusDi{stroke:#b7362c;stroke-width:1.5}
+.viz.techan g.crosshair{cursor:crosshair}.viz.techan g.crosshair path.wire{stroke:#53686a;stroke-dasharray:2 2}.viz.techan .axisannotation path{fill:#172d31;stroke:none}.viz.techan .axisannotation text{fill:white;font-size:11px}
+.viz.techan .selection line.crosshair{stroke:#79968b;stroke-dasharray:3 3}
+.viz.techan .trendline path.body{stroke:#1f77b4;stroke-width:2}.viz.techan .trendline circle{stroke:#1f77b4;fill:white;stroke-width:1.5}.viz.techan g.trendline.mouseover path.body{stroke-width:3}
+.viz.techan g.supstance path{stroke:#ff7f0e;stroke-width:1.5;stroke-dasharray:6 3}.viz.techan g.supstance .axisannotation path{fill:#ff7f0e}
+.viz.techan g.tradearrow path.tradearrow{stroke:none}.viz.techan g.tradearrow path.buy{fill:#217169}.viz.techan g.tradearrow path.sell{fill:#b7362c}.viz.techan g.tradearrow path.highlight{fill:none;stroke-width:2}.viz.techan g.tradearrow path.highlight.buy{stroke:#217169}.viz.techan g.tradearrow path.highlight.sell{stroke:#b7362c}
+.viz.techan text.title{font:600 12px var(--sans,system-ui);fill:#53686a}
+.viz.techan .reading{white-space:pre-wrap;font-variant-numeric:tabular-nums}
+.techan-toolbar{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;font-size:.8rem}.techan-group{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.techan-label{font-weight:650;margin-right:4px;color:#53686a}
+.techan-group button{font-size:.78rem;padding:3px 8px;border:1px solid #c7d2cd;border-radius:999px;background:white;color:inherit;cursor:pointer}.techan-group button[aria-pressed=true]{background:#172d31;color:white;border-color:#172d31}
+.techan-check{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border:1px solid #d7e1db;border-radius:999px;background:white;cursor:pointer;font-size:.78rem}.techan-check:has(input:checked){background:#e3efea;border-color:#217169}.techan-check input{margin:0}.techan-check:has(input:disabled){opacity:.5}
+.techan-legend span{display:inline-flex;align-items:center;gap:5px}.techan-legend i{display:inline-block;width:12px;height:3px;border-radius:2px}
+.mini-viz.techan .axis text{fill:#c7dad4}.mini-viz.techan .grid line{stroke:#85a9a24d}.mini-viz.techan .axis path,.mini-viz.techan .axis line{stroke:#85a9a2}
+.plot-host{margin:10px 0}

@@ -125,3 +125,12 @@ beyond a thousandfold rejected, returns outside [-95%, +300%] rejected, at
 least three firms per portfolio-day, equal weights. Sanity: monthly mean 0.92%
 and sd 8.9%; daily mean 0.04% and sd 1.96%; 16 March 2020 averaged -10.3%
 across 313 industries.
+
+Deployment, 2026-11-30 08:55 UTC: `data/sic_industries.duckdb` uploaded (119 MB);
+stack `gaapminder-host` updated so the function role may read it (UPDATE_COMPLETE,
+code unchanged at research-beta3). Live, signed in: `/industries?freq=monthly`
+returns 436 industries in 2.9 s on the first call (includes the download);
+SIC 7372 Prepackaged Software has 1,198 firms and 515 months from 1984-01 to
+2026-11. Browser walk (`tests/beta.sic.live.test.js`): catalogue in 1.3 s, monthly
+three-factor run gave 478 windows with a latest market beta of 0.95, SMB 0.53,
+HML -0.36; daily Scholes-Williams run gave 10,650 windows; zero console errors.

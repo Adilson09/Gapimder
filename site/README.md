@@ -95,3 +95,7 @@ an analyst-surprise table, and links to the Beta Suite. The stack update to
 minutes. `research-beta3.zip` is `research-beta2.zip` with those two files
 restored and the tracker script added to the page. Lesson: deploy only through
 the stack, from one channel, so two sessions cannot overwrite each other.
+
+Deployed 2026-11-30 07:17 UTC (UPDATE_COMPLETE; CodeSize 35,615,788 bytes equals the
+object). Live check: `/research` 200 with 42 entries in the contents rail and the
+tracker present; `/lab`, `/beta` and the factor endpoint unchanged.

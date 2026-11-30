@@ -1,1 +1,163 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research Applications | GAAAPMinder</title><style>*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#172d31;font:16px/1.5 system-ui}main,header{max-width:1150px;margin:auto;padding:22px}header{border-bottom:1px solid #bac6bc;display:flex;justify-content:space-between}a{color:#125951}h1,h2,h3{font-family:Georgia,serif;font-weight:normal}h1{font-size:clamp(42px,7vw,80px);letter-spacing:-.05em;margin:28px 0 4px}h2{font-size:32px;margin:12px 0}button,select,textarea{font:inherit}button,select{cursor:pointer;padding:8px 12px;border:1px solid #94aaa4;background:white;color:inherit;border-radius:4px}.tile{width:134px;height:82px;text-align:left;background:#e3efea;border-top:4px solid #217169;font-size:13px;line-height:1.15}.tile b{display:block;font: bold 21px Georgia}.tile[data-g="1"]{background:#e5ecf6;border-color:#4b689a}.tile[data-g="2"]{background:#f5eada;border-color:#a87730}.tile[aria-pressed=true]{outline:3px solid #172d31}#atlas{position:relative;height:440px;overflow:hidden}#atlas.flat{height:auto;display:flex;flex-wrap:wrap;gap:6px;padding:12px 0}.work>article{min-width:0}.work{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:2px solid;margin-top:16px;padding-top:16px}textarea,pre{width:100%;padding:14px;background:#fff;border:1px solid #aab8b3;font:14px/1.5 monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere}label{display:block;font-weight:600}button:focus-visible,a:focus-visible{outline:3px solid #ae671d}@media(max-width:700px){.work{display:block}.tile{width:calc(50% - 4px)}main,header{padding:14px}}</style><header><strong>GAAAPMinder</strong><a href="/">Financial reporting desk</a></header><main><h1>Research Applications</h1><p>Explore valuation, event studies and portfolio construction. Select a measure to inspect its method and run a worked example.</p><p><a href="/beta"><strong>Beta Suite →</strong></a> Rolling Scholes-Williams, CAPM, Fama-French three- and four-factor loadings with idiosyncratic and total volatility for any return series you supply, at daily, weekly or monthly frequency.</p><label for="group">Research field</label><select id="group"><option value="-1">All fields</option><option value="0">Risk and valuation</option><option value="1">Event studies</option><option value="2">Portfolios and anomalies</option></select> <button id="layout">Change layout</button><div id="atlas" class="flat" aria-label="Research applications"></div><section id="detail" class="work"><article><small id="field"></small><h2 id="title"></h2><h3>Theoretical basis</h3><p id="theory"></p><p id="citation"></p><h3>Method</h3><p id="method"></p><h3>Evidence and limitations</h3><p id="limits"></p><a id="source">Read the WRDS application ↗</a></article><article><h3>Historical evidence</h3><div id="history"></div><h3>Calculation workspace</h3><label for="inputs">Editable example inputs (JSON)</label><textarea rows="10" id="inputs" spellcheck="false"></textarea><button id="run">Calculate</button> <button id="reset">Restore example</button><pre id="result" aria-live="polite"></pre></article></section><footer><h2>Accounting treatment</h2><p>For US GAAP reporters, consult the applicable version of the <a href="https://asc.fasb.org/">FASB Accounting Standards Codification</a>. ASC 260 governs basic and diluted earnings per share. Match the earnings basis and share adjustments before calculating P/E or earnings surprises. ASC 505 addresses equity; identify common shareholders’ equity separately from preferred interests when constructing book equity. Market prices and portfolio returns are research inputs. Apply each issuer’s reporting framework and the standards effective for its fiscal period.</p><p>Practitioner interpretation: <a href="https://dart.deloitte.com/USDART/home">Deloitte DART</a> · <a href="https://viewpoint.pwc.com/us/en.html">PwC Viewpoint</a> · <a href="https://www.ey.com/en_us/technical/accountinglink">EY AccountingLink</a> · <a href="https://kpmg.com/us/en/frv.html">KPMG Financial Reporting View</a>.</p><p>Methods, evidence and limitations are presented together, inspired by the <a href="https://elifesciences.org/">eLife publishing model</a>. Examples use illustrative inputs and have not undergone peer review.</p></footer></main><script type="module" src="/research.js"></script></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Research Applications | GAAAPMinder</title>
+<meta name="description" content="Financial theory drawn as interactive models, merged with WRDS research applications: valuation multiples, event studies, sorted portfolios and factor loadings, each with a live calculator and historical evidence.">
+<link rel="icon" href="/static/favicon.svg">
+<style>
+:root{
+  --bg:#f8f8f4; --panel:#ffffff; --fg:#172d31; --muted:#53686a; --faint:#8a9a98; --line:#cfd8d2; --line2:#e9eee9;
+  --accent:#125951; --accent-soft:#e3efea; --surface:#ffffff; --app:#217169;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
+  --good:#0aac23; --crit:#dc3c3d;
+  --serif:Georgia,"Times New Roman",serif; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1615; --panel:#151f1e; --fg:#e4ede9; --muted:#a2b4b0; --faint:#6c7f7b; --line:#2a3836; --line2:#1d2928;
+  --accent:#6cc3b5; --accent-soft:#16302d; --surface:#151f1e; --app:#3fb3a2;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0f1615; --panel:#151f1e; --fg:#e4ede9; --muted:#a2b4b0; --faint:#6c7f7b; --line:#2a3836; --line2:#1d2928;
+  --accent:#6cc3b5; --accent-soft:#16302d; --surface:#151f1e; --app:#3fb3a2;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  color-scheme:dark; }
+*{box-sizing:border-box} [hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent)} button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel);padding:8px 12px;border-radius:6px;z-index:40}.skip:focus{left:12px}
+.site{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(16px,env(safe-area-inset-left)) 12px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--line);background:var(--panel)}
+.site strong{font:600 17px var(--serif)} .site nav{display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.site nav a{text-decoration:none} .site nav a:hover{text-decoration:underline}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 50px)}
+.rail{border-right:1px solid var(--line);background:var(--panel);padding:18px 14px 32px max(16px,env(safe-area-inset-left));position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:block;text-decoration:none;color:inherit;margin-bottom:10px}
+.brand h1{font:600 20px/1.15 var(--serif);margin:0;letter-spacing:-.01em}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.group{margin:20px 0 2px;padding-top:12px;border-top:1px solid var(--line);font:600 12px/1.2 var(--sans);color:var(--fg);letter-spacing:.02em}
+.pillar{margin-top:12px}
+.pillar h2{font:500 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+.pillar h2 .n{font-family:var(--mono);color:var(--faint)}
+.pillar ol{list-style:none;margin:0;padding:0}
+.pillar li a{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--fg);font-size:13.5px;line-height:1.3}
+.pillar li a .y{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:2px}
+.pillar li a:hover{background:var(--line2)} .pillar li a.on{background:var(--accent-soft);color:var(--accent)} .pillar li a.on .y{color:var(--accent)}
+.main{padding:22px max(28px,env(safe-area-inset-right)) 40px max(28px,env(safe-area-inset-left));min-width:0}
+.topbar{display:none;align-items:center;gap:10px;margin-bottom:12px}
+.topbar button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer}
+.crumb{font:500 11.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crumb .n{font-family:var(--mono);color:var(--faint)} .crumb .tag{background:var(--accent-soft);color:var(--accent);padding:1px 7px;border-radius:999px;letter-spacing:.04em}
+h1.title{font:400 clamp(28px,3.6vw,42px)/1.1 var(--serif);letter-spacing:-.02em;margin:6px 0 4px;text-wrap:balance;max-width:28ch}
+.byline{color:var(--muted);font-size:14px;margin:0 0 14px} .byline b{color:var(--fg);font-weight:500}
+.related{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:0 0 20px;font-size:13px}
+.related>span{font:500 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.related a{display:inline-flex;gap:6px;align-items:baseline;text-decoration:none;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:3px 10px;color:var(--fg)}
+.related a b{font:600 12px var(--serif);color:var(--accent)} .related a[data-group="Research applications"] b{color:var(--app)} .related a:hover{border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
+.statement,.insight{max-width:68ch;font-size:15.5px}
+.statement h3,.insight h3,.refs h3,h3.sect{font:500 11.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.statement p,.insight p{margin:0 0 10px} .insight{margin-top:22px} .insight .limits{color:var(--muted)}
+.cta{display:inline-block;margin-top:4px;padding:8px 14px;border-radius:8px;background:var(--app);color:#fff;text-decoration:none;font-weight:500}
+.eq{font-family:var(--serif);font-size:17px;line-height:1.7;padding:6px 14px;margin:8px 0 12px;border-left:2px solid var(--accent);background:var(--panel);overflow-x:auto;white-space:nowrap}
+var{font-style:italic;font-family:var(--serif)} .eq .op{padding:0 .25em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.frac span:first-child{border-bottom:1px solid currentColor;padding:0 .2em} .frac span:last-child{padding:0 .2em}
+.sum{font-size:1.25em;vertical-align:-.1em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin:0 0 14px}
+.ctl label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);gap:8px}
+.ctl label output{font-family:var(--mono);color:var(--fg);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
+.ctl select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:4px 6px}
+.ctl .chk{display:flex;gap:8px;align-items:center;color:var(--fg);justify-content:flex-start;margin-top:4px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.btnrow button,.seg button,.t3d-zoom button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:6px 11px;cursor:pointer;font-size:13px}
+.btnrow button:hover,.seg button:hover{border-color:var(--accent)}
+.calc .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px 14px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:3px;min-width:0} .field.span{grid-column:1/-1}
+.field label{font-size:12.5px;color:var(--muted)} .field small{font-size:11.5px;color:var(--faint)}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:6px 8px;font:13px/1.45 var(--mono);font-variant-numeric:tabular-nums}
+.field textarea{resize:vertical}
+.result{margin-top:14px} .result dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:0}
+.result dl div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg)} .result dt{font-size:12px;color:var(--muted)} .result dd{margin:2px 0 0;font:600 16px var(--mono);font-variant-numeric:tabular-nums}
+.err{color:var(--crit);margin:0}
+.plots{display:grid;gap:18px} .plot{position:relative}
+.plot h4{font:500 13px/1.3 var(--sans);margin:0 0 6px} .plot h4 small{color:var(--muted);font-weight:400;margin-left:8px}
+.plot canvas{display:block;width:100%;max-width:100%;height:auto;border-radius:6px;background:var(--surface);border:1px solid var(--line);touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px} .legend i{width:14px;height:3px;border-radius:2px;display:inline-block} .legend i.dot{width:9px;height:9px;border-radius:50%}
+section.wide{margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+section.wide .plots{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
+.source{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 16px;font-size:13.5px}
+.source label{font-weight:500} .source select{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:5px 8px} .source small{color:var(--muted);flex-basis:100%}
+#evid{margin-top:18px;max-width:100%}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin:0 0 14px}
+.tile-stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px} .tile-stat b{display:block;font:500 24px/1.2 var(--serif)} .tile-stat span{font-size:12.5px;color:var(--muted)}
+.prov{font-size:13px;color:var(--muted);max-width:90ch} .prov span{display:block;font:11.5px var(--mono);color:var(--faint);margin-top:2px}
+.tbl{overflow:auto;max-height:22rem;max-width:100%;border:1px solid var(--line);border-radius:8px;margin:0 0 14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;font:12.5px var(--mono);font-variant-numeric:tabular-nums;width:100%}
+.tbl th{position:sticky;top:0;background:var(--accent-soft);color:var(--fg);text-align:left;padding:6px 10px;font:500 12px var(--sans);text-transform:capitalize}
+.tbl td{padding:5px 10px;border-top:1px solid var(--line2);white-space:nowrap}
+details{margin:6px 0 14px} summary{cursor:pointer;color:var(--accent)}
+.refs{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);max-width:80ch}
+.refs ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)} .refs li{margin:0 0 4px} .refs li b{color:var(--fg);font-weight:500}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.pager a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--fg);background:var(--panel);min-width:0;max-width:48%;font-size:13.5px}
+.pager a small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase} .pager a:hover{border-color:var(--accent)}
+.lede{max-width:72ch;font-size:16.5px} .lede p{margin:0 0 12px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.home-grid .card h3{font:600 16px/1.3 var(--serif);margin:0 0 4px} .home-grid .card h3 .n{font-family:var(--mono);color:var(--faint);font-weight:400;margin-right:8px;font-size:13px}
+.home-grid .card[data-group="Research applications"]{border-top:3px solid var(--app)}
+.home-grid .card p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.home-grid .card a{display:block;font-size:13.5px;text-decoration:none;padding:3px 0;color:var(--fg)} .home-grid .card a:hover{color:var(--accent)}
+.home-grid .card a .y{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-right:8px}
+.note{font-size:13px;color:var(--muted)}
+/* periodic table */
+.t3d{margin:18px 0 6px}
+.t3d-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px} .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.hl{font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center} .hl select{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:5px 8px;max-width:62vw}
+.t3d-stage{position:relative;height:min(72vh,660px);min-height:420px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,var(--panel),var(--bg) 75%);touch-action:none;cursor:grab}
+.t3d-stage:active{cursor:grabbing}
+.t3d-hint{position:absolute;left:12px;bottom:8px;margin:0;font-size:12px;color:var(--faint);z-index:2;pointer-events:none}
+.t3d-zoom{position:absolute;right:10px;bottom:10px;display:flex;gap:4px;z-index:2} .t3d-zoom button{width:34px;padding:4px 0;font-size:16px}
+.el{width:112px;height:136px;position:relative;text-align:center;cursor:pointer;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-top:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 12%,var(--panel));color:var(--fg);padding:0;box-shadow:0 1px 10px color-mix(in srgb,var(--c) 22%,transparent);transition:opacity .25s,box-shadow .2s}
+.el:hover,.el:focus-visible{box-shadow:0 0 0 2px var(--c),0 4px 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.el .no{position:absolute;top:6px;right:8px;font:11px var(--mono);color:var(--muted)} .el .yr{position:absolute;top:6px;left:8px;font:11px var(--mono);color:var(--muted)}
+.el .sy{display:block;margin-top:26px;font:600 40px/1 var(--serif);color:color-mix(in srgb,var(--c) 75%,var(--fg))}
+.el .nm{position:absolute;left:6px;right:6px;bottom:8px;font-size:11.5px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.el.dim{opacity:.16}
+.t3d-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px} .t3d-list .el{width:auto}
+.t3d-key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--muted)} .t3d-key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+footer.site-foot{border-top:1px solid var(--line);margin-top:36px;padding-top:18px;max-width:90ch;font-size:14px;color:var(--muted)}
+footer.site-foot h2{font:400 22px var(--serif);color:var(--fg);margin:0 0 8px}
+.grid2>*,.plots>*,.card,.calc,.fields>*{min-width:0}
+@media (max-width:980px){ .grid2{grid-template-columns:minmax(0,1fr)} }
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);z-index:30;transform:translateX(-102%);transition:transform .2s ease;height:100vh;padding-top:calc(env(safe-area-inset-top) + 18px)}
+  .rail.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .topbar{display:flex}
+  .main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .pager a{max-width:100%;flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){ .rail{transition:none} .el{transition:none} }
+</style></head><body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="site"><strong>GAAAPMinder</strong><nav aria-label="Site"><a href="/">Financial reporting desk</a><a href="/research#home" aria-current="page">Research applications</a><a href="/beta">Beta Suite</a></nav></header>
+<div class="app">
+  <nav class="rail" id="rail" aria-label="Contents">
+    <a class="brand" href="#home"><h1>Research applications</h1><p>Financial theory, drawn, and the WRDS applications that measure it.</p></a>
+    <div id="toc"></div>
+  </nav>
+  <main class="main" id="main">
+    <div class="topbar"><button id="menuBtn" type="button" aria-controls="rail" aria-expanded="false">Contents</button><a href="#home" style="text-decoration:none;font-weight:500">Research applications</a></div>
+    <div id="view" tabindex="-1"></div>
+    <footer class="site-foot">
+      <details><summary>2026 refresh and source coverage</summary><p>WRDS source audit, November 29, 2026. The latest Compustat annual endpoint is October 31, 2026. Quarterly release dates reach November 27, 2026. The current fiscal year is incomplete. CRSP CIZ returns end December 2025, and legacy returns end December 2024. Event studies using the shared legacy market index require complete return windows. The governance follow-up measures 2026 returns of surviving issues classified with the published 2006 G-index. Each 2026 comparison names its data source.</p></details>
+      <h2>Accounting treatment</h2><p>For US GAAP reporters, consult the applicable version of the <a href="https://asc.fasb.org/">FASB Accounting Standards Codification</a>. ASC 260 governs basic and diluted earnings per share. Match the earnings basis and share adjustments before calculating P/E or earnings surprises. ASC 505 addresses equity; identify common shareholders’ equity separately from preferred interests when constructing book equity. Market prices and portfolio returns are research inputs. Apply each issuer’s reporting framework and the standards effective for its fiscal period.</p><p>Practitioner interpretation: <a href="https://dart.deloitte.com/USDART/home">Deloitte DART</a> · <a href="https://viewpoint.pwc.com/us/en.html">PwC Viewpoint</a> · <a href="https://www.ey.com/en_us/technical/accountinglink">EY AccountingLink</a> · <a href="https://kpmg.com/us/en/frv.html">KPMG Financial Reporting View</a>.</p><p>Methods, evidence and limitations are presented together, inspired by the <a href="https://elifesciences.org/">eLife publishing model</a>. Theory figures are illustrative parameterisations; application examples use illustrative inputs and have not undergone peer review.</p>
+    </footer>
+  </main>
+</div>
+<script src="/static/track.js"></script><script type="module" src="/research.js"></script>
+</body></html>

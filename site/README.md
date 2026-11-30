@@ -82,3 +82,16 @@ Then confirm the function picked up the new code and the new routes answer:
       --query '{CodeSize:CodeSize,LastModified:LastModified}' --region us-east-1
     curl -s -o /dev/null -w '%{http_code}\n' https://wozyni6xe74czjyn5nb4fbqzsu0swkhg.lambda-url.us-east-1.on.aws/beta
     curl -s https://wozyni6xe74czjyn5nb4fbqzsu0swkhg.lambda-url.us-east-1.on.aws/factors?freq=monthly | head -c 200
+
+## `research-beta3.zip` (restores the merged Research Applications page)
+
+At 04:28 UTC another session deployed `releases/research-atlas-20261130.zip`
+directly to the function with UpdateFunctionCode, outside the CloudFormation
+stack. That package was `research-beta1.zip` plus a rebuilt
+`portal/research.html` and `portal/research.js`: the Atlas of Financial Theory
+merged with the WRDS applications in one contents rail, a periodic-table view,
+an analyst-surprise table, and links to the Beta Suite. The stack update to
+`research-beta2.zip` at 05:37 UTC replaced it, so it was live for about seventy
+minutes. `research-beta3.zip` is `research-beta2.zip` with those two files
+restored and the tracker script added to the page. Lesson: deploy only through
+the stack, from one channel, so two sessions cannot overwrite each other.

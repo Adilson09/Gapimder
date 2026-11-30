@@ -87,6 +87,38 @@ than by hand. The data pipeline that pulls from EDGAR can run on a schedule as
 a Lambda function or locally at first. No database is required until peer
 groups are saved per buyer.
 
+## 6a. What the uploaded files establish
+
+Two files from the project have been inspected: `manage.py` and
+`requirements.txt`.
+
+- The site is a **Django 5.2.19** application. The settings module is
+  `country_lab.settings`.
+- The only other dependency is **DuckDB 1.5.5**, so the financial facts are
+  almost certainly held in a DuckDB database file and queried analytically,
+  with no Postgres or MySQL involved.
+- There is no charting, PDF, or HTTP client library in the requirements, so
+  charts are either rendered client-side from JSON the Django views return, or
+  do not exist yet, and EDGAR data is fetched with the standard library or
+  loaded offline. Export to PNG, PDF, or CSV is not provided by any listed
+  dependency and will have to be added.
+
+Consequences for release 1:
+
+- Hosting is not purely static unless the report pages are pre-rendered.
+  Two viable paths: (a) pre-render each quarterly report to static HTML plus
+  assets with a Django management command and publish to S3 and CloudFront,
+  or (b) run Django on AWS App Runner or ECS Fargate with the DuckDB file on
+  the container's disk, rebuilt each quarter. Path (a) is cheaper, safer, and
+  enough for a paid report that changes once a quarter.
+- Pin the DuckDB file's build to a documented script so the same facts can be
+  regenerated and audited.
+- A `requirements.txt` with two packages means no test, lint, or
+  deployment tooling is declared yet. Add these before publication.
+
+Remaining open question 1 below is therefore narrowed to: does the core
+chart already render from real EDGAR data held in DuckDB?
+
 ## 7. Open questions that the code will answer
 
 1. What stack is the site built with, and does it already render the core

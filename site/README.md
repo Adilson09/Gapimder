@@ -53,6 +53,15 @@ function CodeSize 35,538,110 bytes equals the object). Live smoke test at 05:40 
 all public routes 200, new static files served, `/api/track` accepts a POST with 204,
 `/industries` answers 401 JSON when signed out, `/lab` still gated.
 
+Authenticated walk in production, 2026-11-30 05:50 UTC (`tests/lab.live.test.js`,
+credential injected by the session proxy): `/lab` 200; national chart with 71
+bubbles in 13.1 s including the cold start that downloads the 3 GB snapshot;
+drill to United States gave 384 industries in 4.9 s; drill to SIC 6020 gave 356
+companies in 4.3 s; JPMorgan Chase selected with 37 of 46 ratios computed (banks
+have no classified balance sheet, so liquidity ratios are unavailable); peer
+comparison panels rendered; breadcrumb back to national in 0.2 s; zero console
+errors.
+
 Built from `research-beta1.zip` with the handler, the Beta Suite files and the
 lab files above replaced. The SIC industry endpoints answer 503 until
 `data/sic_industries.duckdb` is uploaded; everything else works without it.

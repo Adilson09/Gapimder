@@ -1,0 +1,61 @@
+const { chromium } = require('playwright');
+const S = '/tmp/claude-0/-home-user-Gapimder/d4a28678-38cc-566f-8da0-13b910397175/scratchpad';
+const U = 'https://wozyni6xe74czjyn5nb4fbqzsu0swkhg.lambda-url.us-east-1.on.aws';
+(async () => {
+  const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
+  const b = await chromium.launch({ proxy: proxy ? { server: proxy } : undefined });
+  const ctx = await b.newContext({ viewport: { width: 1400, height: 1000 }, ignoreHTTPSErrors: true });
+  const pg = await ctx.newPage();
+  const errs = []; const timings = {};
+  pg.on('pageerror', e => errs.push('PAGEERROR ' + e.message));
+  pg.on('console', m => { if (m.type() === 'error' && !/401|403|Failed to load resource/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
+  pg.on('response', r => { const u = r.url(); if (/\/api\/(meta|lab|companies)/.test(u)) { const t = r.request().timing(); timings[u.replace(U, '').split('?')[0]] = Math.round(t.responseEnd); } });
+  let t0 = Date.now();
+  const resp = await pg.goto(U + '/lab', { waitUntil: 'load' });
+  console.log('[/lab] status', resp.status(), 'title', await pg.title());
+  if (resp.status() !== 200) { console.log(await pg.content().then(c => c.slice(0, 300))); throw new Error('lab not authorised'); }
+  const chart = async (label) => {
+    const s = Date.now();
+    await pg.waitForFunction(() => document.querySelectorAll('#chart circle.bubble').length > 0 && document.getElementById('chartOverlay').hidden, undefined, { timeout: 300000 });
+    const n = await pg.$$eval('#chart circle.bubble', c => c.length);
+    const crumbs = await pg.$$eval('#drill button', b => b.map(x => x.textContent));
+    console.log('[' + label + '] bubbles', n, '| crumbs:', crumbs.join(' > '), '| ' + (Date.now() - s) + ' ms to chart');
+  };
+  await chart('national (includes cold start of the 3 GB snapshot)');
+  console.log('  total time from navigation:', Date.now() - t0, 'ms');
+  await pg.screenshot({ path: S + '/live-hero.png', clip: { x: 0, y: 0, width: 1400, height: 900 } });
+  const usa = await pg.$('#chart circle.bubble[aria-label^="United States"]');
+  if (!usa) throw new Error('no USA bubble');
+  await usa.click();
+  await pg.waitForSelector('.report-actions button.primary');
+  console.log('  inspector:', await pg.textContent('#inspectorTitle'), '| primary:', await pg.textContent('.report-actions button.primary'));
+  await pg.click('.report-actions button.primary');
+  await pg.waitForFunction(() => document.querySelector('[data-level=industry]').classList.contains('active'));
+  await chart('industry');
+  const banks = await pg.$('#chart circle.bubble[aria-label^="SIC 6020"]');
+  await (banks || (await pg.$$('#chart circle.bubble'))[0]).click();
+  await pg.waitForSelector('.report-actions button.primary');
+  console.log('  inspector:', await pg.textContent('#inspectorTitle'));
+  await pg.click('.report-actions button.primary');
+  await pg.waitForFunction(() => document.querySelector('[data-level=company]').classList.contains('active'));
+  await chart('company');
+  const co = (await pg.$$('#chart circle.bubble'))[0];
+  await co.click();
+  await pg.waitForFunction(() => /ratios computed/.test(document.getElementById('ratioIntro').textContent), undefined, { timeout: 120000 });
+  console.log('  company:', await pg.textContent('#inspectorTitle'));
+  console.log('  ratio groups:', (await pg.$$eval('#ratioBody summary', s => s.map(x => x.textContent))).slice(0, 8).join(' | '));
+  const vals = await pg.$$eval('#ratioBody tr:not(.na) td.ratio-value', t => t.map(x => x.textContent));
+  console.log('  computed ratios:', vals.length, '| sample:', vals.slice(0, 6).join(' | '));
+  // peer comparison: add to comparison and open the Ratios panel
+  const pin = await pg.$('.report-actions button:has-text("Add to comparison")');
+  if (pin) { await pin.click(); await pg.waitForFunction(() => document.querySelectorAll('#peerResults details').length > 0, undefined, { timeout: 60000 }); console.log('  peer panels:', await pg.$$eval('#peerResults details summary', s => s.map(x => x.textContent).join(', '))); }
+  await pg.screenshot({ path: S + '/live-ratios.png' });
+  await pg.click('#drill button:nth-of-type(1)');
+  await pg.waitForFunction(() => document.querySelector('[data-level=national]').classList.contains('active'));
+  await chart('back to national');
+  await pg.evaluate(() => window.trackFlush && window.trackFlush());
+  await pg.waitForTimeout(1000);
+  console.log('  api timings (ms):', JSON.stringify(timings));
+  console.log('errors', errs.length); errs.forEach(e => console.log(e));
+  await b.close();
+})().catch(e => { console.error('FAILED', e.message); process.exit(1); });

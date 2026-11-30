@@ -115,3 +115,13 @@ left a private EC2 workstation (`gaapminder-academic-workstation`, instance
 `i-0b66eebe4dfc254f4`) serving an authenticated research app through an HTTP API
 (`gaapminder-signed-research`); its SSM command history is the record of what
 it did.
+
+Build record, 2026-11-30 07:46 UTC: 43 year files (1984 to 2026, 3.1 GB, every
+checksum matching `app/prices.sha256`) produced 436 SIC industries, 31,512
+firm-industry links, 3.69 million daily, 769 thousand weekly and 178 thousand
+monthly portfolio returns in a 119 MB file. Rules: returns within one issue,
+one issue per company-day, previous close at least $1, adjustment factor jumps
+beyond a thousandfold rejected, returns outside [-95%, +300%] rejected, at
+least three firms per portfolio-day, equal weights. Sanity: monthly mean 0.92%
+and sd 8.9%; daily mean 0.04% and sd 1.96%; 16 March 2020 averaged -10.3%
+across 313 industries.

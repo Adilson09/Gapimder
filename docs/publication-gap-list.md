@@ -87,6 +87,15 @@ peers generated more operating earnings as their asset base grew".
   still serves `https://d3255vdlbmx7x.cloudfront.net` according to the release
   state. Decommission or redirect it once the Lambda service is canonical.
 
+## 6. Stack and log evidence
+
+| Fact | Evidence |
+| --- | --- |
+| Stack `gaapminder-host` is UPDATE_COMPLETE (02:38:23 UTC) and owns the function, its URL, two invoke permissions and the role | ListStacks, ListStackResources |
+| Stack `gaapminder-web` is ROLLBACK_COMPLETE (00:59 UTC) with its function and role deleted; stack `geometric-financial-reporting-site` is ROLLBACK_COMPLETE (00:48 UTC). Both are failed earlier attempts and should be deleted so they do not confuse future deploys | ListStacks |
+| Log group `/aws/lambda/gaapminder-web` holds 0 stored bytes and has no retention set. The function has produced no log output, so there is no evidence it has ever served a request. A public smoke test has not been run against this deployment | DescribeLogGroups |
+| `store.py` in the package and the `app/` copy differ by 17 lines of content, so one of them is ahead of the other. Confirm which is the source of truth before editing | diff |
+
 ## 5. Order of work to first publication
 
 1. Resolve the data licence question. Everything else depends on it.

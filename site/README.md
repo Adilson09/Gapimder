@@ -99,3 +99,19 @@ the stack, from one channel, so two sessions cannot overwrite each other.
 Deployed 2026-11-30 07:17 UTC (UPDATE_COMPLETE; CodeSize 35,615,788 bytes equals the
 object). Live check: `/research` 200 with 42 entries in the contents rail and the
 tracker present; `/lab`, `/beta` and the factor endpoint unchanged.
+
+## Compustat daily prices and the SIC industry portfolios
+
+The daily prices were found on 2026-11-30 in a second bucket created by the
+parallel session, `gaapminder-academic-859609798136-us-east-1`, under
+`snapshots/2026-11-27/`: one Parquet file per year, WRDS `comp.secd`, North
+American common equity (TPCI 0, positive close), 122,806,749 rows verified by
+`verification.json`, columns gvkey, iid, datadate, tic, conm, curcdd, prcod,
+prchd, prcld, prccd, cshtrd, ajexdi, trfd, prcstd. There is no shares-outstanding
+column, so `tools/build_sic_industries.py` falls back to equal-weighted
+portfolios and says so in the file's `meta` table. That bucket's policy allows
+reads only by the workstation role and the account root. The same session also
+left a private EC2 workstation (`gaapminder-academic-workstation`, instance
+`i-0b66eebe4dfc254f4`) serving an authenticated research app through an HTTP API
+(`gaapminder-signed-research`); its SSM command history is the record of what
+it did.

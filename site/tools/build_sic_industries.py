@@ -4,9 +4,10 @@ Compustat daily securities extract (secd) and the GAAPMinder snapshot's SIC assi
     python tools/build_sic_industries.py --secd secd.parquet --snapshot snapshot.duckdb --out sic_industries.duckdb
 
 secd columns used: gvkey, iid, datadate, prccd, ajexdi, trfd, cshoc, curcdd (optional), sic (optional).
-Return of a security on day t is (prccd/ajexdi x trfd)_t / (prccd/ajexdi x trfd)_{t-1} - 1, the Compustat
-adjusted total return, taken only when the previous observation is within seven calendar days.
-Portfolio return is the market-capitalisation-weighted mean using the previous day's prccd x cshoc.
+Return of a security on day t is the ajexdi-adjusted price change times the trfd ratio when the total-return
+factor is present on both days (the Compustat adjusted total return), taken only when the previous observation
+is within seven calendar days. Portfolio return is the market-capitalisation-weighted mean using the previous
+day's prccd x cshoc when cshoc exists, otherwise the equal-weighted mean. --secd may be a file, a directory or a glob.
 Weekly and monthly returns compound the daily portfolio return inside ISO weeks and calendar months.
 The output file is written with the DuckDB version of the deployed package (1.5.5).
 """
@@ -25,20 +26,24 @@ def main():
     a = ap.parse_args()
     out = Path(a.out); out.unlink(missing_ok=True)
     db = duckdb.connect(str(out))
+    db.execute("SET memory_limit='11GB'"); db.execute("SET threads=4"); db.execute(f"SET temp_directory='{out.parent / 'duckdb_tmp'}'"); db.execute('SET preserve_insertion_order=false')
     src = a.secd
     if src.endswith('.duckdb'):
         db.execute(f"ATTACH '{src}' AS s (READ_ONLY)"); secd = 's.secd'
-    elif src.endswith('.parquet'):
-        secd = f"read_parquet('{src}')"
+    elif src.endswith('.parquet') or '*' in src or Path(src).is_dir():
+        if Path(src).is_dir(): src = str(Path(src) / '*.parquet')
+        secd = f"read_parquet('{src}', union_by_name=true)"
     else:
         secd = f"read_csv('{src}', header=true, dateformat='%Y-%m-%d', union_by_name=true)"
     db.execute(f"ATTACH '{a.snapshot}' AS snap (READ_ONLY)")
     cols = {r[0].lower() for r in db.execute(f"DESCRIBE SELECT * FROM {secd}").fetchall()}
-    need = {'gvkey', 'datadate', 'prccd', 'ajexdi', 'cshoc'}
+    need = {'gvkey', 'datadate', 'prccd', 'ajexdi'}
     missing = need - cols
     if missing: sys.exit('secd is missing columns: ' + ', '.join(sorted(missing)))
     iid = 'iid' if 'iid' in cols else "'01'"
-    trfd = 'coalesce(trfd,1.0)' if 'trfd' in cols else '1.0'
+    trfd = 'trfd' if 'trfd' in cols else 'NULL'
+    has_shares = 'cshoc' in cols
+    weight = 'prccd*cshoc' if has_shares else '1.0'
     cur = f"AND upper(curcdd)='{a.currency}'" if ('curcdd' in cols and a.currency) else ''
     sic_src = 'sic' if 'sic' in cols else None
     names = {}
@@ -52,15 +57,17 @@ def main():
     CREATE TABLE sec AS
     WITH base AS (
       SELECT lpad(CAST(gvkey AS VARCHAR),6,'0') gvkey, {iid} iid, CAST(datadate AS DATE) d,
-             CAST(prccd AS DOUBLE) prccd, CAST(ajexdi AS DOUBLE) ajexdi, CAST({trfd} AS DOUBLE) trfd, CAST(cshoc AS DOUBLE) cshoc
+             CAST(prccd AS DOUBLE) prccd, CAST(ajexdi AS DOUBLE) ajexdi, CAST({trfd} AS DOUBLE) trfd, CAST({weight} AS DOUBLE) w
              {', CAST(sic AS VARCHAR) sic' if sic_src else ''}
-      FROM {secd} WHERE prccd > 0 AND ajexdi > 0 AND cshoc > 0 {cur}),
-    one AS (SELECT * FROM (SELECT *, row_number() OVER (PARTITION BY gvkey, d ORDER BY cshoc DESC, iid) rn FROM base) WHERE rn = 1),
-    adj AS (SELECT *, prccd/ajexdi*trfd adjp, prccd*cshoc mcap,
-                   lag(prccd/ajexdi*trfd) OVER w adjp_lag, lag(prccd*cshoc) OVER w mcap_lag, lag(d) OVER w d_lag
-            FROM one WINDOW w AS (PARTITION BY gvkey ORDER BY d))
-    SELECT gvkey, d, adjp/adjp_lag - 1 ret, mcap_lag {', sic' if sic_src else ''}
-    FROM adj WHERE adjp_lag > 0 AND mcap_lag > 0 AND d - d_lag <= 7""")
+      FROM {secd} WHERE prccd > 0 AND ajexdi > 0 {cur}),
+    one AS (SELECT * FROM (SELECT *, row_number() OVER (PARTITION BY gvkey, d ORDER BY w DESC, iid) rn FROM base) WHERE rn = 1),
+    adj AS (SELECT *, prccd/ajexdi adjp, lag(prccd/ajexdi) OVER win adjp_lag, lag(trfd) OVER win trfd_lag,
+                   lag(w) OVER win w_lag, lag(d) OVER win d_lag
+            FROM one WINDOW win AS (PARTITION BY gvkey ORDER BY d))
+    SELECT gvkey, d,
+           (adjp/adjp_lag) * (CASE WHEN trfd IS NOT NULL AND trfd_lag IS NOT NULL AND trfd_lag > 0 THEN trfd/trfd_lag ELSE 1 END) - 1 ret,
+           w_lag AS mcap_lag {', sic' if sic_src else ''}
+    FROM adj WHERE adjp_lag > 0 AND w_lag > 0 AND d - d_lag <= 7""")
     if sic_src:
         db.execute("CREATE TABLE firm_sic AS SELECT gvkey, max(sic) sic FROM sec WHERE sic IS NOT NULL GROUP BY 1")
     else:
@@ -87,7 +94,7 @@ def main():
            min(date) first_date, max(date) last_date, count(*) AS obs
     FROM daily d LEFT JOIN sic_name n ON n.sic = d.sic GROUP BY d.sic, n.name ORDER BY d.sic""")
     meta = {'built': duckdb.__version__, 'source': 'Compustat daily securities (secd) via WRDS; SIC from the GAAPMinder snapshot issuers table' if not sic_src else 'Compustat daily securities (secd) via WRDS; SIC from the extract',
-            'currency': a.currency, 'min_firms': a.min_firms, 'method': 'value-weighted by previous-day market capitalisation; adjusted total return prccd/ajexdi*trfd'}
+            'currency': a.currency, 'min_firms': a.min_firms, 'method': ('value-weighted by previous-day market capitalisation' if has_shares else 'equal-weighted (no shares outstanding in the extract)') + '; return = price change adjusted by ajexdi, times the trfd ratio where the total-return factor is present on both days'}
     db.execute('CREATE TABLE meta(payload VARCHAR)'); db.execute('INSERT INTO meta VALUES (?)', [json.dumps(meta)])
     cat = db.execute('SELECT count(*), sum(firms), min(first_date), max(last_date) FROM catalog').fetchone()
     print(f'industries {cat[0]}, firm-industry links {cat[1]}, span {cat[2]} to {cat[3]}, file {out} ({out.stat().st_size/1e6:.1f} MB)')

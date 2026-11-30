@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beta Suite | GAAPMinder Research Applications</title><meta name="description" content="Rolling factor loadings for any return series: Scholes-Williams, CAPM, Fama-French three- and four-factor betas with idiosyncratic and total volatility, after the WRDS Beta Suite methodology."><link rel="icon" href="/static/favicon.svg"><style>*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#172d31;font:16px/1.5 system-ui}main,header{max-width:1150px;margin:auto;padding:22px}header{border-bottom:1px solid #bac6bc;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#125951}h1,h2,h3{font-family:Georgia,serif;font-weight:normal;line-height:1.1}h1{font-size:clamp(42px,7vw,80px);letter-spacing:-.05em;margin:28px 0 4px}h2{font-size:30px;margin:26px 0 8px}h3{font-size:20px;margin:18px 0 6px}button,select,textarea,input{font:inherit}button,select,input[type=number]{cursor:pointer;padding:8px 12px;border:1px solid #94aaa4;background:white;color:inherit;border-radius:4px}button.primary{background:#217169;color:white;border-color:#217169}button:disabled{opacity:.5;cursor:not-allowed}textarea{width:100%;padding:12px;background:#fff;border:1px solid #aab8b3;font:13px/1.45 monospace}label{display:block;font-weight:600;margin-top:10px}label small{font-weight:400;color:#53686a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px 28px;align-items:start}.grid>div{min-width:0}select,input,button{max-width:100%}select{width:100%}input[type=number]{width:100%}.panel{background:white;border-top:4px solid #217169;padding:16px 18px;margin-top:14px}#status{margin:12px 0;padding:10px 14px;background:#e3efea;border-left:4px solid #217169}#status[data-bad="1"]{background:#f7e4e1;border-color:#a33}.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.tile{min-width:150px;flex:1;background:#e3efea;border-top:4px solid #217169;padding:8px 10px;font-size:13px;line-height:1.2}.tile b{display:block;font:bold 22px Georgia;margin:4px 0}.tile span{color:#53686a}svg{width:100%;height:auto;background:white;border:1px solid #dde3df}.legend{display:flex;gap:16px;font-size:13px;color:#53686a;margin:6px 0 14px}.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;border-radius:2px}table{border-collapse:collapse;width:100%;font:13px/1.35 monospace;background:white}th,td{padding:4px 8px;border-bottom:1px solid #e3e7e2;text-align:right;white-space:nowrap}th{text-align:right;color:#53686a;font-weight:600;border-bottom:2px solid #94aaa4}td:first-child,th:first-child{text-align:left}.scroll{overflow-x:auto}.eq{font-family:Georgia,serif;font-size:18px;background:white;border-left:3px solid #217169;padding:8px 14px;margin:8px 0 12px;overflow-x:auto;white-space:nowrap}var{font-style:italic}.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}.frac span:first-child{border-bottom:1px solid currentColor;padding:0 .25em}.frac span:last-child{padding:0 .25em}small.cite{display:block;color:#53686a;font-size:13px;margin-top:10px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ae671d}@media(max-width:700px){main,header{padding:14px}.eq{font-size:15px}}</style>
+<header><strong>GAAPMinder</strong><span><a href="/research">Research Applications</a> · <a href="/">Financial reporting desk</a></span></header>
+<main>
+<h1>Beta Suite</h1>
+<p>Rolling factor loadings for any return series. Choose the return frequency, a risk model and the estimation window; the suite aligns your returns with the Fama-French factors, runs the rolling regressions in your browser and reports betas, alpha, R², idiosyncratic volatility and total volatility for every window. Method after the WRDS Beta Suite (WRDS Research Team, November 2016, updated August 2021).</p>
+
+<section class="panel" aria-labelledby="s1"><h2 id="s1">1. Return series</h2>
+<div class="grid"><div>
+<label for="inputs">Paste a CSV <small>first column date, then one column per security</small></label>
+<textarea id="inputs" rows="7" spellcheck="false" placeholder="date,ACME,BOLT&#10;2024-01-31,2.1,-0.4&#10;2024-02-29,-1.3,0.9&#10;…"></textarea>
+<label for="units">Values are <select id="units"><option value="percent">returns in percent</option><option value="decimal">returns in decimals</option><option value="prices">prices (simple returns are computed)</option></select></label>
+<p><input id="file" type="file" accept=".csv,.txt,text/csv" aria-label="Upload a CSV file"> <button id="parse" type="button">Use pasted data</button></p>
+</div><div>
+<h3>Or load a worked example</h3>
+<p>Kenneth R. French's 10 industry portfolios are real value-weighted return series published without restriction. Load them at a frequency, then pick an industry as the asset.</p>
+<label for="exampleFreq">Example frequency <select id="exampleFreq"><option value="monthly">monthly</option><option value="weekly">weekly</option><option value="daily">daily</option></select></label>
+<p><button id="example" type="button" class="primary">Load the 10 industry portfolios</button></p>
+<p><small>Factors and the example portfolios are fetched live from the French Data Library on request and cached for a day; nothing is redistributed by this site. Your pasted data never leaves your browser.</small></p>
+</div></div></section>
+
+<section class="panel" aria-labelledby="s2"><h2 id="s2">2. Specification</h2>
+<div class="grid">
+<div><label for="asset">Security</label><select id="asset" disabled><option>Load data first</option></select>
+<label for="freq">Frequency of study <small>a finer series is compounded to the coarser frequency</small></label><select id="freq"><option value="daily">daily</option><option value="weekly">weekly</option><option value="monthly" selected>monthly</option></select></div>
+<div><label for="model">Risk model</label><select id="model"><option value="sw">Scholes-Williams beta (daily only)</option><option value="capm">CAPM market model</option><option value="ff3" selected>Fama-French 3 factor (mktrf, smb, hml)</option><option value="ff4">Fama-French and Carhart 4 factor (mktrf, smb, hml, umd)</option></select>
+<label><input id="windowAuto" type="checkbox" checked> Use the usual windows for the frequency <small>daily 252/120, weekly 104/52, monthly 60/36</small></label></div>
+<div><label for="window">Estimation window <small>periods</small></label><input id="window" type="number" min="2" step="1" value="60">
+<label for="minWindow">Minimum window <small>valid observations required</small></label><input id="minWindow" type="number" min="2" step="1" value="36"></div>
+</div>
+<p><button id="run" type="button" class="primary" disabled>Run rolling regressions</button></p>
+<div id="status" role="status" aria-live="polite">Load a return series to begin.</div>
+</section>
+
+<section class="panel" id="results" hidden aria-labelledby="s3"><h2 id="s3">3. Results</h2>
+<div class="tiles" id="tiles"></div>
+<h3>Rolling loadings</h3>
+<svg id="chart" viewBox="0 0 1000 360" role="img" aria-label="Rolling factor loadings over time"></svg><div class="legend" id="legend"></div>
+<h3>Estimates by window end</h3>
+<div class="scroll" id="table"></div><p id="tableNote"></p>
+<p><button id="download" type="button" disabled>Download all windows as CSV</button></p>
+<small class="cite" id="cite"></small>
+</section>
+
+<section class="panel" aria-labelledby="s4"><h2 id="s4">Methodology</h2>
+<h3>Frequency of study</h3><p>Daily, weekly or monthly. Daily inputs are compounded within ISO weeks or calendar months when a coarser frequency is chosen; weekly factors come from the French weekly file (weeks ending Friday) with momentum compounded from the daily momentum file over the same weeks.</p>
+<h3>Scholes-Williams beta <small>(daily only)</small></h3><p>Following Scholes and Williams (1977), with log returns and a three-day market window to correct for non-synchronous trading:</p>
+<div class="eq"><var>β</var><sub>SW,<var>i</var></sub> = <span class="frac"><span>Σ ln(1+<var>r</var><sub><var>i,t</var></sub>)·mk3<sub><var>t</var></sub> − (1/<var>n</var><sub><var>i</var></sub>) Σ ln(1+<var>r</var><sub><var>i,t</var></sub>) · Σ mk3<sub><var>t</var></sub></span><span>Σ ln(1+<var>m</var><sub><var>t</var></sub>)·mk3<sub><var>t</var></sub> − (1/<var>n</var><sub><var>i</var></sub>) Σ ln(1+<var>m</var><sub><var>t</var></sub>) · Σ mk3<sub><var>t</var></sub></span></span></div>
+<p>where <var>m<sub>t</sub></var> is the value-weighted market return on day <var>t</var> (Mkt-RF plus RF), mk3<sub><var>t</var></sub> = ln(1+<var>m</var><sub><var>t</var>−1</sub>) + ln(1+<var>m<sub>t</sub></var>) + ln(1+<var>m</var><sub><var>t</var>+1</sub>), and <var>n<sub>i</sub></var> is the number of non-missing returns in the window.</p>
+<h3>CAPM market model</h3><div class="eq"><var>r</var><sub><var>i,t</var></sub> − <var>rf<sub>t</sub></var> = <var>α<sub>i</sub></var> + <var>β<sub>i</sub></var>(mktrf<sub><var>t</var></sub>) + <var>ε</var><sub><var>i,t</var></sub></div>
+<h3>Fama-French three factors</h3><div class="eq"><var>r</var><sub><var>i,t</var></sub> − <var>rf<sub>t</sub></var> = <var>α<sub>i</sub></var> + <var>β</var><sub><var>i</var>,mkt</sub> mktrf<sub><var>t</var></sub> + <var>β</var><sub><var>i</var>,smb</sub> SMB<sub><var>t</var></sub> + <var>β</var><sub><var>i</var>,hml</sub> HML<sub><var>t</var></sub> + <var>ε</var><sub><var>i,t</var></sub></div>
+<h3>Fama-French and Carhart four factors</h3><div class="eq"><var>r</var><sub><var>i,t</var></sub> − <var>rf<sub>t</sub></var> = <var>α<sub>i</sub></var> + <var>β</var><sub><var>i</var>,mkt</sub> mktrf<sub><var>t</var></sub> + <var>β</var><sub><var>i</var>,smb</sub> SMB<sub><var>t</var></sub> + <var>β</var><sub><var>i</var>,hml</sub> HML<sub><var>t</var></sub> + <var>β</var><sub><var>i</var>,umd</sub> UMD<sub><var>t</var></sub> + <var>ε</var><sub><var>i,t</var></sub></div>
+<h3>Estimation and minimum window</h3><p>Each estimate uses the last <var>W</var> periods ending on the window date and is reported only when at least the minimum number of valid observations is present, so gaps in a return series shorten the effective sample rather than silently filling it.</p>
+<h3>Idiosyncratic and total volatility</h3><p>IVOL follows Ang, Hodrick, Xing and Zhang (2006): the standard deviation of the residuals from the chosen risk model within the window, computed with <var>n</var> − <var>k</var> degrees of freedom. TVOL is the sample standard deviation of the realised returns in the same window. Both are per period; annualised figures multiply by √252, √52 or √12.</p>
+<h3>References</h3><p>Ang, A., Hodrick, R. J., Xing, Y. and Zhang, X. (2006). The Cross-Section of Volatility and Expected Returns. <i>Journal of Finance</i> 61, 259–299. · Carhart, M. (1997). On Persistence in Mutual Fund Performance. <i>Journal of Finance</i> 52, 57–82. · Fama, E. and French, K. (1993). Common Risk Factors in the Returns on Stocks and Bonds. <i>Journal of Financial Economics</i> 33, 3–56. · Scholes, M. and Williams, J. (1977). Estimating Betas from Nonsynchronous Data. <i>Journal of Financial Economics</i> 5, 309–327. · Sharpe, W. F. (1964). Capital Asset Prices. <i>Journal of Finance</i> 19, 425–442. · WRDS Research Team (2016, updated 2021). WRDS Beta Suite.</p>
+<p><small>Factor data: Kenneth R. French Data Library, used with attribution. Results are research estimates computed from the inputs supplied and are not investment advice.</small></p>
+</section>
+</main>
+<script src="/beta.js"></script>
+</html>

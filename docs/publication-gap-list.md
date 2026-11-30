@@ -93,7 +93,7 @@ peers generated more operating earnings as their asset base grew".
 | --- | --- |
 | Stack `gaapminder-host` is UPDATE_COMPLETE (02:38:23 UTC) and owns the function, its URL, two invoke permissions and the role | ListStacks, ListStackResources |
 | Stack `gaapminder-web` is ROLLBACK_COMPLETE (00:59 UTC) with its function and role deleted; stack `geometric-financial-reporting-site` is ROLLBACK_COMPLETE (00:48 UTC). Both are failed earlier attempts and should be deleted so they do not confuse future deploys | ListStacks |
-| Log group `/aws/lambda/gaapminder-web` holds 0 stored bytes and has no retention set. The function has produced no log output, so there is no evidence it has ever served a request. A public smoke test has not been run against this deployment | DescribeLogGroups |
+| Log group `/aws/lambda/gaapminder-web` held 0 stored bytes before the smoke test below and has no retention set, so no request had reached this build before 2026-11-30 03:00 UTC | DescribeLogGroups |
 | `store.py` in the package and the `app/` copy differ by 17 lines of content, so one of them is ahead of the other. Confirm which is the source of truth before editing | diff |
 
 ## 5. Order of work to first publication
@@ -111,3 +111,33 @@ peers generated more operating earnings as their asset base grew".
    container image).
 7. Add per-buyer credentials, even if issued by hand, and a sign-in rate limit.
 8. Decommission the old EC2 and CloudFront deployment.
+
+## 7. Public smoke test, 2026-11-30 03:00 UTC
+
+Run from outside AWS against the Function URL. Latency is total time for a warm function.
+
+| Route | Status | Time | Size |
+| --- | --- | --- | --- |
+| `/` | 200 | 0.21 s | 4.5 KB, title "GAAAPMinder \| Financial Reporting" |
+| `/research` | 200 | 0.39 s | 4.2 KB |
+| `/research.js` | 200 | 0.29 s | 423 KB |
+| `/desk.js`, `/geography`, `/market-data` | 200 | 0.16 to 0.19 s | 8 KB, 51 KB, 44 KB |
+| `/wire` | 200 | 1.43 s | 69 KB, 223 items |
+| `/feed.rss` | 200 | 0.26 s | 118 KB |
+| `/static/lab.js`, `/static/lab.css` | 200 | 0.15 s | 57 KB, 16 KB |
+| `/lab`, `/indices` | 401 | 0.13 to 0.19 s | sign-in form, as designed |
+| `/api/health`, `/api/meta` | 401 | 0.14 s | gated, as designed |
+| `/nonexistent` | 401 | 0.14 s | should be 404; the handler checks authorisation before the route table |
+
+Findings from the test:
+
+- All public routes serve correctly and quickly. The gated lab was not
+  exercised because no credential was supplied; the 3 GB cold-start path is
+  therefore still untested.
+- Four of eighteen newswire feeds fail: Banco de Mexico (HTTP 400), INEGI
+  (unparseable), BLS consumer prices and BLS employment (HTTP 403). The raw
+  error strings are published in the `/wire` response under `sources[].status`.
+  Replace them with a neutral "unavailable" label or drop failed sources.
+- Unknown paths return 401 instead of 404, which tells a visitor nothing and
+  misleads monitoring. Move the 404 check ahead of the authorisation check for
+  paths outside the gated set.

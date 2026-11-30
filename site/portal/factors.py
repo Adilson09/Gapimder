@@ -95,55 +95,55 @@ def factors(freq):
     return payload
 
 
-def _parse_named(text, width):
-    """First block of a multi-block French file, with its column header."""
-    header = None; rows = {}
-    pattern = re.compile(r'^\s*(\d{%d})\s*,(.*)$' % width)
-    for line in text.splitlines():
-        if header is None:
-            if line.startswith(',') and 'NoDur' in line:
-                header = [h.strip() for h in line.split(',')[1:]]
-            continue
-        m = pattern.match(line)
-        if not m:
-            if rows: break  # end of the first (value-weighted) block
-            continue
-        try: nums = [float(v) for v in m.group(2).split(',')]
-        except ValueError: continue
-        rows[m.group(1)] = nums
-    return header or [], rows
+# ---- SIC industry portfolios (Compustat-derived, served only to signed-in users) ----
+import os
+SIC_DB = Path(os.environ.get('SIC_DB_PATH', '/tmp/financial/sic_industries.duckdb'))
+SIC_KEY = 'data/sic_industries.duckdb'
 
-def industries(freq):
-    """Ken French 10 industry portfolios, value-weighted returns in percent."""
-    if freq not in INDUSTRY_FILES: raise ValueError('Frequency must be daily, weekly or monthly')
-    CACHE.mkdir(parents=True, exist_ok=True)
-    cached = CACHE / ('industries-' + freq + '.json')
-    if cached.is_file() and time.time() - cached.stat().st_mtime < TTL:
-        return json.loads(cached.read_text())
-    name = INDUSTRY_FILES[freq]
-    text = _download(name)
-    width = 6 if freq == 'monthly' else 8
-    header, rows = _parse_named(text, width)
-    rows = {d: v for d, v in rows.items() if not any(abs(x + 99.99) < 0.02 for x in v)}
-    if freq == 'weekly':
-        week_ends = sorted(_parse(_download(FILES['weekly'][0]), 8)[1])
-        weekly = {}
-        days = sorted(rows); i = 0; prev = None
-        for end in week_ends:
-            growth = [1.0] * len(header); n = 0
-            while i < len(days) and days[i] <= end:
-                if prev is None or days[i] > prev:
-                    for k, x in enumerate(rows[days[i]]): growth[k] *= 1 + x / 100
-                    n += 1
-                i += 1
-            if n: weekly[end] = [(g - 1) * 100 for g in growth]
-            prev = end
-        rows = weekly
-    dates = sorted(rows)
-    vintage = next((line.strip() for line in text.splitlines() if 'CRSP database' in line), '')
-    payload = {'frequency': freq, 'dates': [_iso(d) for d in dates], 'units': 'percent', 'names': header,
-               'series': {h: [rows[d][k] for d in dates] for k, h in enumerate(header)},
-               'source': 'Kenneth R. French Data Library, 10 Industry Portfolios (value-weighted)', 'files': [name], 'vintage': vintage,
-               'retrieved': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
-    cached.write_text(json.dumps(payload))
-    return payload
+def _sic_connection():
+    import duckdb
+    if not SIC_DB.is_file():
+        bucket = os.environ.get('BUCKET')
+        if not bucket: raise FileNotFoundError('SIC industry portfolios are not loaded')
+        import boto3
+        SIC_DB.parent.mkdir(parents=True, exist_ok=True)
+        tmp = SIC_DB.with_suffix('.part')
+        try:
+            boto3.client('s3').download_file(bucket, SIC_KEY, str(tmp))
+        except Exception as exc:
+            raise FileNotFoundError('SIC industry portfolios are not loaded') from exc
+        tmp.replace(SIC_DB)
+    return duckdb.connect(str(SIC_DB), read_only=True)
+
+def _check_freq(freq):
+    if freq not in ('daily', 'weekly', 'monthly'): raise ValueError('Frequency must be daily, weekly or monthly')
+
+def sic_catalog(freq):
+    """Industries with data at the frequency: code, description, firms, first and last date."""
+    _check_freq(freq)
+    db = _sic_connection()
+    try:
+        meta = json.loads(db.execute('SELECT payload FROM meta').fetchone()[0])
+        rows = db.execute("""SELECT c.sic, c.name, c.firms, min(s.date), max(s.date), count(*)
+                             FROM catalog c JOIN series s ON s.sic = c.sic AND s.freq = ?
+                             GROUP BY 1,2,3 ORDER BY 1""", [freq]).fetchall()
+    finally: db.close()
+    return {'frequency': freq, 'industries': [{'sic': r[0], 'name': r[1], 'firms': r[2], 'first': str(r[3]), 'last': str(r[4]), 'observations': r[5]} for r in rows],
+            'source': meta.get('source'), 'method': meta.get('method'), 'currency': meta.get('currency')}
+
+def sic_series(freq, sic):
+    _check_freq(freq)
+    sic = str(sic).strip()
+    if not (sic.isdigit() and 1 <= len(sic) <= 4): raise ValueError('SIC code must be one to four digits')
+    sic = sic.zfill(4)
+    db = _sic_connection()
+    try:
+        meta = json.loads(db.execute('SELECT payload FROM meta').fetchone()[0])
+        head = db.execute('SELECT name, firms FROM catalog WHERE sic = ?', [sic]).fetchone()
+        if not head: raise ValueError('No portfolio for SIC ' + sic)
+        rows = db.execute('SELECT date, ret_pct, firms FROM series WHERE freq = ? AND sic = ? ORDER BY date', [freq, sic]).fetchall()
+    finally: db.close()
+    dates = [str(r[0]) if freq != 'monthly' else str(r[0])[:7] for r in rows]
+    return {'frequency': freq, 'sic': sic, 'name': head[0], 'firms_total': head[1], 'units': 'percent',
+            'dates': dates, 'values': [r[1] for r in rows], 'firms': [r[2] for r in rows],
+            'source': meta.get('source'), 'method': meta.get('method'), 'currency': meta.get('currency')}

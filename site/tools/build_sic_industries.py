@@ -1,0 +1,97 @@
+"""Build value-weighted daily, weekly and monthly SIC industry portfolio returns from a
+Compustat daily securities extract (secd) and the GAAPMinder snapshot's SIC assignments.
+
+    python tools/build_sic_industries.py --secd secd.parquet --snapshot snapshot.duckdb --out sic_industries.duckdb
+
+secd columns used: gvkey, iid, datadate, prccd, ajexdi, trfd, cshoc, curcdd (optional), sic (optional).
+Return of a security on day t is (prccd/ajexdi x trfd)_t / (prccd/ajexdi x trfd)_{t-1} - 1, the Compustat
+adjusted total return, taken only when the previous observation is within seven calendar days.
+Portfolio return is the market-capitalisation-weighted mean using the previous day's prccd x cshoc.
+Weekly and monthly returns compound the daily portfolio return inside ISO weeks and calendar months.
+The output file is written with the DuckDB version of the deployed package (1.5.5).
+"""
+import argparse, json, sys
+from pathlib import Path
+import duckdb
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--secd', required=True, help='CSV or Parquet file, or a DuckDB file containing table secd')
+    ap.add_argument('--snapshot', required=True, help='GAAPMinder snapshot.duckdb (issuers, sic_names)')
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--sic-reference', default=str(Path(__file__).resolve().parents[1] / 'country_lab' / 'sic_reference.json'))
+    ap.add_argument('--min-firms', type=int, default=3, help='days with fewer firms are dropped from a portfolio')
+    ap.add_argument('--currency', default='USD')
+    a = ap.parse_args()
+    out = Path(a.out); out.unlink(missing_ok=True)
+    db = duckdb.connect(str(out))
+    src = a.secd
+    if src.endswith('.duckdb'):
+        db.execute(f"ATTACH '{src}' AS s (READ_ONLY)"); secd = 's.secd'
+    elif src.endswith('.parquet'):
+        secd = f"read_parquet('{src}')"
+    else:
+        secd = f"read_csv('{src}', header=true, dateformat='%Y-%m-%d', union_by_name=true)"
+    db.execute(f"ATTACH '{a.snapshot}' AS snap (READ_ONLY)")
+    cols = {r[0].lower() for r in db.execute(f"DESCRIBE SELECT * FROM {secd}").fetchall()}
+    need = {'gvkey', 'datadate', 'prccd', 'ajexdi', 'cshoc'}
+    missing = need - cols
+    if missing: sys.exit('secd is missing columns: ' + ', '.join(sorted(missing)))
+    iid = 'iid' if 'iid' in cols else "'01'"
+    trfd = 'coalesce(trfd,1.0)' if 'trfd' in cols else '1.0'
+    cur = f"AND upper(curcdd)='{a.currency}'" if ('curcdd' in cols and a.currency) else ''
+    sic_src = 'sic' if 'sic' in cols else None
+    names = {}
+    for code, name in db.execute('SELECT code, name FROM snap.sic_names').fetchall(): names[code] = name
+    try:
+        names.update(json.loads(Path(a.sic_reference).read_text(encoding='utf-8')))
+    except OSError: pass
+    db.execute('CREATE TABLE sic_name(sic VARCHAR, name VARCHAR)')
+    db.executemany('INSERT INTO sic_name VALUES (?,?)', list(names.items()))
+    db.execute(f"""
+    CREATE TABLE sec AS
+    WITH base AS (
+      SELECT lpad(CAST(gvkey AS VARCHAR),6,'0') gvkey, {iid} iid, CAST(datadate AS DATE) d,
+             CAST(prccd AS DOUBLE) prccd, CAST(ajexdi AS DOUBLE) ajexdi, CAST({trfd} AS DOUBLE) trfd, CAST(cshoc AS DOUBLE) cshoc
+             {', CAST(sic AS VARCHAR) sic' if sic_src else ''}
+      FROM {secd} WHERE prccd > 0 AND ajexdi > 0 AND cshoc > 0 {cur}),
+    one AS (SELECT * FROM (SELECT *, row_number() OVER (PARTITION BY gvkey, d ORDER BY cshoc DESC, iid) rn FROM base) WHERE rn = 1),
+    adj AS (SELECT *, prccd/ajexdi*trfd adjp, prccd*cshoc mcap,
+                   lag(prccd/ajexdi*trfd) OVER w adjp_lag, lag(prccd*cshoc) OVER w mcap_lag, lag(d) OVER w d_lag
+            FROM one WINDOW w AS (PARTITION BY gvkey ORDER BY d))
+    SELECT gvkey, d, adjp/adjp_lag - 1 ret, mcap_lag {', sic' if sic_src else ''}
+    FROM adj WHERE adjp_lag > 0 AND mcap_lag > 0 AND d - d_lag <= 7""")
+    if sic_src:
+        db.execute("CREATE TABLE firm_sic AS SELECT gvkey, max(sic) sic FROM sec WHERE sic IS NOT NULL GROUP BY 1")
+    else:
+        db.execute("""CREATE TABLE firm_sic AS SELECT gvkey, sic FROM (SELECT gvkey, sic, row_number() OVER (PARTITION BY gvkey ORDER BY datadate DESC) rn
+                      FROM snap.issuers WHERE sic IS NOT NULL) WHERE rn = 1""")
+    db.execute(f"""
+    CREATE TABLE daily AS
+    SELECT f.sic, s.d AS date, sum(s.ret*s.mcap_lag)/sum(s.mcap_lag) ret, count(*) firms
+    FROM sec s JOIN firm_sic f USING (gvkey) GROUP BY 1,2 HAVING count(*) >= {a.min_firms}""")
+    db.execute("""
+    CREATE TABLE series AS
+    SELECT 'daily' freq, sic, date, ret*100 ret_pct, firms FROM daily
+    UNION ALL
+    SELECT 'weekly', sic, max(date), (exp(sum(ln(1+ret)))-1)*100, CAST(round(avg(firms)) AS INTEGER)
+      FROM daily GROUP BY sic, date_trunc('week', date)
+    UNION ALL
+    SELECT 'monthly', sic, max(date), (exp(sum(ln(1+ret)))-1)*100, CAST(round(avg(firms)) AS INTEGER)
+      FROM daily GROUP BY sic, date_trunc('month', date)""")
+    db.execute("CREATE INDEX series_idx ON series(freq, sic)")
+    db.execute("""
+    CREATE TABLE catalog AS
+    SELECT d.sic, coalesce(n.name, 'Description not supplied') AS "name",
+           (SELECT count(DISTINCT gvkey) FROM sec s JOIN firm_sic f USING (gvkey) WHERE f.sic = d.sic) firms,
+           min(date) first_date, max(date) last_date, count(*) AS obs
+    FROM daily d LEFT JOIN sic_name n ON n.sic = d.sic GROUP BY d.sic, n.name ORDER BY d.sic""")
+    meta = {'built': duckdb.__version__, 'source': 'Compustat daily securities (secd) via WRDS; SIC from the GAAPMinder snapshot issuers table' if not sic_src else 'Compustat daily securities (secd) via WRDS; SIC from the extract',
+            'currency': a.currency, 'min_firms': a.min_firms, 'method': 'value-weighted by previous-day market capitalisation; adjusted total return prccd/ajexdi*trfd'}
+    db.execute('CREATE TABLE meta(payload VARCHAR)'); db.execute('INSERT INTO meta VALUES (?)', [json.dumps(meta)])
+    cat = db.execute('SELECT count(*), sum(firms), min(first_date), max(last_date) FROM catalog').fetchone()
+    print(f'industries {cat[0]}, firm-industry links {cat[1]}, span {cat[2]} to {cat[3]}, file {out} ({out.stat().st_size/1e6:.1f} MB)')
+    db.close()
+
+if __name__ == '__main__':
+    main()

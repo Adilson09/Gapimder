@@ -28,11 +28,11 @@ def handler(event,context):
     if path in resources:
         filename,mime=resources[path]
         return reply(200,(portal/filename).read_bytes(),mime)
-    if path in ('/factors','/industries'):
-        from portal.factors import factors,industries
+    if path=='/factors':
+        from portal.factors import factors
         freq=parse_qs(event.get('rawQueryString','')).get('freq',['monthly'])[0]
         try:
-            data=(factors if path=='/factors' else industries)(freq)
+            data=factors(freq)
         except ValueError as exc:
             return reply(400,json.dumps({'error':str(exc)}).encode(),'application/json')
         except Exception as exc:
@@ -66,9 +66,21 @@ def handler(event,context):
             if expiry.isascii() and expiry.isdigit() and len(expiry)<=11 and int(expiry)>time.time():
                 authorized |= hmac.compare_digest(signature,signed(expiry))
     if not authorized:
+        if path=='/industries': return reply(401,json.dumps({'error':'Sign in to the Analysis Lab to load SIC industry portfolios.','signin':'/lab'}).encode(),'application/json')
         if path in ('/lab','/indices','/signin'):
             return reply(401,b'<!doctype html><meta name="viewport" content="width=device-width"><title>GAAPMinder sign in</title><main style="max-width:32rem;margin:12vh auto;font:1.2rem Georgia"><h1>GAAPMinder</h1><form method="post" action="/signin"><p><label>Username <input name="username" autocomplete="username" required></label></p><p><label>Password <input type="password" name="password" autocomplete="current-password" required></label></p><button>Sign in to the Analysis Lab</button></form></main>','text/html')
         return reply(401,b'Authorized Analysis Lab access required.','text/plain')
+    if path=='/industries':
+        from portal.factors import sic_catalog,sic_series
+        q=parse_qs(event.get('rawQueryString',''))
+        freq=q.get('freq',['monthly'])[0]
+        try:
+            data=sic_series(freq,q['sic'][0]) if 'sic' in q else sic_catalog(freq)
+        except ValueError as exc:
+            return reply(400,json.dumps({'error':str(exc)}).encode(),'application/json')
+        except FileNotFoundError as exc:
+            return reply(503,json.dumps({'error':'SIC industry portfolios are not loaded yet.'}).encode(),'application/json')
+        return reply(200,json.dumps(data).encode(),'application/json')
     if path=='/indices':return reply(200,(portal/'indices.html').read_bytes(),'text/html; charset=utf-8')
     if path=='/index-catalog':return reply(200,(portal/'indices.json').read_bytes(),'application/json')
     if path.startswith('/index-series/') and path.split('/')[-1].isdigit():

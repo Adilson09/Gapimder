@@ -139,18 +139,25 @@ global.Beta=Beta;
 /* ---------- UI ---------- */
 if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);
-const state={asset:null,factors:{},rows:[],model:'ff3',freq:'monthly',names:[],selected:0};
+const state={asset:null,factors:{},rows:[],catalog:{}};
 const fmt=(x,d=3)=>x==null||!Number.isFinite(x)?'—':x.toFixed(d);
-async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'}});if(!r.ok){let msg='HTTP '+r.status;try{msg=(await r.json()).error||msg;}catch(e){}throw new Error(msg);}return r.json();}
-async function loadFactors(freq){if(!state.factors[freq]){$('status').textContent='Fetching '+freq+' Fama-French factors from the Kenneth R. French Data Library…';state.factors[freq]=await getJSON('/factors?freq='+freq);}return state.factors[freq];}
+async function getJSON(url){const r=await fetch(url,{headers:{Accept:'application/json'},credentials:'same-origin'});let body=null;try{body=await r.json();}catch(e){}if(!r.ok){const err=new Error((body&&body.error)||('HTTP '+r.status));err.status=r.status;throw err;}return body;}
+async function loadFactors(freq){if(!state.factors[freq]){setStatus('Fetching '+freq+' Fama-French factors from the Kenneth R. French Data Library…');state.factors[freq]=await getJSON('/factors?freq='+freq);}return state.factors[freq];}
 function setStatus(msg,bad){$('status').textContent=msg;$('status').dataset.bad=bad?'1':'';}
-$('example').addEventListener('click',async()=>{try{const freq=$('exampleFreq').value;setStatus('Fetching the 10 industry portfolios ('+freq+')…');const ind=await getJSON('/industries?freq='+freq);
-  state.asset={dates:ind.dates,names:ind.names,series:Object.fromEntries(ind.names.map(n=>[n,ind.series[n].map(v=>v==null?null:v/100)])),origin:ind.source+' · '+ind.vintage};
-  $('freq').value=freq;$('inputs').value='';afterLoad();}catch(e){setStatus('Example could not be loaded: '+e.message,true);}});
+async function loadCatalog(){const freq=$('exampleFreq').value;const sel=$('sic');sel.disabled=true;$('loadSic').disabled=true;$('sicNote').textContent='Loading the industry catalogue…';
+  try{const cat=state.catalog[freq]||(state.catalog[freq]=await getJSON('/industries?freq='+freq));
+    sel.replaceChildren(...cat.industries.map(x=>{const o=document.createElement('option');o.value=x.sic;o.textContent='SIC '+x.sic+' · '+x.name+' · '+x.firms.toLocaleString()+' firms · '+x.first.slice(0,4)+'–'+x.last.slice(0,4);return o;}));
+    sel.disabled=false;$('loadSic').disabled=false;$('sicNote').textContent=cat.industries.length+' SIC industries with '+freq+' portfolios. '+cat.source+'. '+cat.method+'.';}
+  catch(e){sel.replaceChildren();if(e.status===401){$('sicNote').innerHTML='';const a=document.createElement('a');a.href='/lab';a.textContent='Sign in to the Analysis Lab';$('sicNote').append(a,' to load the SIC industry portfolios. They are built from licensed Compustat data and are served only to signed-in users. Your own series can be used without signing in.');}
+    else $('sicNote').textContent=(e.status===503?'SIC industry portfolios are not loaded on the server yet. ':'Catalogue unavailable: ')+e.message;}}
+$('exampleFreq').addEventListener('change',loadCatalog);
+$('loadSic').addEventListener('click',async()=>{try{const freq=$('exampleFreq').value,sic=$('sic').value;setStatus('Loading SIC '+sic+' ('+freq+')…');const ser=await getJSON('/industries?freq='+freq+'&sic='+sic);
+  const label='SIC '+ser.sic+' '+ser.name;state.asset={dates:ser.dates,names:[label],series:{[label]:ser.values.map(v=>v==null?null:v/100)},origin:ser.source+' ('+ser.currency+'; '+ser.method+'; '+ser.firms_total+' firms)'};
+  $('freq').value=freq;$('inputs').value='';afterLoad();}catch(e){setStatus('Industry could not be loaded: '+e.message,true);}});
 $('file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{$('inputs').value=rd.result;parseUser();};rd.readAsText(f);});
 $('parse').addEventListener('click',parseUser);
-function parseUser(){try{const text=$('inputs').value;if(!text.trim())throw new Error('Paste or upload a CSV first, or load the example.');const parsed=Beta.parseReturns(text,$('units').value);state.asset={...parsed,origin:'User-supplied series'};const det=Beta.detectFrequency(parsed.dates);$('freq').value=det;afterLoad();}catch(e){setStatus(e.message,true);}}
-function afterLoad(){const a=state.asset;state.names=a.names;const sel=$('asset');sel.replaceChildren(...a.names.map((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;return o;}));sel.disabled=false;$('run').disabled=false;
+function parseUser(){try{const text=$('inputs').value;if(!text.trim())throw new Error('Paste or upload a CSV first, or load a SIC industry.');const parsed=Beta.parseReturns(text,$('units').value);state.asset={...parsed,origin:'User-supplied series'};$('freq').value=Beta.detectFrequency(parsed.dates);afterLoad();}catch(e){setStatus(e.message,true);}}
+function afterLoad(){const a=state.asset;const sel=$('asset');sel.replaceChildren(...a.names.map((n,i)=>{const o=document.createElement('option');o.value=i;o.textContent=n;return o;}));sel.disabled=false;$('run').disabled=false;
   const nat=Beta.detectFrequency(a.dates);state.nativeFreq=nat;setStatus(a.names.length+' series, '+a.dates.length+' rows from '+a.dates[0]+' to '+a.dates[a.dates.length-1]+'. Detected frequency: '+nat+'. Source: '+a.origin);syncModel();}
 function syncModel(){const freq=$('freq').value;const sw=$('model').querySelector('option[value=sw]');sw.disabled=freq!=='daily';if(freq!=='daily'&&$('model').value==='sw')$('model').value='capm';
   const defaults={daily:[252,120],weekly:[104,52],monthly:[60,36]}[freq];if($('windowAuto').checked){$('window').value=defaults[0];$('minWindow').value=defaults[1];}}
@@ -163,25 +170,22 @@ $('run').addEventListener('click',async()=>{try{setStatus('Running…');$('resul
   if(A.dates.length<5)throw new Error('Only '+A.dates.length+' observations matched the factor calendar. Check the date format and frequency.');
   const model=$('model').value;const W=+$('window').value,minW=+$('minWindow').value;if(!(W>=2)||!(minW>=2)||minW>W)throw new Error('Estimation window and minimum window must be at least 2 and minimum must not exceed the window.');
   const t0=performance.now();const rows=Beta.rolling(A,{model,window:W,minWindow:minW});const ms=performance.now()-t0;
-  state.rows=rows;state.model=model;state.freq=freq;state.assetName=name;state.A=A;state.factorMeta=factors;
+  state.rows=rows;state.model=model;state.freq=freq;state.assetName=name;
   if(!rows.length)throw new Error('No window reached the minimum of '+minW+' valid observations.');
-  render(rows,model,freq,name,A,factors,ms);setStatus(rows.length+' rolling estimates for '+name+' ('+Beta.MODEL_NAMES[model]+', '+freq+', window '+W+', minimum '+minW+') computed in '+ms.toFixed(0)+' ms. '+A.dates.length+' observations matched the factor calendar'+(A.unmatched?', '+A.unmatched+' did not':'')+'.');
+  render(rows,model,freq,name,factors);setStatus(rows.length+' rolling estimates for '+name+' ('+Beta.MODEL_NAMES[model]+', '+freq+', window '+W+', minimum '+minW+') computed in '+ms.toFixed(0)+' ms. '+A.dates.length+' observations matched the factor calendar'+(A.unmatched?', '+A.unmatched+' did not':'')+'.');
   }catch(e){setStatus(e.message,true);}finally{$('run').disabled=false;}});
-function render(rows,model,freq,name,A,factors,ms){
+function render(rows,model,freq,name,factors){
   const betas=(model==='sw'?['mktrf']:Beta.MODELS[model]).map(f=>'beta_'+f);const ann=Math.sqrt(Beta.PERIODS[freq]);
-  const tiles=[];const b=Beta.summary(rows,'beta_mktrf');tiles.push(['Market beta, latest',fmt(b.latest),'mean '+fmt(b.mean)+' · sd '+fmt(b.sd)]);
-  for(const f of betas.slice(1)){const s=Beta.summary(rows,f);tiles.push(['β '+f.replace('beta_','').toUpperCase()+' latest',fmt(s.latest),'mean '+fmt(s.mean)]);}
+  const tiles=[];const b=Beta.summary(rows,'beta_mktrf');tiles.push(['Market beta, latest window',fmt(b.latest),'mean '+fmt(b.mean)+' · sd '+fmt(b.sd)+' over '+b.count+' windows']);
+  for(const f of betas.slice(1)){const s=Beta.summary(rows,f);tiles.push(['β '+f.replace('beta_','').toUpperCase()+', latest',fmt(s.latest),'mean '+fmt(s.mean)+' · sd '+fmt(s.sd)]);}
   if(model!=='sw'){const a=Beta.summary(rows,'alpha');tiles.push(['Alpha per period, latest',fmt(a.latest*100,3)+'%','annualised '+fmt(a.latest*Beta.PERIODS[freq]*100,2)+'%']);const r=Beta.summary(rows,'r2');tiles.push(['R², latest',fmt(r.latest),'mean '+fmt(r.mean)]);const iv=Beta.summary(rows,'ivol');tiles.push(['IVOL, latest',fmt(iv.latest*100,2)+'%','annualised '+fmt(iv.latest*ann*100,1)+'%']);}
   const tv=Beta.summary(rows,'tvol');tiles.push(['TVOL, latest',fmt(tv.latest*100,2)+'%','annualised '+fmt(tv.latest*ann*100,1)+'%']);
   $('tiles').replaceChildren(...tiles.map(([k,v,s])=>{const d=document.createElement('div');d.className='tile';d.innerHTML='<small></small><b></b><span></span>';d.children[0].textContent=k;d.children[1].textContent=v;d.children[2].textContent=s;return d;}));
   drawChart(rows,betas);
   const cols=['date','n'].concat(model==='sw'?['beta_mktrf','tvol']:['alpha'].concat(betas,['r2','ivol','tvol']));
-  const table=document.createElement('table');const thead=document.createElement('tr');cols.forEach(c=>{const th=document.createElement('th');th.textContent=c;thead.append(th);});table.append(thead);
-  const show=rows.slice(-36);for(const r of show){const tr=document.createElement('tr');cols.forEach(c=>{const td=document.createElement('td');const v=r[c];td.textContent=typeof v==='number'?(c==='n'?v:c==='alpha'||c==='ivol'||c==='tvol'?(v*100).toFixed(3)+'%':v.toFixed(4)):v;tr.append(td);});table.append(tr);}
-  $('table').replaceChildren(table);$('tableNote').textContent='Last '+show.length+' of '+rows.length+' windows. Alpha, IVOL and TVOL are per '+freq.replace('ly','')+' period. Download the full series below.';
   $('download').onclick=()=>{const csv=Beta.toCSV(rows,cols);const blob=new Blob([csv],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=('beta-suite-'+name+'-'+model+'-'+freq+'.csv').replace(/[^a-z0-9.\-]+/gi,'_');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
-  $('download').disabled=false;
-  $('cite').textContent='Factors: '+factors.source+' ('+factors.files.join(', ')+'); '+factors.vintage+' Retrieved '+factors.retrieved+'. '+(factors.momentum_note||'')+' Asset: '+state.asset.origin+'. Method: WRDS Beta Suite (Nov 2016, updated Aug 2021), rolling '+$('window').value+'-period window, minimum '+$('minWindow').value+'. Computed in the browser on '+new Date().toISOString().slice(0,10)+'.';
+  $('download').disabled=false;$('downloadNote').textContent=rows.length+' windows, first '+rows[0].date+', last '+rows[rows.length-1].date+'. Columns: '+cols.join(', ')+'. Alpha, IVOL and TVOL are per period in decimals.';
+  $('cite').textContent='Factors: '+factors.source+' ('+factors.files.join(', ')+'); '+factors.vintage+' Retrieved '+factors.retrieved+'. '+(factors.momentum_note||'')+' Asset: '+state.asset.origin+'. Method: WRDS Beta Suite (November 2016, updated August 2021), rolling '+$('window').value+'-period window, minimum '+$('minWindow').value+'. Computed in the browser on '+new Date().toISOString().slice(0,10)+'.';
   $('results').hidden=false;
 }
 function drawChart(rows,betas){const svg=$('chart');const W=1000,H=360,m={l:54,r:16,t:16,b:40};const xs=rows.map(r=>Date.parse(r.date.length===7?r.date+'-15':r.date));

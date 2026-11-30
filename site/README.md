@@ -8,9 +8,19 @@ us-east-1). Its package is built from the previous release plus the files here.
 - `portal/beta.html`, `portal/beta.js`: the Beta Suite, rolling factor loadings
   after the WRDS Beta Suite methodology (Scholes-Williams, CAPM, Fama-French
   three and four factors; IVOL and TVOL). All computation runs in the browser.
-- `portal/factors.py`: fetches Fama-French factors, momentum and the 10 industry
-  portfolios from the Kenneth R. French Data Library on request, caches them in
-  `/tmp` for a day. Nothing is redistributed.
+- `portal/factors.py`: fetches Fama-French factors and momentum from the Kenneth
+  R. French Data Library on request and caches them in `/tmp` for a day; serves
+  the SIC industry portfolio catalogue and series from `data/sic_industries.duckdb`
+  (downloaded from the bucket on first use). The SIC endpoints are gated behind
+  the Analysis Lab sign-in because they derive from Compustat data.
+- `tools/build_sic_industries.py`: builds `sic_industries.duckdb` (value-weighted
+  daily, weekly and monthly portfolio returns for every SIC code) from a Compustat
+  daily securities extract (`secd`) and the snapshot's issuer SIC assignments.
+  Run it with the DuckDB version of the package (1.5.5):
+
+      python tools/build_sic_industries.py --secd secd.parquet --snapshot snapshot.duckdb --out sic_industries.duckdb
+
+  then upload the result to `data/sic_industries.duckdb` in the bucket.
 - `portal/research.html`, `portal/home.html`: previous pages with a link to the
   suite added.
 - `tests/beta.test.cjs`: pure-function checks for the engine. Run
@@ -20,6 +30,13 @@ Release history:
 
 - `releases/research-wrds3.zip`: deployed 2026-11-30 02:38 UTC (before this repo).
 - `releases/research-beta1.zip`: `research-wrds3.zip` with the files above replaced. Deployed 2026-11-30 04:00 UTC by updating stack `gaapminder-host` (UPDATE_COMPLETE; function CodeSize 35,521,352 bytes equals the object). Live smoke test at 04:00 UTC: `/beta` 200, `/beta.js` 200, `/factors` monthly and daily 200, `/industries` weekly 200, invalid frequency 400, `/lab` still 401; a monthly four-factor run on the health portfolio completed in the browser with no console errors.
+
+## Pending: `research-beta2.zip` (SIC industries, rewritten method)
+
+Built from `research-beta1.zip` with `handler.py`, `portal/beta.html`,
+`portal/beta.js` and `portal/factors.py` replaced. Requires
+`data/sic_industries.duckdb` in the bucket, which in turn requires the Compustat
+daily extract. Not yet deployed.
 
 ## Deploying `research-beta1.zip`
 

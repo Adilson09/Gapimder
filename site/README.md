@@ -19,7 +19,7 @@ us-east-1). Its package is built from the previous release plus the files here.
 Release history:
 
 - `releases/research-wrds3.zip`: deployed 2026-11-30 02:38 UTC (before this repo).
-- `releases/research-beta1.zip`: `research-wrds3.zip` with the files above replaced.
+- `releases/research-beta1.zip`: `research-wrds3.zip` with the files above replaced. Deployed 2026-11-30 04:00 UTC by updating stack `gaapminder-host` (UPDATE_COMPLETE; function CodeSize 35,521,352 bytes equals the object). Live smoke test at 04:00 UTC: `/beta` 200, `/beta.js` 200, `/factors` monthly and daily 200, `/industries` weekly 200, invalid frequency 400, `/lab` still 401; a monthly four-factor run on the health portfolio completed in the browser with no console errors.
 
 ## Deploying `research-beta1.zip`
 

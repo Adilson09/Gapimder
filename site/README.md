@@ -48,6 +48,11 @@ Release history:
 
 ## `research-beta2.zip` (lab redesign, SIC industries, rewritten method)
 
+Deployed 2026-11-30 05:38 UTC by updating stack `gaapminder-host` (UPDATE_COMPLETE;
+function CodeSize 35,538,110 bytes equals the object). Live smoke test at 05:40 UTC:
+all public routes 200, new static files served, `/api/track` accepts a POST with 204,
+`/industries` answers 401 JSON when signed out, `/lab` still gated.
+
 Built from `research-beta1.zip` with the handler, the Beta Suite files and the
 lab files above replaced. The SIC industry endpoints answer 503 until
 `data/sic_industries.duckdb` is uploaded; everything else works without it.

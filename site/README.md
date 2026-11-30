@@ -23,20 +23,34 @@ us-east-1). Its package is built from the previous release plus the files here.
   then upload the result to `data/sic_industries.duckdb` in the bucket.
 - `portal/research.html`, `portal/home.html`: previous pages with a link to the
   suite added.
+- `templates/index.html`, `static/lab.js`, `static/peers.js`: the Analysis Lab with
+  the Financial Mechanics headline and Fibonacci spiral, drill-down from country
+  to SIC industry to companies with a breadcrumb, the ratio reference panel and
+  event tracking. `static/lab2.css` holds the typography and layout overrides,
+  `static/ratios.js` the 46 ratio definitions with utility, limits and
+  literature, and `static/track.js` the first-party analytics module.
+- Analytics: `track.js` batches events (page views, performance timings, scroll
+  depth, clicks, control changes, API calls, errors, lab views, filters, drill
+  moves, selections, peer exports) to `POST /api/track`; the handler writes one
+  JSON line per event with `"log": "track"` to CloudWatch Logs, and one line per
+  request with `"log": "request"`. Query them in CloudWatch Logs Insights on
+  `/aws/lambda/gaapminder-web`, for example
+  `fields @timestamp, ev, p.level, p.country, p.sic | filter log = "track" | stats count() by ev`.
+  No cookies and no third parties; a per-session random id lives in sessionStorage.
 - `tests/beta.test.cjs`: pure-function checks for the engine. Run
-  `node site/tests/beta.test.cjs`.
+  `node site/tests/beta.test.cjs`. `tests/lab.browser.test.js` drives the lab
+  drill-down in headless Chromium against a local server.
 
 Release history:
 
 - `releases/research-wrds3.zip`: deployed 2026-11-30 02:38 UTC (before this repo).
 - `releases/research-beta1.zip`: `research-wrds3.zip` with the files above replaced. Deployed 2026-11-30 04:00 UTC by updating stack `gaapminder-host` (UPDATE_COMPLETE; function CodeSize 35,521,352 bytes equals the object). Live smoke test at 04:00 UTC: `/beta` 200, `/beta.js` 200, `/factors` monthly and daily 200, `/industries` weekly 200, invalid frequency 400, `/lab` still 401; a monthly four-factor run on the health portfolio completed in the browser with no console errors.
 
-## Pending: `research-beta2.zip` (SIC industries, rewritten method)
+## `research-beta2.zip` (lab redesign, SIC industries, rewritten method)
 
-Built from `research-beta1.zip` with `handler.py`, `portal/beta.html`,
-`portal/beta.js` and `portal/factors.py` replaced. Requires
-`data/sic_industries.duckdb` in the bucket, which in turn requires the Compustat
-daily extract. Not yet deployed.
+Built from `research-beta1.zip` with the handler, the Beta Suite files and the
+lab files above replaced. The SIC industry endpoints answer 503 until
+`data/sic_industries.duckdb` is uploaded; everything else works without it.
 
 ## Deploying `research-beta1.zip`
 

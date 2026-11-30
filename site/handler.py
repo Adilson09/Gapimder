@@ -18,9 +18,47 @@ factory=RequestFactory()
 def reply(status, body, mime, headers=None):
     return {'statusCode':status,'headers':{'Content-Type':mime,'Cache-Control':'private, no-store',**(headers or {})},'body':base64.b64encode(body).decode(),'isBase64Encoded':True}
 
+_cold=True
 def handler(event,context):
+    global _cold
+    started=time.time(); cold=_cold; _cold=False
+    path=event.get('rawPath','/'); method=(event.get('requestContext') or {}).get('http',{}).get('method','GET')
+    try:
+        response=_handle(event,context)
+        status=response.get('statusCode')
+    except Exception:
+        status=500
+        print(json.dumps({'log':'request','path':path,'method':method,'status':500,'ms':int((time.time()-started)*1000),'cold':cold,'error':True}))
+        raise
+    print(json.dumps({'log':'request','path':path,'method':method,'status':status,'ms':int((time.time()-started)*1000),'cold':cold,'bytes':len(response.get('body','')),'ua':str(event.get('headers',{}).get('user-agent',''))[:120],'country':event.get('headers',{}).get('cloudfront-viewer-country','')}))
+    return response
+
+def _track(event):
+    payload=event.get('body','') or ''
+    if event.get('isBase64Encoded'):
+        try: payload=base64.b64decode(payload).decode()
+        except Exception: payload=''
+    if len(payload)>65536: return reply(413,b'',"text/plain")
+    try: data=json.loads(payload)
+    except ValueError: return reply(400,b'',"text/plain")
+    events=data.get('events') if isinstance(data,dict) else None
+    if not isinstance(events,list): return reply(400,b'',"text/plain")
+    ua=str(event.get('headers',{}).get('user-agent',''))[:120]
+    for item in events[:50]:
+        if not isinstance(item,dict): continue
+        clean={k:(v if isinstance(v,(int,float,bool)) else str(v)[:200]) for k,v in item.items() if k!='p' and isinstance(k,str)}
+        props=item.get('p') if isinstance(item.get('p'),dict) else {}
+        clean['p']={str(k)[:40]:(v if isinstance(v,(int,float,bool)) else str(v)[:200]) for k,v in list(props.items())[:24]}
+        clean['ua']=ua; clean['log']='track'
+        print(json.dumps(clean,ensure_ascii=True))
+    return {'statusCode':204,'headers':{'Cache-Control':'no-store'},'body':''}
+
+def _handle(event,context):
     path=event.get('rawPath','/')
     headers=event.get('headers',{})
+    if path=='/api/track':
+        if event['requestContext']['http']['method']!='POST': return reply(405,b'',"text/plain")
+        return _track(event)
     portal=root/'portal'
     resources={'/':('home.html','text/html; charset=utf-8'),'/desk.js':('desk.js','text/javascript'),'/geography':('geography.json','application/json'),'/market-data':('market.json','application/json')}
     resources.update({'/research':('research.html','text/html; charset=utf-8'),'/research/':('research.html','text/html; charset=utf-8'),'/research.js':('research.js','text/javascript')})
@@ -43,7 +81,7 @@ def handler(event,context):
         data=wire()
         if path=='/wire':return reply(200,json.dumps(data).encode(),'application/json')
         return reply(200,syndicate(combined(data),'json' if path.endswith('json') else 'rss'),'application/feed+json' if path.endswith('json') else 'application/rss+xml')
-    if path in ['/static/'+name for name in ('favicon.svg','lab.js','lab.css','peers.js','exceljs.min.js','jspdf.umd.min.js','jspdf.plugin.autotable.min.js')]:
+    if path in ['/static/'+name for name in ('favicon.svg','lab.js','lab.css','lab2.css','ratios.js','track.js','peers.js','exceljs.min.js','jspdf.umd.min.js','jspdf.plugin.autotable.min.js')]:
         f=root/path.lstrip('/')
         return reply(200,f.read_bytes(),{'.svg':'image/svg+xml','.js':'text/javascript','.css':'text/css'}[f.suffix])
     auth=headers.get('authorization','')

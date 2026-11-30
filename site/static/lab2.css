@@ -1,0 +1,57 @@
+/* Typography and layout overrides for the Analysis Lab redesign. Loaded after lab.css. */
+:root{--ink:#0f2a42;--muted:#4e6377;--gold:#b7944c}
+html{font-size:17px}
+body{font-size:1rem;line-height:1.6}
+small,.source-banner,.source-banner p,.refresh-panel,.refresh-copy b,.refresh-copy p,.control-help,.chart-state,.chart-footer,.coverage-notes,.report-note,.report-meta,.inspector>p:not(.eyebrow),.directory-status,.directory-heading p:last-child,.pagination,.method p,.source-details,.source-details p,.statement-tooltip,.statement-tooltip>p,footer,.chart-heading p:last-child,.statement-unit,.statement-note,.statement-partial,.company-cell small,.table-scroll td:last-child,.report-stats span,.level small,.coverage-strip span,.time-row label,.text-link,.header-note,.header-note b,.unit-label,.display-controls button,.report-actions button,.method summary,.statement-definitions dl{font-size:.88rem}
+label{font-size:.8rem}
+.eyebrow{font-size:.74rem;letter-spacing:.16em}
+.table-scroll th{font-size:.72rem}
+.table-scroll table,.company-cell button,.statement-table{font-size:.92rem}
+.statement-table td:nth-child(3),.statement-table th:nth-child(3){font-size:.8rem}
+h1{font:600 clamp(40px,4.6vw,66px)/1.04 Georgia,serif;letter-spacing:-.035em}
+h2{font-size:1.65rem}
+.chart-heading h2{font-size:2rem}
+.inspector h2{font-size:1.5rem}
+h3{font-size:1.1rem}
+.intro>p{font-size:1.08rem;max-width:62ch}
+.level{font-size:1.02rem;padding:14px 16px}
+.level span{font-size:.72rem}
+.coverage-strip b{font-size:2rem}
+.time-row output{font-size:1.4rem}
+.report-stats b{font-size:1.2rem}
+.brand strong{font-size:1.7rem}
+.chart-axis{font-size:12px}.chart-axis-title{font-size:13px}.bubble-label{font-size:13px}
+/* hero: Financial Mechanics with the Fibonacci spiral */
+.mechanics{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:30px;padding:34px 4px 10px;overflow:hidden}
+.mechanics h1{font-size:clamp(52px,7.2vw,112px);margin:0;letter-spacing:-.05em;line-height:.95}
+.mechanics h1 small{display:block;font:800 .72rem/1.4 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.mechanics p{font-size:1.12rem;color:var(--muted);max-width:60ch;margin:18px 0 0}
+.mechanics svg{width:min(44vw,520px);max-width:100%;height:auto;flex-shrink:0}
+.fib-square{fill:none;stroke:#c9d6e6;stroke-width:1.2}
+.fib-arc{fill:none;stroke:var(--gold);stroke-width:3.5;stroke-linecap:round}
+.fib-num{font:600 13px Georgia,serif;fill:#6a7f94}
+@media(max-width:940px){.mechanics{grid-template-columns:1fr}.mechanics svg{width:min(90vw,460px);justify-self:center}}
+/* drill-down breadcrumb */
+.drill{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:12px 20px;border-bottom:1px solid var(--line);background:#f6f9fe;font-size:.95rem}
+.drill span.sep{color:#9bb0c6}
+.drill button{min-height:34px;padding:5px 12px;border-radius:999px;font-size:.9rem;font-weight:600}
+.drill button[aria-current=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.drill .hint{margin-left:auto;color:var(--muted);font-size:.84rem}
+.report-actions button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+/* ratio reference */
+.ratio-card{margin-top:22px;padding:24px}
+.ratio-card>p{max-width:95ch;color:var(--muted)}
+.ratio-card details{border-top:1px solid var(--line);padding:10px 0}
+.ratio-card summary{cursor:pointer;font:600 1.15rem Georgia,serif;padding:8px 0}
+.ratio-group-note{color:var(--muted);margin:4px 0 10px}
+.ratio-table{width:100%;border-collapse:collapse;font-size:.88rem}
+.ratio-table th{text-align:left;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#526a83;background:#f0f4fa;padding:10px 12px}
+.ratio-table td{padding:10px 12px;border-top:1px solid #e8edf4;vertical-align:top;color:var(--muted)}
+.ratio-table td:first-child{color:var(--ink);font-weight:650;white-space:nowrap}
+.ratio-table td.ratio-value{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:700;white-space:nowrap}
+.ratio-table tr.na td{opacity:.6}
+.ratio-literature{padding-left:20px;color:var(--muted);font-size:.9rem}
+.ratio-literature li{margin:0 0 10px}
+.ratio-literature b{color:var(--ink);font-weight:600}
+@media(max-width:940px){.ratio-table{display:block;overflow-x:auto}}
+.analytics-note{font-size:.84rem;color:var(--muted)}

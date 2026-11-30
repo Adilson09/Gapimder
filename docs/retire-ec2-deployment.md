@@ -46,6 +46,25 @@ state is two months old and the previous instance may already be gone.
    old URL no longer resolves to content.
 10. **Record.** Write snapshot id, timestamps and command ids below.
 
+## Status: blocked, needs the account holder
+
+2026-11-30 03:10 UTC. The owner of this repository reports no access to
+account 955541681684, so none of the steps above can be run from this
+engagement. Two attempts to sign in landed in account 859609798136 instead.
+
+Whether the old site is still serving could not be confirmed from the build
+environment: the CloudFront host and the origin IP are not reachable through
+its outbound proxy, so the result is **unverified** rather than "down".
+
+What the account holder, or whoever can sign in to 955541681684, should do:
+
+1. Run steps 1 to 10 above in that account, in order.
+2. If the account is closed or was never theirs, the resources are already
+   gone or belong to someone else; record that here and close this item.
+3. Until then, treat `https://d3255vdlbmx7x.cloudfront.net` as a stale public
+   copy of the September 2026 dataset that may still be reachable by anyone
+   who has the link. Do not publish or share that address.
+
 ## Execution log
 
 | Step | Time (UTC) | Evidence |

@@ -1,0 +1,140 @@
+<title>Atlas of Financial Theory</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fixed contents rail on the left (drawer on phones), one theory per page on the right,
+   equations as typeset HTML, every geometric model drawn live to canvas from the same tokens. */
+:root{
+  --bg:#f7f8fa; --panel:#ffffff; --fg:#161b22; --muted:#5b6573; --faint:#8a94a3; --line:#dde2e9; --line2:#eef1f5;
+  --accent:#1b64be; --accent-soft:#e4eefb; --surface:#ffffff;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac; --s6:#008a17; --s7:#6a4ce2; --s8:#ec4647;
+  --good:#0aac23; --crit:#dc3c3d;
+  --serif:"IBM Plex Serif",Georgia,"Times New Roman",serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1319; --panel:#161b23; --fg:#e8ecf1; --muted:#a4adba; --faint:#6f7a89; --line:#2a323d; --line2:#1f262f;
+  --accent:#6aabf1; --accent-soft:#1a2a40; --surface:#161b23;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg:#0f1319; --panel:#161b23; --fg:#e8ecf1; --muted:#a4adba; --faint:#6f7a89; --line:#2a323d; --line2:#1f262f;
+  --accent:#6aabf1; --accent-soft:#1a2a40; --surface:#161b23;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b; --s6:#0aac23; --s7:#9887ef; --s8:#eb6263;
+  color-scheme:dark; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100%}
+/* rail */
+.rail{border-right:1px solid var(--line);background:var(--panel);padding-block:18px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:14px;position:sticky;top:env(safe-area-inset-top,0px);height:calc(100vh - env(safe-area-inset-top,0px));overflow-y:auto}
+.brand{display:block;text-decoration:none;color:inherit;margin-bottom:14px}
+.brand h1{font:600 20px/1.15 var(--serif);margin:0;letter-spacing:-.01em;text-wrap:balance}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:12.5px}
+.pillar{margin-top:14px}
+.pillar h2{font:500 11px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+.pillar h2 .n{font-family:var(--mono);color:var(--faint)}
+.pillar ol{list-style:none;margin:0;padding:0}
+.pillar li a{display:grid;grid-template-columns:40px 1fr;gap:8px;padding:5px 8px;border-radius:6px;text-decoration:none;color:var(--fg);font-size:13.5px;line-height:1.3}
+.pillar li a .y{font-family:var(--mono);font-size:11.5px;color:var(--faint);padding-top:2px}
+.pillar li a:hover{background:var(--line2)}
+.pillar li a.on{background:var(--accent-soft);color:var(--accent)}
+.pillar li a.on .y{color:var(--accent)}
+/* main */
+.main{padding-block:22px 64px;padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));min-width:0}
+.topbar{display:none;align-items:center;gap:10px;margin-bottom:12px}
+.topbar button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer}
+.crumb{font:500 11.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
+.crumb .n{font-family:var(--mono);color:var(--faint)}
+h1.title{font:600 clamp(26px,3.4vw,38px)/1.12 var(--serif);letter-spacing:-.015em;margin:6px 0 4px;text-wrap:balance;max-width:28ch}
+.byline{color:var(--muted);font-size:14px;margin:0 0 20px}
+.byline b{color:var(--fg);font-weight:500}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:28px;align-items:start}
+.statement{max-width:68ch;font-size:15.5px}
+.statement h3,.insight h3,.refs h3{font:500 11.5px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.statement p{margin:0 0 10px}
+.eq{font-family:var(--serif);font-size:17px;line-height:1.7;padding:6px 14px;margin:8px 0 12px;border-left:2px solid var(--accent);background:var(--panel);overflow-x:auto;white-space:nowrap}
+.eq var,.statement var,.insight var,var{font-style:italic;font-family:var(--serif)}
+.eq .op{padding:0 .25em}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 .15em}
+.frac span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}
+.frac span:last-child{padding:0 .2em}
+.sum{font-size:1.25em;vertical-align:-.1em}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 18px;margin:0 0 14px}
+.ctl label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);gap:8px}
+.ctl label output{font-family:var(--mono);color:var(--fg);font-variant-numeric:tabular-nums}
+.ctl input[type=range]{width:100%;accent-color:var(--accent);margin:4px 0 0}
+.ctl select{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:4px 6px}
+.ctl .chk{display:flex;gap:8px;align-items:center;color:var(--fg);justify-content:flex-start;margin-top:4px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.btnrow button{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:6px 11px;cursor:pointer;font-size:13px}
+.btnrow button:hover{border-color:var(--accent)}
+.plots{display:grid;gap:18px}
+.plot{position:relative}
+.plot h4{font:500 13px/1.3 var(--sans);margin:0 0 6px;color:var(--fg)}
+.plot h4 small{color:var(--muted);font-weight:400;margin-left:8px}
+.plot canvas{display:block;width:100%;max-width:100%;height:auto;border-radius:6px;background:var(--surface);border:1px solid var(--line);touch-action:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.legend i.dot{width:9px;height:9px;border-radius:50%}
+.insight{margin-top:22px;max-width:68ch}
+.insight p{margin:0 0 10px}
+.refs{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);max-width:80ch}
+.refs ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted)}
+.refs li{margin:0 0 4px}
+.refs li b{color:var(--fg);font-weight:500}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.pager a{text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--fg);background:var(--panel);min-width:0;max-width:48%;font-size:13.5px}
+.pager a small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+.pager a:hover{border-color:var(--accent)}
+/* home */
+.lede{max-width:70ch;font-size:16.5px;color:var(--fg)}
+.lede p{margin:0 0 12px}
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+.home-grid .card h3{font:600 16px/1.3 var(--serif);margin:0 0 4px}
+.home-grid .card h3 .n{font-family:var(--mono);color:var(--faint);font-weight:400;margin-right:8px;font-size:13px}
+.home-grid .card p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+.home-grid .card a{display:block;font-size:13.5px;text-decoration:none;padding:3px 0;color:var(--fg)}
+.home-grid .card a:hover{color:var(--accent)}
+.home-grid .card a .y{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-right:8px}
+.kbd{font-family:var(--mono);font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:980px){
+  .grid2{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .rail{position:fixed;left:0;top:0;bottom:0;width:min(86vw,320px);z-index:20;transform:translateX(-102%);transition:transform .2s ease;box-shadow:0 0 0 100vmax rgba(0,0,0,0);height:100vh;padding-top:calc(env(safe-area-inset-top,0px) + 18px)}
+  .rail.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}
+  .topbar{display:flex}
+  .main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+}
+@media (prefers-reduced-motion:reduce){ .rail{transition:none} }
+</style>
+
+<div class="app">
+  <nav class="rail" id="rail" aria-label="Contents">
+    <a class="brand" href="#home"><h1>Atlas of Financial Theory</h1><p>From Markowitz to algorithmic trading. Every theory stated, then drawn.</p></a>
+    <div id="toc"></div>
+  </nav>
+  <main class="main" id="main">
+    <div class="topbar"><button id="menuBtn" type="button" aria-controls="rail" aria-expanded="false">Contents</button><a href="#home" style="text-decoration:none;font-weight:500">Atlas of Financial Theory</a></div>
+    <div id="view"></div>
+  </main>
+</div>
+
+<script src="atlas-core.js"></script>
+<script src="m-portfolio.js"></script>
+<script src="m-pricing.js"></script>
+<script src="m-derivatives.js"></script>
+<script src="m-markets.js"></script>
+<script src="m-micro.js"></script>
+<script src="m-algo.js"></script>
+<script>Atlas.start();</script>

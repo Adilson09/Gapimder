@@ -20,3 +20,20 @@ Release history:
 
 - `releases/research-wrds3.zip`: deployed 2026-11-30 02:38 UTC (before this repo).
 - `releases/research-beta1.zip`: `research-wrds3.zip` with the files above replaced.
+
+## Deploying `research-beta1.zip`
+
+The package is already uploaded to `releases/research-beta1.zip` (35,521,352 bytes,
+SHA-256 starting 0677fd6b). The stack template with the new key is
+`site/gaapminder-host.yaml`. Deploy with the existing parameter values kept:
+
+    aws cloudformation deploy --stack-name gaapminder-host \
+      --template-file site/gaapminder-host.yaml --capabilities CAPABILITY_IAM \
+      --region us-east-1 --profile default
+
+Then confirm the function picked up the new code and the new routes answer:
+
+    aws lambda get-function-configuration --function-name gaapminder-web \
+      --query '{CodeSize:CodeSize,LastModified:LastModified}' --region us-east-1
+    curl -s -o /dev/null -w '%{http_code}\n' https://wozyni6xe74czjyn5nb4fbqzsu0swkhg.lambda-url.us-east-1.on.aws/beta
+    curl -s https://wozyni6xe74czjyn5nb4fbqzsu0swkhg.lambda-url.us-east-1.on.aws/factors?freq=monthly | head -c 200

@@ -192,4 +192,4 @@ export const ASSUMPTIONS = {
   ASSUMPTIONS.sbcShareDefault = Math.round(((BENCH.nvda.sbcPctOfOpex + BENCH.amd.sbcPctOfOpex) / 2) * 100) / 100;
 }
 
-export const OEMS = ['Corvane Systems', 'Halden Compute', 'Teruma PC', 'Blackwater Rigs', 'Norsk Datavern', 'Quillon Cloud', 'Ardent Motors', 'Pellucid Labs', 'Sable & Finch', 'Orrin Robotics'];
+export const OEMS = ['Corvane Systems', 'Halden Compute', 'Teruma PC', 'Blackfen Rigs', 'Norsk Datavern', 'Quillon Cloud', 'Ardent Motors', 'Pellucid Labs', 'Sable & Finch', 'Orrin Robotics'];

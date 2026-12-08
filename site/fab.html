@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index Manufacturing: the automated fab</title>
+<meta name="claude:search" content="A scroll-driven 3D tour of a fictional automated 300 mm semiconductor fab and what it feeds: wafer start, overhead hoist transport, deposition, EUV lithography, etch, implant, CMP and copper interconnect, wafer probe, 2.5D packaging with HBM, final test and binning, board assembly, a liquid-cooled data hall and an AI factory campus. Each station states how its cost lands on the income statement, balance sheet and cash flow, with figures calibrated to AMD and NVIDIA reported results, and leads into a monthly turn-based business game.">
+<meta name="description" content="Walk through Index Manufacturing's automated fab, from a bare wafer to an AI factory, with the accounting treatment of every step and unit economics calibrated to AMD and NVIDIA financial results.">
+<link rel="stylesheet" href="vendor/fonts/archivo.css">
+<link rel="stylesheet" href="css/blueprint.css">
+<link rel="stylesheet" href="css/fab.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.webgpu.min.js","three/webgpu":"./vendor/three/three.webgpu.min.js","three/tsl":"./vendor/three/three.tsl.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="fab.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 19V7h3v12zM11 19V11h3v8zM16 19V5h3v14z" fill="currentColor"/></svg>Index Manufacturing</a>
+  <nav aria-label="Site">
+    <a href="index.html">ATC-1 assembly</a>
+    <a href="fab.html" aria-current="page">The fab</a>
+    <a href="game.html">Run the company</a>
+    <a href="specs.html">Specifications</a>
+  </nav>
+</header>
+
+<main class="story" id="story">
+  <nav class="chapters" aria-label="Chapters">
+    <a href="#overview">Campus</a><a href="#start">Wafer start</a><a href="#amhs">Transport</a><a href="#depo">Deposition</a><a href="#litho">Lithography</a><a href="#etch">Etch</a><a href="#implant">Implant</a><a href="#cmp">CMP and copper</a><a href="#probe">Probe</a><a href="#package">Packaging</a><a href="#test">Test</a><a href="#board">Boards</a><a href="#dc">Data hall</a><a href="#factory">AI factory</a><a href="#economics">Unit economics</a>
+  </nav>
+  <div class="stage" id="stage">
+    <canvas id="c" tabindex="0" aria-label="3D view of the Index Manufacturing fab; drag or use the arrow keys to turn it"></canvas>
+    <div class="scrim"></div>
+    <div class="tags" id="tags"></div>
+    <div class="loading" id="loading"><div><span id="loading-text">Opening the fab</span><div class="bar"><i id="loading-bar"></i></div></div></div>
+  </div>
+
+  <section class="ch hero" id="overview" data-view="overview" data-station="campus">
+    <div class="card">
+      <p class="kicker">Index Manufacturing · fictional company</p>
+      <h1>From a bare wafer to an AI factory</h1>
+      <p class="lede">Index Manufacturing designs GPUs, makes some of them in its own automated 300 mm fab, buys the rest from a foundry, sells them through OEMs, and runs its own GPUs in data centres. Scroll to follow one wafer through the line.</p>
+      <dl class="figs">
+        <div><dt>One fab module</dt><dd>5,000 <small>wafer starts a month</small></dd></div>
+        <div><dt>N3 module capex</dt><dd data-k="n3capex"></dd></div>
+        <div><dt>Cycle time</dt><dd data-k="cycle"></dd></div>
+        <div><dt>Benchmarks</dt><dd>AMD, NVIDIA <small>reported results</small></dd></div>
+      </dl>
+      <p class="src">Each station says where its cost lands on the three financial statements, the same rules the <a href="game.html">monthly business game</a> uses. AMD and NVIDIA appear only as benchmarks from their published results; every company in the game is fictional. Drag the drawing to turn it.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="start" data-view="start" data-station="start">
+    <div class="card">
+      <h2>Wafer start</h2>
+      <p>Prime 300 mm silicon wafers arrive in sealed front-opening pods (FOUPs) of 25. Each wafer gets a laser-scribed ID, and the manufacturing execution system tracks every move it makes from here on.</p>
+      <p>A robot in the equipment front end lifts wafers out of the pod in a mini-environment cleaner than the room around it. Waiting lots sit in the stocker.</p>
+      <p class="acct"><b>On the statements</b> Releasing a lot moves materials into work in process. Fab labour, depreciation and power are added to that inventory as the lot moves through the line. None of it is an expense until the chip is sold.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="amhs" data-view="amhs" data-station="amhs">
+    <div class="card">
+      <h2>Nothing is carried by hand</h2>
+      <p>Overhead hoist vehicles run on ceiling rails, stop above a tool and lower a FOUP onto its load port. A leading-edge wafer makes more than a thousand process steps, so it visits the same tool types again and again over about <b data-k="cycle2"></b>.</p>
+      <dl class="figs">
+        <div><dt>Equipment life</dt><dd data-k="eqLife"></dd></div>
+        <div><dt>Building life</dt><dd data-k="bdLife"></dd></div>
+      </dl>
+      <p class="acct"><b>On the statements</b> A fab module is capital spending. Each month's spend is <em>construction in progress</em> on the balance sheet and investing cash outflow. When the module starts running it becomes property, plant and equipment. Equipment (<span data-k="eqShare"></span>) is then depreciated over 5 years and the building over 30. AMD's 10-K uses 2–7 years for equipment and up to 44 for buildings.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="depo" data-view="depo" data-station="depo">
+    <div class="card">
+      <h2>Deposition: films a few atoms thick</h2>
+      <p>Cluster tools keep the wafer under vacuum. A robot in the central transfer chamber hands it between chambers for chemical vapour deposition, atomic layer deposition (one atomic layer per cycle) and sputtering.</p>
+      <p class="acct"><b>On the statements</b> Gases, targets and precursors are the variable cost per wafer: <span data-k="varN3"></span> on N3 in the game. Variable cost follows the number of wafers started. Depreciation and fixed fab cost stay the same whatever the volume.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="litho" data-view="litho" data-station="litho">
+    <div class="card">
+      <h2>EUV lithography</h2>
+      <p>Tin droplets are hit by a laser and become a plasma that emits 13.5 nm light. Mirrors (there is no glass that passes this light) carry it to a reflective mask and shrink the pattern four times onto the resist. The reticle and wafer stages scan in opposite directions, each exposure field in a fraction of a second.</p>
+      <dl class="figs">
+        <div><dt>N3 mask set</dt><dd data-k="masksN3"></dd></div>
+        <div><dt>N2 mask set</dt><dd data-k="masksN2"></dd></div>
+      </dl>
+      <p class="acct"><b>On the statements</b> A mask set is design cost. It is expensed as research and development in the month of tape-out (ASC 730), so a new chip hits operating income before it earns anything.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="etch" data-view="etch" data-station="etch">
+    <div class="card">
+      <h2>Plasma etch</h2>
+      <p>The pattern in the resist is cut into the film beneath it with an ionised gas. Ions arrive nearly vertically, so the walls stay straight. Deposition, lithography and etch repeat for every layer.</p>
+      <p class="acct"><b>On the statements</b> The fab's fixed cost goes into inventory at <em>normal capacity</em> (ASC 330). If the fab runs at half load, half of that fixed cost is not inventory. It goes straight to cost of sales as underutilisation. An empty fab shows up in gross margin the same month.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="implant" data-view="implant" data-station="implant">
+    <div class="card">
+      <h2>Ion implantation</h2>
+      <p>Dopant ions are accelerated, sorted by mass in an analyser magnet and fired into the silicon to set where the transistors conduct. A rapid anneal then repairs the crystal and activates the dopant.</p>
+      <p class="acct"><b>On the statements</b> Process R&amp;D (a monthly budget in the game) lowers the defect density of your own fab faster than volume learning alone. Like all research it is expensed when spent.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="cmp" data-view="cmp" data-station="cmp">
+    <div class="card">
+      <h2>Polish, then copper</h2>
+      <p>Chemical-mechanical polishing flattens each layer so the next can be printed in focus. The wiring above the transistors is built by damascene: etch trenches, line them with a barrier, fill them with copper, polish the excess away. The layers get thicker and wider toward the top.</p>
+      <p class="acct"><b>On the statements</b> Lots still in the line at month end are work in process on the balance sheet, valued at the cost added so far. The game checks every month that the ledger's WIP equals the lots on the floor.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="probe" data-view="probe" data-station="probe">
+    <div class="card">
+      <h2>Wafer probe and yield</h2>
+      <p>A probe card touches every die. Defects cluster, so failed dies (red) bunch together rather than scatter. Yield follows a negative binomial model. Spare clusters let a die with a defect still ship with the defective cluster switched off.</p>
+      <dl class="figs">
+        <div><dt>Reference die</dt><dd data-k="dcArea"></dd></div>
+        <div><dt>Gross dies</dt><dd data-k="dcGross"></dd></div>
+        <div><dt>Yield, new N3</dt><dd data-k="dcYield"></dd></div>
+        <div><dt>Good per wafer</dt><dd data-k="dcGood"></dd></div>
+      </dl>
+      <p class="acct"><b>On the statements</b> Failed dies carry no cost of their own. The good dies absorb the whole wafer cost, so yield is a direct lever on unit cost and gross margin.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="package" data-view="package" data-station="package">
+    <div class="card">
+      <h2>2.5D packaging</h2>
+      <p>For data-centre parts, two compute dies and eight stacks of high-bandwidth memory sit side by side on a silicon interposer that carries thousands of short wires between them. The interposer sits on an organic substrate with a ball grid underneath, and a lid on top spreads the heat.</p>
+      <p class="acct"><b>On the statements</b> Packaging, memory and test are added to inventory cost. If the market price falls below what a part cost to make, the difference is written down to net realisable value as cost of sales in that month. NVIDIA and AMD report such charges in their results.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="test" data-view="test" data-station="test">
+    <div class="card">
+      <h2>Final test and binning</h2>
+      <p>Each packaged part runs at speed, power and temperature. Parts that pass everything ship as the full product. Those with a cluster switched off or a lower stable clock become cheaper products. Rejects are scrapped.</p>
+      <p class="acct"><b>On the statements</b> A warranty reserve of <span data-k="warranty"></span> of revenue is booked as cost of sales at the time of sale. Claims later draw the reserve down. This matches the cost to the sale, not to the month of the claim.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="board" data-view="board" data-station="board">
+    <div class="card">
+      <h2>Boards and modules</h2>
+      <p>Solder paste is printed, components are placed by a gantry, the board passes through a reflow oven, and an optical check runs before the cooler goes on. Gaming and workstation parts ship as cards, data-centre and edge parts as modules.</p>
+      <dl class="figs">
+        <div><dt>NVIDIA receivables</dt><dd data-k="dsoN"></dd></div>
+        <div><dt>AMD receivables</dt><dd data-k="dsoA"></dd></div>
+      </dl>
+      <p class="acct"><b>On the statements</b> OEMs pay on terms. Revenue is recognised at shipment, but cash comes 45–65 days later: until then it is accounts receivable. Growing fast drains cash for exactly this reason.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="dc" data-view="dc" data-station="dc">
+    <div class="card">
+      <h2>Your own data hall</h2>
+      <p>Index also runs its own GPUs and rents them by the hour. Each rack draws tens of kilowatts, so the halls are liquid-cooled: coolant distribution units feed manifolds that run along the racks.</p>
+      <dl class="figs">
+        <div><dt>Capex, liquid</dt><dd data-k="dcCapex"></dd></div>
+        <div><dt>PUE, liquid</dt><dd data-k="pue"></dd></div>
+        <div><dt>Cloud price</dt><dd data-k="cloud"></dd></div>
+        <div><dt>GPU life</dt><dd data-k="gpuLife"></dd></div>
+      </dl>
+      <p class="acct"><b>On the statements</b> Deploying your own GPUs is a non-cash transfer from finished goods into property, plant and equipment at cost, with no revenue and no profit. The GPUs then depreciate over 5 years as cost of revenue, alongside power and operations.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="factory" data-view="factory" data-station="factory">
+    <div class="card">
+      <h2>An AI factory sells tokens</h2>
+      <p>An AI factory is a campus of halls, its own substation and cooling, built to serve models instead of renting machines. Its revenue is the tokens it produces at a market price that falls a little every month.</p>
+      <dl class="figs">
+        <div><dt>Token price</dt><dd data-k="tok"></dd></div>
+        <div><dt>Price decline</dt><dd data-k="tokDecl"></dd></div>
+      </dl>
+      <p class="acct"><b>On the statements</b> Token revenue less power, operations and depreciation is the factory's gross profit. Whether it beats selling the same GPUs to OEMs depends on utilisation, the power price and how fast the token price falls. In the game you can try both.</p>
+    </div>
+  </section>
+
+  <section class="ch econ" id="economics" data-view="campus" data-station="">
+    <div class="card wide">
+      <h2>What one unit costs</h2>
+      <p>Two reference designs from the game's design suite, priced at the foundry's wafer price at the start of the game (January 2027). Every number is computed from the same model the game uses.</p>
+      <div class="scroll"><table class="cost" id="cost-table"></table></div>
+      <h3>Your own wafers: absorption at work</h3>
+      <p>Standard cost per N3 wafer in a brand-new module: depreciation plus fixed cost, spread over the wafers started, plus variable cost. The foundry charges <b data-k="n3wafer"></b>.</p>
+      <div class="scroll"><table class="cost" id="wafer-table"></table></div>
+      <p class="src">After five years the equipment is fully depreciated and the same wafer costs <b data-k="n3late"></b>. Owning a fab costs more than buying from the foundry at first and less later. It is only worth it if the fab is kept full: sell spare capacity to other chip designers as a foundry service.</p>
+      <h3>The benchmarks</h3>
+      <div class="scroll"><table class="cost" id="bench-table"></table></div>
+      <p class="src" id="bench-src"></p>
+      <p><a class="btn go" href="game.html">Run Index Manufacturing, month by month</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>Index Manufacturing is fictional. AMD and NVIDIA figures are taken from their published quarterly and annual results and are used only as benchmarks; no product, plan or statement is attributed to them. Equipment figures (mask sets, capex, wafer prices, defect densities) are planning assumptions for the game, not quotes. 3D: three.js r181 WebGPU renderer with automatic WebGL 2 fallback.</p>
+</footer>
+
+<script type="module" src="js/fab/main.js"></script>
+</body>
+</html>

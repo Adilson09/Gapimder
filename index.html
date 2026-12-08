@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurivane WebGPU Notes</title>
+<meta name="claude:search" content="A technical note for the fictional company Aurivane explaining how its 3D web pages run on the three.js WebGPU renderer with WebGL 2 as a fallback. It opens on a live snowfall-over-a-fjord scene computed on the GPU, with a chip naming the active backend and quality tier, then covers browser support, quality tiers, viewer limits, testing, risks and sources in ruled tables. Similar to an engineering design doc or rendering architecture write-up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering note shown to colleagues, calm and exact
+   IDEA a winter timetable board for a factory on a fjord: ruled, numbered, signal red
+   PICTURE the live GPU scene itself, snow computed by TSL kernels over fjord walls, with the backend chip
+   COLOUR fjord night #0b2229 hero, white / ink below, signal red #e4002b for WebGPU, grey for WebGL 2
+   TYPE Archivo 112 wide 800 for titles, Archivo for text
+   LAYOUT laptop: full-bleed scene, title in its lower-left, chip top-right; then stack diagram beside three rules; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#ededed);--mute:light-dark(#5c5c5c,#a3a3a3);--rule:light-dark(#111111,#ededed);--hair:light-dark(#d9d9d9,#333333);--soft:light-dark(#f3f3f1,#181818);--red:#e4002b;--redink:light-dark(#c30025,#ff4d6a);--fj:#0b2229}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--redink)}
+code{font-size:.92em;overflow-wrap:anywhere;background:var(--soft);padding:1px 5px;border-radius:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{position:relative;background:var(--fj);color:#f2f7f8;min-height:clamp(460px,72svh,720px);display:grid;align-items:end;overflow:hidden}
+.hero svg.fjord,.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .txt{position:relative;padding:0 max(5vw,16px) clamp(28px,5vw,56px);max-width:820px;pointer-events:none}
+.hero .txt p{font-size:17px;color:#cfe0e3;margin-top:14px}
+.hero .brand{font-weight:700;font-size:15px;color:#9fc3ca;margin-bottom:12px}
+.chip{position:absolute;top:16px;right:max(5vw,16px);background:rgba(5,18,22,.78);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:10px 12px;font-size:14px;color:#e8f1f2;display:grid;gap:8px;backdrop-filter:blur(6px);z-index:2;max-width:calc(100% - 32px)}
+.chip b{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip b i{width:10px;height:10px;border-radius:50%;background:#8a9a9e;display:inline-block}
+.chip b i.gpu{background:var(--red)}
+.chip .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chip button,.chip select{font:inherit;font-size:14px;min-height:36px;border-radius:7px;border:1px solid rgba(255,255,255,.3);background:transparent;color:inherit;padding:4px 10px;cursor:pointer}
+.chip select option{color:#111}
+.chip button:hover,.chip select:hover{background:rgba(255,255,255,.1)}
+.chip :focus-visible{outline:2px solid #fff;outline-offset:2px}
+.chip .stat{color:#a9c4c9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lead{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:start}
+.stackd{display:grid;gap:10px}
+.layer{border:2px solid var(--rule);padding:12px 14px;position:relative}
+.layer small{display:block;color:var(--mute);font-size:14px}
+.layer strong{font-stretch:112%;font-size:17px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{border:1px solid var(--hair);padding:2px 8px;font-size:14px;border-radius:3px}
+.layer+.layer::before,.split::before{content:"";position:absolute;left:50%;top:-12px;width:2px;height:10px;background:var(--rule)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.split .layer{margin:0}
+.split .layer::before{display:none}
+.split .gpu{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--bg))}
+.split .gpu strong{color:var(--redink)}
+.split .gl{border-style:dashed}
+.rules{display:grid;gap:0;border-top:4px solid var(--rule)}
+.rules div{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 14px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.rules em{font-style:normal;font-stretch:125%;font-weight:800;font-size:34px;line-height:1;color:var(--redink);grid-row:span 2}
+.rules p{margin:0;color:var(--mute)}
+.nav{position:relative;z-index:3;background:var(--bg);border-bottom:1px solid var(--hair);padding:0 max(5vw,16px)}
+.nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;overflow-x:auto;scrollbar-width:thin}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:14px 10px;font-size:15px;border-bottom:3px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:var(--red)}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+section.band{border-top:1px solid var(--hair)}
+.sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px)}
+.sec>div>p:first-child{margin-top:0}
+ul.facts{margin:0;padding:0;list-style:none;border-top:2px solid var(--rule)}
+ul.facts li{padding:12px 0;border-bottom:1px solid var(--hair)}
+ul.facts li b{font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:700;border-bottom:2px solid var(--rule);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--hair);padding:10px 10px 10px 0;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.y{font-weight:700;color:var(--redink)}
+.pt{font-weight:700}
+.no{font-weight:700;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+.bars{display:grid;gap:14px;margin-top:6px}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 6em;gap:12px;align-items:center;font-size:15px}
+.bar .t{height:28px;background:var(--soft)}
+.bar .t i{display:block;height:100%;background:var(--ink)}
+.bar.g .t i{background:var(--red)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+ol.src{margin:0;padding-left:1.4em}
+ol.src li{padding:6px 0}
+footer{background:var(--fj);color:#cfe0e3;font-size:14px}
+footer p{max-width:none;margin:0}
+@media(max-width:860px){.lead,.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);font-weight:700}.split{grid-template-columns:1fr}.split::before{display:none}.bar{grid-template-columns:6em minmax(0,1fr) 5em}.chip{top:10px;right:10px;left:10px;max-width:none}.hero{min-height:560px}}
+@media(prefers-reduced-motion:reduce){.nav a{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js"}}</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <svg class="fjord" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061418"/><stop offset="1" stop-color="#16414b"/></linearGradient>
+      <linearGradient id="wat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4c56"/><stop offset="1" stop-color="#06171b"/></linearGradient>
+    </defs>
+    <rect width="1600" height="800" fill="url(#sky)"/>
+    <path d="M0 330 L120 300 L240 350 L380 280 L520 360 L620 420 L700 520 L0 520Z" fill="#1c4650" opacity=".7"/>
+    <path d="M1600 300 L1470 270 L1330 330 L1200 290 L1060 380 L960 450 L880 520 L1600 520Z" fill="#1c4650" opacity=".7"/>
+    <path d="M0 400 L90 380 L210 430 L330 390 L470 470 L560 540 L0 540Z" fill="#102f37"/>
+    <path d="M1600 380 L1500 360 L1380 410 L1250 400 L1120 470 L1020 540 L1600 540Z" fill="#102f37"/>
+    <path d="M330 390 L380 380 L420 410 L470 470 L430 445Z" fill="#e8f1f2" opacity=".55"/>
+    <path d="M1380 410 L1430 380 L1470 395 L1500 360 L1460 420Z" fill="#e8f1f2" opacity=".5"/>
+    <rect y="520" width="1600" height="280" fill="url(#wat)"/>
+    <g stroke="#7fb3bd" stroke-width="2" opacity=".25">
+      <line x1="560" y1="560" x2="820" y2="560"/><line x1="760" y1="600" x2="1100" y2="600"/><line x1="420" y1="650" x2="700" y2="650"/><line x1="900" y1="700" x2="1260" y2="700"/>
+    </g>
+  </svg>
+  <div id="stage"></div>
+  <div class="chip" id="chip" aria-live="polite">
+    <b><i id="dot"></i><span id="be">Starting renderer…</span></b>
+    <span class="stat" id="stat">Loading three.js 0.181.0</span>
+    <div class="row">
+      <label for="tier" class="stat">Quality</label>
+      <select id="tier"><option value="auto">Auto</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+      <button id="compat" type="button">Compatibility mode</button>
+    </div>
+  </div>
+  <div class="txt">
+    <div class="brand">Aurivane · Campus rendering</div>
+    <h1>WebGPU runs the whole campus, with WebGL 2 as the safety net</h1>
+    <p>Every 3D page in this project uses one renderer: three.js 0.181 WebGPURenderer. Shaders and GPU compute are written once in TSL, three.js's shading language. It compiles them to WGSL when the browser has WebGPU and to GLSL on WebGL 2 when it does not, so no visitor gets a blank page.</p>
+  </div>
+</header>
+
+<div class="band">
+  <div class="wrap lead">
+    <div class="stackd" aria-label="Rendering stack">
+      <div class="layer"><strong>Page modules</strong><div class="tags"><span>factory</span><span>configurator</span><span>drive</span><span>game</span></div></div>
+      <div class="layer"><strong>TSL node graphs</strong><small>materials and compute, written once</small></div>
+      <div class="split">
+        <div class="layer gpu"><strong>WebGPU backend</strong><small>WGSL, compute shaders, storage buffers</small></div>
+        <div class="layer gl"><strong>WebGL 2 fallback</strong><small>GLSL, compute by transform feedback</small></div>
+      </div>
+    </div>
+    <div class="rules">
+      <div><em>1</em><h3>Use WebGPU first</h3><p>Compute shaders move thousands of workers, vehicles, sparks and snowflakes on the GPU, and lower per-draw CPU cost keeps the 999-mesh car smooth.</p></div>
+      <div><em>2</em><h3>Keep WebGL 2 working</h3><p>three.js runs the same compute through WebGL 2 transform feedback. Each kernel writes only its own element, so it ports unchanged.</p></div>
+      <div><em>3</em><h3>Scale by tier</h3><p>High, medium and low budgets set pixel ratio, shadows, particle and agent counts. A page steps down by itself if it stays under 24 fps for 4 seconds.</p></div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Sections"><div class="scroll">
+  <a href="#adds">What WebGPU adds</a><a href="#support">Browser support</a><a href="#fallback">The fallback</a><a href="#tiers">Quality tiers</a><a href="#limits">Viewer limits</a><a href="#tested">How it was tested</a><a href="#refs">Reference showcases</a><a href="#risks">Risks and next steps</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band" id="adds"><div class="wrap sec">
+  <div><h2>WebGPU adds GPU compute and cheaper draws</h2><p>The factory has far more moving parts than a CPU can update each frame without stutter. These are the WebGPU features the pages use.</p></div>
+  <ul class="facts">
+    <li><b>Compute shaders.</b> Workers, automated guided vehicles, welding sparks, paint mist and snowfall live in GPU storage buffers (<code>instancedArray</code>). Small TSL kernels update them every frame, and the draw reads the same buffer, so nothing is copied back to the CPU.</li>
+    <li><b>Node materials.</b> Car paint with clearcoat and metallic flake, fjord water, the dot globe and the delivery arcs are TSL node graphs. The same graph serves both backends.</li>
+    <li><b>Lower draw overhead.</b> The Saguenay model has 999 meshes. WebGPU's pipeline and bind-group model costs less CPU per draw than WebGL, which matters most in the configurator's X-ray and exploded views.</li>
+    <li><b>One renderer contract.</b> <code>js/core/gfx.js</code> starts the renderer, picks a tier, sizes the canvas, runs the frame loop and shows a small chip naming the backend. Visitors can switch to compatibility mode or change quality from that chip. The scene at the top of this page runs the same way.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="support"><div class="wrap sec">
+  <div><h2>Most current desktop and mobile browsers have WebGPU, with gaps on Linux and Android</h2><p>Status as of December 2026, from the GPU for the Web implementation-status wiki and current summaries. Version numbers vary between secondary sources, so the wiki is the reference.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Browser</th><th>WebGPU</th><th>Where</th><th>Gaps</th></tr></thead>
+    <tbody>
+      <tr><td>Chrome, Edge</td><td class="y">Yes</td><td>Windows, macOS, ChromeOS since 113; Android 12+ since 121</td><td>Linux partial: Intel Gen12+ and NVIDIA on Wayland; other GPUs behind a flag</td></tr>
+      <tr><td>Safari</td><td class="y">Yes</td><td>Safari 26 on macOS, iOS, iPadOS, visionOS</td><td>Devices that cannot run the 26 releases. Every iPhone and iPad browser uses WebKit, so Chrome and Firefox on iOS follow Safari.</td></tr>
+      <tr><td>Firefox</td><td class="pt">Partly</td><td>Windows since 141; Apple Silicon Macs in later releases</td><td>Linux and Android still in pre-release builds</td></tr>
+      <tr><td>Anything else</td><td class="no">No</td><td>Falls back to WebGL 2 automatically</td><td></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="fallback"><div class="wrap sec">
+  <div><h2>The fallback keeps every feature, at lower counts</h2><p>When <code>navigator.gpu</code> is missing or no adapter is found, WebGPURenderer starts its WebGL 2 backend instead. In r181 that backend runs compute by drawing points with transform feedback and capturing the results into buffers (<code>src/renderers/webgl-fallback/WebGLBackend.js</code>, <code>compute()</code>). That sets three rules for kernels that must run on both backends.</p></div>
+  <div>
+    <ul class="facts">
+      <li>Each invocation writes only its own element of a buffer. There are no atomics and no workgroup shared memory.</li>
+      <li>No storage textures in compute. Particles and agents use buffers only.</li>
+      <li>Expect it to be slower, so WebGL 2 visitors start at medium (desktop) or low (phones) and get fewer particles and agents.</li>
+    </ul>
+    <p class="note">Every page was started on both backends in testing. The WebGL 2 run in the harness removes <code>navigator.gpu</code> entirely, which is what a browser without WebGPU looks like.</p>
+  </div>
+</div></section>
+
+<section class="band" id="tiers"><div class="wrap sec">
+  <div><h2>Three budgets, chosen by device and backend</h2><p>WebGPU on a desktop starts at high, and WebGPU on a phone or a device with 4 GB or less starts at medium. WebGL 2 starts at medium on desktop and low on phones. The renderer chip can override this, and the choice is kept for that visitor only.</p></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Tier</th><th class="n">Max pixel ratio</th><th>Shadows</th><th class="n">Particles</th><th class="n">Agents</th><th class="n">Instance share</th></tr></thead>
+    <tbody id="tierRows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap sec">
+  <div><h2>The artifact viewer sets hard limits, and the design follows them</h2></div>
+  <ul class="facts">
+    <li><b>Scripts only from approved CDNs.</b> three.js 0.181.0 loads from jsDelivr through an import map. No other network calls are made, and the pages fetch only their own files.</li>
+    <li><b>No WebAssembly.</b> That rules out the Draco, Meshopt and KTX2 decoders, so the car ships as a plain 6 MB GLB. The pages show real download progress, and the text appears before any 3D loads.</li>
+    <li><b>Sandboxed frame.</b> Engine sound starts only after a click on Start engine. Copying a configuration code works only from a button. There are no pop-ups or downloads.</li>
+    <li><b>No query strings.</b> A Saguenay configuration is stored as a plain hash code such as <code>#cfg-…</code>, which survives in the viewer's address bar.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="tested"><div class="wrap sec">
+  <div><h2>Tested headless on both backends, with one blind spot</h2><p>A Playwright harness serves the project, applies a content security policy like the viewer's and maps the CDN to a local copy of three.js. It then reports console errors, blocked URLs, page width overflow and frame counts. Chromium ran WebGPU on SwiftShader's Vulkan driver and WebGL 2 on SwiftShader's GL driver, both CPU renderers, so frame rates here are far below a real GPU and only comparable with each other.</p></div>
+  <div>
+    <p>Screenshots of a WebGPU canvas came out blank under SwiftShader, even with a render-target read-back. Visual checks therefore used the WebGL 2 path. The WebGPU path was checked through the active backend, advancing frame counts and a clean console. Each page was checked at 1280, 720 and phone widths, in light and dark themes. The simulation, vehicle physics, game engine and tax maths have their own node tests.</p>
+    <h3 style="margin-top:20px">Bootstrap: 20,000 compute sprites plus the 999-mesh car, early prototype</h3>
+    <p class="note" style="margin-top:0">Check run under SwiftShader in this container</p>
+    <div class="bars">
+      <div class="bar g"><span>WebGPU</span><div class="t"><i style="width:100%"></i></div><span class="v">about 56 fps</span></div>
+      <div class="bar"><span>WebGL 2</span><div class="t"><i style="width:7.1%"></i></div><span class="v">about 4 fps</span></div>
+    </div>
+    <p class="note">Software rendering only. The gap shows the direction (the WebGPU path does far less work per frame on the CPU), not what a real graphics card does.</p>
+  </div>
+</div></section>
+
+<section class="band" id="refs"><div class="wrap sec">
+  <div><h2>The two reference showcases could not be opened from here</h2></div>
+  <p>The Morgan Motors car configurator and the Bersus scroll-driven portfolio on webgpu.com sit behind a bot checkpoint that refused automated requests (HTTP 429). Searches did not surface their write-ups either. The pages here follow the brief those references stand for, not their code: a studio-lit configurator with smooth camera moves, and a story told by scrolling a live 3D scene.</p>
+</div></section>
+
+<section class="band" id="risks"><div class="wrap sec">
+  <div><h2>Profile on real hardware before going wide</h2></div>
+  <ul class="facts">
+    <li>Profile on an integrated Intel or AMD laptop, an Apple M-series Mac, a recent iPhone and a mid-range Android phone, then adjust the tier thresholds to match.</li>
+    <li>Compressing the GLB would cut it to roughly a third, but needs a WASM decoder the viewer does not allow. If the pages move to a normal web host, switch to Meshopt and KTX2.</li>
+    <li>WebGPURenderer still changes between releases. Keep three.js pinned at 0.181.0 and upgrade deliberately, re-running both backends.</li>
+    <li>Firefox on Linux and Android will take the WebGL 2 path for now. Recheck when Mozilla ships there.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap sec">
+  <div><h2>Sources</h2></div>
+  <ol class="src">
+    <li><a href="https://github.com/gpuweb/gpuweb/wiki/Implementation-Status">GPU for the Web, Implementation Status wiki</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/WebGPU">WebGPU, Wikipedia</a></li>
+    <li>WebGPU browser support, November 2026 (threejsresources.com)</li>
+    <li><a href="https://threejs.org/manual/#en/webgpurenderer">three.js manual: WebGPURenderer</a></li>
+    <li><a href="https://github.com/mrdoob/three.js/releases">three.js releases</a> and the r181 source, <code>src/renderers/webgl-fallback/WebGLBackend.js</code></li>
+    <li><a href="https://discourse.threejs.org/">three.js forum: TSL and WebGL 2 vs WebGPU</a></li>
+    <li>webgpu.com: Morgan Motors car configurator and Bersus scroll-driven portfolio (not readable from this environment)</li>
+  </ol>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p></div></footer>
+
+<script>
+{
+  const T=[["High",2,"Yes",65536,4096,"100%"],["Medium",1.5,"Yes",16384,1024,"60%"],["Low",1,"No",4096,256,"30%"]];
+  document.getElementById('tierRows').innerHTML=T.map(r=>`<tr><td class="pt">${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td><td class="n">${r[3].toLocaleString('en-US')}</td><td class="n">${r[4].toLocaleString('en-US')}</td><td class="n">${r[5]}</td></tr>`).join('');
+}
+</script>
+<script type="module">
+const $=id=>document.getElementById(id);
+const TIERS={high:{pr:2,n:65536},medium:{pr:1.5,n:16384},low:{pr:1,n:4096}};
+const ORDER=['high','medium','low'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const phone=matchMedia('(pointer:coarse)').matches&&innerWidth<900;
+const lowMem=(navigator.deviceMemory||8)<=4;
+let compat=store.get('auri-compat')==='1';
+let pick=store.get('auri-tier')||'auto';
+$('tier').value=pick;
+$('compat').textContent=compat?'Use WebGPU':'Compatibility mode';
+
+let THREE,TSL,ctx=null,autoCap=null;
+try{
+  THREE=await import('three/webgpu');
+  TSL=await import('three/tsl');
+}catch(e){
+  $('be').textContent='3D preview unavailable';$('stat').textContent='three.js could not load here';
+}
+
+function autoTier(isGPU){
+  if(isGPU)return (phone||lowMem)?'medium':'high';
+  return phone?'low':'medium';
+}
+
+async function boot(){
+  if(!THREE)return;
+  if(ctx){ctx.ro.disconnect();ctx.renderer.setAnimationLoop(null);ctx.renderer.dispose();ctx.canvas.remove();ctx=null;}
+  const {Fn,instancedArray,instanceIndex,uniform,vec3,hash,float,sin,time,If,uv,color,smoothstep}=TSL;
+  const canvas=document.createElement('canvas');
+  canvas.setAttribute('aria-hidden','true');
+  $('stage').appendChild(canvas);
+  const renderer=new THREE.WebGPURenderer({canvas,antialias:false,alpha:true,forceWebGL:compat});
+  try{await renderer.init();}catch(e){$('be').textContent='3D preview unavailable';$('stat').textContent=String(e.message||e).slice(0,80);return;}
+  renderer.setClearColor(0x000000,0);
+  const isGPU=!!renderer.backend.isWebGPUBackend;
+  let tierName=pick==='auto'?(autoCap||autoTier(isGPU)):pick;
+  const scene=new THREE.Scene();
+  const cam=new THREE.PerspectiveCamera(55,1,.1,100);
+  cam.position.set(0,0,9);
+  const box={w:24,h:14,d:12};
+  const dt=uniform(0);
+  let sprite=null,update=null,N=0;
+  async function build(name){
+    if(sprite){scene.remove(sprite);sprite.material.dispose();}
+    N=TIERS[name].n;
+    const pos=instancedArray(N,'vec3'),vel=instancedArray(N,'float');
+    const id=instanceIndex;
+    const init=Fn(()=>{
+      pos.element(id).assign(vec3(hash(id).sub(.5).mul(box.w),hash(id.add(11)).sub(.5).mul(box.h),hash(id.add(23)).sub(.5).mul(box.d)));
+      vel.element(id).assign(hash(id.add(37)).mul(.9).add(.35));
+    })().compute(N);
+    update=Fn(()=>{
+      const p=pos.element(id).toVar();
+      const v=vel.element(id);
+      p.y.subAssign(v.mul(dt));
+      p.x.addAssign(sin(time.mul(.6).add(p.y.mul(.7)).add(hash(id.add(5)).mul(6.283))).mul(.35).mul(dt));
+      If(p.y.lessThan(float(-box.h/2)),()=>{p.y.addAssign(box.h);});
+      pos.element(id).assign(p);
+    })().compute(N);
+    await renderer.computeAsync(init);
+    const m=new THREE.SpriteNodeMaterial({transparent:true,depthWrite:false,blending:THREE.NormalBlending});
+    const pz=pos.toAttribute();
+    m.positionNode=pz;
+    m.scaleNode=hash(id.add(71)).mul(.06).add(.03);
+    m.colorNode=color('#eaf6fb');
+    const near=smoothstep(float(-box.d/2),float(box.d/2),pz.z).mul(.75).add(.25);
+    m.opacityNode=float(1).sub(uv().sub(.5).length().mul(2)).clamp(0,1).pow(1.2).mul(near).mul(.9);
+    sprite=new THREE.Sprite(m);
+    sprite.count=N;
+    sprite.frustumCulled=false;
+    scene.add(sprite);
+    renderer.setPixelRatio(Math.min(devicePixelRatio,TIERS[name].pr));
+    size();
+  }
+  function size(){
+    const el=$('stage').parentElement;const w=el.clientWidth,h=el.clientHeight;
+    renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  }
+  await build(tierName);
+  const ro=new ResizeObserver(size);ro.observe($('stage').parentElement);
+  $('dot').className=isGPU?'gpu':'';
+  $('be').textContent=isGPU?'WebGPU':'WebGL 2';
+  let last=performance.now(),acc=0,frames=0,slow=0,fps=0;
+  const label=()=>`${tierName[0].toUpperCase()+tierName.slice(1)} · ${N.toLocaleString('en-US')} flakes · ${fps} fps`;
+  $('stat').textContent=label();
+  renderer.setAnimationLoop(()=>{
+    const now=performance.now();const d=Math.min((now-last)/1000,.05);last=now;
+    dt.value=reduce?0:d;
+    if(update)renderer.compute(update);
+    cam.position.x=reduce?0:Math.sin(now/9000)*.8;cam.lookAt(0,0,0);
+    renderer.render(scene,cam);
+    frames++;acc+=d;
+    if(acc>=1){
+      fps=Math.round(frames/acc);frames=0;acc=0;
+      slow=fps<24?slow+1:0;
+      const i=ORDER.indexOf(tierName);
+      if(slow>=4&&pick==='auto'&&i<ORDER.length-1){autoCap=ORDER[i+1];setTimeout(boot,0);return;}
+      $('stat').textContent=label();
+    }
+  });
+  ctx={renderer,canvas,ro};
+}
+
+$('tier').addEventListener('change',e=>{pick=e.target.value;autoCap=null;store.set('auri-tier',pick);boot();});
+$('compat').addEventListener('click',()=>{compat=!compat;autoCap=null;store.set('auri-compat',compat?'1':'0');$('compat').textContent=compat?'Use WebGPU':'Compatibility mode';boot();});
+boot();
+</script>
+</body>
+</html>

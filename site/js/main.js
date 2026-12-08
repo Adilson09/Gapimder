@@ -191,11 +191,20 @@ async function start3D() {
     const scene = new THREE.Scene();
     const cam = new THREE.PerspectiveCamera(38, 1, 0.5, 4000);
     const built = S.buildScene(scene);
+    try {
+      const pm = new THREE.PMREMGenerator(renderer), envScene = S.makeEnvScene();
+      const rt = pm.fromScene(envScene, 0.04);
+      scene.environment = rt.texture; scene.environmentIntensity = 0.6;
+    } catch (e) { console.warn('No environment lighting', e); }
 
     // station title tags (shown in overview chapters)
     const tagsEl = $('#tags');
-    const mk = (text, cls) => { const b = document.createElement('b'); b.textContent = text; if (cls) b.className = cls; b.hidden = true; tagsEl.appendChild(b); return b; };
-    const tags = built.tags.map((t) => ({ ...t, world: t.pos.clone().add(new THREE.Vector3(S.STATIONS[t.station].x, 0, 0)), el: mk(t.text, t.cls) }));
+    const mk = (text, cls, part = null) => {
+      const b = document.createElement('b'); b.textContent = text; if (cls) b.className = cls; b.hidden = true;
+      if (part != null) { b.classList.add('pk'); b.addEventListener('click', () => select(part)); }
+      tagsEl.appendChild(b); return b;
+    };
+    const tags = built.tags.map((t) => ({ ...t, world: t.pos.clone().add(new THREE.Vector3(S.STATIONS[t.station].x, 0, 0)), el: mk(t.text, t.cls, t.part) }));
     const titles = Object.entries(S.STATIONS).map(([k, s]) => ({ station: k, world: new THREE.Vector3(s.x, k === 'card' ? 14 : 12, -20), el: mk(s.label, 'hi'), title: true }));
 
     // wafer from the configurator
@@ -205,11 +214,67 @@ async function start3D() {
       if (key !== waferKey) { waferKey = key; waferGood = S.setWafer(built.wafer, r.dies, r.side, c.waferD, r.yield); }
       waferTag.el.textContent = `${r.gross.toLocaleString('en-US')} sites · ${waferGood.toLocaleString('en-US')} good · ${c.waferD} mm`;
     };
-    const waferTag = { station: 'wafer', world: new THREE.Vector3(S.STATIONS.wafer.x, 1, -21), el: mk('', 'hi') };
+    const waferTag = { station: 'wafer', part: built.wafer.part.id, world: new THREE.Vector3(S.STATIONS.wafer.x, 1, -21), el: mk('', 'hi', built.wafer.part.id) };
     tags.push(waferTag);
     view3d.onConfig(cfg, result);
     let lineupFocus = null;
     view3d.onLineup = (st) => { lineupFocus = st; };
+
+    // ---- part selection: choosing a part turns every other part see-through
+    const parts = built.parts;
+    let selected = null, hovered = null, selStation = null;
+    const insp = $('#insp'), inspList = $('#insp-list'), inspSel = $('#insp-sel');
+    function select(id) {
+      selected = id == null || id === selected ? null : id; hovered = null;
+      const p = selected == null ? null : parts[selected];
+      inspSel.hidden = !p;
+      if (p) {
+        $('#insp-name').textContent = p.name; $('#insp-info').textContent = p.info;
+        const [vol, sec] = p.ref.split(' ');
+        $('#insp-ref').innerHTML = `Specification: <a href="specs.html#vol-${esc(vol)}">volume ${esc(vol)} ${esc(sec || '')}</a>`;
+      }
+      for (const b of inspList.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.part === selected));
+      $('#insp-clear').disabled = !p;
+    }
+    function setStation(st) {
+      if (st === selStation) return;
+      selStation = st; selected = null; hovered = null;
+      const list = st ? parts.filter((p) => p.station === st) : [];
+      insp.hidden = !list.length;
+      if (!list.length) return;
+      $('#insp-st').textContent = S.STATIONS[st].label;
+      inspList.innerHTML = list.map((p) => `<li><button type="button" data-part="${p.id}" aria-pressed="false">${esc(p.name)}</button></li>`).join('');
+      select(null);
+    }
+    inspList.addEventListener('click', (e) => { const b = e.target.closest('button[data-part]'); if (b) select(+b.dataset.part); });
+    inspList.addEventListener('pointerover', (e) => { const b = e.target.closest('button[data-part]'); hovered = b ? +b.dataset.part : null; });
+    inspList.addEventListener('pointerleave', () => { hovered = null; });
+    $('#insp-clear').addEventListener('click', () => select(null));
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected != null) select(null); });
+
+    const ray = new THREE.Raycaster(); ray.params.Line.threshold = 0.35;
+    const ndc = new THREE.Vector2(); let pointer = null, pointerDirty = false;
+    function pick(px, py) {
+      if (!selStation) return null;
+      ndc.set(px / W * 2 - 1, -(py / H) * 2 + 1);
+      ray.setFromCamera(ndc, cam);
+      const roots = parts.filter((p) => p.station === selStation).flatMap((p) => p.objs);
+      let first = null;
+      for (const h of ray.intersectObjects(roots, true)) {
+        if (!(h.object.isMesh || h.object.userData.pickLine)) continue;
+        const id = h.object.userData.part; if (id == null) continue;
+        if (first == null) first = id;
+        if (selected == null || parts[id].g < 0.5) return id; // prefer parts that are not see-through
+      }
+      return first;
+    }
+    canvas.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); pointer = [e.clientX - r.left, e.clientY - r.top]; pointerDirty = true; });
+    canvas.addEventListener('pointerleave', () => { pointer = null; pointerDirty = true; });
+    canvas.addEventListener('click', (e) => {
+      if (!selStation) return;
+      const r = canvas.getBoundingClientRect(), id = pick(e.clientX - r.left, e.clientY - r.top);
+      if (id !== selected) select(id); // clicking empty space clears; clicking the chosen part keeps it
+    });
 
     // explode state per station
     const ex = Object.fromEntries(Object.keys(S.STATIONS).map((k) => [k, 0]));
@@ -231,7 +296,7 @@ async function start3D() {
     loading('Ready', 1);
     loadingEl.classList.add('done'); setTimeout(() => loadingEl.remove(), 600);
     const badge = document.createElement('div'); badge.className = 'gfx-badge'; badge.textContent = `Renderer: ${backend}`; stageEl.appendChild(badge);
-    window.__atc = { backend, ready: true };
+    window.__atc = { backend, ready: true, parts: () => parts.map((p) => ({ id: p.id, name: p.name, station: p.station })), select: (id) => select(id === selected ? null : id) };
 
     let offX = 0, offY = 0, last = performance.now(), first = true;
     renderer.setAnimationLoop(() => {
@@ -261,8 +326,8 @@ async function start3D() {
         const r = $('#cr-view').getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
         if (r.bottom > sr.top && r.top < sr.bottom) { tx = r.left - sr.left + r.width / 2; ty = Math.min(H * 0.75, Math.max(H * 0.25, r.top - sr.top + r.height / 2)); }
       } else if (ss.id === 'lineup') ty = H * 0.66;
-      else if (W > 760) tx = (Math.min(W * 0.5, 24 + (ss.id === 'overview' ? 580 : ss.id === 'alternatives' ? 640 : 460)) + W) / 2;
-      else ty = H * 0.3;
+      else if (W > 760) tx = (Math.min(W * 0.5, 24 + (ss.id === 'overview' ? 580 : ss.id === 'alternatives' ? 640 : 460)) + W - (insp.hidden ? 0 : 300)) / 2;
+      else ty = H * (insp.hidden ? 0.3 : 0.45);
       offX += ((W / 2 - tx) - offX) * k; offY += ((H / 2 - ty) - offY) * k;
       cam.setViewOffset(W, H, offX, offY, W, H);
 
@@ -275,6 +340,18 @@ async function start3D() {
       }
       for (const e of built.explode) e.obj.position.copy(e.home).addScaledVector(e.dir, ex[e.station]);
 
+      // selection: the inspector follows the chapter's station; hover only where a pointer is
+      setStation(ss.id === 'configurator' ? null : ss.station || null);
+      if (pointerDirty) {
+        pointerDirty = false;
+        cam.updateMatrixWorld();
+        const h = pointer && !matchMedia('(hover: none)').matches ? pick(pointer[0], pointer[1]) : null;
+        if (!inspList.matches(':hover')) hovered = h;
+        canvas.style.cursor = h != null ? 'pointer' : '';
+      }
+      S.updateLooks(parts, selected, hovered, reduced ? 1 : 1 - Math.exp(-dt * 9));
+      if (!reduced) for (const r of built.spinners) r.rotation.y += dt * 2.4;
+
       renderer.render(scene, cam);
 
       // labels
@@ -283,6 +360,7 @@ async function start3D() {
       for (const t of all) {
         let on = t.title ? showTitles : (ss.id === 'configurator' ? t === waferTag : t.station === ss.station);
         if (ss.id === 'lineup' && lineupFocus) on = t.title ? t.station === lineupFocus : false;
+        if (on && selected != null && !t.title) on = t.part === selected;
         if (on) {
           v.copy(t.world);
           v.project(cam);

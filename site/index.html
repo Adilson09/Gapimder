@@ -30,6 +30,12 @@
     <canvas id="c" aria-label="3D blueprint of the assembly stations"></canvas>
     <div class="scrim"></div>
     <div class="tags" id="tags"></div>
+    <aside class="insp" id="insp" aria-label="Parts of this station" hidden>
+      <div class="insp-h"><span id="insp-st">Parts</span><button type="button" id="insp-clear" disabled>Show all</button></div>
+      <div class="insp-sel" id="insp-sel" aria-live="polite" hidden><b id="insp-name"></b><p id="insp-info"></p><small id="insp-ref"></small></div>
+      <p class="insp-hint">Choose a part, or click it in the drawing; the rest turn see-through.</p>
+      <ul class="insp-list" id="insp-list"></ul>
+    </aside>
     <div class="loading" id="loading"><div><span id="loading-text">Loading the drafting table</span><div class="bar"><i id="loading-bar"></i></div></div></div>
   </div>
 

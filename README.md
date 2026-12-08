@@ -6,7 +6,7 @@ Engineering specifications and an interactive WebGPU blueprint for **ATC-1**, a 
 |---|---|
 | [`specs/`](specs/00_README.md) | Revision A specification set: research audit and alternatives (vol. 01) and all 30 register documents GPU-001…030 (vols. 02–10), plus [`document_register.csv`](specs/document_register.csv) |
 | [`models/`](models/gpu_model.py) | Quantitative model (throughput, bandwidth, roofline, exact dies per wafer, yield models with cluster harvesting, cost, thermal); `test_gpu_model.py` pins every derived figure in the specs |
-| [`site/`](site/index.html) | Scroll-driven three.js r181 WebGPU site (WebGL 2 fallback) laid out as a blueprint assembly: eight stations from NAND to wafer, lineup, alternatives, live configurator, rendered specifications (`specs.html`) |
+| [`site/`](site/index.html) | Scroll-driven three.js r181 WebGPU site (WebGL 2 fallback) laid out as a blueprint assembly: eight stations from NAND to wafer, each with selectable parts (choose one and every other part turns see-through; the inspector names the governing spec section), lineup, alternatives, live configurator, rendered specifications (`specs.html`) |
 
 ## Run
 

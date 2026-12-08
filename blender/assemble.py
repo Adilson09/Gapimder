@@ -24,6 +24,7 @@ from common import WORK, OUT, SYSTEMS, source_blend, write_json, new_material
 CLOSURE_DIST = 0.045      # skin faces farther than this from any original panel = closure
 BOUNDARY_ROUNDS = 3       # MBO rounds (diffuse + threshold) that smooth part boundaries on the skin
 BOUNDARY_ITERS = 10       # diffusion steps per round (~ sqrt(10) face rings of smoothing)
+BELTLINE_Z = 1.30         # m - ELECTRIC parts above this sit at the windshield / roof lining
 ISLAND_MIN = 400          # label islands smaller than this (faces) merge into their neighbour
 HIDE_MATS = {"paint", "dark_paint", "glass", "black_glass", "Concept_Corrosion_Ecoat"}
 HIDE_MIN_AREA = 0.02      # m^2 - only large panels are swapped for their skin piece
@@ -115,6 +116,42 @@ def _merge_islands(adj, nP, lab, min_faces, rounds=4):
         f = small & (new[comp] >= 0)
         lab = lab.copy(); lab[f] = new[comp[f]]
     return lab
+
+
+def tuck_interior(objects, inside=0.010, depth=0.002, tol=0.0005):
+    """Interior parts (centroid more than `inside` within the car) must not show through
+    the skin: any vertex past the surface is moved back along the SDF gradient to `depth`
+    below it. Exterior parts (antenna, wipers, mirrors...) are left untouched."""
+    from scipy import ndimage as ndi
+    d = np.load(os.path.join(WORK, "target.npz"))
+    sdf, lo, h = d["sdf"], d["lo"], float(d["h"])
+    grads = [g.astype(np.float32) for g in np.gradient(sdf, h)]
+
+    def sample(f, p):
+        return ndi.map_coordinates(f, ((p - lo) / h).T, order=1, mode="nearest")
+    moved, objs = 0, []
+    for o in objects:
+        if o.type != "MESH" or o.name.startswith(("Skin_", "Particle")) or not len(o.data.vertices):
+            continue
+        me = o.data; n = len(me.vertices)
+        co = np.empty(n * 3); me.vertices.foreach_get("co", co); co = co.reshape(-1, 3)
+        M = np.array(o.matrix_world)
+        w = co @ M[:3, :3].T + M[:3, 3]
+        s = sample(sdf, w)
+        if sample(sdf, w.mean(0)[None])[0] < inside:
+            continue
+        out = s < -tol
+        if not out.any():
+            continue
+        if me.users > 1:
+            o.data = me = me.copy()
+        g = np.stack([sample(gc, w[out]) for gc in grads], 1)
+        g /= np.maximum(np.linalg.norm(g, axis=1, keepdims=True), 1e-9)
+        w[out] += g * (depth - s[out])[:, None]
+        co = (w - M[:3, 3]) @ np.linalg.inv(M[:3, :3]).T
+        me.vertices.foreach_set("co", co.astype(np.float32).ravel()); me.update()
+        moved += int(out.sum()); objs.append(o.name)
+    return dict(objects_tucked=len(objs), vertices_moved=moved, objects=sorted(objs))
 
 
 def split_skin(skin, coll):
@@ -335,6 +372,14 @@ def main():
             hidden.append(name)
     print(f"[assemble] {len(hidden)} original panels replaced by their particle-skin piece")
 
+    # interior parts must stay under the skin (no show-through at the glass / roof edges)
+    # (cabin trim, and the electrics mounted at the windshield / headliner)
+    tucked = tuck_interior([o for o in bpy.data.collections["CABIN"].all_objects if not o.hide_render] +
+                           [o for o in bpy.data.collections["ELECTRIC"].all_objects
+                            if not o.hide_render
+                            and (o.matrix_world @ mathutils.Vector(o.bound_box[0])).z > BELTLINE_Z])
+    print("[assemble] tucked", tucked)
+
     # polish every component mesh: sharp edges -> circular fillets, clean shading
     from polish import polish_components
     comp_polish = polish_components([o for c in SYSTEMS for o in bpy.data.collections[c].all_objects
@@ -366,7 +411,7 @@ def main():
         f.write("system,object,family_ids,parent\n")
         for r in sorted(rows):
             f.write(",".join(str(x).replace(",", ";") for x in r) + "\n")
-    rep = dict(addons=addons, component_polish=comp_polish, skin_pieces=len(pieces), skin_closure_face_fraction=round(closure_frac, 4),
+    rep = dict(addons=addons, component_polish=comp_polish, interior_tuck=tucked, skin_pieces=len(pieces), skin_closure_face_fraction=round(closure_frac, 4),
                original_panels_replaced=len(hidden), particles_visualised=npart,
                rendered_component_objects=len(rows), per_system=inv, rigacar=rig,
                seconds=round(time.time() - t0, 1))

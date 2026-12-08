@@ -16,7 +16,7 @@ This project builds a complete SUV in **Blender 5.3** from the *Grand Cherokee�
 | File | What it is |
 |---|---|
 | `Particle_Car.blend` | The finished car: the particle skin as named body pieces, all mechanical/cabin/electrical components, the Rigacar rig, door/hood/liftgate animation, and the full particle simulation (collection `PARTICLE_SIMULATION`, excluded by default; enable it to see every particle, coloured by refinement pass). |
-| `Particle_Car.glb` | glTF 2.0 export of the visible car (Draco-compressed). |
+| `Particle_Car.glb` | glTF 2.0 export of the visible car. Not committed: it is 107 MB, over GitHub's 100 MB file limit, because the pip build of Blender has no Draco library. Rebuild it with `python blender/render.py --glb`. |
 | `renders/` | Cycles renders: front, rear, side, particles, cutaway, plus the convergence chart. |
 | `particle_passes.json` | Every refinement pass: particle count, mean/max radius, empty voxels, empty regions, protrusion, timing. |
 | `skin_report.json` | Fused skin: size, deviation from the target surface, 3D-Print Toolbox checks. |
@@ -33,11 +33,11 @@ This project builds a complete SUV in **Blender 5.3** from the *Grand Cherokee�
 | Empty space left | **0 voxels (0.000 %), 0 empty regions** |
 | Max particle protrusion past the skin | 2.5 mm |
 | Fused skin | 1.47 M faces, 8.39 m³, 30.6 m² |
-| Polish: bump height (mean / max) | 0.188 mm / 1.47 mm → **0.028 mm / 0.27 mm** |
-| Polish: sharp edges > 30° on the skin | 2 → **0** (mean dihedral 1.56° → 0.88°) |
+| Polish: bump height (mean / max) | 0.188 mm / 1.47 mm → **0.023 mm / 0.28 mm** |
+| Polish: sharp edges > 30° on the skin | 2 → **0** (mean dihedral 1.56° → 0.74°, max 31.7° → 21.1°) |
 | Polish: component edges bevelled | 1,744 components: 350 chassis parts with 8-segment fillets up to 18 mm, 1,394 others with 4-segment fillets up to 6 mm |
 | 3D-Print Toolbox | 0 non-manifold edges, 0 holes, 0 self-intersections, consistent normals |
-| Skin vs target surface | mean 3.3 mm, p95 13.4 mm, max 24 mm (largest at sharp edges, which are rounded) |
+| Skin vs target surface | mean 3.8 mm, p95 13.5 mm, max 27 mm (largest at sharp edges, which are rounded) |
 | Skin pieces (one per exterior component) | 118 |
 | Components in the car | BODY 252 · CHASSIS 365 · POWER 315 · THERMAL 155 · CABIN 266 · ELECTRIC 427 · HARDWARE 147 |
 | Rigacar | 55-bone car rig generated (body, 4 wheels, steering, suspension, ground sensors) |
@@ -56,10 +56,11 @@ This project builds a complete SUV in **Blender 5.3** from the *Grand Cherokee�
 5. **Closing passes**: particles are emitted on every remaining empty voxel, protruding at most 2.5 mm. They run until the empty space is exactly 0.
 6. **Fusion** (`blender/skin_build.py`): Geometry Nodes takes the particles through *Points to SDF Grid* (OpenVDB union of all spheres), *SDF Grid Fillet* + *SDF Grid Mean* smoothing, and *Grid to Mesh*. The result is made exactly symmetric (bisect + Mirror, the Auto Mirror steps), welded, and verified with the 3D-Print Toolbox.
 7. **Polish** (`blender/polish.py`): the skin is smoothed so that every sharp edge becomes a gentle, near-linear curve and every bump or excess is removed:
-   - **Bi-Laplacian implicit fairing.** Solve `(I + t·L²) x' = x` (conjugate gradient, L = graph Laplacian). This is a low-pass filter on the surface: wiggles shorter than ~12 cm are removed and the body's large shapes stay. Because it minimises the change in curvature, creases turn into smooth arcs instead of flat facets.
+   - **Bi-Laplacian implicit fairing.** Solve `(I + t·L²) x' = x` (conjugate gradient, L = graph Laplacian). This is a low-pass filter on the surface: wiggles shorter than ~25 cm are removed and the body's large shapes stay. Because it minimises the change in curvature, creases turn into smooth arcs instead of flat facets.
    - **Volume restore.** A uniform rescale undoes the slight shrinkage that fairing causes.
    - **Taubin λ|μ smoothing** (30 passes). Removes the remaining high-frequency noise without shrinking the mesh.
    - **Excess clamp.** Any vertex pushed more than 1.5 mm outside the target surface is moved back along the signed-distance gradient. That removes bulges, and a final 8 Taubin passes blend the clamp in.
+   - **Interior tuck.** Cabin trim and the electrics at the windshield and headliner (sun visors, header, camera pod…) are pushed 2 mm under the skin wherever they poked through. That clears the speckle along the glass edges; exterior parts keep standing proud.
    - **Self-intersection repair.** Faces that touch after fairing are found with the 3D-Print Toolbox, and their neighbourhood is relaxed locally (2 → 0).
    - **Component polish.** Every visible component gets a circular-profile **Bevel** (arc miters, clamped so fillets never overlap), plus **Weighted Normal** and smooth-by-angle shading. Hard machined edges read as soft highlights.
      - The **chassis** gets the strongest rounding: 8 segments, 14 % of the part's thinnest dimension (0.8–18 mm), on every edge sharper than 20°. Its frame rails, control arms, subframes and brackets become smooth, quasi-linear curved surfaces.
@@ -98,4 +99,5 @@ Tunables (environment variables): `CAR_VOXEL` (target voxel, default 0.010 m), `
 
 - The component set is the source pack's 508-family register: 479 families modelled, 20 represented as materials or fluids, and 9 optional families not installed (tow hitch, spare wheel, air suspension, …). It is a detailed concept assembly, not an OEM bill of materials. Hidden internals are representative, not engineering-accurate.
 - The particle skin is a volume fusion, so thin features (door-handle recesses, panel gaps, sharp creases) are rounded off. Those details stay on the original small parts that sit on the skin.
+- Faint transverse bands remain on the gently sloped hood and roof. The target volume uses 10 mm voxels, so on a ~6 % slope each step becomes a ~17 cm wide terrace. Fairing that long would also flatten real body shape. A finer target grid would remove them, at about 8x the memory and run time. Snapping the skin onto the original panels was tried and rejected: the panels are layered (outer skin, inner panels, both faces of the glass), so the fit grabbed the wrong layer and made steps.
 - "Empty space" is measured on the 10 mm voxel grid of the smoothed body volume. A voxel counts as filled when its centre lies inside a particle.

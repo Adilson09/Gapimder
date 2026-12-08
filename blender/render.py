@@ -87,7 +87,8 @@ def export_glb():
     path = os.path.join(OUT, "Particle_Car.glb")
     bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_visible=True,
                               export_apply=True, export_animations=True,
-                              export_draco_mesh_compression_enable=True)
+                              export_draco_mesh_compression_enable=True,
+                              export_draco_mesh_compression_level=10)  # used only if Blender ships Draco
     print("[glb] wrote", path, os.path.getsize(path))
 
 

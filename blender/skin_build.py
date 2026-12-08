@@ -19,7 +19,7 @@ from common import WORK, OUT, write_json
 VOXEL = float(os.environ.get("CAR_SKIN_VOXEL", "0.005"))
 MEAN_ITERS = int(os.environ.get("CAR_SKIN_MEAN", "3"))
 POLISH_ITERS = int(os.environ.get("CAR_POLISH_ITERS", "30"))
-POLISH_CUTOFF = float(os.environ.get("CAR_POLISH_CUTOFF", "0.12"))
+POLISH_CUTOFF = float(os.environ.get("CAR_POLISH_CUTOFF", "0.25"))
 FILLET_ITERS = int(os.environ.get("CAR_SKIN_FILLET", "1"))
 
 
@@ -136,11 +136,12 @@ def main():
         p.use_smooth = True
 
     # polish: Taubin fairing + excess clamp against the target surface (blender/polish.py)
-    from polish import polish_skin, fix_self_intersections
+    from polish import polish_skin, fix_self_intersections, roughness
     d = np.load(os.path.join(WORK, "target.npz"))
     sdf, lo, h = d["sdf"], d["lo"], float(d["h"])
     polish = polish_skin(skin, sdf, lo, h, iters=POLISH_ITERS, cutoff=POLISH_CUTOFF)
     polish["self_intersection_fix"] = fix_self_intersections(skin)
+    polish["after"] = roughness(skin)
     print("[skin] polish", polish)
 
     # deviation of the skin from the target car surface (target SDF is 0 on the surface)

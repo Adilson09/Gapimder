@@ -236,3 +236,4 @@ def fix_self_intersections(ob, rounds=6, rings=3, iters=10):
             co[m] = 0.5 * co[m] + 0.5 * (W @ co)[m]
         me.vertices.foreach_set("co", co.ravel()); me.update()
     return dict(self_intersecting_faces_per_round=found)
+

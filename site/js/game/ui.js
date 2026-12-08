@@ -730,17 +730,28 @@ document.addEventListener('change', (e) => {
   else if (el.dataset.bind) setTimeout(render, 0); // after focus has moved, so tabbing between fields survives the redraw
   if (el.id === 'import' && el.files?.[0]) {
     el.files[0].text().then((t) => { const g = checked(S.load(t)); st = g; pv = null; persist(true); $('#menu').open = false; go('briefing'); announce('Save file opened.'); })
-      .catch((err) => alert(`That file could not be opened: ${err.message}`));
+      .catch((err) => tell(`That file could not be opened: ${err.message}`));
     el.value = '';
   }
 });
-$('#new-form').addEventListener('submit', (e) => {
+$('#new-form').addEventListener('submit', async (e) => {
   e.preventDefault();
-  if (st.history.length && !confirm('Start a new game? The current game in this browser is replaced (download a save file first to keep it).')) return;
+  if (st.history.length && !(await ask('Start a new game? The current game in this browser is replaced (download or copy a save file first to keep it).', { ok: 'Start a new game' }))) return;
   const seed = clamp(parseInt($('#new-seed').value, 10) || 2027, 1, 999999), name = $('#new-name').value.trim().slice(0, 40) || 'Index Manufacturing';
   st = S.newGame(seed, name); draft = { ...S.DEFAULT_SPEC, ...PRESETS['Gaming, mid-range'], name: nextName('gaming') };
   persist(true); $('#menu').open = false; go('briefing'); announce('New game started.');
 });
+
+// ---------------------------------------------------------------- confirmations
+// An in-page dialog rather than confirm()/alert(), which sandboxed frames (such as an embedded preview) silently refuse.
+function ask(msg, { ok = 'OK', cancel = 'Cancel' } = {}) {
+  const d = $('#ask'), no = $('#ask-no');
+  if (d.open) d.close();
+  $('#ask-msg').textContent = msg; $('#ask-ok').textContent = ok;
+  no.textContent = cancel || ''; no.hidden = !cancel; d.returnValue = '';
+  return new Promise((res) => { d.addEventListener('close', () => res(d.returnValue === 'ok'), { once: true }); d.showModal(); });
+}
+const tell = (msg) => ask(msg, { cancel: null });
 
 // ---------------------------------------------------------------- clicks: queued decisions and navigation
 const amount = () => clamp(parseFloat($('#fin-amt')?.value) || 0, 0, 100000);
@@ -755,8 +766,8 @@ document.addEventListener('click', (e) => {
     case 'per': per = arg; return render();
     case 'unq': st.actions = st.actions.filter((a) => a.qid !== +arg); persist(); return render();
     case 'suggest': { const p = prod(arg); p.price = S.bestPrice(st, p); persist(); return render(); }
-    case 'disc': { const p = prod(arg); if (confirm(`Discontinue ${p.name}? Its remaining stock is written down to 30 % of cost and sold off.`)) enqueue({ type: 'discontinue', pid: p.id }); return; }
-    case 'cancel': { const p = prod(arg); if (confirm(`Cancel ${p.name}? The engineering spent so far stays in R&D expense.`)) enqueue({ type: 'cancelDesign', id: p.id }); return; }
+    case 'disc': { const p = prod(arg); ask(`Discontinue ${p.name}? Its remaining stock is written down to 30 % of cost and sold off.`, { ok: 'Discontinue' }).then((y) => y && enqueue({ type: 'discontinue', pid: p.id })); return; }
+    case 'cancel': { const p = prod(arg); ask(`Cancel ${p.name}? The engineering spent so far stays in R&D expense.`, { ok: 'Cancel the design', cancel: 'Keep it' }).then((y) => y && enqueue({ type: 'cancelDesign', id: p.id })); return; }
     case 'preset': { const name = /^Index [GWAE]\d+$/.test(draft.name) || !draft.name ? nextName(PRESETS[arg].segment) : draft.name; draft = { ...S.DEFAULT_SPEC, ...PRESETS[arg], name }; return render(); }
     case 'design': { const m = S.designMetrics(draft, st.month); if (!m.ok) return; enqueue({ type: 'design', spec: { ...draft } }); draft = { ...draft, name: nextName(draft.segment) }; return render(); }
     case 'buildfab': return enqueue({ type: 'buildFab', node: $('#bf-node').value });
@@ -770,14 +781,19 @@ document.addEventListener('click', (e) => {
       const blob = new Blob([S.save(st)], { type: 'application/json' }), a = document.createElement('a');
       a.href = URL.createObjectURL(blob); a.download = `${st.name.replace(/[^A-Za-z0-9]+/g, '-')}-${S.monthLabel(st.month).replace(' ', '-')}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); return;
     }
-    case 'newsame': { if (!confirm('Start a new game?')) return; st = S.newGame(st.seed + 1, st.name); persist(true); return go('briefing'); }
+    case 'copysave': {
+      const done = () => announce('Save copied. Paste it into a .json file to open it later.');
+      try { navigator.clipboard.writeText(S.save(st)).then(done, () => tell('Copying was blocked here. Use Download save file instead.')); } catch { tell('Copying is not available here. Use Download save file instead.'); }
+      return;
+    }
+    case 'newsame': { ask('Start a new game with the next seed?', { ok: 'Start a new game' }).then((y) => { if (!y) return; st = S.newGame(st.seed + 1, st.name); pv = null; persist(true); go('briefing'); }); return; }
     default:
   }
 });
 function closeMonth() {
   if (st.over) return;
   const label = S.monthLabel(st.month);
-  try { S.step(st); } catch (err) { console.error(err); alert(`The month could not be closed: ${err.message}`); return; }
+  try { S.step(st); } catch (err) { console.error(err); tell(`The month could not be closed: ${err.message}`); return; }
   persist(true); pv = null;
   view = 'briefing'; history.replaceState(null, '', '#briefing');
   render(); scrollTo({ top: 0 });

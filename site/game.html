@@ -37,6 +37,7 @@
           <button type="submit" class="b">New game</button>
         </form>
         <button type="button" class="b" data-act="export">Download save file</button>
+        <button type="button" class="b" data-act="copysave">Copy save to clipboard</button>
         <label class="b file">Open save file<input type="file" id="import" accept="application/json,.json"></label>
         <p class="small">The game saves itself in this browser after every change.</p>
       </div>
@@ -63,6 +64,13 @@
     <div id="pv-body"><p class="small">Working out the month…</p></div>
   </aside>
 </div>
+
+<dialog id="ask" aria-labelledby="ask-msg">
+  <form method="dialog">
+    <p id="ask-msg"></p>
+    <div class="btns"><button value="cancel" class="b ghost" id="ask-no">Cancel</button><button value="ok" class="b primary" id="ask-ok">OK</button></div>
+  </form>
+</dialog>
 
 <footer class="site-foot">
   <p>Index Manufacturing, its rivals and its OEM customers are fictional. AMD and NVIDIA figures come from their published financial results and are used to calibrate the markets and company rules and as benchmarks; no decision or result in the game is attributed to them. Money is in US dollars; statements are in millions.</p>

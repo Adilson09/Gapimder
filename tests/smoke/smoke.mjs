@@ -68,7 +68,7 @@ try {
   {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await ctx.newPage();
-    page.on('dialog', (d) => d.accept());
+    page.on('dialog', (d) => { fail(`browser dialog used: ${d.message()}`); d.dismiss(); });
     const r = await visit(page, 'game.html?gl', () => window.__game && window.__game.ready);
     for (const t of ['reports', 'products', 'design', 'fab', 'market', 'dc', 'finance', 'rules', 'briefing']) { await page.click(`#tabs a[data-tab=${t}]`); await page.waitForTimeout(200); }
     await page.click('#tabs a[data-tab=design]');
@@ -82,6 +82,11 @@ try {
     if (g.designs !== 1) fail('the queued design did not start');
     await page.reload(); await page.waitForFunction(() => window.__game && window.__game.ready);
     if ((await page.evaluate(() => window.__game.state.month)) !== 3) fail('the game was not saved in the browser');
+    await page.click('#menu > summary'); await page.click('#new-form button[type=submit]');
+    await page.waitForSelector('#ask[open]'); await page.click('#ask-no');
+    if ((await page.evaluate(() => window.__game.state.month)) !== 3) fail('cancelling the dialog still started a new game');
+    await page.click('#new-form button[type=submit]'); await page.waitForSelector('#ask[open]'); await page.click('#ask-ok');
+    await page.waitForFunction(() => window.__game.state.month === 0, null, { timeout: 5000 }).catch(() => fail('confirming the dialog did not start a new game'));
     if (r.errors.length) fail(`game.html errors: ${r.errors.join(' | ')}`);
     if (r.external.length) fail(`game.html fetched from outside: ${r.external.join(', ')}`);
     await ctx.close();

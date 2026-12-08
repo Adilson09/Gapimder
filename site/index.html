@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATC-1 Blueprint Assembly</title>
 <meta name="claude:search" content="An interactive WebGPU blueprint of a GPU test-chip programme: scroll through eight assembly stations from NAND gates to a tile, the die, the QFN package, the bring-up board, a production graphics card and the wafer, with parts lifting apart in white line on blueprint blue. A configurator recomputes throughput, bandwidth, roofline, die count, yield and card cost live. Similar to a car configurator or factory tour, with linked manufacturing specifications.">
-<meta name="description" content="Scroll-driven WebGPU blueprint of the ATC-1 twin-core test chip (ADAPT-16 + CGPU-4) and its production reference card, with a live configurator and the full specification register.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<meta name="description" content="Scroll-driven WebGPU blueprint of the ATC-1 test chip (ATC-1A with ADAPT-8, ATC-1C with CGPU-2, Revision B) and its production reference card, with a live configurator and the full specification register.">
+<link rel="stylesheet" href="vendor/fonts/archivo.css">
 <link rel="stylesheet" href="css/blueprint.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js"}}</script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.webgpu.min.js","three/webgpu":"./vendor/three/three.webgpu.min.js","three/tsl":"./vendor/three/three.tsl.min.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
 <header class="site-nav">
@@ -33,21 +32,26 @@
     <aside class="insp" id="insp" aria-label="Parts of this station" hidden>
       <div class="insp-h"><span id="insp-st">Parts</span><button type="button" id="insp-clear" disabled>Show all</button></div>
       <div class="insp-sel" id="insp-sel" aria-live="polite" hidden><b id="insp-name"></b><p id="insp-info"></p><small id="insp-ref"></small></div>
-      <p class="insp-hint">Choose a part, or click it in the drawing; the rest turn see-through.</p>
+      <p class="insp-hint">Choose a part, or click it in the drawing; the rest turn see-through. Drag or use the arrow keys on the drawing to turn it.</p>
       <ul class="insp-list" id="insp-list"></ul>
+      <div class="insp-ctl">
+        <label for="insp-explode">Explode <output id="insp-explode-o" for="insp-explode">scroll</output></label>
+        <input type="range" id="insp-explode" min="0" max="1" step="0.05" value="0">
+        <div class="insp-btns"><button type="button" id="insp-zoom-in" aria-label="Zoom in">+</button><button type="button" id="insp-zoom-out" aria-label="Zoom out">−</button><button type="button" id="insp-reset">Reset view</button></div>
+      </div>
     </aside>
     <div class="loading" id="loading"><div><span id="loading-text">Loading the drafting table</span><div class="bar"><i id="loading-bar"></i></div></div></div>
   </div>
 
   <section class="ch hero" id="overview" data-view="overview" data-station="">
     <div class="card">
-      <h1>One die, two GPUs, one honest experiment</h1>
-      <p class="lede">ATC-1 puts the ADAPT dataflow processor and a conventional SIMT GPU on the same piece of silicon, with the same arithmetic, the same memory and separate power rails, so the ADAPT proposition can finally be measured rather than argued.</p>
+      <h1>One run, two GPUs, one honest experiment</h1>
+      <p class="lede">ATC-1 puts the ADAPT dataflow processor and a conventional SIMT GPU on the same wafers of one shared run, one core per die, with the same arithmetic, the same storage, the same memory interface and measured power rails, so the ADAPT proposition can finally be measured rather than argued.</p>
       <dl class="figs">
-        <div><dt>Die</dt><dd>6.5 × 6.5 <small>mm, GF180MCU</small></dd></div>
-        <div><dt>Each core</dt><dd>6.4 <small>GFLOP/s at 50 MHz</small></dd></div>
+        <div><dt>Dies</dt><dd>2 × 3.93 × 5.12 <small>mm, GF180MCU slots</small></dd></div>
+        <div><dt>Each core</dt><dd>1.6 + 1.6 <small>GFLOP/s vector + tensor</small></dd></div>
         <div><dt>Programme</dt><dd>≈ 1.30 <small>M USD to results</small></dd></div>
-        <div><dt>Register</dt><dd>30 / 30 <small>documents, Rev A</small></dd></div>
+        <div><dt>Register</dt><dd>30 / 30 <small>documents, Rev B</small></dd></div>
       </dl>
       <p class="src">Scroll to walk the drafting table from a NAND gate to a 350 W graphics card. Built from the supplied GPU Theory Index (ADAPT, CGPU) and Universal GPU Engineering register; every figure traces to <a href="specs.html">the specifications</a>.</p>
     </div>
@@ -79,56 +83,56 @@
   <section class="ch" id="mesh" data-view="mesh" data-station="mesh">
     <div class="card">
       <h2>Two cores with identical hardware</h2>
-      <p>West: ADAPT-16, a 4 × 4 mesh of seven tile types, memory tiles at the edge and dataflow tiles in the centre. East: CGPU-4, four SIMT clusters with warps of 32. Each core has exactly 32 FMA lanes, 32 systolic MACs, 2 ray-intersection pipes and 30 KiB of SRAM.</p>
-      <p>Only the organisation differs, which is the ADAPT hypothesis. ADAPT pays about 245 kGE more for routers and schedulers; results are reported per mm² as well as raw.</p>
+      <p>Left: ADAPT-8, a 2 × 4 mesh of six tile types. Right: CGPU-2, two SIMT clusters with warps of 32. Each core has exactly 16 FMA lanes, 16 systolic MACs, one ray-intersection pipe and the same 15 KiB of physical storage, counted bit by bit (registers, FIFOs and buffers included).</p>
+      <p>Only the organisation differs, which is the ADAPT hypothesis. ADAPT pays about 124 kGE more for routers and schedulers; results are reported per mm² as well as raw. Revision A had twice this content on one 6.5 mm die, which does not fit the shared-run slot.</p>
       <dl class="figs">
-        <div><dt>Peak, each core</dt><dd>128 <small>FLOP/cycle</small></dd></div>
-        <div><dt>Ridge point</dt><dd>64 <small>FLOP/byte</small></dd></div>
+        <div><dt>Vector peak</dt><dd>1.6 <small>GFLOP/s; tensor 1.6 more</small></dd></div>
+        <div><dt>Memory payload</dt><dd>88.9 <small>MB/s of 100 raw</small></dd></div>
       </dl>
-      <p class="src">Volume 02 §2–3 · volume 05 §2.1</p>
+      <p class="src">Volume 11 §2–4 · volume 02 §3</p>
     </div>
   </section>
 
   <section class="ch" id="die" data-view="die" data-station="die">
     <div class="card">
-      <h2>The die</h2>
-      <p>6.5 mm square on GlobalFoundries 180 nm through an open-PDK shared run. 25.3 mm² of cells and SRAM fill 78 % of the core, leaving room for the mesh wiring. Each core's supplies enter on its own side, so energy per operation is measured at its own rail.</p>
+      <h2>The dies</h2>
+      <p>Each core gets one 3.93 × 5.12 mm slot on a GlobalFoundries 180 nm shared run, with the slot's 74-pad frame. ADAPT-8 fills 63 % of its 12.9 mm² core and CGPU-2 50 %; both share an identical uncore and pin map, so one board tests either die and energy per operation is measured at its own rail.</p>
       <dl class="figs">
         <div><dt>Sign-off</dt><dd>40 <small>MHz slow corner</small></dd></div>
         <div><dt>Power</dt><dd>&lt; 0.5 <small>W, no heatsink</small></dd></div>
-        <div><dt>Pads</dt><dd>88 <small>40 signal, 48 supply</small></dd></div>
-        <div><dt>Yield model</dt><dd>0.92 <small>at D₀ 0.2 cm⁻²</small></dd></div>
+        <div><dt>Pads</dt><dd>74 <small>56 I/O, 18 supply</small></dd></div>
+        <div><dt>Yield model</dt><dd>0.96 <small>at D₀ 0.2 cm⁻²</small></dd></div>
       </dl>
-      <p class="src">Volume 05 · volume 04 §2 · volume 09 §4</p>
+      <p class="src">Volume 11 §2, §6 · volume 05 · volume 09 §4</p>
     </div>
   </section>
 
   <section class="ch" id="package" data-view="pkg" data-station="pkg">
     <div class="card">
       <h2>Package: QFN-88</h2>
-      <p>The die sits on an exposed paddle tied to ground; 88 gold wires of 25 µm join its pads to the leads one-to-one. Plastic parts go to the benchmark campaign, five air-cavity parts to failure analysis, the first three dies straight onto boards.</p>
+      <p>The die sits on an exposed paddle tied to ground; 74 gold wires of 25 µm join its pads to the leads, leaving the corner leads open. The same package and pin map serve both dies. Plastic parts go to the benchmark campaign, five air-cavity parts to failure analysis, the first three dies straight onto boards.</p>
       <p>Flip-chip was rejected: bumping and a substrate would cost more than the whole shared run for a 0.5 W chip.</p>
-      <p class="src">Volume 06 §3</p>
+      <p class="src">Volume 06 §3 · volume 11 §6–7 · <a href="data/pinmap_atc1_revB.csv">pin map</a></p>
     </div>
   </section>
 
   <section class="ch" id="board" data-view="board" data-station="board">
     <div class="card">
       <h2>ATB-1, the measuring board</h2>
-      <p>A socket takes any packaged ATC-1. Three adjustable regulators feed the ADAPT, CGPU and uncore rails through 0.1 Ω shunts into 20-bit energy monitors. An ECP5 FPGA with 32 MB of SDRAM plays external memory with programmable latency and bandwidth, so one board can mimic the compute-to-bandwidth ratio of any GPU.</p>
+      <p>A 3M Textool 288-4205-01 socket takes either packaged die. Three adjustable regulators feed the core, uncore and I/O rails through 0.1 Ω shunts into 20-bit energy monitors. An ECP5 FPGA with 32 MB of SDRAM plays external memory with programmable latency and bandwidth, so one board can mimic the compute-to-bandwidth ratio of any GPU.</p>
       <dl class="figs">
         <div><dt>BOM</dt><dd>≈ 104 <small>USD, socket ≈ 350</small></dd></div>
         <div><dt>Telemetry</dt><dd>1 <small>kHz per rail</small></dd></div>
       </dl>
-      <p class="src">Volume 07 §1, §3 · volume 08 §2</p>
+      <p class="src">Volume 07 §1, §3 · volume 11 §7 · volume 08 §2</p>
     </div>
   </section>
 
   <section class="ch" id="wafer" data-view="wafer" data-station="wafer">
     <div class="card">
       <h2>The wafer and the yield model</h2>
-      <p>A 200 mm wafer holds 626 whole ATC-1 sites with 3 mm edge exclusion and 0.1 mm scribe; a shared run returns only our slot. Red sites fail at the configured yield. Open the configurator to change the die, defect density and wafer size.</p>
-      <p>For the 600 mm² production die the supplied calculator assumed 70 % yield. The model gives 55–58 % for a whole die, and 80 % when 128 of 144 clusters are enough. So the production reference specifies spare clusters.</p>
+      <p>A 200 mm wafer holds 1,329 whole sites of the 3.93 × 5.12 mm slot size with 3 mm edge exclusion and 0.1 mm scribe; a shared run returns 1,000 dies per slot. Red sites fail at the configured yield, and they cluster, because defect density varies across the wafer. Open the configurator to change the die, defect density and wafer size.</p>
+      <p>For the 600 mm² production die the supplied calculator assumed 70 % yield. The model gives 55–58 % for a whole die, and 80 % when 128 of 144 clusters are enough, so the production reference specifies spare clusters. With uncertain inputs the card costs 739–833 USD (p10–p90).</p>
       <p class="src">Volume 01 Q6–Q7 · volume 09 §4</p>
     </div>
   </section>

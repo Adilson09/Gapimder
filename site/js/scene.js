@@ -3,6 +3,9 @@
 // register a home position and an explode direction. Named parts are selectable: each owns its
 // materials, so choosing one can turn every other part see-through.
 import * as THREE from 'three/webgpu';
+import { LineSegments2 } from 'three/addons/lines/webgpu/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { clusteredByYield } from './model.js';
 
 const INK = 0xeaf3ff, CYAN = 0x8cc8f5, RED = 0xff5b4a, FILL = 0x2a6db0, BG = 0x0e3a66;
 export const TINT = {
@@ -13,8 +16,8 @@ export const TINT = {
 export const STATIONS = {
   stack: { x: 0, label: 'Construction hierarchy' },
   tile: { x: 50, label: 'ADAPT tile' },
-  mesh: { x: 100, label: 'ADAPT-16 + CGPU-4 core' },
-  die: { x: 150, label: 'ATC-1 die' },
+  mesh: { x: 100, label: 'ADAPT-8 and CGPU-2 cores' },
+  die: { x: 150, label: 'ATC-1A and ATC-1C dies' },
   pkg: { x: 200, label: 'QFN-88 package' },
   board: { x: 252, label: 'ATB-1 board' },
   card: { x: 310, label: 'CGPU-P card' },
@@ -96,24 +99,64 @@ function fillMat(color, opacity, finish = 'plastic', map = null) {
   }
   return mats.get(k);
 }
-const edgeMat = new THREE.LineBasicMaterial({ color: INK, transparent: true, opacity: 0.85 });
-const thinMat = new THREE.LineBasicMaterial({ color: CYAN, transparent: true, opacity: 0.55 });
-const redMat = new THREE.LineBasicMaterial({ color: RED, transparent: true, opacity: 1 });
+// Edges are screen-space wide lines (Line2NodeMaterial), so outlines read like a drawing on any display.
+// three.js fades a transparent wide line by sampling a copy of the framebuffer, taken for every draw
+// (slow, and on WebGL with MSAA it fails a blit). Ignoring that output node keeps ordinary alpha blending.
+// Alpha-to-coverage is off so a faint ghosted line keeps its alpha instead of losing all its samples.
+class FadeLineMaterial extends THREE.Line2NodeMaterial {
+  constructor(p) {
+    super(p);
+    Object.defineProperty(this, 'outputNode', { get: () => null, set: () => {}, configurable: true });
+    this.alphaToCoverage = false;
+  }
+}
+const lineMat = (color, opacity, width) => new FadeLineMaterial({ color, transparent: opacity < 1, opacity, linewidth: width, depthWrite: false });
+const edgeMat = lineMat(INK, 0.85, 1.5);
+const thinMat = lineMat(CYAN, 0.55, 1);
+const redMat = lineMat(RED, 1, 2.2);
+const wireMat = lineMat(0xffc766, 0.95, 1.3);
+
+function fatLines(positions, mat = thinMat) {
+  const g = new LineSegmentsGeometry().setPositions(positions instanceof Float32Array ? positions : new Float32Array(positions));
+  const l = new LineSegments2(g, mat);
+  l.computeLineDistances();
+  return l;
+}
 
 function part(geom, { color = FILL, opacity = 0.35, edges = true, edge = edgeMat, finish, map } = {}) {
   const g = new THREE.Group();
   const m = new THREE.Mesh(geom, fillMat(color, opacity, finish, map));
+  m.castShadow = opacity >= 0.3;
   g.add(m);
-  if (edges) g.add(new THREE.LineSegments(new THREE.EdgesGeometry(geom, 20), edge));
+  if (edges) g.add(fatLines(new THREE.EdgesGeometry(geom, 20).attributes.position.array, edge));
   g.userData.mesh = m;
   return g;
 }
 const box = (w, h, d, o) => part(new THREE.BoxGeometry(w, h, d), o);
 const cyl = (r, h, n, o) => part(new THREE.CylinderGeometry(r, r, h, n), o);
 
+// Many identical parts drawn as one InstancedMesh plus one merged outline (one or two draw calls).
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _one = new THREE.Vector3(1, 1, 1);
+const at = (x, y, z, ry = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), _q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry).clone(), _one);
+function instanced(geom, mats4, { color = FILL, opacity = 0.35, edges = true, edge = edgeMat, finish, map } = {}) {
+  const g = new THREE.Group();
+  const im = new THREE.InstancedMesh(geom, fillMat(color, opacity, finish, map), mats4.length);
+  mats4.forEach((m4, i) => im.setMatrixAt(i, m4));
+  im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); im.castShadow = opacity >= 0.3;
+  g.add(im);
+  if (edges) {
+    const src = new THREE.EdgesGeometry(geom, 20).attributes.position.array, out = new Float32Array(src.length * mats4.length);
+    mats4.forEach((m4, i) => { for (let k = 0; k < src.length; k += 3) { _v.set(src[k], src[k + 1], src[k + 2]).applyMatrix4(m4); out[i * src.length + k] = _v.x; out[i * src.length + k + 1] = _v.y; out[i * src.length + k + 2] = _v.z; } });
+    g.add(fatLines(out, edge));
+  }
+  g.userData.mesh = im;
+  return g;
+}
+
 function lines(points, mat = thinMat) {
-  const g = new THREE.BufferGeometry().setFromPoints(points);
-  return new THREE.LineSegments(g, mat);
+  const a = new Float32Array(points.length * 3);
+  points.forEach((p, i) => { a[i * 3] = p.x; a[i * 3 + 1] = p.y; a[i * 3 + 2] = p.z; });
+  return fatLines(a, mat);
 }
 
 // Drawing sheet: border + title strip on the table under each station.
@@ -157,7 +200,11 @@ export function buildScene(scene) {
   scene.background = new THREE.Color(BG);
   scene.fog = new THREE.Fog(BG, 420, 1150);
   scene.add(new THREE.HemisphereLight(0xdcecff, 0x0b2a4c, 1.1));
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(80, 160, 120); scene.add(sun);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(80, 160, 120); scene.add(sun); scene.add(sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.02;
+  Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 48, bottom: -48, near: 20, far: 420 });
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(1200, 400), new THREE.ShadowMaterial({ color: 0x020d1a, opacity: 0.3, depthWrite: false }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(190, 0.01, 0); floor.receiveShadow = true; scene.add(floor);
   const rim = new THREE.DirectionalLight(0x8cc8f5, 0.7); rim.position.set(-120, 60, -140); scene.add(rim);
 
   const grid = new THREE.GridHelper(1200, 240, 0x3f79b5, 0x245891);
@@ -235,120 +282,122 @@ export function buildScene(scene) {
     }
   }
 
-  // ---------------- 3. ADAPT-16 mesh + CGPU-4 (volume 02 §2.2, 3.3)
+  // ---------------- 3. Revision B cores: ADAPT-8 (2 x 4 mesh) and CGPU-2 (volume 11 §2, volume 02 §3)
   const meshTiles = [];
   {
     const g = stationGroups.mesh;
-    const mix = [['memory', 'vector', 'vector', 'memory'], ['tensor', 'dataflow', 'dataflow', 'tensor'], ['vector', 'dataflow', 'dataflow', 'vector'], ['geometry', 'scalar', 'sparse', 'geometry']];
+    const mix = [['memory', 'vector', 'dataflow', 'tensor'], ['scalar', 'vector', 'dataflow', 'geometry']];
     const info = {
-      memory: 'Memory tiles: larger scratchpads and the path to the XMB memory port.', vector: 'Vector tiles: four BF16 FMA lanes each.',
-      tensor: 'Tensor tiles: 16-MAC systolic arrays for matrix work.', dataflow: 'Dataflow tiles: general operators fired by operand arrival.',
-      geometry: 'Geometry tiles: ray–box and ray–triangle intersection.', scalar: 'Scalar tile: control, reductions and address arithmetic.',
-      sparse: 'Sparse tile: gather/scatter and compressed formats.',
+      memory: 'Memory tile: stream descriptors and the path to the XMB memory port.', vector: 'Vector tiles: four BF16 FMA lanes each (8 of the core\'s 16).',
+      tensor: 'Tensor tile: one 16-MAC systolic array, the core\'s 16 MACs.', dataflow: 'Dataflow tiles: four FMA processing elements each, fired by operand arrival.',
+      geometry: 'Geometry tile: the ray–box and ray–triangle pipe (one per core).', scalar: 'Scalar tile: RV32IMC for control, reductions and address arithmetic.',
     };
     const byType = {};
-    const s = 4.4, x0 = -15.5, z0 = -6;
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    const s = 5.2, x0 = -18, z0 = -2.6;
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
       const t = mix[r][c];
-      const b = box(s - 0.6, 1.2, s - 0.6, { color: TINT[t], opacity: 0.55, map: cells });
+      const b = box(s - 0.7, 1.2, s - 0.7, { color: TINT[t], opacity: 0.55, map: cells });
       b.position.set(x0 + c * s, 0.8, z0 + r * s); g.add(b); meshTiles.push({ obj: b, type: t });
-      ex(b, 'mesh', (c - 1.5) * 0.6, 0, (r - 1.5) * 0.6);
+      ex(b, 'mesh', (c - 1.5) * 0.6, 0, (r - 0.5) * 0.8);
       (byType[t] ||= []).push(b);
     }
     const typeParts = {};
-    for (const [t, objs] of Object.entries(byType)) typeParts[t] = sel('mesh', `${t[0].toUpperCase() + t.slice(1)} tile${objs.length > 1 ? `s × ${objs.length}` : ''}`, info[t], '02 §3.2', ...objs);
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
+    for (const [t, objs] of Object.entries(byType)) typeParts[t] = sel('mesh', `${t[0].toUpperCase() + t.slice(1)} tile${objs.length > 1 ? `s × ${objs.length}` : ''}`, info[t], '11 §2.1', ...objs);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) {
       const t = mix[r][c];
-      if (r === 0 || t === 'tensor' || t === 'geometry' || t === 'scalar' || t === 'sparse' || (t === 'dataflow' && r === 1 && c === 1))
-        tag(t[0].toUpperCase() + t.slice(1), x0 + c * s, 1.8, z0 + r * s, 'mesh', '', typeParts[t]);
+      if (!(t === 'vector' && r === 1) && !(t === 'dataflow' && r === 1)) tag(t[0].toUpperCase() + t.slice(1), x0 + c * s, 1.8, z0 + r * s, 'mesh', '', typeParts[t]);
     }
-    // mesh links
     const pts = [];
-    for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) pts.push(new THREE.Vector3(x0 + c * s + 1.9, 1.5, z0 + r * s), new THREE.Vector3(x0 + (c + 1) * s - 1.9, 1.5, z0 + r * s));
-    for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) pts.push(new THREE.Vector3(x0 + c * s, 1.5, z0 + r * s + 1.9), new THREE.Vector3(x0 + c * s, 1.5, z0 + (r + 1) * s - 1.9));
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) pts.push(new THREE.Vector3(x0 + c * s + 2.25, 1.5, z0 + r * s), new THREE.Vector3(x0 + (c + 1) * s - 2.25, 1.5, z0 + r * s));
+    for (let c = 0; c < 4; c++) pts.push(new THREE.Vector3(x0 + c * s, 1.5, z0 + 2.25), new THREE.Vector3(x0 + c * s, 1.5, z0 + s - 2.25));
     const links = lines(pts, redMat); links.userData.pickLine = true; g.add(links);
-    tag('2-D mesh, XY routing, 200 MB/s per link', -9, 2.5, 13, 'mesh', 'hi', sel('mesh', 'Mesh links', '24 links between neighbouring routers; XY routing, 200 MB/s per link at 50 MHz.', '02 §7', links));
-    // CGPU-4 east half
+    tag('2-D mesh, XY routing, 200 MB/s per link', -10, 2.5, 7.5, 'mesh', 'hi', sel('mesh', 'Mesh links', '10 links between neighbouring routers; XY routing, 2 virtual channels, 200 MB/s per link at 50 MHz. Liveness is checked per graph by the compiler (volume 11 §10).', '11 §10', links));
     const clusters = [];
-    for (let i = 0; i < 4; i++) {
-      const cl = box(5.2, 1.4, 4.2, { color: TINT.cgpu, opacity: 0.55, map: cells });
-      cl.position.set(6 + (i % 2) * 6, 0.9, -5 + Math.floor(i / 2) * 9.5); g.add(cl); ex(cl, 'mesh', (i % 2 - 0.5) * 2, 0, (Math.floor(i / 2) - 0.5) * 2);
+    for (let i = 0; i < 2; i++) {
+      const cl = box(5.4, 1.4, 4.4, { color: TINT.cgpu, opacity: 0.55, map: cells });
+      cl.position.set(7 + i * 7, 0.9, -2.6); g.add(cl); ex(cl, 'mesh', (i - 0.5) * 2, 0, -1);
       clusters.push(cl);
     }
-    const clp = sel('mesh', 'SIMT clusters × 4', 'Vortex-derived RISC-V SIMT clusters with eight FMA lanes each; together they match the 32 FMA of ADAPT-16.', '02 §3.3', ...clusters);
+    const clp = sel('mesh', 'SIMT clusters × 2', 'Vortex-derived RISC-V SIMT clusters, eight BF16 FMA lanes each, warps of 32 threads over 4 cycles; 16 FMA in total, as in ADAPT-8.', '02 §3.3', ...clusters);
     clusters.forEach((cl, i) => tag(`SIMT cluster ${i}`, cl.position.x, 2, cl.position.z, 'mesh', '', clp));
-    const mms = [], rts = [];
-    for (let i = 0; i < 2; i++) {
-      const mm = box(4, 1.2, 2.4, { color: TINT.tensor, opacity: 0.5, map: cells }); mm.position.set(6 + i * 6, 0.8, -0.3); g.add(mm); mms.push(mm);
-      const rt = box(2.2, 1.2, 2.4, { color: TINT.geometry, opacity: 0.5, map: cells }); rt.position.set(6 + i * 6, 0.8, 9.6); g.add(rt); rts.push(rt);
-    }
-    tag('Matrix units (2 × 16 MAC)', 9, 2, -0.3, 'mesh', '', sel('mesh', 'Matrix units × 2', 'Two 16-MAC systolic arrays, so CGPU-4 has the same 32 MAC as ADAPT-16.', '03 §7.3', ...mms));
-    tag('RT pipes', 9, 2, 9.6, 'mesh', '', sel('mesh', 'RT pipes × 2', 'Two ray-intersection pipes, matching the two geometry tiles of ADAPT-16.', '03 §7.4', ...rts));
-    tag('CGPU-4', 14, 3.2, -10.5, 'mesh', 'hi');
-    tag('ADAPT-16', -16, 3.2, -10.5, 'mesh', 'hi');
-    const unc = box(34, 0.8, 2.4, { color: TINT.uncore, opacity: 0.4, map: cells }); unc.position.set(-1, 0.5, -12.6); g.add(unc);
-    tag('Uncore: Ibex, JTAG, SPI, XMB, counters', -1, 1.4, -12.6, 'mesh', '', sel('mesh', 'Uncore', 'Ibex control processor, JTAG, SPI, the XMB external memory bridge and performance counters.', '02 §2.1', unc));
+    const mm = box(4.4, 1.2, 2.6, { color: TINT.tensor, opacity: 0.5, map: cells }); mm.position.set(7, 0.8, 3.2); g.add(mm); ex(mm, 'mesh', 0, 0, 1);
+    const rt = box(2.6, 1.2, 2.6, { color: TINT.geometry, opacity: 0.5, map: cells }); rt.position.set(14, 0.8, 3.2); g.add(rt); ex(rt, 'mesh', 0, 0, 1);
+    tag('Matrix unit (16 MAC)', 7, 2, 3.2, 'mesh', '', sel('mesh', 'Matrix unit', 'One 16-MAC systolic array, so CGPU-2 has the same 16 MACs as ADAPT-8.', '03 §7.3', mm));
+    tag('RT pipe', 14, 2, 3.2, 'mesh', '', sel('mesh', 'RT pipe', 'One ray-intersection pipe, matching the geometry tile of ADAPT-8.', '03 §7.4', rt));
+    tag('CGPU-2 (ATC-1C)', 10.5, 3.2, -8, 'mesh', 'hi');
+    tag('ADAPT-8 (ATC-1A)', -10, 3.2, -8, 'mesh', 'hi');
+    const uncA = box(21, 0.8, 2.2, { color: TINT.uncore, opacity: 0.4, map: cells }); uncA.position.set(-10.2, 0.5, -6.6); g.add(uncA);
+    const uncC = box(12.4, 0.8, 2.2, { color: TINT.uncore, opacity: 0.4, map: cells }); uncC.position.set(10.5, 0.5, -6.6); g.add(uncC);
+    tag('Uncore: Ibex, JTAG, SPI, XMB, counters', -1, 1.4, -6.6, 'mesh', '', sel('mesh', 'Uncore × 2', 'Identical on both dies: Ibex control processor, JTAG, SPI, the XMB external memory bridge (88.89 MB/s payload) and 64-bit counters.', '11 §4', uncA, uncC));
   }
 
-  // ---------------- 4. die with pad ring (volume 05 §2.2, §4)
+  // ---------------- 4. Revision B dies: two 1 x 1 shared-run slots (volume 11 §2, §6)
   {
-    const g = stationGroups.die, S = 32 / 6.5; // 1 mm = S units
-    const die = box(6.5 * S, 0.6, 6.5 * S, { color: 0x1e5a96, opacity: 0.5, finish: 'silicon' }); die.position.y = 0.3; g.add(die);
-    tag('6.5 × 6.5 mm GF180MCU', -3.4 * S, 1.2, -3.4 * S, 'die', '', sel('die', 'Die substrate', '6.5 × 6.5 mm on GF180MCU, 42.25 mm² including the pad ring and seal ring.', '05 §2.2', die));
-    const reg = (name, x0, y0, w, h, color, info, ref) => {
-      const b = box(w * S, 0.8, h * S, { color, opacity: 0.5, map: cells });
-      b.position.set((x0 + w / 2 - 3.25) * S, 1, -(y0 + h / 2 - 3.25) * S); g.add(b); ex(b, 'die', 0, 2, 0);
-      tag(name, (x0 + w / 2 - 3.25) * S, 2.6, -(y0 + h / 2 - 3.25) * S, 'die', '', sel('die', name.split(' ·')[0], info, ref, b));
-    };
-    reg('ADAPT-16 · 13.7 mm²', 0.4, 0.4, 3.2, 5.2, TINT.dataflow, 'The ADAPT-16 core region: 16 tiles in a 4 × 4 mesh.', '05 §2.1');
-    reg('CGPU-4 · 10.4 mm²', 3.6, 0.4, 2.5, 5.2, TINT.cgpu, 'The CGPU-4 core region: four SIMT clusters, two matrix units and two RT pipes.', '05 §2.1');
-    reg('Uncore + XMB', 0.4, 5.6, 5.7, 0.5, TINT.uncore, 'Shared uncore strip along the north edge, next to the XMB memory pads.', '05 §2.2');
-    const pads = new THREE.Group();
-    for (let side = 0; side < 4; side++) for (let i = 0; i < 22; i++) {
-      const t = -3.25 + 0.4 + (i + 0.5) * (5.7 / 22);
-      const p = box(0.16 * S, 0.3, 0.16 * S, { color: 0xeaf3ff, opacity: 0.8, edges: false, finish: 'metal' });
-      const e = 3.25 - 0.2;
-      const [x, z] = side === 0 ? [t, -e] : side === 1 ? [e, t] : side === 2 ? [-t, e] : [-e, -t];
-      p.position.set(x * S, 0.75, z * S); pads.add(p);
-    }
+    const g = stationGroups.die, S = 3.3; // 1 mm = S units
+    const W = 3.93, H = 5.12, CW = 3.048, CH = 4.238, gap = 1.6;
+    const dies = [], cores = [], uncs = [], padMats = [];
+    const padGeom = new THREE.BoxGeometry(0.14 * S, 0.3, 0.14 * S);
+    [['A', -1, TINT.dataflow, 'ADAPT-8 core', 0.628], ['C', 1, TINT.cgpu, 'CGPU-2 core', 0.498]].forEach(([k, sgn, col, cname, fill]) => {
+      const cx = sgn * (W / 2 + gap / 2) * S;
+      const d = box(W * S, 0.6, H * S, { color: 0x1e5a96, opacity: 0.5, finish: 'silicon' }); d.position.set(cx, 0.3, 0); g.add(d); dies.push(d);
+      const core = box(CW * S, 0.8, (CH - 0.5) * S, { color: col, opacity: 0.5, map: cells }); core.position.set(cx, 1, 0.25 * S); g.add(core); ex(core, 'die', 0, 2, 0); cores.push([core, cname, fill]);
+      const u = box(CW * S, 0.8, 0.45 * S, { color: TINT.uncore, opacity: 0.5, map: cells }); u.position.set(cx, 1, -(CH / 2 - 0.225) * S); g.add(u); ex(u, 'die', 0, 2, 0); uncs.push(u);
+      // 74-pad frame: 18 pads on the short (north/south) sides, 19 on the long sides
+      const e = 0.22;
+      for (let i = 0; i < 18; i++) { const x = (-W / 2 + 0.5 + (i + 0.5) * (W - 1) / 18) * S; padMats.push(at(cx + x, 0.75, -(H / 2 - e) * S), at(cx + x, 0.75, (H / 2 - e) * S)); }
+      for (let i = 0; i < 19; i++) { const z = (-H / 2 + 0.5 + (i + 0.5) * (H - 1) / 19) * S; padMats.push(at(cx + (W / 2 - e) * S, 0.75, z), at(cx - (W / 2 - e) * S, 0.75, z)); }
+      tag(`ATC-1${k} · 3.93 × 5.12 mm`, cx, 1.2, -(H / 2 + 0.6) * S, 'die', '');
+    });
+    const dp = sel('die', 'Dies ATC-1A and ATC-1C', 'Two 3.93 × 5.12 mm dies, one wafer.space GF180MCU 1×1 slot each, on the same run and wafers. The Revision A 6.5 mm die did not fit the slot.', '11 §2', ...dies);
+    tags[tags.length - 1].part = dp.id; tags[tags.length - 2].part = dp.id;
+    cores.forEach(([c, name, fill]) => tag(`${name} · ${Math.round(fill * 100)} % fill`, c.position.x, 2.6, c.position.z, 'die', '', sel('die', name, `${name} region inside the slot's 3.048 × 4.238 mm core (12.92 mm²); planning fill ${Math.round(fill * 100)} % (55 % placement density still fits).`, '11 §2.1', c)));
+    tag('Uncore + XMB', uncs[0].position.x, 2.4, uncs[0].position.z, 'die', '', sel('die', 'Uncore × 2', 'Identical uncore strip on both dies, next to the XMB pads.', '11 §2.1', ...uncs));
+    const pads = instanced(padGeom, padMats, { color: 0xeaf3ff, opacity: 0.85, edges: false, finish: 'metal' });
     g.add(pads);
-    tag('88 pads, 22 per side, ≈ 250 µm pitch', 0, 1.2, 3.4 * S, 'die', 'hi', sel('die', 'Pad ring', '88 bond pads, 22 per side at about 250 µm pitch, with power, ground and I/O cells.', '05 §4', pads));
+    tag('74 pads per die: 56 I/O, 18 supply', 0, 1.2, (H / 2 + 0.8) * S, 'die', 'hi', sel('die', 'Pad frames', 'The slot\'s 74-pad wire-bond frame on each die: 56 I/O (47 used, 9 spare) and 18 supply pads (VDD_K 5, VDD_U 2, VDDIO 3, VSS 8).', '11 §6', pads));
   }
 
-  // ---------------- 5. QFN-88 package with bond wires (volume 06 §3)
+  // ---------------- 5. QFN-88 package with bond wires (volume 06 §3, volume 11 §7)
   {
     const g = stationGroups.pkg, S = 2.4; // 1 mm = 2.4 u
+    const W = 3.93, H = 5.12;
     const frame = box(10 * S, 0.3, 10 * S, { color: FILL, opacity: 0.15 }); frame.position.y = 0.15; g.add(frame);
-    const paddle = box(7.2 * S, 0.4, 7.2 * S, { color: 0x9fb9d6, opacity: 0.45, finish: 'metal' }); paddle.position.y = 0.5; g.add(paddle);
-    const die = box(6.5 * S, 0.8, 6.5 * S, { color: 0x1e5a96, opacity: 0.7, finish: 'silicon', map: cells }); die.position.y = 1.1; g.add(die);
+    const paddle = box(6.0 * S, 0.4, 6.0 * S, { color: 0x9fb9d6, opacity: 0.45, finish: 'metal' }); paddle.position.y = 0.5; g.add(paddle);
+    const die = box(W * S, 0.8, H * S, { color: 0x1e5a96, opacity: 0.7, finish: 'silicon', map: cells }); die.position.y = 1.1; g.add(die);
     ex(die, 'pkg', 0, 3, 0);
-    const leads = new THREE.Group(), wires = [];
+    const leadMats = [], wires = [];
+    const bonded = [18, 19, 18, 19];
     for (let side = 0; side < 4; side++) for (let i = 0; i < 22; i++) {
       const t = (-4.2 + (i + 0.5) * 0.4) * S;
-      const L = box(0.22 * S, 0.25, 0.6 * S, { color: 0xeaf3ff, opacity: 0.85, edges: false, finish: 'metal' });
-      const e = 4.7 * S, dp = 3.0 * S, dt = t * (6.0 / 8.4);
-      let lp, pp;
-      if (side === 0) { L.position.set(t, 0.3, -e); lp = [t, -e + 0.3]; pp = [dt, -dp]; }
-      if (side === 1) { L.rotation.y = Math.PI / 2; L.position.set(e, 0.3, t); lp = [e - 0.3, t]; pp = [dp, dt]; }
-      if (side === 2) { L.position.set(-t, 0.3, e); lp = [-t, e - 0.3]; pp = [-dt, dp]; }
-      if (side === 3) { L.rotation.y = Math.PI / 2; L.position.set(-e, 0.3, -t); lp = [-e + 0.3, -t]; pp = [-dp, -dt]; }
-      leads.add(L);
+      const e = 4.7 * S;
+      let lp, pos, ry = 0;
+      if (side === 0) { pos = [t, -e]; lp = [t, -e + 0.3]; }
+      if (side === 1) { ry = Math.PI / 2; pos = [e, t]; lp = [e - 0.3, t]; }
+      if (side === 2) { pos = [-t, e]; lp = [-t, e - 0.3]; }
+      if (side === 3) { ry = Math.PI / 2; pos = [-e, -t]; lp = [-e + 0.3, -t]; }
+      leadMats.push(at(pos[0], 0.3, pos[1], ry));
+      const j = i - 2, n = bonded[side];
+      if (j < 0 || j >= n) continue;                       // corner leads are not bonded
+      const along = (side % 2 === 0 ? W : H) - 1, half = (side % 2 === 0 ? H : W) / 2 - 0.25;
+      const u = (-along / 2 + (j + 0.5) * along / n) * S, v = half * S;
+      const pp = side === 0 ? [u, -v] : side === 1 ? [v, u] : side === 2 ? [-u, v] : [-v, -u];
       const a = new THREE.Vector3(pp[0], 1.55, pp[1]), b = new THREE.Vector3(lp[0], 0.45, lp[1]);
       const mid = a.clone().lerp(b, 0.35); mid.y = 3.2;
       const curve = new THREE.QuadraticBezierCurve3(a, mid, b).getPoints(8);
       for (let k = 0; k < curve.length - 1; k++) wires.push(curve[k], curve[k + 1]);
     }
+    const leads = instanced(new THREE.BoxGeometry(0.22 * S, 0.25, 0.6 * S), leadMats, { color: 0xeaf3ff, opacity: 0.85, edges: false, finish: 'metal' });
     g.add(leads);
-    const wireObj = lines(wires, new THREE.LineBasicMaterial({ color: 0xffc766, transparent: true, opacity: 0.95 }));
+    const wireObj = lines(wires, wireMat);
     wireObj.userData.pickLine = true;
     g.add(wireObj); ex(wireObj, 'pkg', 0, 1.5, 0);
     const mould = box(10 * S, 2.2, 10 * S, { color: 0x0b2a4c, opacity: 0.25 }); mould.position.y = 1.6; g.add(mould);
     ex(mould, 'pkg', 0, 9, 0);
     tag('Mould cap', 0, 3.4 + 9 * 0.9, 0, 'pkg', '', sel('pkg', 'Mould cap', 'Epoxy mould compound over die and wires; 10 × 10 mm body.', '06 §3.2', mould));
-    tag('88 × 25 µm Au bond wires', 8, 4.5, 10, 'pkg', 'hi', sel('pkg', 'Bond wires', '88 gold wires, 25 µm diameter, one per pad; QFN lead number equals die pad number.', '06 §3.3', wireObj));
-    tag('Exposed paddle ≥ 7 × 7 mm → VSS', -10, 1, -12, 'pkg', '', sel('pkg', 'Exposed paddle', 'At least 7 × 7 mm, soldered to the board and tied to VSS; the main heat path.', '06 §3.2', paddle));
-    tag('QFN-88 · 10 × 10 mm · 0.4 mm pitch', 0, 0.6, 13.5, 'pkg', '', sel('pkg', 'Leads', '88 leads, 22 per side at 0.4 mm pitch, on a 10 × 10 mm lead frame.', '06 §3.2', leads, frame));
-    tag('ATC-1 die', 0, 2.2 + 3 * 0.9, -9, 'pkg', '', sel('pkg', 'ATC-1 die', 'The 6.5 × 6.5 mm die, attached to the paddle with conductive epoxy.', '06 §3.2', die));
+    tag('74 × 25 µm Au bond wires', 8, 4.5, 10, 'pkg', 'hi', sel('pkg', 'Bond wires', '74 gold wires, 25 µm diameter, 2.2–2.8 mm long; corner leads stay open. Lead-by-lead map in pinmap_atc1_revB.csv.', '11 §6', wireObj));
+    tag('Exposed paddle ≥ 6 × 6 mm → VSS', -10, 1, -12, 'pkg', '', sel('pkg', 'Exposed paddle', 'At least 6 × 6 mm under the 3.93 × 5.12 mm die, soldered to the board and tied to VSS; the main heat path.', '11 §7', paddle));
+    tag('QFN-88 · 10 × 10 mm · 0.4 mm pitch', 0, 0.6, 13.5, 'pkg', '', sel('pkg', 'Leads', '88 leads, 22 per side at 0.4 mm pitch; 74 bonded. Same package and pin map for both dies, so one socket fits both.', '11 §7', leads, frame));
+    tag('ATC-1A or ATC-1C die', 0, 2.2 + 3 * 0.9, -9, 'pkg', '', sel('pkg', 'Die', 'Either 3.93 × 5.12 mm die, attached to the paddle with conductive epoxy.', '06 §3.2', die));
   }
 
   // ---------------- 6. ATB-1 board (volume 07 §1, §3)
@@ -363,17 +412,17 @@ export function buildScene(scene) {
     };
     const one = (name, info, ref, w, h, d, x, z, color, cls = '', finish) => {
       const c = comp(w, h, d, x, z, color, finish);
-      tag(name, (x - 60) * S, 2 + h * S + 3, (z - 50) * S, 'board', cls, sel('board', name.replace(/ \+ ATC-1| [\d.]+ MB$/, ''), info, ref, c));
+      tag(name, (x - 60) * S, 2 + h * S + 3, (z - 50) * S, 'board', cls, sel('board', name.replace(/ \+ ATC-1.*| [\d.]+ MB$/, ''), info, ref, c));
     };
-    one('QFN-88 socket + ATC-1', 'Clamshell test socket holding the device under test, centred so all 88 traces are short.', '07 §1.4', 26, 9, 26, 58, 50, 0xeaf3ff, 'hi');
+    one('Socket 288-4205-01 + ATC-1A/1C', '3M Textool 288-4205-01 open-top socket (88 positions, 0.4 mm, 10 × 10 mm) holding either die, centred so the traces are short.', '11 §7', 26, 9, 26, 58, 50, 0xeaf3ff, 'hi');
     one('ECP5-25 memory emulator', 'Lattice ECP5 FPGA that answers the XMB bus and emulates external memory with set latency and bandwidth.', '07 §1.5', 14, 1.7, 14, 92, 30, 0x6fb6ff, '', 'silicon');
     one('SDRAM 32 MB', 'Backing store for the memory emulator.', '07 §1.5', 22, 1.2, 10, 92, 56, 0x9fd0ff, '', 'silicon');
     one('RP2350 controller', 'Board controller: USB link, JTAG and SPI to the chip, clock and rail control.', '07 §1.2', 7, 0.9, 7, 22, 26, 0x9d8cff, '', 'silicon');
     one('Si5351 clock', 'I²C-programmable clock generator, 1–100 MHz, feeding the chip clock input.', '04 §1.2', 3, 0.9, 3, 36, 44, 0x56d4c8, '', 'silicon');
     const ldos = [0, 1, 2].map((i) => comp(6, 2, 6, 24 + i * 12, 78, 0x7ee08f));
     const mons = [0, 1, 2].map((i) => comp(3, 1, 2, 27 + i * 12, 88, 0xc79bf0));
-    tag('VDD_A / VDD_C / VDD_U LDOs', (24 - 60) * S, 2 + 2 * S + 3, (78 - 50) * S, 'board', '', sel('board', 'Core LDOs × 3', 'One regulator per rail: VDD_A (ADAPT-16), VDD_C (CGPU-4) and VDD_U (uncore), so each core is measured alone.', '04 §2.1', ...ldos));
-    tag('INA228 monitors', (51 - 60) * S, 2 + 1 * S + 3, (88 - 50) * S, 'board', '', sel('board', 'INA228 monitors × 3', '20-bit power and energy monitors, one per rail: the basis of the perf-per-joule comparison.', '07 §1.2', ...mons));
+    tag('VDD_K / VDD_U / VDDIO LDOs', (24 - 60) * S, 2 + 2 * S + 3, (78 - 50) * S, 'board', '', sel('board', 'Rail LDOs × 3', 'One adjustable regulator per DUT rail: VDD_K (the core under test), VDD_U (uncore) and VDDIO; firmware enforces VDDIO → VDD_U → VDD_K sequencing.', '11 §6', ...ldos));
+    tag('INA228 monitors', (51 - 60) * S, 2 + 1 * S + 3, (88 - 50) * S, 'board', '', sel('board', 'INA228 monitors × 3', '20-bit power and energy monitors, one per rail, read for core-incremental, die and full-system energy (volume 11 §8).', '11 §8', ...mons));
     one('USB-C', 'Host link and 5 V supply.', '07 §1.2', 9, 3.2, 7.5, 4.5, 50, 0xd9e6f5, '', 'metal');
     const smas = [0, 1, 2].map((i) => comp(6, 6, 9, 112, 70 + i * 10, 0xffd9a0, 'metal'));
     tag('SMA: TRIG, CLK_OBS, CLK in', (112 - 60) * S, 2 + 6 * S + 3, (70 - 50) * S, 'board', '', sel('board', 'SMA connectors × 3', 'Trigger output, observed clock and an external clock input for the oscilloscope and lab sources.', '07 §1.2', ...smas));
@@ -393,25 +442,29 @@ export function buildScene(scene) {
     sel('card', 'FCBGA substrate', 'About 50 × 50 mm organic substrate, flip-chip attached.', '06 §4', sub);
     const lid = box(L(44), L(2), L(44), { color: 0xc9d8ea, opacity: 0.4, finish: 'metal' }); lid.position.set(L(-20), 2.6, 0); g.add(lid); ex(lid, 'card', 0, 7, 0);
     sel('card', 'Heat spreader lid', 'Nickel-plated copper lid over the die.', '07 §4.2', lid);
-    const gddr = [];
+    const gm = [];
     for (let i = 0; i < 12; i++) {
       const side = Math.floor(i / 4), k = i % 4;
-      const m = box(L(12), L(1.2), L(14), { color: 0x9d8cff, opacity: 0.6, finish: 'silicon' });
       const pos = side === 0 ? [L(-56 + k * 18), L(-44)] : side === 1 ? [L(-56 + k * 18), L(44)] : [L(16), L(-27 + k * 18)];
-      m.position.set(pos[0], 1.4, pos[1]); g.add(m); ex(m, 'card', 0, 3, 0); gddr.push(m);
+      gm.push(at(pos[0], 1.4, pos[1]));
     }
-    tag('12 × GDDR7 · 384-bit · 1,344 GB/s', L(-30), 3, L(-44), 'card', '', sel('card', 'GDDR7 × 12', '384-bit bus at 28 Gb/s per pin: 1,344 GB/s.', '02 §4', ...gddr));
-    const vrm = [];
-    for (let i = 0; i < 10; i++) { const v = box(L(8), L(5), L(8), { color: 0x7ee08f, opacity: 0.5 }); v.position.set(L(40 + (i % 5) * 11), 1.6, L(-20 + Math.floor(i / 5) * 40)); g.add(v); ex(v, 'card', 0, 3, 0); vrm.push(v); }
-    tag('10-phase core VRM · 278 A', L(62), 3, L(-20), 'card', '', sel('card', 'Core VRM', 'Ten phases delivering up to 278 A to the core rail.', '04 §2.3', ...vrm));
+    const gddr = instanced(new THREE.BoxGeometry(L(12), L(1.2), L(14)), gm, { color: 0x9d8cff, opacity: 0.6, finish: 'silicon' });
+    g.add(gddr); ex(gddr, 'card', 0, 3, 0);
+    tag('12 × GDDR7 · 384-bit · 1,344 GB/s', L(-30), 3, L(-44), 'card', '', sel('card', 'GDDR7 × 12', '384-bit bus at 28 Gb/s per pin: 1,344 GB/s.', '02 §4', gddr));
+    const vm = [];
+    for (let i = 0; i < 10; i++) vm.push(at(L(40 + (i % 5) * 11), 1.6, L(-20 + Math.floor(i / 5) * 40)));
+    const vrm = instanced(new THREE.BoxGeometry(L(8), L(5), L(8)), vm, { color: 0x7ee08f, opacity: 0.5 });
+    g.add(vrm); ex(vrm, 'card', 0, 3, 0);
+    tag('10-phase core VRM · 278 A', L(62), 3, L(-20), 'card', '', sel('card', 'Core VRM', 'Ten phases delivering up to 278 A (250 W at 0.90 V) to the core rail.', '04 §2.3', vrm));
     const conn = box(L(20), L(8), L(10), { color: 0xffd9a0, opacity: 0.55 }); conn.position.set(L(130), 2, L(-50)); g.add(conn);
     tag('12V-2×6', L(130), 3.6, L(-50), 'card', '', sel('card', '12V-2×6 connector', 'Auxiliary power input for the 350 W board.', '04 §2.3', conn));
     const bracket = box(L(2), L(120), L(120), { color: 0xc9d8ea, opacity: 0.25, finish: 'metal' }); bracket.position.set(L(-152), L(60), 0); g.add(bracket);
     tag('3 × DP 2.1 · HDMI 2.1', L(-152), L(115), 0, 'card', '', sel('card', 'I/O bracket', 'Three DisplayPort 2.1 and one HDMI 2.1 outputs.', '07 §2', bracket));
     const vc = box(L(240), L(4), L(110), { color: 0xc9d8ea, opacity: 0.35, finish: 'metal' }); vc.position.set(L(-5), 5, 0); g.add(vc); ex(vc, 'card', 0, 10, 0);
     tag('Vapour chamber', L(110), 5 + 9.5, L(55), 'card', '', sel('card', 'Vapour chamber', 'Spreads heat from the lid across the full fin stack.', '07 §4.2', vc));
-    const fins = new THREE.Group();
-    for (let i = 0; i < 40; i++) { const f = box(L(1), L(30), L(110), { color: 0xc9d8ea, opacity: 0.22, edge: thinMat, finish: 'metal' }); f.position.x = L(-120 + i * 6); fins.add(f); }
+    const fm = [];
+    for (let i = 0; i < 40; i++) fm.push(at(L(-120 + i * 6), 0, 0));
+    const fins = instanced(new THREE.BoxGeometry(L(1), L(30), L(110)), fm, { color: 0xc9d8ea, opacity: 0.22, edge: thinMat, finish: 'metal' });
     fins.position.set(L(-5), 8, 0); g.add(fins); ex(fins, 'card', 0, 16, 0);
     tag('Fin stack', L(115), 8 + 15.5, 0, 'card', '', sel('card', 'Fin stack', 'With the vapour chamber: 0.080 K/W from chamber to air at full fan speed.', '07 §4.2', fins));
     const fans = [];
@@ -443,7 +496,7 @@ export function buildScene(scene) {
   }
 
   for (const p of parts) prepPart(p);
-  return { tags, explode, stationGroups, meshTiles, wafer, parts, spinners };
+  return { tags, explode, stationGroups, meshTiles, wafer, parts, spinners, sun };
 }
 
 // ---------------------------------------------------------------- selection looks
@@ -457,7 +510,7 @@ function prepPart(p) {
     let m = clones.get(c.material);
     if (!m) {
       m = c.material.clone(); m.transparent = true; clones.set(c.material, m);
-      p.mats.push({ m, line: !!c.isLine, op: c.material.opacity, dw: c.material.depthWrite, col: c.material.color.clone() });
+      p.mats.push({ m, line: !!(c.isLine || c.isLineSegments2), op: c.material.opacity, dw: c.material.depthWrite, col: c.material.color.clone() });
     }
     c.material = m;
   });
@@ -506,13 +559,13 @@ export function setWafer(wafer, dies, w, waferD, yieldFrac, seed = 7) {
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.4, transparent: true, opacity: 1 });
   const inst = new THREE.InstancedMesh(geo, mat, Math.max(1, dies.length));
   const m4 = new THREE.Matrix4(), good = new THREE.Color(0x9fd8ff), bad = new THREE.Color(0xff5b4a);
-  const rnd = rng(seed);
+  const ok = clusteredByYield(dies, w, Number.isFinite(yieldFrac) ? yieldFrac : 0, 3, 30, seed);   // defects cluster by region
   let nGood = 0;
   dies.forEach(([x0, y0], i) => {
     m4.makeTranslation((x0 + w / 2) * S, 0.55, (y0 + w / 2) * S);
     inst.setMatrixAt(i, m4);
-    const ok = rnd() < yieldFrac; nGood += ok;
-    inst.setColorAt(i, ok ? good : bad);
+    nGood += ok[i];
+    inst.setColorAt(i, ok[i] ? good : bad);
   });
   inst.count = dies.length;
   inst.instanceMatrix.needsUpdate = true; if (inst.instanceColor) inst.instanceColor.needsUpdate = true;

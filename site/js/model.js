@@ -79,7 +79,7 @@ export const ATC1B = { vectorGflops: 1.6, tensorGflops: 1.6, combinedConditional
 export function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
 // Marsaglia-Tsang gamma sampler (shape a, scale th)
-function gammaSample(r, a, th) {
+export function gammaSample(r, a, th) {
   if (a < 1) return gammaSample(r, a + 1, th) * Math.pow(r(), 1 / a);
   const d = a - 1 / 3, c = 1 / Math.sqrt(9 * d);
   for (;;) { let x, v; do { x = gauss(r); v = 1 + c * x; } while (v <= 0); v = v * v * v; const u = r();
@@ -122,4 +122,18 @@ export function energyPerFlop(core) {
   const k = core === 'adapt' ? { ctl: 0.4, bits: 0.5, mm: 0.9 } : { ctl: 3.0, bits: 3.0, mm: 0.4 };
   const total = fma + k.bits * 16 * 0.5 + 3 * 16 * 0.35 * k.mm + k.ctl * 1000 * ge;
   return total / 2;
+}
+
+// Wafer view for any yield figure (including harvested yields): each region draws a defect-density
+// factor g ~ Gamma(alpha, 1/alpha); a die passes with probability Y^g, rescaled so the mean stays Y.
+export function clusteredByYield(dies, w, Y, alpha = 3, cell = 30, seed = 7) {
+  if (!(Y > 0)) return dies.map(() => false);
+  const r = rng(seed), g = new Map();
+  const p = dies.map(([x0, y0]) => {
+    const k = `${Math.floor((x0 + w / 2) / cell)},${Math.floor((y0 + w / 2) / cell)}`;
+    if (!g.has(k)) g.set(k, gammaSample(r, alpha, 1 / alpha));
+    return Math.pow(Math.min(1, Y), g.get(k));
+  });
+  const mean = p.reduce((a, b) => a + b, 0) / Math.max(1, p.length), f = Y / mean;
+  return p.map((q) => r() < Math.min(1, q * f));
 }

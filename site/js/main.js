@@ -1,6 +1,6 @@
 // ATC-1 blueprint assembly: scroll story over a live three.js WebGPU scene (WebGL 2 fallback),
 // lineup, decision table, specification register and the configurator.
-import { evaluate } from './model.js';
+import { evaluate, costRange } from './model.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -85,9 +85,10 @@ addEventListener('scroll', markChapter, { passive: true }); markChapter();
 
 // ---------------------------------------------------------------- configurator
 const PRESETS = {
-  'ATC-1 test chip': { clusters: 4, spare: 0, lanes: 16, ghz: 0.05, bus: 16, gbps: 0.05, area: 42.25, d0: 0.2, wafer: 3000, waferD: 200, util: 0.8, fps: 1000, board: 0, pkg: 80, test: 0, explode: 0.6 },
-  'CGPU-P reference': { clusters: 128, spare: 16, lanes: 128, ghz: 2.5, bus: 384, gbps: 28, area: 600, d0: 0.1, wafer: 20000, waferD: 300, util: 0.8, fps: 1000, board: 357, pkg: 120, test: 8, explode: 0.6 },
-  'Source CGPU §7': { clusters: 128, spare: 0, lanes: 128, ghz: 2.5, bus: 384, gbps: 24, area: 600, d0: 0.1, wafer: 18000, waferD: 300, util: 0.8, fps: 1020, board: 300, pkg: 150, test: 0, explode: 0.6 },
+  // ATC-1C: CGPU-2 vector lanes only (tensor MACs are not lanes, audit A22); GF180 cluster area from 97 kGE at 74 kGE/mm².
+  'ATC-1C test die (Rev B)': { clusters: 2, spare: 0, lanes: 8, ghz: 0.05, bus: 16, gbps: 0.05, area: 20.12, clusterArea: 1.31, d0: 0.2, wafer: 3000, waferD: 200, util: 0.8, fps: 1000, board: 0, pkg: 80, test: 0, explode: 0.6 },
+  'CGPU-P reference': { clusters: 128, spare: 16, lanes: 128, ghz: 2.5, bus: 384, gbps: 28, area: 600, clusterArea: 2.6, d0: 0.1, wafer: 20000, waferD: 300, util: 0.8, fps: 1000, board: 357, pkg: 120, test: 8, explode: 0.6 },
+  'Source CGPU §7': { clusters: 128, spare: 0, lanes: 128, ghz: 2.5, bus: 384, gbps: 24, area: 600, clusterArea: 2.6, d0: 0.1, wafer: 18000, waferD: 300, util: 0.8, fps: 1020, board: 300, pkg: 150, test: 0, explode: 0.6 },
 };
 const RANGES = [
   ['clusters', 'Enabled clusters', 1, 256, 1, (v) => v],
@@ -104,8 +105,8 @@ const RANGES = [
   ['board', 'Board, memory, cooler (assumption)', 0, 600, 1, (v) => `${v} USD`],
   ['explode', 'Card explode', 0, 1, 0.01, (v) => `${Math.round(v * 100)} %`],
 ];
-const KEY = 'atc1-config-v1';
-let cfg = { ...PRESETS['ATC-1 test chip'] }, preset = 'ATC-1 test chip';
+const KEY = 'atc1-config-v2';
+let cfg = { ...PRESETS['ATC-1C test die (Rev B)'] }, preset = 'ATC-1C test die (Rev B)';
 try {
   const s = JSON.parse(localStorage.getItem(KEY) || 'null');
   if (s && s.cfg) { // restore only bounded numeric slider values and known wafer sizes (audit A20)
@@ -134,12 +135,14 @@ function recompute() {
   const r = evaluate(cfg); result = r;
   const [pv, pu] = fmtFlops(r.peak), [bv, bu] = fmtBw(r.bw), [fv, fu] = fmtFrame(r.frame);
   const k = [
-    ['Peak (2 FLOP per lane per cycle)', pv, pu, true], ['Memory bandwidth', bv, bu], ['Ridge point', r.ridge.toFixed(1), 'FLOP/B'],
+    ['Vector peak (2 FLOP per FMA lane per cycle)', pv, pu, true], ['Memory bandwidth', bv, bu], ['Ridge point', r.ridge.toFixed(1), 'FLOP/B'],
     [`Per frame at ${cfg.fps} Hz`, fv, fu], ['Frame interval', r.frameMs.toFixed(3), 'ms'], ['Gross dies per wafer', r.gross.toLocaleString('en-US'), ''],
     ['Die yield', Number.isFinite(r.yield) ? (r.yield * 100).toFixed(1) : 'N/A', '%', true], ['Good-die cost', Number.isFinite(r.dieCost) ? r.dieCost.toFixed(2) : 'N/A', 'USD'], ['Finished unit', Number.isFinite(r.cardCost) ? r.cardCost.toFixed(0) : 'N/A', 'USD', true],
   ];
+  const cr = costRange(cfg, 400);
+  k.push(['Finished unit, p10–p90', cr ? `${cr.p10.toFixed(0)}–${cr.p90.toFixed(0)}` : 'N/A', 'USD']);
   $('#kpis').innerHTML = k.map(([t, v, u, big]) => `<div><dt>${esc(t)}</dt><dd class="${big ? 'big' : ''}">${esc(v)} <small>${esc(u)}</small></dd></div>`).join('');
-  $('#warn').textContent = !r.fits ? `Clusters at 2.6 mm² each (${r.unitArea.toFixed(0)} mm²) do not fit the die; yield is undefined.` : (r.gross === 0 ? 'The die does not fit on the wafer.' : '');
+  $('#warn').textContent = !r.fits ? `Clusters at ${cfg.clusterArea ?? 2.6} mm² each (${r.unitArea.toFixed(0)} mm²) do not fit the die; yield and cost are undefined.` : (r.gross === 0 ? 'The die does not fit on the wafer.' : '');
   drawRoof();
   clearTimeout(cfgTimer); cfgTimer = setTimeout(() => view3d.onConfig && view3d.onConfig(cfg, r), 60);
   try { localStorage.setItem(KEY, JSON.stringify({ cfg, preset })); } catch (e) { /* ignore */ }
@@ -178,90 +181,150 @@ const loading = (text, f) => { $('#loading-text').textContent = text; $('#loadin
 function fail(msg) {
   loadingEl.classList.add('done');
   const d = document.createElement('div'); d.className = 'gfx-fail'; d.setAttribute('role', 'alert');
-  d.innerHTML = `<p><strong>3D could not start.</strong></p><p>${esc(msg)} The chapters, configurator and specifications still work.</p>`;
+  d.innerHTML = `<p><strong>3D could not start.</strong></p><p>${esc(msg)} The chapters, parts tables, configurator and specifications still work.</p>`;
   stageEl.appendChild(d);
 }
+const slug = (p) => `${p.station}/${p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
 start3D();
 async function start3D() {
-  let THREE, S;
+  let THREE, S, TSL, OUT;
   try {
     loading('Loading the renderer', 0.1);
     [THREE, S] = await Promise.all([import('three/webgpu'), import('./scene.js')]);
   } catch (e) { fail('The rendering library did not load.'); console.error(e); return; }
+
+  // Build the scene first: the parts tables come from it and must exist even without a GPU.
+  const scene = new THREE.Scene();
+  const built = S.buildScene(scene);
+  const parts = built.parts;
+  let select = () => {};
+  for (const sec of sections) {
+    const st = sec.dataset.station; if (!st || sec.id === 'configurator') continue;
+    const list = parts.filter((p) => p.station === st); const card = sec.querySelector('.card'); if (!list.length || !card) continue;
+    const d = document.createElement('details'); d.className = 'parts-table';
+    d.innerHTML = `<summary>Parts in this drawing (${list.length})</summary><div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">What it is</th><th scope="col">Spec</th></tr></thead><tbody>${
+      list.map((p) => { const [vol, sec2] = p.ref.split(' '); return `<tr><th scope="row"><button type="button" data-part="${p.id}">${esc(p.name)}</button></th><td>${esc(p.info)}</td><td><a href="specs.html#vol-${esc(vol)}">${esc(vol)} ${esc(sec2 || '')}</a></td></tr>`; }).join('')}</tbody></table></div>`;
+    d.addEventListener('click', (e) => { const b = e.target.closest('button[data-part]'); if (b) { select(+b.dataset.part, true); stageEl.scrollIntoView?.({ block: 'nearest' }); } });
+    card.appendChild(d);
+  }
+
   try {
     const canvas = $('#c');
-    const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: /[?&]gl\b/.test(location.search) });
+    // ?gl forces WebGL 2; so does an earlier lost WebGPU device in this tab (see onDeviceLost below)
+    let lostBefore = false; try { lostBefore = sessionStorage.getItem('atc1-webgpu-lost') === '1'; } catch (e) { /* storage blocked */ }
+    const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, forceWebGL: /[?&]gl\b/.test(location.search) || lostBefore });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     await renderer.init();
     const backend = renderer.backend && renderer.backend.isWebGPUBackend ? 'WebGPU' : 'WebGL 2';
+    if (backend === 'WebGPU') {
+      // A driver reset or GPU-process crash destroys the device and the drawing goes blank.
+      // Reload once on WebGL 2 at the same scroll position; the ?part= link survives in the URL.
+      renderer.onDeviceLost = (info) => {
+        console.warn('WebGPU device lost; switching to WebGL 2', info && info.message);
+        try { sessionStorage.setItem('atc1-webgpu-lost', '1'); sessionStorage.setItem('atc1-scroll', String(scrollY)); location.reload(); }
+        catch (e) { fail('The graphics device was lost. Reload the page, or add ?gl to the address to use WebGL 2.'); }
+      };
+    }
     loading('Drawing eight stations', 0.4);
-    const scene = new THREE.Scene();
-    const cam = new THREE.PerspectiveCamera(38, 1, 0.5, 4000);
-    const built = S.buildScene(scene);
     try {
-      const pm = new THREE.PMREMGenerator(renderer), envScene = S.makeEnvScene();
-      const rt = pm.fromScene(envScene, 0.04);
-      scene.environment = rt.texture; scene.environmentIntensity = 0.6;
+      const pm = new THREE.PMREMGenerator(renderer);
+      scene.environment = pm.fromScene(S.makeEnvScene(), 0.04).texture; scene.environmentIntensity = 0.6;
     } catch (e) { console.warn('No environment lighting', e); }
+    const cam = new THREE.PerspectiveCamera(38, 1, 0.5, 4000);
 
-    // station title tags (shown in overview chapters)
+    // Selection outline: a post-processing pass, used only while a part is selected.
+    let post = null, outlinePass = null;
+    try {
+      [TSL, OUT] = await Promise.all([import('three/tsl'), import('three/addons/tsl/display/OutlineNode.js')]);
+      const scenePass = TSL.pass(scene, cam);
+      outlinePass = OUT.outline(scene, cam, { selectedObjects: [], edgeThickness: TSL.uniform(1.6), edgeGlow: TSL.uniform(0.0) });
+      const pulse = TSL.uniform(2.5);
+      const col = outlinePass.visibleEdge.mul(TSL.uniform(new THREE.Color(0xff5b4a))).add(outlinePass.hiddenEdge.mul(TSL.uniform(new THREE.Color(0xffb3a9)))).mul(pulse);
+      post = new THREE.PostProcessing(renderer); post.outputNode = col.add(scenePass);
+    } catch (e) { console.warn('No outline pass', e); post = null; }
+
+    // ---- labels: real buttons for selectable parts, decluttered every frame
     const tagsEl = $('#tags');
     const mk = (text, cls, part = null) => {
-      const b = document.createElement('b'); b.textContent = text; if (cls) b.className = cls; b.hidden = true;
-      if (part != null) { b.classList.add('pk'); b.addEventListener('click', () => select(part)); }
+      const b = document.createElement(part != null ? 'button' : 'span'); b.textContent = text; b.className = `tg ${cls || ''}`.trim(); b.hidden = true;
+      if (part != null) { b.type = 'button'; b.classList.add('pk'); b.addEventListener('click', () => select(part, true)); }
       tagsEl.appendChild(b); return b;
     };
     const tags = built.tags.map((t) => ({ ...t, world: t.pos.clone().add(new THREE.Vector3(S.STATIONS[t.station].x, 0, 0)), el: mk(t.text, t.cls, t.part) }));
     const titles = Object.entries(S.STATIONS).map(([k, s]) => ({ station: k, world: new THREE.Vector3(s.x, k === 'card' ? 14 : 12, -20), el: mk(s.label, 'hi'), title: true }));
 
-    // wafer from the configurator
     let waferKey = '', waferGood = 0;
+    const waferTag = { station: 'wafer', part: built.wafer.part.id, world: new THREE.Vector3(S.STATIONS.wafer.x, 1, -21), el: mk('', 'hi', built.wafer.part.id) };
+    tags.push(waferTag);
     view3d.onConfig = (c, r) => {
-      const key = `${r.side.toFixed(3)}|${c.waferD}|${r.yield.toFixed(3)}`;
+      const key = `${r.side.toFixed(3)}|${c.waferD}|${(r.yield || 0).toFixed(3)}`;
       if (key !== waferKey) { waferKey = key; waferGood = S.setWafer(built.wafer, r.dies, r.side, c.waferD, r.yield); }
       waferTag.el.textContent = `${r.gross.toLocaleString('en-US')} sites · ${waferGood.toLocaleString('en-US')} good · ${c.waferD} mm`;
     };
-    const waferTag = { station: 'wafer', part: built.wafer.part.id, world: new THREE.Vector3(S.STATIONS.wafer.x, 1, -21), el: mk('', 'hi', built.wafer.part.id) };
-    tags.push(waferTag);
     view3d.onConfig(cfg, result);
     let lineupFocus = null;
     view3d.onLineup = (st) => { lineupFocus = st; };
 
-    // ---- part selection: choosing a part turns every other part see-through
-    const parts = built.parts;
-    let selected = null, hovered = null, selStation = null;
+    // ---- inspector: selection, explode slider, orbit and zoom
+    let selected = null, hovered = null, selStation = null, explodeOverride = null;
+    let yaw = 0, pitch = 0, zoom = 1;
     const insp = $('#insp'), inspList = $('#insp-list'), inspSel = $('#insp-sel');
-    function select(id) {
-      selected = id == null || id === selected ? null : id; hovered = null;
+    const params = new URLSearchParams(location.search);
+    let pendingPart = params.get('part');
+    function writeUrl() {
+      const q = new URLSearchParams(location.search);
+      if (selected == null) q.delete('part'); else q.set('part', slug(parts[selected]));
+      const qs = q.toString().replace(/%2F/g, '/');
+      history.replaceState(null, '', `${location.pathname}${qs ? '?' + qs : ''}${location.hash}`);
+    }
+    select = (id, keep = false) => {
+      if (id != null && parts[id] && parts[id].station !== selStation) setStation(parts[id].station);
+      selected = id == null || (!keep && id === selected) ? null : id; hovered = null;
       const p = selected == null ? null : parts[selected];
       inspSel.hidden = !p;
       if (p) {
         $('#insp-name').textContent = p.name; $('#insp-info').textContent = p.info;
         const [vol, sec] = p.ref.split(' ');
-        $('#insp-ref').innerHTML = `Specification: <a href="specs.html#vol-${esc(vol)}">volume ${esc(vol)} ${esc(sec || '')}</a>`;
+        $('#insp-ref').innerHTML = `Specification: <a href="specs.html#vol-${esc(vol)}">volume ${esc(vol)} ${esc(sec || '')}</a> · <a href="?part=${esc(slug(p))}#${esc(sections.find((x) => x.dataset.station === p.station)?.id || '')}">link to this part</a>`;
       }
       for (const b of inspList.querySelectorAll('button')) b.setAttribute('aria-pressed', String(+b.dataset.part === selected));
       $('#insp-clear').disabled = !p;
-    }
+      if (outlinePass) outlinePass.selectedObjects = p ? p.objs : [];
+      writeUrl();
+    };
     function setStation(st) {
       if (st === selStation) return;
-      selStation = st; selected = null; hovered = null;
+      selStation = st; selected = null; hovered = null; explodeOverride = null; yaw = 0; pitch = 0; zoom = 1;
+      if (outlinePass) outlinePass.selectedObjects = [];
       const list = st ? parts.filter((p) => p.station === st) : [];
       insp.hidden = !list.length;
       if (!list.length) return;
       $('#insp-st').textContent = S.STATIONS[st].label;
       inspList.innerHTML = list.map((p) => `<li><button type="button" data-part="${p.id}" aria-pressed="false">${esc(p.name)}</button></li>`).join('');
-      select(null);
+      $('#insp-explode').value = ex[st] || 0; $('#insp-explode-o').textContent = 'scroll';
+      inspSel.hidden = true; $('#insp-clear').disabled = true;
     }
     inspList.addEventListener('click', (e) => { const b = e.target.closest('button[data-part]'); if (b) select(+b.dataset.part); });
     inspList.addEventListener('pointerover', (e) => { const b = e.target.closest('button[data-part]'); hovered = b ? +b.dataset.part : null; });
     inspList.addEventListener('pointerleave', () => { hovered = null; });
     $('#insp-clear').addEventListener('click', () => select(null));
+    $('#insp-explode').addEventListener('input', (e) => { explodeOverride = +e.target.value; $('#insp-explode-o').textContent = `${Math.round(explodeOverride * 100)} %`; });
+    $('#insp-reset').addEventListener('click', () => { yaw = 0; pitch = 0; zoom = 1; explodeOverride = null; $('#insp-explode').value = 0; $('#insp-explode-o').textContent = 'scroll'; });
+    $('#insp-zoom-in').addEventListener('click', () => { zoom = Math.max(0.45, zoom / 1.25); });
+    $('#insp-zoom-out').addEventListener('click', () => { zoom = Math.min(2.5, zoom * 1.25); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected != null) select(null); });
+    canvas.tabIndex = 0;
+    canvas.addEventListener('keydown', (e) => {
+      const k = { ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, -0.08], ArrowDown: [0, 0.08] }[e.key];
+      if (k && selStation) { e.preventDefault(); yaw += k[0]; pitch = Math.max(-0.5, Math.min(0.6, pitch + k[1])); }
+      if ((e.key === '+' || e.key === '=') && selStation) zoom = Math.max(0.45, zoom / 1.25);
+      if (e.key === '-' && selStation) zoom = Math.min(2.5, zoom * 1.25);
+    });
 
     const ray = new THREE.Raycaster(); ray.params.Line.threshold = 0.35;
-    const ndc = new THREE.Vector2(); let pointer = null, pointerDirty = false;
+    const ndc = new THREE.Vector2(); let pointer = null, pointerDirty = false, drag = null;
     function pick(px, py) {
       if (!selStation) return null;
       ndc.set(px / W * 2 - 1, -(py / H) * 2 + 1);
@@ -270,30 +333,40 @@ async function start3D() {
       let first = null;
       for (const h of ray.intersectObjects(roots, true)) {
         if (!(h.object.isMesh || h.object.userData.pickLine)) continue;
-        const id = h.object.userData.part; if (id == null) continue;
+        let o = h.object; while (o && o.userData.part == null) o = o.parent;
+        const id = o ? o.userData.part : null; if (id == null) continue;
         if (first == null) first = id;
-        if (selected == null || parts[id].g < 0.5) return id; // prefer parts that are not see-through
+        if (selected == null || parts[id].g < 0.5) return id;
       }
       return first;
     }
-    canvas.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); pointer = [e.clientX - r.left, e.clientY - r.top]; pointerDirty = true; });
+    canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, moved: false, yaw, pitch }; });
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect(); pointer = [e.clientX - r.left, e.clientY - r.top]; pointerDirty = true;
+      if (drag && (e.buttons & 1) && selStation) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (Math.hypot(dx, dy) > 5) drag.moved = true;
+        if (drag.moved) { yaw = drag.yaw - dx * 0.006; if (e.pointerType !== 'touch') pitch = Math.max(-0.5, Math.min(0.6, drag.pitch + dy * 0.004)); }
+      }
+    });
+    addEventListener('pointerup', () => { setTimeout(() => { drag = null; }, 0); });
     canvas.addEventListener('pointerleave', () => { pointer = null; pointerDirty = true; });
     canvas.addEventListener('click', (e) => {
-      if (!selStation) return;
+      if (!selStation || (drag && drag.moved)) return;
       const r = canvas.getBoundingClientRect(), id = pick(e.clientX - r.left, e.clientY - r.top);
-      if (id !== selected) select(id); // clicking empty space clears; clicking the chosen part keeps it
+      if (id !== selected) select(id);
     });
 
-    // explode state per station
+    // ---- explode state per station
     const ex = Object.fromEntries(Object.keys(S.STATIONS).map((k) => [k, 0]));
     const V = (name) => S.VIEWS[name] || S.VIEWS.overview;
     const camPos = new THREE.Vector3(...V('overview')[0]), camTgt = new THREE.Vector3(...V('overview')[1]);
-    const wantPos = new THREE.Vector3(), wantTgt = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), v = new THREE.Vector3();
+    const wantPos = new THREE.Vector3(), wantTgt = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), v = new THREE.Vector3(), off = new THREE.Vector3();
     const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
     let W = 0, H = 0;
     function resize() {
-      const r = stageEl.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height);
+      const r = stageEl.getBoundingClientRect(); W = Math.max(1, Math.floor(r.width)); H = Math.max(1, Math.floor(r.height));
       renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
     }
     const stageRO = new ResizeObserver(resize); stageRO.observe(stageEl); resize();
@@ -303,14 +376,22 @@ async function start3D() {
     try { await renderer.compileAsync(scene, cam); } catch (e) { /* compiles lazily */ }
     loading('Ready', 1);
     loadingEl.classList.add('done'); setTimeout(() => loadingEl.remove(), 600);
-    const badge = document.createElement('div'); badge.className = 'gfx-badge'; badge.textContent = `Renderer: ${backend}`; stageEl.appendChild(badge);
-    window.__atc = { backend, ready: true, parts: () => parts.map((p) => ({ id: p.id, name: p.name, station: p.station })), select: (id) => select(id === selected ? null : id) };
+    const badge = document.createElement('div'); badge.className = 'gfx-badge'; badge.textContent = `Renderer: ${backend}${lostBefore ? ' (WebGPU device was lost)' : ''}`; stageEl.appendChild(badge);
+    window.__atc = { backend, ready: true, parts: () => parts.map((p) => ({ id: p.id, name: p.name, station: p.station, slug: slug(p) })), select: (id) => select(id, true), outline: !!post };
 
+    try { const y = sessionStorage.getItem('atc1-scroll'); if (y != null) { sessionStorage.removeItem('atc1-scroll'); scrollTo(0, +y); } } catch (e) { /* storage blocked */ }
+    // a ?part= link scrolls to its chapter and selects the part once that chapter is reached
+    if (pendingPart) {
+      const p = parts.find((q) => slug(q) === pendingPart);
+      if (p) { const sec = sections.find((x) => x.dataset.station === p.station); if (sec) scrollTo(0, sec.offsetTop + sec.offsetHeight * 0.3); }
+      else pendingPart = null;
+    }
+
+    const placed = [];
     let offX = 0, offY = 0, last = performance.now(), first = true;
     renderer.setAnimationLoop(() => {
       const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
       const ss = scrollState();
-      // camera: this chapter's view, blending into the next one near the end of the section
       const cur = V(ss.view), nxt = V(sections[Math.min(sections.length - 1, ss.i + 1)].dataset.view);
       const w = reduced ? 0 : smooth((ss.t - 0.72) / 0.28);
       wantPos.copy(a.set(...cur[0])).lerp(b.set(...nxt[0]), w);
@@ -323,60 +404,85 @@ async function start3D() {
         const vw = $('#cr-view').getBoundingClientRect().width || W;
         const f = Math.min(2.4, Math.max(1, 760 / vw));
         wantPos.sub(wantTgt).multiplyScalar(f).add(wantTgt);
+      } else {
+        // portrait screens: keep the whole station in view (the vertical field of view is fixed)
+        const aspect = W / H, f = aspect < 1 ? Math.min(2.2, Math.pow(0.95 / aspect, 0.85)) : 1;
+        off.copy(wantPos).sub(wantTgt).multiplyScalar(f * (selStation ? zoom : 1));
+        if (selStation && (yaw || pitch)) {
+          off.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+          const axis = new THREE.Vector3(off.z, 0, -off.x).normalize(); off.applyAxisAngle(axis, -pitch);
+          if (off.y < 4) off.y = 4;
+        }
+        wantPos.copy(wantTgt).add(off);
       }
       const k = reduced || first ? 1 : 1 - Math.exp(-dt * 3.2);
       camPos.lerp(wantPos, k); camTgt.lerp(wantTgt, k); first = false;
       cam.position.copy(camPos); cam.lookAt(camTgt);
 
-      // subject offset: keep it clear of the chapter sheet / centred in the configurator window
       let tx = W / 2, ty = H / 2;
       if (ss.id === 'configurator') {
         const r = $('#cr-view').getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
         if (r.bottom > sr.top && r.top < sr.bottom) { tx = r.left - sr.left + r.width / 2; ty = Math.min(H * 0.75, Math.max(H * 0.25, r.top - sr.top + r.height / 2)); }
       } else if (ss.id === 'lineup') ty = H * 0.66;
       else if (W > 760) tx = (Math.min(W * 0.5, 24 + (ss.id === 'overview' ? 580 : ss.id === 'alternatives' ? 640 : 460)) + W - (insp.hidden ? 0 : 300)) / 2;
-      else ty = H * (insp.hidden ? 0.3 : 0.45);
+      else ty = H * (insp.hidden ? 0.3 : 0.5);
       offX += ((W / 2 - tx) - offX) * k; offY += ((H / 2 - ty) - offY) * k;
       cam.setViewOffset(W, H, offX, offY, W, H);
 
-      // exploded views
+      // shadows follow the station in view
+      const sx = camTgt.x; built.sun.position.set(sx + 80, 160, 120); built.sun.target.position.set(sx, 0, 0); built.sun.target.updateMatrixWorld();
+
       for (const st of Object.keys(ex)) {
         let want = 0;
-        if (st === ss.station && ss.id !== 'configurator') want = reduced ? 1 : smooth((ss.t - 0.08) / 0.45);
+        if (st === ss.station && ss.id !== 'configurator') want = explodeOverride != null && st === selStation ? explodeOverride : reduced ? 1 : smooth((ss.t - 0.08) / 0.45);
         if (st === 'card' && ss.id === 'configurator') want = cfg.explode;
         ex[st] += (want - ex[st]) * k;
       }
       for (const e of built.explode) e.obj.position.copy(e.home).addScaledVector(e.dir, ex[e.station]);
+      if (selStation && explodeOverride == null) { const sl = $('#insp-explode'), q = Math.round(ex[selStation] * 20) / 20; if (+sl.value !== q) sl.value = q; }
 
-      // selection: the inspector follows the chapter's station; hover only where a pointer is
       setStation(ss.id === 'configurator' ? null : ss.station || null);
+      if (pendingPart) {
+        const p = parts.find((q) => slug(q) === pendingPart);
+        if (p && selStation === p.station) { select(p.id, true); pendingPart = null; }
+      }
       if (pointerDirty) {
         pointerDirty = false;
         cam.updateMatrixWorld();
-        const h = pointer && !matchMedia('(hover: none)').matches ? pick(pointer[0], pointer[1]) : null;
+        const h = pointer && !drag && !matchMedia('(hover: none)').matches ? pick(pointer[0], pointer[1]) : null;
         if (!inspList.matches(':hover')) hovered = h;
-        canvas.style.cursor = h != null ? 'pointer' : '';
+        canvas.style.cursor = h != null ? 'pointer' : selStation ? 'grab' : '';
       }
       S.updateLooks(parts, selected, hovered, reduced ? 1 : 1 - Math.exp(-dt * 9));
       if (!reduced) for (const r of built.spinners) r.rotation.y += dt * 2.4;
 
-      renderer.render(scene, cam);
+      if (post && selected != null) post.render(); else renderer.render(scene, cam);
 
-      // labels
+      // labels: project, then hide lower-priority labels that would overlap placed ones
       const showTitles = ['overview', 'lineup', 'alternatives'].includes(ss.id);
-      const all = tags.concat(titles);
-      for (const t of all) {
+      const cand = [];
+      for (const t of tags.concat(titles)) {
         let on = t.title ? showTitles : (ss.id === 'configurator' ? t === waferTag : t.station === ss.station);
         if (ss.id === 'lineup' && lineupFocus) on = t.title ? t.station === lineupFocus : false;
         if (on && selected != null && !t.title) on = t.part === selected;
         if (on) {
-          v.copy(t.world);
-          v.project(cam);
+          v.copy(t.world); v.project(cam);
           const x = (v.x + 1) / 2 * W, y = (1 - v.y) / 2 * H;
           on = v.z < 1 && x > 8 && x < W - 8 && y > 30 && y < H - 8;
-          if (on) t.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+          if (on) { t.x = x; t.y = y; cand.push(t); }
         }
-        t.el.hidden = !on;
+        if (!on) t.el.hidden = true;
+      }
+      const prio = (t) => (t.part != null && t.part === selected ? 0 : t.part != null && t.part === hovered ? 1 : t.el.classList.contains('hi') ? 2 : 3);
+      cand.sort((p, q) => prio(p) - prio(q) || q.y - p.y);
+      placed.length = 0;
+      for (const t of cand) {
+        if (t.el.hidden) t.el.hidden = false;
+        if (!t.w || t.el === waferTag.el) { t.w = t.el.offsetWidth; t.h = t.el.offsetHeight; }
+        const r = { l: t.x - t.w / 2 - 3, r: t.x + t.w / 2 + 3, t: t.y - t.h - 12, b: t.y - 10 };
+        if (placed.some((q) => r.l < q.r && r.r > q.l && r.t < q.b && r.b > q.t)) { t.el.hidden = true; continue; }
+        placed.push(r);
+        t.el.style.transform = `translate(${t.x.toFixed(1)}px, ${t.y.toFixed(1)}px) translate(-50%, -100%)`;
       }
     });
   } catch (e) {

@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATC-1 Specifications</title>
 <meta name="claude:search" content="The full Revision A engineering specification set for the ATC-1 twin-core GPU test chip and its production reference: research audit and alternatives, requirements, architecture, ISA, RTL, arithmetic, clocks, power, physical design, timing, packaging, PCB, bill of materials, thermal, firmware, verification, test, yield, reliability and economics, set as one long technical document with a contents list.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="vendor/fonts/archivo.css">
 <link rel="stylesheet" href="css/blueprint.css">
 <style>
 .doc { max-width: 1000px; margin: 0 auto; padding: 24px var(--gutter) 64px; }
@@ -33,7 +32,7 @@
   <ol class="toc" start="0"><li><a href="#vol-00">ADAPT / CGPU engineering specification package — Revision B</a></li><li><a href="#vol-01">01 — Research review, proposition audit and alternatives</a></li><li><a href="#vol-02">02 — Product requirements and system architecture</a></li><li><a href="#vol-03">03 — ISA, logic design, RTL and arithmetic</a></li><li><a href="#vol-04">04 — Clock, power and transistor-level design</a></li><li><a href="#vol-05">05 — Physical design, timing, PDK and mask layout</a></li><li><a href="#vol-06">06 — Fabrication and packaging</a></li><li><a href="#vol-07">07 — PCB engineering, bill of materials and thermal engineering</a></li><li><a href="#vol-08">08 — Firmware, driver and compiler architecture</a></li><li><a href="#vol-09">09 — Verification, manufacturing test, yield and reliability</a></li><li><a href="#vol-10">10 — Production economics</a></li><li><a href="#vol-11">11 — Revision B: tape-out route correction and engineering-audit response</a></li></ol>
   <section class="vol" id="vol-00"><h1>ADAPT / CGPU engineering specification package — Revision B</h1>
 <blockquote>
-<p><strong>Revision B (2026-12-08)</strong> — volume 11 governs where it conflicts with volumes 01–10. The Revision A die does not fit the shared-run slot, so ATC-1 is taped out as two dies (ATC-1A, ATC-1C) on one run; the independent engineering audit (<code>../ENGINEERING_AUDIT.md</code>) is answered item by item. Status: <strong>specified for design</strong>, fabrication gated by the release manifests of volume 11 §1.</p>
+<p><strong>Revision B (2026-12-08)</strong> — volume 11 governs where it conflicts with volumes 01–10. The Revision A die does not fit the shared-run slot, so ATC-1 is taped out as two dies (ATC-1A, ATC-1C) on one run; the independent engineering audit (<code>ENGINEERING_AUDIT.md</code>, repository root) is answered item by item. Status: <strong>specified for design</strong>, fabrication gated by the release manifests of volume 11 §1.</p>
 </blockquote>
 <p>2026-12-08 · Built from the supplied <em>GPU Theory Index</em> (ADAPT and CGPU chapters) and <em>Universal GPU Engineering</em> baseline. Start with volume 01: it audits every proposition in those sources and records the alternatives considered before each decision.</p>
 <h2>The decision in one paragraph</h2>
@@ -101,7 +100,7 @@
 <tr>
 <td>11</td>
 <td><a href="#vol-11">Revision B: tape-out route correction and audit response</a></td>
-<td>changes to GPU-001…030; <a href="pinmap_atc1_revB.csv">pin map</a>, <a href="atb1_netlist_revB.csv">ATB-1 netlist</a></td>
+<td>changes to GPU-001…030; <a href="data/pinmap_atc1_revB.csv">pin map</a>, <a href="data/atb1_netlist_revB.csv">ATB-1 netlist</a></td>
 </tr>
 </tbody>
 </table></div>
@@ -1317,7 +1316,7 @@ Revision A · 2026-12-08</p>
 <tbody>
 <tr>
 <td><code>fma.bf16 rd, rs1, rs2, rs3</code></td>
-<td>rd(FP32) = rs1<a href="BF16">15:0</a> × rs2<a href="BF16">15:0</a> + rs3(FP32), one rounding</td>
+<td><code>rd</code> (FP32) = <code>rs1[15:0]</code> (BF16) × <code>rs2[15:0]</code> (BF16) + <code>rs3</code> (FP32), one rounding</td>
 </tr>
 <tr>
 <td><code>mm.issue rs1, rs2</code></td>
@@ -1999,7 +1998,7 @@ set_max_transition 1.5 [current_design]
 <p>Pipeline budget: BF16 FMA 3 stages, router 1 stage + link 1 stage, SRAM access 1 cycle registered. Any path not meeting 25 ns at SS gets a pipeline stage, never a multicycle exception, unless approved in the SDC review.</p>
 <h2>4. Pad ring (input to volume 06 §3)</h2>
 <blockquote>
-<p><strong>Revision B:</strong> each die uses the slot's 74-pad padframe (56 I/O + 18 supply); the lead-by-lead map is <code>pinmap_atc1_revB.csv</code> (volume 11 §6). The Revision A ring below applies only to the alternate single-die route.</p>
+<p><strong>Revision B:</strong> each die uses the slot's 74-pad padframe (56 I/O + 18 supply); the lead-by-lead map is <a href="data/pinmap_atc1_revB.csv"><code>pinmap_atc1_revB.csv</code></a> (volume 11 §6). The Revision A ring below applies only to the alternate single-die route.</p>
 </blockquote>
 <p>88 pads, 22 per side, ≈ 250 µm pitch (full list in volume 06 §3):</p>
 <div class="scroll"><table class="reg">
@@ -2282,7 +2281,7 @@ Revision A · 2026-12-08</p>
 </table></div>
 <h3>3.3 Pin list (QFN lead = die pad number)</h3>
 <blockquote>
-<p><strong>Revision B:</strong> superseded by the machine-readable <code>pinmap_atc1_revB.csv</code> (74 bonded leads, corner leads open; volume 11 §6–7). The table below is the Revision A single-die map.</p>
+<p><strong>Revision B:</strong> superseded by the machine-readable <a href="data/pinmap_atc1_revB.csv"><code>pinmap_atc1_revB.csv</code></a> (74 bonded leads, corner leads open; volume 11 §6–7). The table below is the Revision A single-die map.</p>
 </blockquote>
 <div class="scroll"><table class="reg">
 <thead>
@@ -3383,7 +3382,7 @@ Revision B · 2026-12-08 · Generated by <code>models/gen_revision_b.py</code> f
 </tr>
 <tr>
 <td>G4 Package and board</td>
-<td>Bond diagram from <code>pinmap_atc1_revB.csv</code>, package drawing, ATB-1 schematic/PCB/Gerbers/drill/assembly</td>
+<td>Bond diagram from <a href="data/pinmap_atc1_revB.csv"><code>pinmap_atc1_revB.csv</code></a>, package drawing, ATB-1 schematic/PCB/Gerbers/drill/assembly</td>
 <td>Package-house approval; board bring-up with a golden workload</td>
 </tr>
 <tr>
@@ -3745,6 +3744,6 @@ Revision B · 2026-12-08 · Generated by <code>models/gen_revision_b.py</code> f
 </table></div>
 <p>Results feed volume 09 §5; production qualification remains the JEDEC plan in volume 09 §5.2.</p><p class="top"><a href="#toc">Back to contents</a></p></section>
 </main>
-<footer class="site-foot"><p>Generated from <code>specs/*.md</code> by <code>site/tools/build_specs.py</code>. Revision A, 8 December 2026.</p></footer>
+<footer class="site-foot"><p>Generated from <code>specs/*.md</code> by <code>site/tools/build_specs.py</code>. Revision B, 8 December 2026.</p></footer>
 </body>
 </html>

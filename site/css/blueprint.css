@@ -54,13 +54,12 @@ button, input, select { font: inherit; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .scrim { position: absolute; inset: 0; pointer-events: none; z-index: 1; background: radial-gradient(90% 80% at 0% 100%, rgb(6 22 40 / 0.7), rgb(6 22 40 / 0.2) 45%, transparent 70%); }
 .tags { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
-.tags b { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); font: 600 13px/1.2 var(--text); color: #eaf3ff; background: rgb(9 33 60 / 0.82); padding: 4px 8px; border-radius: 4px; border: 1px solid rgb(234 243 255 / 0.28); white-space: nowrap; transition: opacity 0.3s; }
-.tags b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 12px; background: rgb(234 243 255 / 0.5); }
-.tags b.hi { border-color: var(--red); color: #fff; }
-.tags b[hidden] { display: none; }
-.tags b.pk { pointer-events: auto; cursor: pointer; }
-.tags b.pk:hover { border-color: var(--red); background: rgb(14 58 102 / 0.95); }
-.stage canvas { pointer-events: auto; }
+.tags .tg { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); font: 600 13px/1.2 var(--text); color: #eaf3ff; background: rgb(9 33 60 / 0.82); padding: 4px 8px; border-radius: 4px; border: 1px solid rgb(234 243 255 / 0.28); white-space: nowrap; }
+.tags .tg::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 12px; background: rgb(234 243 255 / 0.5); }
+.tags .tg.hi { border-color: var(--red); color: #fff; }
+.tags .tg[hidden] { display: none; }
+.tags button.tg { pointer-events: auto; cursor: pointer; }
+.tags button.tg:hover, .tags button.tg:focus-visible { border-color: var(--red); background: rgb(14 58 102 / 0.95); outline: none; }
 .insp { position: absolute; top: 64px; right: 14px; z-index: 5; width: 280px; max-height: calc(100% - 120px); overflow: auto; pointer-events: auto; background: rgb(9 33 60 / 0.88); border: 1px solid rgb(234 243 255 / 0.2); border-top: 3px solid var(--red); border-radius: 6px; padding: 10px 12px 12px; backdrop-filter: blur(6px); font-size: 13px; color: #d5e4f4; }
 .insp[hidden] { display: none; }
 .insp-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700; color: #fff; letter-spacing: 0.02em; }
@@ -79,6 +78,23 @@ button, input, select { font: inherit; }
 .insp-list button:hover, .insp-h button:not(:disabled):hover { border-color: var(--red); }
 .insp-list button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
 .insp :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.insp-ctl { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgb(234 243 255 / 0.15); display: grid; gap: 6px; }
+.insp-ctl label { display: flex; justify-content: space-between; font-size: 12px; color: #9fb6cf; }
+.insp-ctl input[type=range] { width: 100%; accent-color: var(--red); }
+.insp-btns { display: flex; gap: 6px; }
+.insp-btns button { font: inherit; font-size: 12px; color: inherit; background: rgb(234 243 255 / 0.06); border: 1px solid rgb(234 243 255 / 0.25); border-radius: 4px; padding: 4px 10px; cursor: pointer; }
+.insp-btns button:hover { border-color: var(--red); }
+.stage canvas { pointer-events: auto; }
+#c { touch-action: pan-y; }
+#c:focus-visible { outline: 2px solid var(--red); outline-offset: -2px; }
+.parts-table { margin-top: 14px; font-size: 14px; }
+.parts-table summary { cursor: pointer; font-weight: 600; color: var(--ink, inherit); }
+.parts-table .scroll { overflow-x: auto; max-height: 320px; overflow-y: auto; margin-top: 6px; }
+.parts-table table { border-collapse: collapse; width: 100%; }
+.parts-table th, .parts-table td { text-align: left; vertical-align: top; padding: 4px 6px; border-bottom: 1px solid rgb(127 140 160 / 0.25); }
+.parts-table thead th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.7; }
+.parts-table tbody th button { font: inherit; font-weight: 600; background: none; border: 0; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+.parts-table tbody th button:hover { color: var(--red); }
 .loading { position: absolute; inset: 0; display: grid; place-items: center; z-index: 4; color: #cfe2f7; font-size: 14px; transition: opacity 0.5s; }
 .loading .bar { width: 220px; height: 3px; background: rgb(255 255 255 / 0.15); margin-top: 10px; }
 .loading .bar i { display: block; height: 100%; width: 0; background: var(--red); transition: width 0.3s; }
@@ -175,7 +191,8 @@ table.reg td:first-child { white-space: nowrap; font-variant-numeric: tabular-nu
   .card, .hero .card { width: 100%; }
   .cr { grid-template-columns: minmax(0, 1fr); }
   .control { padding-top: 4svh; }
-  .tags b { font-size: 12px; }
+  .tags .tg { font-size: 12px; }
+  .insp-ctl { display: none; }
   .insp { top: 60px; right: 8px; left: 8px; width: auto; max-height: 40%; padding: 8px 10px; }
   .insp-list { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
   .insp-list button { white-space: nowrap; }

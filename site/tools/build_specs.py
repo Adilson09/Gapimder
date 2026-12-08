@@ -1,10 +1,14 @@
 """Render specs/*.md into site/specs.html (one page, one section per volume).
 
-Usage:  python3 site/tools/build_specs.py        (needs the `markdown` package)
+Usage:  python3 site/tools/build_specs.py        (needs `markdown`, pinned in site/tools/requirements.txt)
+
+Also copies specs/*.csv to site/data/ and fails if any internal link or anchor does not resolve (audit A24).
 """
 import html
 import pathlib
 import re
+import shutil
+import sys
 
 import markdown
 
@@ -16,6 +20,9 @@ OUT = ROOT / "site" / "specs.html"
 def fix_links(text: str) -> str:
     text = re.sub(r"\((\d\d)_[a-z_]+\.md\)", r"(#vol-\1)", text)
     text = text.replace("(document_register.csv)", "(index.html#register)")
+    text = re.sub(r"\(([A-Za-z0-9_]+\.csv)\)", r"(data/\1)", text)
+    text = re.sub(r"`(pinmap_atc1_revB\.csv|atb1_netlist_revB\.csv)`", r"[`\1`](data/\1)", text)
+    text = text.replace("(`../ENGINEERING_AUDIT.md`)", "(`ENGINEERING_AUDIT.md`, repository root)")
     text = re.sub(r"\[`?\.\./models/([^`\]]+)`?\]\(\.\./models/[^)]+\)", r"`models/\1` (repository)", text)
     return text
 
@@ -37,8 +44,7 @@ page = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATC-1 Specifications</title>
 <meta name="claude:search" content="The full Revision A engineering specification set for the ATC-1 twin-core GPU test chip and its production reference: research audit and alternatives, requirements, architecture, ISA, RTL, arithmetic, clocks, power, physical design, timing, packaging, PCB, bill of materials, thermal, firmware, verification, test, yield, reliability and economics, set as one long technical document with a contents list.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="vendor/fonts/archivo.css">
 <link rel="stylesheet" href="css/blueprint.css">
 <style>
 .doc {{ max-width: 1000px; margin: 0 auto; padding: 24px var(--gutter) 64px; }}
@@ -65,9 +71,26 @@ page = f"""<!DOCTYPE html>
   <ol class="toc" start="0">{''.join(toc)}</ol>
   {''.join(sections)}
 </main>
-<footer class="site-foot"><p>Generated from <code>specs/*.md</code> by <code>site/tools/build_specs.py</code>. Revision A, 8 December 2026.</p></footer>
+<footer class="site-foot"><p>Generated from <code>specs/*.md</code> by <code>site/tools/build_specs.py</code>. Revision B, 8 December 2026.</p></footer>
 </body>
 </html>
 """
+# link check: every #anchor and relative file link must resolve
+ids = set(re.findall(r'id="([^"]+)"', page))
+data = ROOT / "site" / "data"
+data.mkdir(exist_ok=True)
+for csv in (ROOT / "specs").glob("*.csv"):
+    shutil.copy(csv, data / csv.name)
+bad = []
+for href in re.findall(r'href="([^"]+)"', page):
+    if href.startswith(("http://", "https://", "mailto:")):
+        continue
+    path, _, frag = href.partition("#")
+    if not path and frag not in ids:
+        bad.append(href)
+    elif path and not (ROOT / "site" / path).exists():
+        bad.append(href)
+if bad:
+    sys.exit(f"broken links: {sorted(set(bad))}")
 OUT.write_text(page, encoding="utf-8")
 print(f"wrote {OUT} ({len(page):,} bytes, {len(SPECS)} volumes)")

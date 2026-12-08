@@ -9,8 +9,8 @@ Normative words: **shall** = requirement verified in volume 09; **should** = goa
 
 | Product | Purpose | Form | Status |
 |---|---|---|---|
-| **ATC-1** | Twin-core test chip: ADAPT-16 and CGPU-4 on one die, equal resources | GF180MCU die in QFN-88 | Specified for manufacture (this package) |
-| **ATB-1** | Bring-up and measurement board for ATC-1 | 4-layer PCB, socketed | Specified for manufacture (volume 07) |
+| **ATC-1** | Twin-core test chip: ADAPT-16 and CGPU-4 on one die, equal resources | GF180MCU die in QFN-88 | Specified for design; Revision B splits it into ATC-1A and ATC-1C (volume 11 §2) |
+| **ATB-1** | Bring-up and measurement board for ATC-1 | 4-layer PCB, socketed | Specified for design (volume 07; netlist in volume 11 §7) |
 | **AFP-1** | Pre-silicon FPGA prototype of ATC-1 RTL, and scale-up ADAPT-64/256 | Commercial FPGA boards | Specified (volume 03 §6) |
 | **CGPU-P** | Production-class conventional reference GPU (control) | 600 mm² die, FCBGA, GDDR7 card | Reference design; gated |
 | **ADAPT-P** | Production-class ADAPT GPU with identical area/power/memory to CGPU-P | Same card | Reference envelope; gated on ATC-1 result (volume 01 §5) |
@@ -19,14 +19,14 @@ Normative words: **shall** = requirement verified in volume 09; **should** = goa
 
 | ID | Requirement |
 |---|---|
-| R-01 | The die **shall** contain two independent compute cores, ADAPT-16 and CGPU-4, sharing pad ring, clocking, uncore controller and external memory interface; only one core runs a measured workload at a time (MODE pins). |
-| R-02 | Hardware-content parity: each core **shall** contain exactly 32 BF16×BF16+FP32 FMA lanes, 32 BF16 systolic MACs, 2 FP32 ray-intersection pipes, 24 KiB of data SRAM and 6 KiB of instruction/configuration storage. |
+| R-01 | The die **shall** contain two independent compute cores, ADAPT-16 and CGPU-4, sharing pad ring, clocking, uncore controller and external memory interface; only one core runs a measured workload at a time (MODE pins). **Revision B: superseded by volume 11 §2.** |
+| R-02 | Hardware-content parity: each core **shall** contain exactly 32 BF16×BF16+FP32 FMA lanes, 32 BF16 systolic MACs, 2 FP32 ray-intersection pipes, 24 KiB of data SRAM and 6 KiB of instruction/configuration storage. **Revision B: superseded by volume 11 §3.** |
 | R-03 | Each core **shall** have its own supply domain and pads (VDD_A, VDD_C) so energy is measured per core; the uncore has VDD_U. |
 | R-04 | Target clock 50 MHz at the typical corner, 3.3 V core; **shall** close timing at 40 MHz slow corner (SS, 3.0 V, 125 °C). |
 | R-05 | External bus: 16-bit SDR, 50 MHz, 100 MB/s, address multiplexed; latency and bandwidth emulated by the board FPGA. |
 | R-06 | Observability: per-core cycle, stall, FLOP, SRAM-access, NoC-flit and external-byte counters (64-bit) readable over JTAG and SPI. |
-| R-07 | Die 6.5 × 6.5 mm = 42.25 mm² on GF180MCU (area budget in volume 05 §2: 25.3 mm² of cells and SRAM in a 32.5 mm² core, 78 % fill). Fallback ADAPT-9 + CGPU-2 ≤ 20 mm² if the booked run's slot is smaller; at 130 nm (IHP, SKY130) the full design is ≈ 22 mm². |
-| R-08 | 88 pads (40 signal, 48 power/ground); package QFN-88, 10 × 10 mm, 0.4 mm pitch, exposed paddle ≥ 7 × 7 mm (*verify with packaging house*); ESD ≥ 2 kV HBM on all pads. |
+| R-07 | Die 6.5 × 6.5 mm = 42.25 mm² on GF180MCU (area budget in volume 05 §2: 25.3 mm² of cells and SRAM in a 32.5 mm² core, 78 % fill). Fallback ADAPT-9 + CGPU-2 ≤ 20 mm² if the booked run's slot is smaller; at 130 nm (IHP, SKY130) the full design is ≈ 22 mm². **Revision B: superseded by volume 11 §2.** |
+| R-08 | 88 pads (40 signal, 48 power/ground); package QFN-88, 10 × 10 mm, 0.4 mm pitch, exposed paddle ≥ 7 × 7 mm (*verify with packaging house*); ESD ≥ 2 kV HBM on all pads. **Revision B: superseded by volume 11 §6.** |
 | R-09 | Power < 1 W total at 50 MHz (no heatsink). |
 | R-10 | Boot without external flash: program and configuration loaded over SPI or JTAG into SRAM. |
 
@@ -127,8 +127,8 @@ Parity: 4 × (4 KiB RF + 2 KiB LDS) = 24 KiB data; 4 × 1.5 KiB = 6 KiB instruct
 |---|---:|---:|
 | FMA lanes / MACs | 32 / 32 | 32 / 32 |
 | Peak FLOP per cycle | 128 | 128 |
-| Peak at 50 MHz | 6.4 GFLOP/s | 6.4 GFLOP/s |
-| External bandwidth | 100 MB/s | 100 MB/s |
+| Peak at 50 MHz | 6.4 GFLOP/s (3.2 vector + 3.2 tensor, conditional on concurrent saturation; Revision B per die: 1.6 + 1.6) | 6.4 GFLOP/s (same note) |
+| External bandwidth | 100 MB/s raw, 88.89 MB/s payload (volume 11 §4) | 100 MB/s raw, 88.89 MB/s payload |
 | Native ridge point | 64 FLOP/B | 64 FLOP/B |
 
 ## 4. Memory architecture (GPU-008)

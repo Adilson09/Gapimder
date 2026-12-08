@@ -65,6 +65,9 @@ def die_grid(w_mm: float, h_mm: float, wafer_d_mm: float = 300.0, edge_excl_mm: 
 
     Tries `steps` x `steps` grid offsets and keeps the best. Returns die lower-left corners.
     """
+    if not all(math.isfinite(x) for x in (w_mm, h_mm, wafer_d_mm, edge_excl_mm, scribe_mm)) or min(w_mm, h_mm) <= 0 \
+            or edge_excl_mm < 0 or scribe_mm < 0 or wafer_d_mm <= 2 * edge_excl_mm or not isinstance(steps, int) or not 1 <= steps <= 32:
+        raise ValueError("invalid wafer geometry")
     r = wafer_d_mm / 2 - edge_excl_mm
     pw, ph = w_mm + scribe_mm, h_mm + scribe_mm
     best: list[tuple[float, float]] = []
@@ -114,8 +117,8 @@ def yield_harvested(total_area_mm2: float, d0_cm2: float, n_units: int, need_uni
     logic uses the negative-binomial model.
     """
     shared = total_area_mm2 - n_units * unit_area_mm2
-    if shared < 0:
-        raise ValueError("replicated area exceeds die area")
+    if shared < 0 or not 0 <= need_units <= n_units or d0_cm2 < 0 or unit_area_mm2 <= 0 or alpha <= 0:
+        raise ValueError("replicated area exceeds die area or invalid harvesting inputs")
     y_shared = yield_negbin(shared, d0_cm2, alpha)
     p = yield_poisson(unit_area_mm2, d0_cm2)
     p_enough = sum(math.comb(n_units, k) * p ** k * (1 - p) ** (n_units - k)
@@ -145,6 +148,8 @@ def unit_cost(wafer_cost: float, gross: int, die_yield: float, test_per_die: flo
               package: float = 0.0, package_yield: float = 1.0, board: float = 0.0) -> CostResult:
     """Silicon cost per good die, then a finished unit. Excludes NRE (masks, IP, R&D),
     logistics, margin and warranty."""
+    if not (gross > 0 and 0 < die_yield <= 1 and 0 < package_yield <= 1):
+        raise ValueError("invalid yield or gross die count")
     good = gross * die_yield
     die = wafer_cost / good
     tested = die + test_per_die / die_yield  # every gross die is tested
@@ -247,6 +252,227 @@ def atc1_area() -> dict:
                 total_mm2=a + c + u, die_mm2=die, core_mm2=core, core_fill=(a + c + u) / core)
 
 
+# ---------------------------------------------------------------- shared-run slot fit (volume 05 §2.4)
+# wafer.space GF180MCU 1x1 slot (Run 3 listing): die 3.93 x 5.12 mm, core 3.048 x 4.238 mm with the
+# default 74-pad wire-bond padframe (56 I/O). The 6.5 x 6.5 mm ATC-1 die does not fit one slot, so
+# the primary tape-out is split into two slots on the same run: ATC-1A (ADAPT-8) and ATC-1C (CGPU-2),
+# each at half the original hardware content and with an identical uncore.
+SLOT_1X1 = dict(die=(3.93, 5.12), core=(3.048, 4.238), pads=74, io=56, price_early=7000, price_std=8000,
+                dies_delivered=1000)
+
+
+def slot_fits(w_mm: float, h_mm: float, slot: dict = SLOT_1X1) -> bool:
+    sw, sh = slot["die"]
+    return (w_mm <= sw and h_mm <= sh) or (h_mm <= sw and w_mm <= sh)
+
+
+ATC1A_TILES = dict(vector=2, tensor=1, dataflow=2, scalar=1, geometry=1, memory=1)   # ADAPT-8, 2 x 4 mesh
+ATC1C_KGE = dict(clusters=2 * 97, matrix_units=1 * 80, rt_pipes=1 * 15, crossbar=6)  # CGPU-2
+SPLIT_SRAM_KIB = 16                                                                  # all physical storage per core (A02)
+
+
+def atc1_split() -> dict:
+    """Parity and area of the two-slot tape-out (one core per 1x1 slot)."""
+    a_fma = ATC1A_TILES["vector"] * 4 + ATC1A_TILES["dataflow"] * 4
+    a_mac = ATC1A_TILES["tensor"] * 16
+    c_fma, c_mac = 2 * 8, 1 * 16
+    a_kge = sum(ADAPT_TILE_KGE[t] * n for t, n in ATC1A_TILES.items())
+    c_kge = sum(ATC1C_KGE.values())
+    sram = SPLIT_SRAM_KIB * 1024 * 8 * SRAM_UM2_PER_BIT / 1e6
+    u = UNCORE_KGE * 1000 / GE_PER_MM2_PLACED + SRAM_KIB["uncore"] * 1024 * 8 * SRAM_UM2_PER_BIT / 1e6
+    core = SLOT_1X1["core"][0] * SLOT_1X1["core"][1]
+    a_mm2 = a_kge * 1000 / GE_PER_MM2_PLACED + sram + u
+    c_mm2 = c_kge * 1000 / GE_PER_MM2_PLACED + sram + u
+    f = ATC1["f_mhz"]
+    fc = 2 * (a_fma + a_mac)
+    return dict(adapt_fma=a_fma, adapt_mac=a_mac, cgpu_fma=c_fma, cgpu_mac=c_mac, rt_pipes=1,
+                flop_per_cycle=fc, gflops=fc * f / 1000, ridge=fc * f / (ATC1["ext_bus_bits"] * ATC1["ext_mhz"] / 8),
+                adapt_kge=a_kge, cgpu_kge=c_kge, a_mm2=a_mm2, c_mm2=c_mm2, core_mm2=core,
+                a_fill=a_mm2 / core, c_fill=c_mm2 / core,
+                die_mm2=SLOT_1X1["die"][0] * SLOT_1X1["die"][1],
+                original_fits=slot_fits(6.5, 6.5), slot_cost_early=2 * SLOT_1X1["price_early"],
+                slot_cost_std=2 * SLOT_1X1["price_std"])
+
+
+def density_sensitivity(kge: float, sram_mm2: float, core_mm2: float, fills=(0.55, 0.65, 0.75)) -> dict:
+    """Area margin if synthesis lands at a different placement utilisation than planned.
+    GE density scales with utilisation: 74 kGE/mm^2 at 65 %."""
+    out = {}
+    for u in fills:
+        dens = GE_PER_MM2_PLACED * u / 0.65
+        out[u] = (kge * 1000 / dens + sram_mm2) / core_mm2
+    return out
+
+
+# ---------------------------------------------------------------- supply pads and switching noise (volume 06 §3.4)
+
+def supply_pads_needed(current_a: float, amps_per_pad: float, derate: float = 0.5) -> int:
+    """Pads per rail (VDD or VSS) so each carries at most `derate` of its rating."""
+    return max(1, math.ceil(current_a / (amps_per_pad * derate)))
+
+
+def ground_bounce_v(n_switching: int, drive_a: float, edge_s: float, l_per_pad_h: float, n_gnd_pads: int) -> float:
+    """Simultaneous-switching noise V = L_eff * N * dI/dt, return pads in parallel."""
+    return (l_per_pad_h / n_gnd_pads) * n_switching * drive_a / edge_s
+
+
+# ---------------------------------------------------------------- PCB impedance (volume 07 §1.3)
+
+def microstrip_z0(w_mm: float, h_mm: float, er: float, t_mm: float = 0.035) -> float:
+    """Hammerstad-Jensen microstrip with Wheeler thickness correction. Accuracy ~ +/-3 % against
+    field solvers for 0.1 < w/h < 10; confirm with the board house calculator."""
+    if t_mm > 0:
+        w_mm = w_mm + t_mm / math.pi * math.log(1 + 4 * math.e / (t_mm / h_mm * (1 / math.tanh(math.sqrt(6.517 * w_mm / h_mm))) ** 2))
+    u = w_mm / h_mm
+    a = 1 + 1 / 49 * math.log((u ** 4 + (u / 52) ** 2) / (u ** 4 + 0.432)) + 1 / 18.7 * math.log(1 + (u / 18.1) ** 3)
+    b = 0.564 * ((er - 0.9) / (er + 3)) ** 0.053
+    e_eff = (er + 1) / 2 + (er - 1) / 2 * (1 + 10 / u) ** (-a * b)
+    f = 6 + (2 * math.pi - 6) * math.exp(-(30.666 / u) ** 0.7528)
+    z_air = 60 * math.log(f / u + math.sqrt(1 + (2 / u) ** 2))
+    return z_air / math.sqrt(e_eff)
+
+
+def width_for_z0(z0: float, h_mm: float, er: float, t_mm: float = 0.035) -> float:
+    lo, hi = 0.02, 5.0
+    for _ in range(60):
+        mid = (lo + hi) / 2
+        if microstrip_z0(mid, h_mm, er, t_mm) > z0:
+            lo = mid
+        else:
+            hi = mid
+    return (lo + hi) / 2
+
+
+# ---------------------------------------------------------------- energy per operation (volume 04 §2.4)
+# Planning model for the quantity ATC-1 measures. E = activity * C * V^2 per switched node.
+# Every coefficient is an assumption to be replaced by ATB-1 energy-counter measurements.
+ENERGY = dict(vdd=3.3, c_per_ge_ff=3.0, activity=0.12, fma_kge=6.0, sram_pj_per_bit=0.5,
+              wire_pj_per_bit_mm=0.35, rf_ports=3, word_bits=16,
+              adapt=dict(control_kge_per_op=0.4, operand_sram_bits=0.5, hop_mm=0.9, hops=1.0),
+              cgpu=dict(control_kge_per_op=3.0, operand_sram_bits=3.0, hop_mm=0.4, hops=1.0))
+
+
+def energy_per_flop_pj(core: str, e: dict = ENERGY) -> dict:
+    """pJ per FLOP for one BF16 FMA (2 FLOP) including operand delivery and control."""
+    k = e[core]
+    ge_pj = e["c_per_ge_ff"] * 1e-3 * e["vdd"] ** 2 * e["activity"]      # pJ per gate-equivalent per op
+    fma = e["fma_kge"] * 1000 * ge_pj
+    operands = k["operand_sram_bits"] * e["word_bits"] * e["sram_pj_per_bit"]
+    wires = e["rf_ports"] * e["word_bits"] * e["wire_pj_per_bit_mm"] * k["hop_mm"] * k["hops"]
+    control = k["control_kge_per_op"] * 1000 * ge_pj
+    total = fma + operands + wires + control
+    return dict(fma=fma / 2, operands=operands / 2, wires=wires / 2, control=control / 2, total=total / 2)
+
+
+# ---------------------------------------------------------------- Monte Carlo cost range (volume 10 §3)
+
+def cost_monte_carlo(n: int = 4000, seed: int = 1) -> dict:
+    """CGPU-P finished-card cost with uncertain D0, wafer price, harvesting and board cost.
+    Distributions are planning assumptions (volume 10 §3); returns p10/p50/p90."""
+    import random
+    rnd = random.Random(seed)
+    gross = len(die_grid(24.5, 24.5))
+    out = []
+    for _ in range(n):
+        d0 = 0.1 * math.exp(rnd.gauss(0, 0.3))                       # lognormal around 0.1 /cm^2
+        wafer = rnd.triangular(17000, 24000, 20000)
+        board = rnd.triangular(320, 420, 357)
+        pkg = rnd.triangular(100, 160, 120)
+        y = yield_harvested(600, d0, 144, 128, 2.6)
+        out.append(unit_cost(wafer, gross, y, 8, pkg, 0.98, board).finished_cost)
+    out.sort()
+    q = lambda f: out[int(f * (n - 1))]
+    return dict(p10=q(0.1), p50=q(0.5), p90=q(0.9), mean=sum(out) / n)
+
+
+# ---------------------------------------------------------------- clustered defects (site wafer view)
+
+def clustered_good_dies(dies: list[tuple[float, float]], w_mm: float, area_mm2: float, d0_cm2: float,
+                        alpha: float = 3.0, cell_mm: float = 30.0, seed: int = 7) -> list[bool]:
+    """Gamma-mixed Poisson: each cell_mm x cell_mm region draws its own defect density from a
+    Gamma(alpha, D0/alpha) law, so failures cluster while the mean yield equals yield_negbin()."""
+    import random
+    rnd = random.Random(seed)
+    lam: dict[tuple[int, int], float] = {}
+    out = []
+    for x0, y0 in dies:
+        key = (math.floor((x0 + w_mm / 2) / cell_mm), math.floor((y0 + w_mm / 2) / cell_mm))
+        if key not in lam:
+            lam[key] = rnd.gammavariate(alpha, d0_cm2 / alpha)
+        out.append(rnd.random() < math.exp(-area_mm2 / 100.0 * lam[key]))
+    return out
+
+
+
+# ---------------------------------------------------------------- audit corrections (ENGINEERING_AUDIT.md)
+
+def xmb_payload_mb_s(words: int, bus_bits: int = 16, mhz: float = 50.0, addr_cycles: int = 2,
+                     wait_cycles: int = 0, turnaround_cycles: int = 0) -> float:
+    """A04: payload bandwidth of the multiplexed XMB bus. Each transaction spends `addr_cycles`
+    on the address, then one cycle per data word, plus waits and bus turnaround."""
+    cycles = addr_cycles + words + wait_cycles + turnaround_cycles
+    return words * bus_bits / 8 * mhz / cycles
+
+
+def atc1_throughput(split: bool = True) -> dict:
+    """A03: vector (FMA) and tensor (MAC) throughput reported separately; the combined figure is
+    only reachable if both issue every cycle with operands delivered (not demonstrated)."""
+    fma, mac = (16, 16) if split else (32, 32)
+    f = ATC1["f_mhz"]
+    vec, ten = 2 * fma * f / 1000, 2 * mac * f / 1000
+    pay = xmb_payload_mb_s(16)
+    return dict(vector_gflops=vec, tensor_gflops=ten, combined_conditional_gflops=vec + ten,
+                raw_mb_s=ATC1["ext_bus_bits"] * ATC1["ext_mhz"] / 8, payload_mb_s=pay,
+                vector_ridge_payload=vec * 1000 / pay)
+
+
+def p_any_above_p99(n: int) -> float:
+    """A12: probability that n independent samples contain at least one above the true p99."""
+    return 1 - 0.99 ** n
+
+
+def p99_rank_interval(n: int, conf: float = 0.95) -> tuple[int, int]:
+    """Distribution-free confidence interval for the p99 as 1-based order-statistic ranks
+    (normal approximation to the binomial; valid for n * 0.01 * 0.99 >= ~9, i.e. n >= ~1000)."""
+    z = {0.90: 1.6449, 0.95: 1.96, 0.99: 2.5758}[conf]
+    mu, sd = n * 0.99, math.sqrt(n * 0.99 * 0.01)
+    return max(1, math.floor(mu - z * sd)), min(n, math.ceil(mu + z * sd) + 1)
+
+
+def yield_harvested_joint(total_area_mm2: float, d0_cm2: float, n_units: int, need_units: int,
+                          unit_area_mm2: float, alpha: float = 3.0, steps: int = 400) -> float:
+    """A14: common latent defect density for the whole die. lambda ~ Gamma(alpha, D0/alpha) is shared
+    by the shared logic and every replicated unit, so failures are correlated (clustered defects).
+    Integrated numerically over the gamma density."""
+    shared = total_area_mm2 - n_units * unit_area_mm2
+    if shared < 0:
+        raise ValueError("replicated area exceeds die area")
+    theta = d0_cm2 / alpha
+    hi = d0_cm2 * 12 + 1e-9
+    acc = 0.0
+    for i in range(steps):
+        lam = (i + 0.5) / steps * hi
+        pdf = lam ** (alpha - 1) * math.exp(-lam / theta) / (math.gamma(alpha) * theta ** alpha)
+        p = math.exp(-unit_area_mm2 / 100 * lam)
+        enough = sum(math.comb(n_units, k) * p ** k * (1 - p) ** (n_units - k) for k in range(need_units, n_units + 1))
+        acc += pdf * math.exp(-shared / 100 * lam) * enough * hi / steps
+    return acc
+
+
+# A02: storage inventory. Every physical storage bit is counted, by category, and the totals are
+# equalised per core (Revision B, one core per die). Bytes.
+STORAGE_REV_B = dict(
+    adapt8=dict(scratchpad=8 * 1280, config=8 * 64 * 6, vector_rf=2 * 256, tensor_fifo=512,
+                pe_latches=2 * 4 * 64, router_buffers=8 * 5 * 2 * 2 * 4, scalar_state=128),
+    cgpu2=dict(register_file=2 * 2 * 32 * 16 * 4, shared_memory=3 * 1024, instruction=3 * 1024,
+               matrix_fifo=512, warp_state=2 * 2 * 64, crossbar_buffers=256),
+)
+
+
+def storage_totals() -> dict:
+    return {k: sum(v.values()) for k, v in STORAGE_REV_B.items()}
+
+
 if __name__ == "__main__":
     import json
     out = dict(
@@ -262,5 +488,10 @@ if __name__ == "__main__":
         atc1_area=atc1_area(),
         atc1_yield=dict((d, yield_negbin(42.25, d)) for d in (0.1, 0.2, 0.3, 0.5)),
         atc1_dies=len(die_grid(6.5, 6.5, 200.0)),
+        atc1_split=atc1_split(),
+        energy=dict(adapt=energy_per_flop_pj("adapt"), cgpu=energy_per_flop_pj("cgpu")),
+        cost_mc=cost_monte_carlo(),
+        z50=width_for_z0(50, 0.2104, 4.4), z50_check=microstrip_z0(0.36, 0.2104, 4.4),
+        split_dies_200=len(die_grid(3.93, 5.12, 200.0)),
     )
     print(json.dumps(out, indent=2))

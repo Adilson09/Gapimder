@@ -138,7 +138,7 @@ Test chip: < 1 W, no heatsink. Production 350 W: air with vapour chamber (θ ≤
 
 ## 5. Falsifiable success criteria for ADAPT (programme gate)
 
-ADAPT advances past ATC-1 only if, on the same die, at the same clock, voltage, accuracy tolerance and external-bandwidth setting, it shows on at least **4 of the 7** benchmark kernels of volume 09 §3:
+ADAPT advances past ATC-1 only if, on the same die, at the same clock, voltage, accuracy tolerance and external-bandwidth setting, it shows on at least **4 of the 7** benchmark kernels of volume 09 §2:
 
 - ≥ 1.3× throughput **or** ≥ 1.3× energy efficiency (pJ/FLOP measured at the core rail), and
 - no more than 1.1× the CGPU's external memory traffic, and
@@ -150,7 +150,7 @@ If not, the programme stops or pivots (e.g. ADAPT tiles become accelerators atta
 
 1. Prior-art search on ADAPT claims (legal).
 2. Confirm NUPEA reference, CDNA 5 status.
-3. Confirm Vortex licence terms and wafer.space slot dimensions/pad rules for the run booked.
+3. Confirm Vortex licence terms and wafer.space slot dimensions/pad rules for the run booked. **Slot confirmed in Revision B: 3.93 × 5.12 mm, 74 pads — the 6.5 mm die does not fit; see volume 11 §2.**
 4. Replace every planning density and cost assumption with synthesis results and written quotes.
 
 ## Sources used in this review

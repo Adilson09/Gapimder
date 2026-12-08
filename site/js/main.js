@@ -100,13 +100,21 @@ const RANGES = [
   ['d0', 'Defect density D₀ (assumption)', 0.02, 0.5, 0.01, (v) => `${v.toFixed(2)} cm⁻²`],
   ['wafer', 'Wafer cost (assumption)', 1000, 30000, 500, (v) => `${v.toLocaleString('en-US')} USD`],
   ['util', 'Sustained utilisation', 0.3, 1, 0.05, (v) => `${Math.round(v * 100)} %`],
-  ['fps', 'Frame-rate target', 30, 1020, 10, (v) => `${v} Hz`],
+  ['fps', 'Frame-rate target', 30, 1020, 1, (v) => `${v} Hz`],
   ['board', 'Board, memory, cooler (assumption)', 0, 600, 1, (v) => `${v} USD`],
   ['explode', 'Card explode', 0, 1, 0.01, (v) => `${Math.round(v * 100)} %`],
 ];
 const KEY = 'atc1-config-v1';
 let cfg = { ...PRESETS['ATC-1 test chip'] }, preset = 'ATC-1 test chip';
-try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.cfg) { cfg = { ...cfg, ...s.cfg }; preset = s.preset || null; } } catch (e) { /* storage unavailable */ }
+try {
+  const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+  if (s && s.cfg) { // restore only bounded numeric slider values and known wafer sizes (audit A20)
+    const base = PRESETS[s.preset] || PRESETS[Object.keys(PRESETS)[0]]; cfg = { ...base };
+    for (const [k, , min, max, step] of RANGES) { const v = s.cfg[k]; if (typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max) cfg[k] = Math.min(max, min + Math.round((v - min) / step) * step); }
+    if ([200, 300].includes(s.cfg.waferD)) cfg.waferD = s.cfg.waferD;
+    preset = PRESETS[s.preset] ? s.preset : null;
+  }
+} catch (e) { /* storage unavailable */ }
 
 $('#presets').innerHTML = Object.keys(PRESETS).map((k) => `<button type="button" data-p="${esc(k)}">${esc(k)}</button>`).join('')
   + ['200', '300'].map((d) => `<button type="button" data-w="${d}">${d} mm wafer</button>`).join('');
@@ -128,10 +136,10 @@ function recompute() {
   const k = [
     ['Peak (2 FLOP per lane per cycle)', pv, pu, true], ['Memory bandwidth', bv, bu], ['Ridge point', r.ridge.toFixed(1), 'FLOP/B'],
     [`Per frame at ${cfg.fps} Hz`, fv, fu], ['Frame interval', r.frameMs.toFixed(3), 'ms'], ['Gross dies per wafer', r.gross.toLocaleString('en-US'), ''],
-    ['Die yield', (r.yield * 100).toFixed(1), '%', true], ['Good-die cost', r.dieCost.toFixed(2), 'USD'], ['Finished unit', r.cardCost.toFixed(0), 'USD', true],
+    ['Die yield', Number.isFinite(r.yield) ? (r.yield * 100).toFixed(1) : 'N/A', '%', true], ['Good-die cost', Number.isFinite(r.dieCost) ? r.dieCost.toFixed(2) : 'N/A', 'USD'], ['Finished unit', Number.isFinite(r.cardCost) ? r.cardCost.toFixed(0) : 'N/A', 'USD', true],
   ];
   $('#kpis').innerHTML = k.map(([t, v, u, big]) => `<div><dt>${esc(t)}</dt><dd class="${big ? 'big' : ''}">${esc(v)} <small>${esc(u)}</small></dd></div>`).join('');
-  $('#warn').textContent = cfg.spare > 0 && !r.fits ? `Clusters at 2.6 mm² each (${r.unitArea.toFixed(0)} mm²) do not fit the die; yield is undefined.` : (r.gross === 0 ? 'The die does not fit on the wafer.' : '');
+  $('#warn').textContent = !r.fits ? `Clusters at 2.6 mm² each (${r.unitArea.toFixed(0)} mm²) do not fit the die; yield is undefined.` : (r.gross === 0 ? 'The die does not fit on the wafer.' : '');
   drawRoof();
   clearTimeout(cfgTimer); cfgTimer = setTimeout(() => view3d.onConfig && view3d.onConfig(cfg, r), 60);
   try { localStorage.setItem(KEY, JSON.stringify({ cfg, preset })); } catch (e) { /* ignore */ }

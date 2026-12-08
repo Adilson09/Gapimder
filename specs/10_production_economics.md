@@ -7,7 +7,7 @@ Revision A · 2026-12-08 · Every money figure here is an **assumption** for pla
 
 | Line | Basis | Planning USD |
 |---|---|---:|
-| Shared-run slot, GF180MCU | written quote required (volume 06 §1.1) | 10,000 |
+| Shared-run slot, GF180MCU | Revision B: two 1×1 slots, list price 7,000–8,000 each (volume 11 §2) | 16,000 |
 | Packaging: 100 × QFN-88 plastic + 5 air-cavity, bonding set-up | quote required | 8,000 |
 | ATB-1: 20 boards with sockets (volume 07 §3, ≈ 454 each) + assembly | BOM + 3,000 assembly | 12,100 |
 | AFP-1a FPGA board (VU9P class) and AFP-1b HBM card | catalogue, confirm | 25,000 |
@@ -27,7 +27,7 @@ Schedule (critical path): RTL + verification 9 months (FPGA AFP-1a from month 5)
 | Input | Value | Source |
 |---|---|---|
 | Wafer (300 mm, N3-class) | USD 20,000 | assumption |
-| Die | 24.5 × 24.5 mm = 600 mm² | volume 02 §1.2 |
+| Die | √600 = 24.49 × 24.49 mm = 600 mm² (Revision A wrote 24.5 mm = 600.25 mm²) | volume 02 §1.2 |
 | Gross dies | 93 (exact placement, 3 mm edge exclusion, 0.1 mm scribe) | `die_grid` |
 | D₀ | 0.1 cm⁻² | assumption, mature node |
 | Die yield | 0.805 (128 of 144 clusters good) | `yield_harvested` |

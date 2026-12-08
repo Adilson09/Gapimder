@@ -1,4 +1,6 @@
-# ADAPT / CGPU engineering specification package — Revision A
+# ADAPT / CGPU engineering specification package — Revision B
+
+> **Revision B (2026-12-08)** — volume 11 governs where it conflicts with volumes 01–10. The Revision A die does not fit the shared-run slot, so ATC-1 is taped out as two dies (ATC-1A, ATC-1C) on one run; the independent engineering audit (`../ENGINEERING_AUDIT.md`) is answered item by item. Status: **specified for design**, fabrication gated by the release manifests of volume 11 §1.
 
 2026-12-08 · Built from the supplied *GPU Theory Index* (ADAPT and CGPU chapters) and *Universal GPU Engineering* baseline. Start with volume 01: it audits every proposition in those sources and records the alternatives considered before each decision.
 
@@ -20,26 +22,27 @@ ADAPT is an unvalidated research proposition; CGPU is its control. The engineeri
 | 08 | [Firmware, drivers, compiler](08_firmware_driver_compiler.md) | GPU-024, 025 |
 | 09 | [Verification, test, yield, reliability](09_verification_test_yield_reliability.md) | GPU-026, 027, 028, 029 |
 | 10 | [Production economics](10_production_economics.md) | GPU-030 |
+| 11 | [Revision B: tape-out route correction and audit response](11_revision_b_audit_response.md) | changes to GPU-001…030; [pin map](pinmap_atc1_revB.csv), [ATB-1 netlist](atb1_netlist_revB.csv) |
 
 Register with locations: [document_register.csv](document_register.csv). Model and checks: [`../models/gpu_model.py`](../models/gpu_model.py), [`../models/test_gpu_model.py`](../models/test_gpu_model.py).
 
 ## Key figures
 
-| | ATC-1 (ADAPT-16 / CGPU-4) | CGPU-P reference |
+| | ATC-1 Revision B: ATC-1A (ADAPT-8) and ATC-1C (CGPU-2), one die each | CGPU-P reference |
 |---|---|---|
 | Process | GF180MCU (open PDK) | N3-class |
-| Die | 6.5 × 6.5 mm, 78 % core fill | 24.5 × 24.5 mm, 144 clusters (128 enabled) |
+| Die | 3.93 × 5.12 mm each (wafer.space 1×1 slot), 63 % / 50 % core fill | 24.49 × 24.49 mm (600 mm²), 144 clusters (128 enabled) |
 | Clock | 50 MHz (40 MHz SS sign-off) | 2.5 GHz boost |
-| Peak | 6.4 GFLOP/s per core (128 FLOP/cycle) | 81.92 TFLOPS FP32 |
-| Memory | 16-bit SDR, 100 MB/s, emulated | 384-bit GDDR7 28 Gb/s, 1,344 GB/s |
-| Ridge | 64 FLOP/B (sweepable 16–256) | 61 FLOP/B |
+| Peak | 1.6 GFLOP/s vector + 1.6 GFLOP/s tensor per die (3.2 combined only if both saturate) | 81.92 TFLOPS FP32 |
+| Memory | 16-bit SDR, 100 MB/s raw, 88.89 MB/s payload (16-word burst), emulated | 384-bit GDDR7 28 Gb/s, 1,344 GB/s |
+| Ridge (vector, payload) | 18 FLOP/B (sweepable) | 61 FLOP/B |
 | Package | QFN-88 10 × 10 mm | FCBGA ≈ 50 × 50 mm |
 | Power | < 0.5 W | 350 W board |
-| Yield (model) | 0.92 at D₀ 0.2 cm⁻² | 0.80 with harvesting at D₀ 0.1 cm⁻² |
-| Cost | ≈ USD 1.30 M programme | ≈ USD 762 per card, ≈ USD 300 M NRE |
+| Yield (model) | 0.96 at D₀ 0.2 cm⁻² | 0.80 with harvesting at D₀ 0.1 cm⁻² (assumption-dependent) |
+| Cost | ≈ USD 1.30 M programme; slots 14–16 k USD | p10 739 / p50 784 / p90 833 USD per card (Monte Carlo), ≈ USD 300 M NRE |
 
 ## What this package is and is not
 
-- It is a complete Revision A specification set for manufacturing **ATC-1 and ATB-1** through open-PDK shared runs, including every item of the 30-document register.
+- It is a design specification set for **ATC-1 and ATB-1** through open-PDK shared runs, covering every item of the 30-document register. It is **not yet a manufacturing release**: RTL, GDS, PCB CAD and sign-off evidence are gated deliverables (volume 11 §1).
 - It does not contain RTL, GDS or foundry recipes; those are programme deliverables produced from these specifications. Production-node items are reference envelopes, because N3-class PDKs, masks and recipes are proprietary.
 - Values marked *planning* or *assumption* must be replaced by synthesis results or written quotes; volume 01 §6 lists the open items.

@@ -31,6 +31,8 @@ Planning density 74 kGE/mm² placed (≈ 8.8 µm² per NAND2-equivalent at 7-tra
 
 The two cores do **not** have equal area: ADAPT spends ≈ 245 kGE more on routers, schedulers and per-tile control. That overhead *is* part of the hypothesis, so every result is reported both raw and normalised per mm² of the measured layout (ADAPT §11).
 
+> **Revision B:** this budget does not fit the shared-run slot; the two-die budget and density sensitivity are in volume 11 §2.
+
 ### 2.2 Floorplan (die 6,500 × 6,500 µm, origin lower-left)
 
 | Region | x (µm) | y (µm) | Size (µm) |
@@ -86,6 +88,8 @@ set_max_transition 1.5 [current_design]
 Pipeline budget: BF16 FMA 3 stages, router 1 stage + link 1 stage, SRAM access 1 cycle registered. Any path not meeting 25 ns at SS gets a pipeline stage, never a multicycle exception, unless approved in the SDC review.
 
 ## 4. Pad ring (input to volume 06 §3)
+
+> **Revision B:** each die uses the slot's 74-pad padframe (56 I/O + 18 supply); the lead-by-lead map is `pinmap_atc1_revB.csv` (volume 11 §6). The Revision A ring below applies only to the alternate single-die route.
 
 88 pads, 22 per side, ≈ 250 µm pitch (full list in volume 06 §3):
 

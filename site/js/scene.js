@@ -501,7 +501,7 @@ export function updateLooks(parts, selected, hovered, k) {
 export function setWafer(wafer, dies, w, waferD, yieldFrac, seed = 7) {
   const S = 36 / waferD; // wafer drawn 36 units across
   wafer.disc.scale.set(waferD / 2 * S, 1, waferD / 2 * S);
-  if (wafer.inst) { wafer.group.remove(wafer.inst); wafer.inst.geometry.dispose(); wafer.inst.material.dispose(); }
+  if (wafer.inst) { wafer.group.remove(wafer.inst); wafer.inst.geometry.dispose(); wafer.inst.material.dispose(); wafer.inst.dispose(); }
   const geo = new THREE.BoxGeometry(w * S * 0.92, 0.25, w * S * 0.92);
   const mat = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.4, transparent: true, opacity: 1 });
   const inst = new THREE.InstancedMesh(geo, mat, Math.max(1, dies.length));

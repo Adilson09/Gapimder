@@ -68,6 +68,8 @@ N3-class FinFET (or GAA at 2 nm class) at a leading-edge foundry; 300 mm wafers;
 
 ### 3.3 Pin list (QFN lead = die pad number)
 
+> **Revision B:** superseded by the machine-readable `pinmap_atc1_revB.csv` (74 bonded leads, corner leads open; volume 11 §6–7). The table below is the Revision A single-die map.
+
 | Leads | Side | Assignment |
 |---|---|---|
 | 1–22 | North (W→E) | VSS, VDDIO, XM_DQ0–3, VSS, VDDIO, XM_DQ4–7, XM_DQ8–11, VSS, VDDIO, XM_DQ12–15 |

@@ -1,0 +1,48 @@
+name: checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Quantitative model
+        run: python3 models/test_gpu_model.py
+      - name: Revision B generator
+        working-directory: models
+        run: python3 test_revision_b.py
+      - name: Firmware reference
+        run: python3 firmware/test_firmware_ref.py
+      - name: Browser model matches the Python model
+        run: node site/js/model.test.mjs
+      - name: Game ledger
+        run: node site/js/game/sim.test.mjs
+
+  smoke:
+    runs-on: ubuntu-latest
+    needs: models
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Playwright with Chromium
+        run: |
+          npm install --no-save --prefix "$RUNNER_TEMP/pw" playwright@1
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Pages load and the game closes months
+        env:
+          NODE_PATH: ${{ runner.temp }}/pw/node_modules
+        run: node tests/smoke/smoke.mjs

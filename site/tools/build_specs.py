@@ -64,7 +64,7 @@ page = f"""<!DOCTYPE html>
 <body>
 <header class="site-nav">
   <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 8h4v4H8zM14 8h4v4h-4zM8 14h4v4H8zM14 14h4v4h-4z" fill="currentColor"/></svg>ATC-1</a>
-  <nav aria-label="Site"><a href="index.html">Assembly</a><a href="index.html#configurator">Configurator</a><a href="specs.html" aria-current="page">Specifications</a><a href="index.html#register">Register</a></nav>
+  <nav aria-label="Site"><a href="index.html">Assembly</a><a href="index.html#configurator">Configurator</a><a href="fab.html">The fab</a><a href="game.html">Run the company</a><a href="specs.html" aria-current="page">Specifications</a><a href="index.html#register">Register</a></nav>
 </header>
 <main class="doc">
   <h2 id="toc" style="margin-top:0.6em">Contents</h2>

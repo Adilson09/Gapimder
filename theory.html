@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory of the Firm</title>
+<meta name="claude:search" content="Theory page for the fictional Aurivane simulations: a working double-entry ledger that posts a Bespoke Canada dealership's deposit, floor-plan purchase, interest, delivery and consignment sale, then shows the journal, trial balance, income statement, balance sheet and cash flow. It also explains the Theory of Constraints and Little's law, the wholesale versus consignment break-even, and a constant-elasticity regional demand model with the Lerner pricing rule. Like an interactive accounting and economics textbook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.lgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,36px);margin-top:20px;align-items:start}
+.evs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ice)}
+.evs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px;color:#cfe0e3}
+.evs li.done{color:#fff}
+.evs li.done span:first-child::before{content:"✓ ";color:#ff8aa0;font-weight:700}
+.evs li.next{color:#fff;font-weight:700}
+.evs .amt{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--icem);font-size:14px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.duo div{border-top:4px solid var(--ice);padding-top:8px}
+.duo div.rev{border-top-color:var(--red)}
+.duo b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.duo span{color:var(--icem);font-size:14px}
+.jbox{background:var(--bg);color:var(--ink);padding:14px;border-radius:6px;max-height:360px;overflow:auto}
+.jbox td,.jbox th{font-size:14px;padding:5px 8px 5px 0}
+.jbox tr.memo td{padding-top:12px;font-weight:700}
+.jbox tr.fresh td{background:var(--redsoft)}
+.stmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+.stmts td{font-size:15px}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.steps li::before{content:counter(s);font-stretch:125%;font-weight:800;font-size:28px;line-height:1;color:var(--redink);grid-row:span 2}
+.steps b{display:block}
+.chart{height:320px;margin-top:10px}
+@media(max-width:860px){.lgrid,.stmts{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="notes.html">Engineering notes</a></nav></div></header>
+
+<div class="band dark"><div class="wrap">
+  <h1>Cash is not revenue: every event posts two sides</h1>
+  <div class="lgrid">
+    <div>
+      <ol class="evs" id="evs"></ol>
+      <div class="row" style="margin-top:14px"><button type="button" class="primary" id="post">Post next event</button><button type="button" id="undo">Undo</button><button type="button" id="reset">Start over</button></div>
+    </div>
+    <div>
+      <div class="duo" aria-live="polite"><div><b id="cashIn">$0</b><span>Cash received from customers</span></div><div class="rev"><b id="revRec">$0</b><span>Revenue recognised</span></div></div>
+      <div class="jbox"><table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody id="jr"></tbody></table></div>
+      <p class="note" style="color:var(--icem)" id="tb"></p>
+    </div>
+  </div>
+</div></div>
+
+<nav class="secnav" aria-label="Sections"><div class="scroll">
+  <a href="#statements">Statements</a><a href="#constraints">Theory of Constraints</a><a href="#dealer">Dealer economics</a><a href="#demand">Demand model</a>
+</div></nav>
+
+<section class="band" id="statements"><div class="wrap">
+  <h2>Three statements from one ledger</h2>
+  <p>Each event above posts a balanced entry; the statements below are only views of the same balances. A deposit raises cash and a liability, never revenue. Revenue arrives when the car is handed over, and only the 7% commission is the dealer's revenue on a consigned car.</p>
+  <div class="stmts">
+    <div><h3>Income statement</h3><table><tbody id="is"></tbody></table></div>
+    <div><h3>Balance sheet</h3><table><tbody id="bs"></tbody></table></div>
+    <div><h3>Cash flow</h3><table><tbody id="cf"></tbody></table></div>
+  </div>
+  <p class="note">Amounts follow the Bespoke Canada figures in the review: $9M starting capital, a $314,200 Saguenay sold at 5% off, bought at 82% of MSRP on a 7% floor-plan loan for 90 days, and a 7% consignment commission.</p>
+</div></section>
+
+<section class="band" id="constraints"><div class="wrap sec">
+  <div>
+    <h2>A system runs at the speed of its constraint</h2>
+    <p>The Theory of Constraints gives the factory its five steps. The bottleneck game rewards following them in order, and punishes spending on stations that are not the constraint.</p>
+    <div class="eq">capacity = bays × 365 ÷ cycle days × availability<br>6 × 365 ÷ 15 × 0.90 = <b>131.4</b> aircraft a year</div>
+    <div class="eq" style="margin-top:10px">throughput = WIP ÷ lead time (Little's law)<br>48 ÷ 131 days × 365 = <b>133.7</b> aircraft a year</div>
+  </div>
+  <ol class="steps">
+    <li><b>Identify the constraint</b><span>The wing hall: 100% utilized, eight wing sets queued, while fuselages finish early and wait.</span></li>
+    <li><b>Exploit it</b><span>Never let it starve or stop: preventive maintenance cuts its breakdown risk from 20% to 6% a month.</span></li>
+    <li><b>Subordinate everything else</b><span>Paint at 52% should not run ahead; extra fuselages only become inventory.</span></li>
+    <li><b>Elevate it</b><span>Overtime adds 15% now; a new bay adds about 1.8 aircraft a month after three months; outsourcing bypasses it at a premium.</span></li>
+    <li><b>Go back to step one</b><span>At 150 orders a year, interiors (11.8 a month) becomes the next constraint once the wing hall is lifted.</span></li>
+  </ol>
+</div></section>
+
+<section class="band" id="dealer"><div class="wrap sec">
+  <div>
+    <h2>Wholesale wins until the car sits too long</h2>
+    <p>Wholesale earns the whole margin but carries the inventory and its interest; consignment earns a commission and carries nothing. Setting the two equal gives the holding period at which they break even.</p>
+  </div>
+  <div>
+    <div class="eq">wholesale = <i>P</i>(1 − <i>d</i>) − <i>kP</i> − <i>kP</i> · <i>r</i> · <i>t</i> ÷ 365<br>consignment = <i>c</i> · <i>P</i>(1 − <i>d</i>)<br>break-even <i>t</i> = [<i>P</i>(1 − <i>d</i>)(1 − <i>c</i>) − <i>kP</i>] × 365 ÷ (<i>kP</i> · <i>r</i>)</div>
+    <p style="margin-top:14px">With <i>P</i> = $314,200, <i>d</i> = 5%, <i>k</i> = 82%, <i>r</i> = 7% and <i>c</i> = 7%: wholesale contributes <b id="dw"></b> at 90 days against <b id="dc"></b> of commission, and stays ahead for about <b id="dt"></b> days. <a href="enterprise.html#bespoke">Change the inputs</a>.</p>
+  </div>
+</div></section>
+
+<section class="band" id="demand"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>Regional demand that responds to price, income and reputation</h2>
+      <p>A constant-elasticity form is the first step towards an endogenous economy. Start with partial equilibrium for one industry before attempting a general-equilibrium model.</p>
+      <div class="eq"><i>Q</i><sub>r,t</sub> = <i>A</i><sub>r</sub> (<i>P</i><sub>r,t</sub> ⁄ <i>P</i>*<sub>r,t</sub>)<sup>−ε<sub>r</sub></sup> (<i>Y</i><sub>r,t</sub> ⁄ <i>Y</i><sub>r,0</sub>)<sup>η<sub>r</sub></sup> <i>R</i><sub>t</sub><sup>γ</sup></div>
+      <p class="note">Q: units demanded in region r and period t. P: our price; P*: the competing reference price. Y: regional income against its base year. R: brand reputation index. ε, η, γ: price elasticity, income elasticity and reputation sensitivity, to be estimated.</p>
+    </div>
+    <div class="panel">
+      <div class="two">
+        <div class="fields">
+          <div class="field"><label for="q-p">Our price ÷ competitor price <b id="q-p-v"></b></label><input id="q-p" type="range" min="0.6" max="2" step="0.01"></div>
+          <div class="field"><label for="q-y">Regional income ÷ base year <b id="q-y-v"></b></label><input id="q-y" type="range" min="0.8" max="1.2" step="0.01"></div>
+          <div class="field"><label for="q-r">Reputation index <b id="q-r-v"></b></label><input id="q-r" type="range" min="0.5" max="1.5" step="0.01"></div>
+          <div class="field"><label for="q-c">Unit cost <b id="q-c-v"></b></label><input id="q-c" type="range" min="150000" max="300000" step="1000"></div>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="q-e">Price elasticity ε <b id="q-e-v"></b></label><input id="q-e" type="range" min="0.5" max="4" step="0.05"></div>
+          <div class="field"><label for="q-n">Income elasticity η <b id="q-n-v"></b></label><input id="q-n" type="range" min="0" max="3" step="0.05"></div>
+          <div class="field"><label for="q-g">Reputation sensitivity γ <b id="q-g-v"></b></label><input id="q-g" type="range" min="0" max="2" step="0.05"></div>
+          <div class="row"><button type="button" id="q-reset">Reset</button></div>
+        </div>
+      </div>
+      <div class="kpis" style="margin-top:14px" aria-live="polite">
+        <div><b id="q-q"></b><span>Units a quarter</span></div>
+        <div><b id="q-pr"></b><span>Our price</span></div>
+        <div><b id="q-pi"></b><span>Contribution a quarter</span></div>
+        <div><b id="q-opt"></b><span>Profit-maximising price</span></div>
+      </div>
+      <div class="fig chart"><svg id="q-svg" role="img" aria-label="Contribution by price"></svg></div>
+      <p class="note" id="q-note"></p>
+    </div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
+
+<script src="assets/models.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const M=window.AurModels,{fmt,esc,store}=window.AU;
+  const $=id=>document.getElementById(id);
+  const usd=x=>fmt.usd(x);
+
+  /* ---- ledger story ---- */
+  const chart={Cash:'asset','Vehicle inventory':'asset','Contract liability':'liability','Floor-plan loan':'liability','Payable to consignor':'liability','Share capital':'equity','Vehicle sales':'revenue','Commission revenue':'revenue','Cost of vehicles sold':'expense','Interest expense':'expense'};
+  const d=M.dealer({msrp:314200,holdDays:90,rate:.07,discount:.05});
+  const price=Math.round(d.price),cost=Math.round(d.cost),fin=Math.round(d.financing),com=Math.round(d.consign*100)/100,dep=60000;
+  const EV=[
+    ['Owners invest the starting capital',9000000,[{a:'Cash',dr:9e6},{a:'Share capital',cr:9e6}],'financing'],
+    ['A customer pays a deposit on a bespoke Saguenay',dep,[{a:'Cash',dr:dep},{a:'Contract liability',cr:dep}],'operating',dep,0],
+    ['Buy a Saguenay wholesale on the floor-plan loan',cost,[{a:'Vehicle inventory',dr:cost},{a:'Floor-plan loan',cr:cost}],null],
+    ['Pay 90 days of floor-plan interest',fin,[{a:'Interest expense',dr:fin},{a:'Cash',cr:fin}],'operating'],
+    ['Hand over the car and collect the balance',price,[{a:'Contract liability',dr:dep},{a:'Cash',dr:price-dep},{a:'Vehicle sales',cr:price},{a:'Cost of vehicles sold',dr:cost},{a:'Vehicle inventory',cr:cost}],'operating',price-dep,price],
+    ['Repay the floor-plan loan',cost,[{a:'Floor-plan loan',dr:cost},{a:'Cash',cr:cost}],'financing'],
+    ['Sell a consigned car for its owner',price,[{a:'Cash',dr:price},{a:'Payable to consignor',cr:price-com},{a:'Commission revenue',cr:com}],'operating',price,com],
+    ['Pay the consignor their proceeds',price-com,[{a:'Payable to consignor',dr:price-com},{a:'Cash',cr:price-com}],'operating']
+  ];
+  let n=Math.min(EV.length,Math.max(0,+(store.get('au-ledger')??3)));
+  function ledgerRender(){
+    const L=new M.Ledger(chart);
+    EV.slice(0,n).forEach((e,i)=>L.post(i+1,e[0],e[2],e[3]));
+    $('evs').innerHTML=EV.map((e,i)=>`<li class="${i<n?'done':i===n?'next':''}"><span>${esc(e[0])}</span><span class="amt">${usd(e[1])}</span></li>`).join('');
+    $('jr').innerHTML=L.entries.map(e=>`<tr class="memo${e.n===n?' fresh':''}"><td colspan="3">${e.n}. ${esc(e.memo)}</td></tr>`+e.lines.map(l=>`<tr${e.n===n?' class="fresh"':''}><td>${l.cr?'&emsp;':''}${l.a}</td><td class="n">${l.dr?fmt.n(l.dr/100,2):''}</td><td class="n">${l.cr?fmt.n(l.cr/100,2):''}</td></tr>`).join('')).join('')||'<tr><td colspan="3" class="mute">Nothing posted yet.</td></tr>';
+    const cin=EV.slice(0,n).reduce((t,e)=>t+(e[4]||0),0),rev=EV.slice(0,n).reduce((t,e)=>t+(e[5]||0),0);
+    $('cashIn').textContent=usd(cin);$('revRec').textContent=usd(rev);
+    const tb=L.trial(),st=L.statements();
+    $('tb').textContent=`Trial balance: debits ${fmt.usd(tb.dr/100,2)} = credits ${fmt.usd(tb.cr/100,2)}.`;
+    const row=(a,v,b)=>`<tr><td>${b?'<b>':''}${a}${b?'</b>':''}</td><td class="n">${b?'<b>':''}${fmt.usd(v/100,2)}${b?'</b>':''}</td></tr>`;
+    $('is').innerHTML=st.lines.revenue.map(r=>row(r[0],r[1])).join('')+st.lines.expense.map(r=>row(r[0],-r[1])).join('')+row('Net income',st.net,1);
+    $('bs').innerHTML=st.lines.asset.map(r=>row(r[0],r[1])).join('')+row('Total assets',st.assets,1)+st.lines.liability.map(r=>row(r[0],r[1])).join('')+st.lines.equity.map(r=>row(r[0],r[1])).join('')+row('Retained earnings (this period)',st.net)+row('Liabilities and equity',st.liabilities+st.equity,1);
+    const cf=L.cashFlow();
+    $('cf').innerHTML=row('Operating',cf.operating)+row('Investing',cf.investing)+row('Financing',cf.financing)+row('Change in cash',cf.operating+cf.investing+cf.financing,1)+`<tr><td colspan="2" class="mute" style="font-size:14px">Buying the car on the floor plan moved no cash, so it appears in no section.</td></tr>`;
+    $('post').disabled=n>=EV.length;$('undo').disabled=n===0;
+    $('post').textContent=n>=EV.length?'All events posted':'Post next event';
+    store.set('au-ledger',n);
+  }
+  $('post').addEventListener('click',()=>{if(n<EV.length){n++;ledgerRender();}});
+  $('undo').addEventListener('click',()=>{if(n>0){n--;ledgerRender();}});
+  $('reset').addEventListener('click',()=>{n=0;ledgerRender();});
+  ledgerRender();
+
+  $('dw').textContent=usd(d.wholesale);$('dc').textContent=usd(d.consign);$('dt').textContent=fmt.n(d.breakevenDays);
+
+  /* ---- demand model ---- */
+  const PSTAR=314200,Q0={p:1,y:1,r:1,c:230000,e:1.8,n:1.2,g:.6},A0=40;
+  let Q=Object.assign({},Q0,store.get('au-demand')||{});
+  const qi={p:$('q-p'),y:$('q-y'),r:$('q-r'),c:$('q-c'),e:$('q-e'),n:$('q-n'),g:$('q-g')};
+  const q=(p)=>M.demand({A:A0,P:p*PSTAR,Pstar:PSTAR,Y:Q.y,Y0:1,R:Q.r,eps:Q.e,eta:Q.n,gamma:Q.g});
+  const profit=p=>(p*PSTAR-Q.c)*q(p);
+  const svg=$('q-svg');
+  function draw(){
+    const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+    const ml=W<520?52:68,mr=16,mt=16,mb=40,x0=.6,x1=2;
+    const xs=[];for(let i=0;i<=140;i++)xs.push(x0+(x1-x0)*i/140);
+    const ys=xs.map(profit),yMax=Math.max(...ys,1),yMin=Math.min(0,...ys);
+    const X=v=>ml+(v-x0)/(x1-x0)*(W-ml-mr),Y=v=>mt+(yMax-v)/(yMax-yMin||1)*(H-mt-mb);
+    const step=yMax>4e6?2e6:yMax>2e6?1e6:yMax>8e5?5e5:yMax>2e5?1e5:5e4;
+    let g='';
+    for(let v=0;v<=yMax;v+=step)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--hair)"/><text x="${ml-8}" y="${Y(v)+5}" text-anchor="end" fill="var(--mute)">${v>=1e6?'$'+(v/1e6)+'M':'$'+(v/1e3)+'k'}</text>`;
+    for(const t of (W<520?[.6,1,1.4,1.8]:[.6,.8,1,1.2,1.4,1.6,1.8,2]))g+=`<text x="${X(t)}" y="${H-mb+22}" text-anchor="middle" fill="var(--mute)">${t.toFixed(1)}×</text>`;
+    if(yMin<0)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--rule)"/>`;
+    const path=xs.map((v,i)=>`${i?'L':'M'}${X(v).toFixed(1)},${Y(ys[i]).toFixed(1)}`).join('');
+    g+=`<path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+    const opt=M.lerner(Q.c,Q.e)/PSTAR;
+    if(isFinite(opt)&&opt>=x0&&opt<=x1)g+=`<line x1="${X(opt)}" x2="${X(opt)}" y1="${mt}" y2="${H-mb}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${X(opt)+(X(opt)>W*.7?-6:6)}" y="${mt+14}" text-anchor="${X(opt)>W*.7?'end':'start'}" fill="var(--mute)">Lerner optimum</text>`;
+    g+=`<circle cx="${X(Q.p)}" cy="${Y(profit(Q.p))}" r="7" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`;
+    g+=`<text x="${W-mr}" y="${H-6}" text-anchor="end" fill="var(--mute)">price ÷ competitor price</text>`;
+    svg.innerHTML=g;
+  }
+  const roq=new ResizeObserver(draw);roq.observe(svg);
+  function dem(){
+    $('q-p-v').textContent=Q.p.toFixed(2)+'×';$('q-y-v').textContent=Q.y.toFixed(2)+'×';$('q-r-v').textContent=Q.r.toFixed(2);$('q-c-v').textContent=usd(Q.c);
+    $('q-e-v').textContent=Q.e.toFixed(2);$('q-n-v').textContent=Q.n.toFixed(2);$('q-g-v').textContent=Q.g.toFixed(2);
+    $('q-q').textContent=fmt.n(q(Q.p),1);$('q-pr').textContent=fmt.usd(Q.p*PSTAR/1000)+'k';$('q-pi').textContent=fmt.musd(profit(Q.p)/1e6,2);
+    const opt=M.lerner(Q.c,Q.e);
+    $('q-opt').textContent=isFinite(opt)?fmt.usd(opt/1000)+'k':'None';
+    $('q-note').textContent=isFinite(opt)?`With ε = ${Q.e.toFixed(2)}, the Lerner rule sets price at cost × ε ÷ (ε − 1) = ${fmt.usd(opt)}, a ${fmt.pct(opt/Q.c-1)} markup. Base demand A = ${A0} units a quarter at the competitor's price. Concept values.`:`With ε ≤ 1 demand is inelastic and the model says to raise prices without limit. Constant elasticity only holds locally; competitors and substitutes have to enter the model, which is the P2 roadmap item.`;
+    draw();store.set('au-demand',Q);
+  }
+  for(const k in qi){qi[k].value=Q[k];qi[k].addEventListener('input',()=>{Q[k]=+qi[k].value;dem();});}
+  $('q-reset').addEventListener('click',()=>{Q=Object.assign({},Q0);for(const k in qi)qi[k].value=Q[k];dem();});
+  dem();
+}
+</script>
+</body>
+</html>

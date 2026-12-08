@@ -1,0 +1,10 @@
+{
+  "name": "aurivane-simulations",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Aurivane, Simulations of the Firm: static pages, shared models and tests.",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "e2e": "node tests/e2e.js"
+  }
+}

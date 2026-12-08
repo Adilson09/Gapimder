@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the Enterprise</title>
+<meta name="claude:search" content="Explore page of the fictional Aurivane enterprise: factory station utilization showing the wing hall as the constraint, a wing-hall capacity planner, a parametric engineering data contract for the Saguenay car, a live fixed-timestep driving telemetry rig and a wholesale versus consignment calculator for the Bespoke Canada dealership. Works like an operations-management and product-engineering case study with interactive calculators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:22px}
+.hero .src{font-size:14px;color:var(--icem);margin-top:12px}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,36px)}
+.res .big{margin:4px 0 2px}
+.res .unit{color:var(--mute);font-size:15px}
+.cmp{display:grid;gap:8px;margin:18px 0 10px}
+.verdict{font-weight:700;font-size:17px;padding:10px 0;border-top:2px solid var(--rule)}
+.verdict.over{color:var(--redink)}
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--rule)}
+.dash div{padding:10px 10px 10px 0;border-bottom:1px solid var(--hair)}
+.dash b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(28px,4vw,44px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dash span{font-size:14px;color:var(--mute)}
+.trace{position:relative;height:150px;margin-top:12px;background:var(--soft)}
+.trace canvas{position:absolute;inset:0;width:100%;height:100%}
+.tkey{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:6px;flex-wrap:wrap}
+.tkey i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.hold.on{background:var(--ink);color:var(--bg)}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:42px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.copyrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+@media(max-width:860px){.hgrid,.calc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.dash{grid-template-columns:repeat(3,minmax(0,1fr))}.dash b{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="notes.html">Engineering notes</a></nav></div></header>
+
+<div class="band dark hero"><div class="wrap">
+  <h1>The wing hall sets the pace of the whole factory</h1>
+  <div class="hgrid">
+    <div>
+      <div class="hbars" id="util" aria-label="Station utilization"></div>
+      <p class="src">Published baseline, trailing 60 days, from Aurivane's fictional factory simulation.</p>
+    </div>
+    <div>
+      <div class="kpis">
+        <div><b>48</b><span>Aircraft in work</span></div>
+        <div><b>131 d</b><span>Lead time</span></div>
+        <div><b>8</b><span>Wing queue</span></div>
+        <div><b id="ll">134</b><span>Aircraft a year implied</span></div>
+      </div>
+      <p style="margin-top:14px">Little's law ties the published figures together: 48 aircraft in work over a 131-day lead time means about <b id="ll2">134</b> deliveries a year, just above the hall's capacity. The factory runs at its limit, so the next order waits in the wing queue.</p>
+    </div>
+  </div>
+</div></div>
+
+<nav class="secnav" aria-label="Sections"><div class="scroll">
+  <a href="#factory">Factory</a><a href="#saguenay">Saguenay</a><a href="#drive">Drive</a><a href="#bespoke">Bespoke Canada</a><a href="#economy">Economy</a><a href="#scenarios">Scenarios</a>
+</div></nav>
+
+<section class="band" id="factory"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>Factory: teach the Theory of Constraints on a real bottleneck</h2>
+      <p>The factory already has a meaningful discrete-event simulation, and its published starting state is a textbook operations problem: one station at 100% while paint sits at 52%. An hour lost in the wing hall is an hour lost for the whole firm; an hour saved in paint is a mirage.</p>
+      <p>The underlying mathematics should be available to the player, but not necessary to enjoy the game.</p>
+    </div>
+    <div>
+      <h3>Decisions the factory should offer</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Decision</th><th>Status here</th></tr></thead>
+        <tbody id="fdec"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:28px">
+    <h3>Wing hall capacity planner</h3>
+    <p class="mute">Evaluate an investment before committing capital.</p>
+    <div class="calc">
+      <div class="fields">
+        <div class="field"><label for="c-bays">Production bays <b id="c-bays-v"></b></label><input id="c-bays" type="range" min="3" max="12" step="1"></div>
+        <div class="field"><label for="c-cyc">Cycle time per aircraft <b id="c-cyc-v"></b></label><input id="c-cyc" type="range" min="8" max="25" step="0.5"></div>
+        <div class="field"><label for="c-dem">Annual demand <b id="c-dem-v"></b></label><input id="c-dem" type="range" min="60" max="220" step="5"></div>
+        <div class="field"><label for="c-av">Effective availability <b id="c-av-v"></b></label><input id="c-av" type="range" min="0.6" max="1" step="0.01"></div>
+        <div class="row"><button id="c-reset" type="button">Reset assumptions</button></div>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="unit">Annual capacity</div>
+        <div class="big" id="c-cap"></div>
+        <div class="unit">aircraft per year · required utilization <b id="c-util"></b></div>
+        <div class="cmp">
+          <div class="hbar" id="c-bc"><span>Capacity</span><div class="t"><i></i></div><span class="v"></span></div>
+          <div class="hbar hot" id="c-bd"><span>Demand</span><div class="t"><i></i></div><span class="v"></span></div>
+        </div>
+        <div class="verdict" id="c-verdict"></div>
+        <p id="c-bays-need" class="mute" style="margin:0"></p>
+      </div>
+    </div>
+    <p class="note">Illustrative planning model, not the existing game's production algorithm. Cycle time and availability are assumed inputs. Capacity = bays × 365 ÷ cycle days × availability.</p>
+  </div>
+</div></section>
+
+<section class="band" id="saguenay"><div class="wrap sec">
+  <div>
+    <h2>Saguenay: from configurator to parametric engineering</h2>
+    <p>The configurator already exposes parts, bills of materials and specifications; its published starting configuration is priced at <b class="nw">$314,200</b>. Each choice should change physical and financial outcomes, not only the picture.</p>
+    <p>Every configurable component should share one data contract: geometry, mass, material, cost, durability, supplier, manufacturing lead time and compatibility. That turns scripted vehicles into reusable design patterns, and the same contract can later describe aircraft and industrial machinery.</p>
+  </div>
+  <div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Engineering decision</th><th>Simulated consequence</th></tr></thead>
+      <tbody>
+        <tr><td>Engine displacement</td><td>Torque, consumption, cost</td></tr>
+        <tr><td>Transmission ratios</td><td>Acceleration, maximum speed</td></tr>
+        <tr><td>Suspension geometry</td><td>Handling, comfort, stability</td></tr>
+        <tr><td>Body materials</td><td>Mass, rigidity, manufacturing cost</td></tr>
+        <tr><td>Brake dimensions</td><td>Stopping distance, thermal capacity</td></tr>
+        <tr><td>Battery capacity</td><td>Range, mass, vehicle price</td></tr>
+        <tr><td>Aerodynamic geometry</td><td>Drag, downforce, efficiency</td></tr>
+        <tr><td>Interior materials</td><td>Luxury perception, margin</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note"><span class="pill prop">Proposed</span> The parametric links are not built. The data contract below is.</p>
+    <div class="copyrow" style="margin-top:22px"><h3 style="margin:0">Component data contract</h3><button type="button" id="copy-schema">Copy JSON</button></div>
+    <pre><code id="schema"></code></pre>
+    <p class="note">Sample component with concept values. The ratio and mass fields feed the telemetry rig below.</p>
+  </div>
+</div></section>
+
+<section class="band" id="drive"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>Drive: make every lap an engineering test</h2>
+      <p>Circuit du Fjord is 4.1 km with 13 corners and 27 m of elevation change. It already offers several cameras, transmission settings, driver assists, touch controls and gamepad support. The next pass should favour physical fidelity and engineering feedback, so driving becomes R&amp;D with economic consequences.</p>
+      <div class="kpis" style="margin-top:10px"><div><b>4.1 km</b><span>Lap length</span></div><div><b>13</b><span>Corners</span></div><div><b>27 m</b><span>Elevation change</span></div></div>
+    </div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>System</th><th>Improvement</th><th>Status here</th></tr></thead>
+      <tbody id="dsys"></tbody>
+    </table></div>
+  </div>
+  <div class="panel" style="margin-top:28px">
+    <div class="copyrow"><h3 style="margin:0">Telemetry rig</h3>
+      <div class="seg" role="group" aria-label="Driver"><button type="button" id="d-auto" aria-pressed="true">Test-lap script</button><button type="button" id="d-man" aria-pressed="false">Drive it</button></div>
+    </div>
+    <div class="calc">
+      <div>
+        <div class="dash" aria-live="off">
+          <div><b id="t-speed">0</b><span>km/h</span></div>
+          <div><b id="t-rpm">900</b><span>RPM</span></div>
+          <div><b id="t-gear">1</b><span>Gear</span></div>
+        </div>
+        <div class="trace"><canvas id="t-canvas" aria-label="Throttle and brake, last 12 seconds"></canvas></div>
+        <div class="tkey"><span><i style="background:var(--red)"></i>Throttle</span><span><i style="background:var(--ink)"></i>Brake</span><span>Last 12 seconds</span><span id="t-rate" class="nw"></span></div>
+        <div class="row" style="margin-top:12px" id="d-controls" hidden>
+          <button type="button" class="hold primary" id="d-thr">Hold to accelerate</button>
+          <button type="button" class="hold" id="d-brk">Hold to brake</button>
+          <span class="mute" style="font-size:14px">or the ↑ and ↓ keys</span>
+        </div>
+      </div>
+      <div>
+        <div class="field"><label for="d-mass">Vehicle mass <b id="d-mass-v"></b></label><input id="d-mass" type="range" min="1600" max="2600" step="50"></div>
+        <div class="kpis" style="margin-top:8px">
+          <div><b id="d-z">0</b><span>0–100 km/h</span></div>
+          <div><b id="d-e">0</b><span>Energy to stop from 100 km/h</span></div>
+        </div>
+        <div class="scroll" style="margin-top:14px"><table>
+          <thead><tr><th>Mass</th><th class="n">0–100</th><th class="n">Brake energy</th><th class="n">Tyre load</th></tr></thead>
+          <tbody id="d-tab"></tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="note">Illustrative longitudinal model with concept values and synthetic inputs, not live game telemetry. Physics runs at a fixed 240 Hz however fast the screen draws, so every device computes the same lap.</p>
+  </div>
+</div></section>
+
+<section class="band" id="bespoke"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>Bespoke Canada: separate cash from revenue</h2>
+      <p>The game already models a 36-month operating period, showroom management, inventory financing, exchange-rate hedging, taxation, consignment, wholesale and bespoke commissions, from $9 million of starting capital to a final assessment. It is the most commercially valuable teaching component.</p>
+      <p>Every economic event should post balanced journal entries automatically. When a customer pays a $60,000 deposit on a bespoke vehicle, cash rises but no revenue is earned yet:</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead>
+        <tbody><tr><td>Cash</td><td class="n">$60,000</td><td class="n"></td></tr><tr><td>Contract liability</td><td class="n"></td><td class="n">$60,000</td></tr></tbody>
+      </table></div>
+      <p class="note">The player should have an income statement, balance sheet, cash flow statement, general ledger, trial balance, inventory subledger, receivables aging and rolling forecasts. The first five run in the <a href="theory.html">theory ledger</a>.</p>
+    </div>
+    <div class="panel">
+      <h3>Wholesale versus consignment</h3>
+      <div class="calc" style="grid-template-columns:minmax(0,1fr)">
+        <div class="fields">
+          <div class="field"><label for="w-msrp">Vehicle MSRP <b id="w-msrp-v"></b></label><input id="w-msrp" type="range" min="200000" max="600000" step="100"></div>
+          <div class="field"><label for="w-days">Inventory holding period <b id="w-days-v"></b></label><input id="w-days" type="range" min="0" max="540" step="5"></div>
+          <div class="field"><label for="w-rate">Annual financing rate <b id="w-rate-v"></b></label><input id="w-rate" type="range" min="0" max="0.15" step="0.0025"></div>
+          <div class="field"><label for="w-disc">Customer discount <b id="w-disc-v"></b></label><input id="w-disc" type="range" min="0" max="0.15" step="0.005"></div>
+        </div>
+        <div class="res" aria-live="polite">
+          <div class="cmp">
+            <div class="hbar" id="w-bw"><span>Wholesale</span><div class="t"><i></i></div><span class="v"></span></div>
+            <div class="hbar" id="w-bc"><span>Consignment</span><div class="t"><i></i></div><span class="v"></span></div>
+          </div>
+          <table><tbody>
+            <tr><td>Selling price after discount</td><td class="n" id="w-price"></td></tr>
+            <tr><td>Wholesale inventory cost</td><td class="n" id="w-cost"></td></tr>
+            <tr><td>Financing expense</td><td class="n" id="w-fin"></td></tr>
+            <tr><td>Wholesale contribution</td><td class="n" id="w-whole"></td></tr>
+            <tr><td>Consignment commission</td><td class="n" id="w-cons"></td></tr>
+          </tbody></table>
+          <div class="verdict" id="w-verdict"></div>
+          <p class="mute" id="w-break" style="margin:0"></p>
+          <div class="row" style="margin-top:12px"><button type="button" id="w-reset">Reset assumptions</button></div>
+        </div>
+      </div>
+      <p class="note">Uses the game's stated 82% wholesale acquisition cost and approximate 7% agency commission. Excludes options, insurance, taxes, overhead and allocation constraints.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="economy"><div class="wrap sec">
+  <div><h2>An economy that answers back</h2></div>
+  <div>
+    <p>Today the factory exposes adjustable order rates and Bespoke Canada uses regional market parameters. Both should become markets that respond to the player: consumer preferences, price elasticity, competing firms, income, interest and exchange rates, labour markets, trade and production constraints.</p>
+    <p>Start with partial-equilibrium demand for individual industries, where regional demand depends on relative price, regional income and brand reputation, before attempting a full general-equilibrium economy. That path also connects to the CGE research in the Mathematical Index.</p>
+    <p><a class="btn" href="theory.html#demand">Open the demand model</a></p>
+  </div>
+</div></section>
+
+<section class="band" id="scenarios"><div class="wrap sec">
+  <div>
+    <h2>Eight scenarios, each with a briefing and a debrief</h2>
+    <p>Each scenario opens with a management briefing and closes by explaining the consequences of the player's decisions, including the alternatives they did not take. That is what separates this from a conventional tycoon game.</p>
+    <p><a class="btn primary" href="play.html">Play The bottleneck</a></p>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Scenario</th><th>Learning objective</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td><a href="play.html">The bottleneck</a></td><td>Operations management</td><td><span class="pill tested">Playable prototype</span></td></tr>
+      <tr><td>The luxury recession</td><td>Liquidity and restructuring</td><td><span class="pill prop">Proposed</span></td></tr>
+      <tr><td>The European supplier</td><td>Foreign exchange exposure</td><td><span class="pill prop">Proposed</span></td></tr>
+      <tr><td>The electric transition</td><td>Capital budgeting</td><td><span class="pill prop">Proposed</span></td></tr>
+      <tr><td>The defective component</td><td>Quality management</td><td><span class="pill prop">Proposed</span></td></tr>
+      <tr><td>The hostile competitor</td><td>Pricing and game theory</td><td><span class="pill prop">Proposed</span></td></tr>
+      <tr><td>The international expansion</td><td>Corporate strategy</td><td><span class="pill prop">Proposed</span></td></tr>
+      <tr><td>The board meeting</td><td>Governance and agency theory</td><td><span class="pill prop">Proposed</span></td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="play.html">Play</a> · <a href="theory.html">Theory</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
+
+<script src="assets/models.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const M=window.AurModels,{fmt,esc,copy,store}=window.AU;
+  const $=id=>document.getElementById(id);
+
+  /* utilization, published baseline */
+  const U=[['Wing hall',1],['Interiors',.92],['Fuselage',.88],['Final assembly',.74],['Flight test',.73],['Fabrication',.56],['Paint',.52]];
+  $('util').innerHTML=U.map(([k,v])=>`<div class="hbar${v>=1?' hot':''}"><span>${k}</span><div class="t"><i style="width:${v*100}%"></i></div><span class="v">${Math.round(v*100)}%</span></div>`).join('');
+  const ll=Math.round(M.littles({wip:48,leadDays:131}));$('ll').textContent=ll;$('ll2').textContent=ll;
+
+  const pills={tested:'<span class="pill tested">In The bottleneck</span>',prop:'<span class="pill prop">Proposed</span>'};
+  const FD=[['Capital spending on machinery and production bays','tested'],['Workforce recruitment, training, overtime and productivity','tested','Overtime only'],['Preventive maintenance and equipment breakdowns','tested'],['Supplier shortages, substitutions and procurement','tested','Shortages only'],['Quality assurance, defective components and rework','prop'],['Scheduling, order priority and contractual penalties','tested','Late penalties only'],['Make-or-buy analysis and outsourcing','tested']];
+  $('fdec').innerHTML=FD.map(r=>`<tr><td>${r[0]}</td><td>${pills[r[1]]}${r[2]?` <span class="mute">${r[2]}</span>`:''}</td></tr>`).join('');
+
+  /* capacity planner */
+  const C0={bays:6,cyc:15,dem:130,av:.9};
+  let C=Object.assign({},C0,store.get('au-cap')||{});
+  const cin={bays:$('c-bays'),cyc:$('c-cyc'),dem:$('c-dem'),av:$('c-av')};
+  function cap(){
+    const r=M.capacity({bays:C.bays,cycleDays:C.cyc,demand:C.dem,availability:C.av});
+    $('c-bays-v').textContent=C.bays;$('c-cyc-v').textContent=fmt.n(C.cyc,C.cyc%1?1:0)+' days';$('c-dem-v').textContent=C.dem+' aircraft';$('c-av-v').textContent=fmt.pct(C.av);
+    $('c-cap').textContent=fmt.n(r.capacity,1);$('c-util').textContent=fmt.pct(r.utilization,1);
+    const mx=Math.max(r.capacity,C.dem);
+    $('c-bc').querySelector('i').style.width=r.capacity/mx*100+'%';$('c-bc').querySelector('.v').textContent=fmt.n(r.capacity);
+    $('c-bd').querySelector('i').style.width=C.dem/mx*100+'%';$('c-bd').querySelector('.v').textContent=fmt.n(C.dem);
+    const v=$('c-verdict');
+    if(r.slack>=0){v.textContent=`Available capacity: ${fmt.n(r.slack,1)} aircraft a year.`;v.className='verdict'+(r.utilization>.95?' over':'');}
+    else{v.textContent=`Short by ${fmt.n(-r.slack,1)} aircraft a year. The queue grows every month.`;v.className='verdict over';}
+    const need=M.baysFor({cycleDays:C.cyc,demand:C.dem,availability:C.av,target:.85});
+    $('c-bays-need').textContent=`Holding utilization at 85%, which leaves room for breakdowns and variation, needs ${need} bay${need>1?'s':''}${need>C.bays?`, ${need-C.bays} more than today`:''}.`;
+    store.set('au-cap',C);
+  }
+  for(const k in cin){cin[k].value=C[k];cin[k].addEventListener('input',()=>{C[k]=+cin[k].value;cap();});}
+  $('c-reset').addEventListener('click',()=>{C=Object.assign({},C0);for(const k in cin)cin[k].value=C[k];cap();});
+  cap();
+
+  /* Saguenay component contract */
+  const P=M.car.params;
+  const schema={contract:'aurivane.component/1',id:'SAG-DRV-7DCT',name:'Seven-speed dual-clutch transmission',category:'drivetrain',
+    geometry:{envelope_mm:[680,520,560],mount_points:4,cad_ref:'sag/drivetrain/7dct.glb#node=Gearbox'},
+    mass_kg:96,material:{case:'aluminium A356-T6',gears:'case-hardened steel 18CrNiMo7-6'},
+    cost:{unit_cad:11800,tooling_cad:2400000,currency:'CAD'},
+    durability:{design_life_km:300000,service_interval_km:60000,mtbf_h:12000},
+    supplier:{name:'Concept supplier',region:'EU',lead_time_days:84,second_source:false},
+    performance:{gear_ratios:P.gears,final_drive:P.fd,efficiency:P.eff,max_input_torque_nm:750},
+    compatibility:{requires:['SAG-ENG-V8-40'],excludes:['SAG-ENG-EV-DUAL'],markets:['CA','US','EU']}};
+  const js=JSON.stringify(schema,null,2);
+  $('schema').textContent=js;
+  $('copy-schema').addEventListener('click',()=>copy(js));
+
+  /* drive systems */
+  const DS=[['Tyres','Slip angle, slip ratio, temperature and load sensitivity','prop'],['Suspension','Independent wheel movement, spring and damper forces','prop'],['Drivetrain','Torque curves, differential, gear ratios','impl','Torque curve and ratios'],['Braking','Weight transfer, brake fade and ABS','prop'],['Environment','Wet surfaces, snow, ice and variable grip','prop'],['Audio','RPM-dependent engine sound, tyre scrub, wind','prop'],['Camera','Inertia, suspension response, cockpit movement','prop'],['Competition','Ghost vehicles, AI opponents, time trials','prop'],['Telemetry','Live engineering data and comparative test reports','impl','Live trace and mass comparison']];
+  const SL={impl:'<span class="pill tested">In the rig</span>',prop:'<span class="pill prop">Proposed</span>'};
+  $('dsys').innerHTML=DS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${SL[r[2]]}${r[3]?` <span class="mute">${r[3]}</span>`:''}</td></tr>`).join('');
+
+  /* telemetry rig: fixed 240 Hz physics, render on animation frames */
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mass=+(store.get('au-mass')||2050);
+  const params=()=>Object.assign({},P,{mass});
+  let car=M.car.create(),fs=new M.FixedStep(240),auto=true,thr=0,brk=0;
+  const hist=[];let sampleAcc=0;
+  const cv=$('t-canvas'),cx=cv.getContext('2d');
+  function draw(){
+    const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+    if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+    cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+    const cs=getComputedStyle(document.body),ink=cs.color,red='#e4002b';
+    cx.strokeStyle=cs.getPropertyValue('--hair');cx.lineWidth=1;
+    for(const y of [.25,.5,.75]){cx.beginPath();cx.moveTo(0,h*y);cx.lineTo(w,h*y);cx.stroke();}
+    const n=360;
+    const line=(idx,col)=>{cx.strokeStyle=col;cx.lineWidth=2;cx.beginPath();hist.forEach((p,i)=>{const x=w-(hist.length-1-i)/(n-1)*w,y=h-6-p[idx]*(h-12);i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.stroke();};
+    line(1,ink);line(0,red);
+  }
+  let frames=0,steps=0,lastSec=performance.now(),last=performance.now();
+  function frame(now){
+    const dt=(now-last)/1000;last=now;
+    const p=params();
+    steps+=fs.advance(dt,h=>{
+      const [a,b]=auto?M.car.script(car.t):[thr,brk];
+      M.car.step(car,p,a,b,h);
+      sampleAcc+=h;if(sampleAcc>=1/30){sampleAcc-=1/30;hist.push([a,b]);if(hist.length>360)hist.shift();}
+    });
+    frames++;
+    if(now-lastSec>=1000){$('t-rate').textContent=`Physics ${Math.round(steps*1000/(now-lastSec))} Hz · screen ${Math.round(frames*1000/(now-lastSec))} fps`;frames=0;steps=0;lastSec=now;}
+    $('t-speed').textContent=Math.round(car.v*3.6);$('t-rpm').textContent=fmt.n(Math.round(car.rpm/10)*10);$('t-gear').textContent=car.gear;
+    draw();
+    requestAnimationFrame(frame);
+  }
+  if(!reduce)requestAnimationFrame(t=>{last=t;requestAnimationFrame(frame);});
+  else{for(let i=0;i<240*10;i++){const [a,b]=M.car.script(car.t);M.car.step(car,params(),a,b,1/240);if(i%8===0){hist.push([a,b]);if(hist.length>360)hist.shift();}}$('t-speed').textContent=Math.round(car.v*3.6);$('t-rpm').textContent=fmt.n(Math.round(car.rpm/10)*10);$('t-gear').textContent=car.gear;$('t-rate').textContent='Paused for reduced motion';draw();}
+  const ro=new ResizeObserver(draw);ro.observe(cv);
+  function massUI(){
+    $('d-mass-v').textContent=fmt.n(mass)+' kg';
+    $('d-z').textContent=fmt.n(M.car.zeroTo100(params()),2)+' s';
+    $('d-e').textContent=fmt.n(.5*mass*(100/3.6)**2/1000)+' kJ';
+    const rows=[1800,2050,2300,2550].map(m=>{const pp=Object.assign({},P,{mass:m});return `<tr${m===mass?' style="font-weight:700"':''}><td class="nw">${fmt.n(m)} kg</td><td class="n">${fmt.n(M.car.zeroTo100(pp),2)} s</td><td class="n">${fmt.n(.5*m*(100/3.6)**2/1000)} kJ</td><td class="n">${fmt.n(m/2050*100)}%</td></tr>`;});
+    $('d-tab').innerHTML=rows.join('');
+    store.set('au-mass',mass);
+  }
+  $('d-mass').value=mass;$('d-mass').addEventListener('input',e=>{mass=+e.target.value;massUI();});massUI();
+  function setAuto(a){auto=a;$('d-auto').setAttribute('aria-pressed',a);$('d-man').setAttribute('aria-pressed',!a);$('d-controls').hidden=a;thr=0;brk=0;}
+  $('d-auto').addEventListener('click',()=>setAuto(true));$('d-man').addEventListener('click',()=>setAuto(false));
+  function hold(btn,set){const on=v=>{set(v);btn.classList.toggle('on',v>0);};btn.addEventListener('pointerdown',e=>{btn.setPointerCapture(e.pointerId);on(1);});for(const ev of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(ev,()=>on(0));}
+  hold($('d-thr'),v=>thr=v);hold($('d-brk'),v=>brk=v);
+  addEventListener('keydown',e=>{if(auto||e.target.matches('input,select,textarea'))return;if(e.key==='ArrowUp'){thr=1;e.preventDefault();}if(e.key==='ArrowDown'){brk=1;e.preventDefault();}});
+  addEventListener('keyup',e=>{if(e.key==='ArrowUp')thr=0;if(e.key==='ArrowDown')brk=0;});
+
+  /* wholesale vs consignment */
+  const W0={msrp:314200,days:90,rate:.07,disc:.05};
+  let W=Object.assign({},W0,store.get('au-deal')||{});
+  const win={msrp:$('w-msrp'),days:$('w-days'),rate:$('w-rate'),disc:$('w-disc')};
+  function deal(){
+    const r=M.dealer({msrp:W.msrp,holdDays:W.days,rate:W.rate,discount:W.disc});
+    $('w-msrp-v').textContent=fmt.usd(W.msrp);$('w-days-v').textContent=W.days+' days';$('w-rate-v').textContent=fmt.pct(W.rate,2);$('w-disc-v').textContent=fmt.pct(W.disc,1);
+    $('w-price').textContent=fmt.usd(r.price);$('w-cost').textContent=fmt.usd(r.cost);$('w-fin').textContent=fmt.usd(r.financing);$('w-whole').textContent=fmt.usd(r.wholesale);$('w-cons').textContent=fmt.usd(r.consign);
+    const mx=Math.max(Math.abs(r.wholesale),r.consign,1);
+    const bw=$('w-bw'),bc=$('w-bc');
+    bw.querySelector('i').style.width=Math.max(0,r.wholesale)/mx*100+'%';bw.querySelector('.v').textContent=fmt.usd(r.wholesale/1000,1)+'k';
+    bc.querySelector('i').style.width=r.consign/mx*100+'%';bc.querySelector('.v').textContent=fmt.usd(r.consign/1000,1)+'k';
+    bw.classList.toggle('hot',r.better==='Wholesale');bc.classList.toggle('hot',r.better!=='Wholesale');
+    $('w-verdict').textContent=`${r.better} generates the higher modeled contribution, by ${fmt.usd(Math.abs(r.wholesale-r.consign))}.`;
+    $('w-break').textContent=r.breakevenDays<0?'Consignment wins at any holding period with these prices.':isFinite(r.breakevenDays)?`Wholesale stays ahead until the car sits about ${fmt.n(r.breakevenDays)} days on the floor.`:'With free financing, holding time does not change the comparison.';
+    store.set('au-deal',W);
+  }
+  for(const k in win){win[k].value=W[k];win[k].addEventListener('input',()=>{W[k]=+win[k].value;deal();});}
+  $('w-reset').addEventListener('click',()=>{W=Object.assign({},W0);for(const k in win)win[k].value=W[k];deal();});
+  deal();
+}
+</script>
+</body>
+</html>

@@ -701,6 +701,7 @@ const EVENTS = [
   { key: 'foundryBoom', p: 0.015, when: (st) => st.fabs.some((f) => f.status === 'running'), apply(st) { st.events.push({ key: 'foundryBoom', left: 12, mult: { service: 1.6 }, text: 'Foundry shortage' }); return 'A foundry capacity shortage raises demand for your contract wafers by 60 % for a year.'; } },
 ];
 function rollEvents(st) {
+  if (st.quiet) return; // previews leave random events out
   for (const e of EVENTS) if (e.when(st) && rand(st) < e.p) note(st, 'event', e.apply(st));
 }
 
@@ -805,7 +806,12 @@ function achievements(st) {
 export const GOAL_NAMES = GOALS.map((g) => g[0]);
 
 // ---------------------------------------------------------------- previews, saving
-export function preview(st) { const c = structuredClone(st); step(c); return c.history[c.history.length - 1]; }
+// The month as it would close with the decisions made so far. Random events are left out unless asked for
+// (with them, the preview equals the close exactly: the generator state travels with the game).
+export function preview(st, { events = false } = {}) {
+  const c = structuredClone(st); c.quiet = !events; step(c);
+  return { ...c.history[c.history.length - 1], notes: c.inbox, state: c };
+}
 export function save(st) { return JSON.stringify(st); }
 export function load(json) {
   const st = JSON.parse(json);

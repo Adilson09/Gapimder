@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Index Manufacturing: run the company</title>
+<meta name="claude:search" content="A monthly turn-based business strategy game about a fictional GPU maker and fab owner. Each turn you read the income statement, balance sheet and cash flow statement, set prices, wafer starts and budgets, design chips, build fab modules and data centres, take OEM contracts and raise or repay financing, preview the month's statements, then close the books. Company rules and markets are calibrated to AMD and NVIDIA reported financial results, which also serve as benchmarks.">
+<meta name="description" content="Run Index Manufacturing month by month: design GPUs, fill the fab, sell through OEMs, build AI factories, and judge every decision by its income statement, balance sheet and cash flow, benchmarked against AMD and NVIDIA.">
+<link rel="stylesheet" href="vendor/fonts/archivo.css">
+<link rel="stylesheet" href="css/blueprint.css">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.webgpu.min.js","three/webgpu":"./vendor/three/three.webgpu.min.js","three/tsl":"./vendor/three/three.tsl.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body class="game">
+<header class="site-nav">
+  <a class="brand" href="fab.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M6 19V7h3v12zM11 19V11h3v8zM16 19V5h3v14z" fill="currentColor"/></svg>Index Manufacturing</a>
+  <nav aria-label="Site">
+    <a href="index.html">ATC-1 assembly</a>
+    <a href="fab.html">The fab</a>
+    <a href="game.html" aria-current="page">Run the company</a>
+    <a href="specs.html">Specifications</a>
+  </nav>
+</header>
+
+<div class="bar" id="bar">
+  <div class="bar-l">
+    <span class="when" id="when">Loading</span>
+    <span class="chips" id="chips"></span>
+  </div>
+  <div class="bar-r">
+    <details class="menu" id="menu">
+      <summary>Game</summary>
+      <div class="menu-p">
+        <form id="new-form">
+          <label for="new-name">Company name</label><input id="new-name" maxlength="40" value="Index Manufacturing">
+          <label for="new-seed">Seed (a different seed, different luck)</label><input id="new-seed" type="number" min="1" max="999999" value="2027">
+          <button type="submit" class="b">New game</button>
+        </form>
+        <button type="button" class="b" data-act="export">Download save file</button>
+        <label class="b file">Open save file<input type="file" id="import" accept="application/json,.json"></label>
+        <p class="small">The game saves itself in this browser after every change.</p>
+      </div>
+    </details>
+    <button type="button" class="b primary" id="close-btn" data-act="close">Close the month</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Game sections">
+    <a href="#briefing" data-tab="briefing">Briefing</a>
+    <a href="#reports" data-tab="reports">Reports</a>
+    <a href="#products" data-tab="products">Products and pricing</a>
+    <a href="#design" data-tab="design">Design suite</a>
+    <a href="#fab" data-tab="fab">Manufacturing</a>
+    <a href="#market" data-tab="market">Market and OEMs</a>
+    <a href="#dc" data-tab="dc">Data centres</a>
+    <a href="#finance" data-tab="finance">Budgets and finance</a>
+    <a href="#rules" data-tab="rules">Company rules</a>
+  </nav>
+  <main class="main" id="main" tabindex="-1"></main>
+  <aside class="pv" id="pv" aria-label="This month's preview">
+    <h2>This month</h2>
+    <div id="pv-body"><p class="small">Working out the month…</p></div>
+  </aside>
+</div>
+
+<footer class="site-foot">
+  <p>Index Manufacturing, its rivals and its OEM customers are fictional. AMD and NVIDIA figures come from their published financial results and are used to calibrate the markets and company rules and as benchmarks; no decision or result in the game is attributed to them. Money is in US dollars; statements are in millions.</p>
+</footer>
+
+<script type="module" src="js/game/ui.js"></script>
+</body>
+</html>

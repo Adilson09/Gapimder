@@ -83,7 +83,7 @@ assert.throws(() => S.load('{"version":0}'), /another version/);
 
 // 5. preview equals the real close
 {
-  const g = play(3, 14), pv = S.preview(g);
+  const g = play(3, 14), pv = S.preview(g, { events: true });
   S.step(g);
   assert.deepEqual(pv.is, g.history.at(-1).is, 'preview income statement equals the close');
   assert.deepEqual(pv.cf, g.history.at(-1).cf, 'preview cash flow equals the close');

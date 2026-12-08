@@ -1,9 +1,11 @@
 /* Aurivane shared models.
    Pure functions used by the pages, the counterfactual worker and the node tests.
-   Nothing here reads the clock or the frame rate: the same inputs and seed give the same result on any device. */
+   Nothing here reads the clock or the frame rate: the same inputs and seed give the same result on any device.
+   The firm is modelled as events first (REA): economic events change resources, recognition rules derive
+   ledger entries from them, and statements are computed from the ledger only at the close. */
 (function (root) {
   'use strict';
-  const M = { version: '2.0.0' };
+  const M = { version: '2.1.0' };
 
   /* ---------- deterministic randomness ---------- */
   function mulberry32(a) {
@@ -59,151 +61,449 @@
   /* Profit-maximising price with constant elasticity and unit cost c (Lerner rule). */
   M.lerner = function (c, eps) { return eps > 1 ? c * eps / (eps - 1) : Infinity; };
 
-  /* ---------- double-entry ledger (amounts kept in integer cents of the unit) ---------- */
-  function Ledger(chart) { this.chart = chart; this.entries = []; }
-  Ledger.prototype.post = function (date, memo, lines, cf) {
+
+  const clamp = (x, lo, hi) => Math.min(hi == null ? 1 : hi, Math.max(lo || 0, x));
+
+  /* ---------- double-entry ledger (amounts kept in integer cents of the unit) ----------
+     Level II of the hybrid model. Entries are never typed in: each is derived from a recognised
+     economic event (kind 'event' or 'adjusting'), or is the opening position or the year-end close. */
+  const KINDS = ['opening', 'event', 'adjusting', 'closing'];
+  function Ledger(chart) { this.chart = chart; this.entries = []; this.running = {}; for (const a in chart) this.running[a] = 0; }
+  Ledger.prototype.post = function (date, memo, lines, cf, meta) {
+    meta = meta || {};
+    const kind = meta.kind || 'event';
+    if (!KINDS.includes(kind)) throw new Error('Unknown entry kind: ' + kind);
     let d = 0, c = 0;
-    const L = lines.map(l => {
+    const L = [];
+    for (const l of lines) {
       if (!(l.a in this.chart)) throw new Error('Unknown account: ' + l.a);
       const dr = Math.round((l.dr || 0) * 100), cr = Math.round((l.cr || 0) * 100);
       if (dr < 0 || cr < 0) throw new Error('Negative amount in: ' + memo);
+      if (!dr && !cr) continue;
       d += dr; c += cr;
-      return { a: l.a, dr, cr };
-    });
+      L.push({ a: l.a, dr, cr });
+    }
     if (d !== c) throw new Error('Unbalanced entry: ' + memo + ' (' + d + ' vs ' + c + ')');
     if (d === 0) throw new Error('Empty entry: ' + memo);
-    const e = { n: this.entries.length + 1, date, memo, lines: L, cf: cf || null };
+    const e = { n: this.entries.length + 1, date, memo, lines: L, cf: cf || null, cfl: meta.cfl || null, kind, event: meta.event || null };
     this.entries.push(e);
+    for (const l of L) this.running[l.a] += l.dr - l.cr;
     return e;
   };
-  Ledger.prototype.balances = function () {
+  /* Balances through date t (inclusive); all entries when t is omitted. */
+  Ledger.prototype.balances = function (t) {
     const b = {};
     for (const a in this.chart) b[a] = 0;
-    for (const e of this.entries) for (const l of e.lines) b[l.a] += l.dr - l.cr;
+    for (const e of this.entries) if (t == null || e.date <= t) for (const l of e.lines) b[l.a] += l.dr - l.cr;
     return b;
   };
-  Ledger.prototype.trial = function () {
-    const b = this.balances(); let dr = 0, cr = 0;
+  Ledger.prototype.trial = function (t) {
+    const b = this.balances(t); let dr = 0, cr = 0;
     const rows = Object.keys(b).filter(a => b[a] !== 0).map(a => {
       const v = b[a]; if (v > 0) dr += v; else cr -= v;
       return { a, dr: v > 0 ? v : 0, cr: v < 0 ? -v : 0 };
     });
     return { rows, dr, cr };
   };
-  Ledger.prototype.statements = function () {
-    const b = this.balances(), ty = this.chart;
-    let rev = 0, exp = 0, as = 0, li = 0, eq = 0;
-    const lines = { revenue: [], expense: [], asset: [], liability: [], equity: [] };
-    for (const a in b) {
-      const v = b[a]; if (!v) continue; const t = ty[a];
-      if (t === 'revenue') { rev -= v; lines.revenue.push([a, -v]); }
-      else if (t === 'expense') { exp += v; lines.expense.push([a, v]); }
-      else if (t === 'asset') { as += v; lines.asset.push([a, v]); }
+  Ledger.prototype.clone = function () { const L = new Ledger(this.chart); L.entries = this.entries.slice(); L.running = Object.assign({}, this.running); return L; };
+  /* Current balance of one account, in cents. */
+  Ledger.prototype.balance = function (a) { return this.running[a]; };
+  /* Statement of financial position from a set of balances. Income and expense balances not yet
+     closed are shown as the year's earnings to date, so the position balances before and after the close. */
+  function position(chart, b) {
+    const lines = { asset: [], liability: [], equity: [] };
+    let as = 0, li = 0, eq = 0, earn = 0;
+    for (const a in chart) {
+      const v = b[a] || 0, t = chart[a];
+      if (t === 'revenue' || t === 'expense') { earn -= v; continue; }
+      if (t === 'asset') { as += v; lines.asset.push([a, v]); }
       else if (t === 'liability') { li -= v; lines.liability.push([a, -v]); }
       else { eq -= v; lines.equity.push([a, -v]); }
     }
-    const net = rev - exp;
-    return { rev, exp, net, assets: as, liabilities: li, equity: eq + net, lines, balanced: as === li + eq + net };
-  };
-  /* Direct-method cash flow: every entry that moves cash carries a section tag. */
-  Ledger.prototype.cashFlow = function (cash) {
-    cash = cash || 'Cash';
-    const g = { operating: 0, investing: 0, financing: 0 };
+    lines.equity.push(['Earnings for the year to date', earn]);
+    eq += earn;
+    return { assets: as, liabilities: li, equity: eq, earnings: earn, lines, balanced: as === li + eq };
+  }
+  M.position = position;
+  /* Level III: the financial statements for the period (t0, t1]. Income statement from the period's
+     activity (closing entries excluded), position at t1 against t0, direct-method cash flow. Cents. */
+  Ledger.prototype.report = function (t0, t1, cashAccount) {
+    const cash = cashAccount || 'Cash', ch = this.chart, act = {};
+    for (const a in ch) act[a] = 0;
+    const cf = { operating: 0, investing: 0, financing: 0 }, cfl = { operating: {}, investing: {}, financing: {} };
+    let entries = 0;
     for (const e of this.entries) {
-      if (!e.cf) continue;
-      g[e.cf] += e.lines.filter(l => l.a === cash).reduce((s, l) => s + l.dr - l.cr, 0);
+      if (e.date <= t0 || e.date > t1) continue;
+      entries++;
+      if (e.kind !== 'closing') for (const l of e.lines) act[l.a] += l.dr - l.cr;
+      if (e.cf) {
+        const v = e.lines.reduce((s, l) => s + (l.a === cash ? l.dr - l.cr : 0), 0);
+        const k = e.cfl || e.memo;
+        cf[e.cf] += v; cfl[e.cf][k] = (cfl[e.cf][k] || 0) + v;
+      }
     }
-    return g;
+    const revenue = [], expense = []; let rev = 0, exp = 0;
+    for (const a in ch) {
+      if (ch[a] === 'revenue') { revenue.push([a, -act[a]]); rev -= act[a]; }
+      else if (ch[a] === 'expense') { expense.push([a, act[a]]); exp += act[a]; }
+    }
+    const b0 = this.balances(t0), b1 = this.balances(t1);
+    const prior = position(ch, b0), pos = position(ch, b1);
+    const list = o => Object.keys(o).map(k => [k, o[k]]);
+    const net = cf.operating + cf.investing + cf.financing;
+    return {
+      t0, t1, entries,
+      income: { revenue, expense, rev, exp, net: rev - exp },
+      position: pos, prior,
+      cash: { operating: cf.operating, investing: cf.investing, financing: cf.financing,
+        lines: { operating: list(cfl.operating), investing: list(cfl.investing), financing: list(cfl.financing) },
+        open: b0[cash], close: b1[cash], net },
+      reconciles: net === b1[cash] - b0[cash],
+      balanced: prior.balanced && pos.balanced
+    };
+  };
+  /* Year-end close: income and expense balances are transferred to retained earnings. */
+  Ledger.prototype.closeYear = function (t, re) {
+    const b = this.balances(t), lines = []; let net = 0;
+    for (const a in this.chart) {
+      const ty = this.chart[a];
+      if ((ty === 'revenue' || ty === 'expense') && b[a]) { lines.push(b[a] > 0 ? { a, cr: b[a] / 100 } : { a, dr: -b[a] / 100 }); net -= b[a]; }
+    }
+    if (!lines.length) return null;
+    if (net) lines.push(net > 0 ? { a: re, cr: net / 100 } : { a: re, dr: -net / 100 });
+    return this.post(t, 'Year-end close: income and expenses to ' + re.toLowerCase(), lines, null, { kind: 'closing' });
   };
   M.Ledger = Ledger;
 
-  /* ---------- The bottleneck: a deterministic factory scenario ---------- */
+  /* ---------- REA enterprise ----------
+     Commitments are promises and make no entry. Events are recorded first; the recognition rule for the
+     event type decides whether and when an entry is derived: now, at the month-end close, or never. */
+  function Enterprise(chart, rules) {
+    this.ledger = new Ledger(chart); this.rules = rules;
+    this.events = []; this.commitments = []; this.pending = [];
+  }
+  Enterprise.prototype.commit = function (c) {
+    c = Object.assign({ id: 'C' + (this.commitments.length + 1) }, c);
+    this.commitments.push(c);
+    return c;
+  };
+  Enterprise.prototype.record = function (e) {
+    if (!(e.type in this.rules)) throw new Error('No recognition rule for event type: ' + e.type);
+    e = Object.assign({ id: 'E' + (this.events.length + 1) }, e);
+    this.events.push(e);
+    const r = this.rules[e.type];
+    if (r && r.when === 'close') this.pending.push(e);
+    else if (r) this.recognise(e, e.date, 'event');
+    return e;
+  };
+  Enterprise.prototype.recognise = function (e, date, kind) {
+    const j = this.rules[e.type].entry(e);
+    return this.ledger.post(date, j.memo || e.memo || e.type, j.lines, j.cf, { event: e.id, kind, cfl: j.cfl });
+  };
+  /* Month-end close: events whose rule defers recognition become adjusting entries dated at the close. */
+  Enterprise.prototype.close = function (t) {
+    const due = this.pending.filter(e => e.date <= t);
+    this.pending = this.pending.filter(e => e.date > t);
+    return due.map(e => this.recognise(e, t, 'adjusting'));
+  };
+  Enterprise.prototype.clone = function () {
+    const x = new Enterprise(this.ledger.chart, this.rules);
+    x.ledger = this.ledger.clone(); x.events = this.events.slice();
+    x.commitments = this.commitments.slice(); x.pending = this.pending.slice();
+    return x;
+  };
+  M.Enterprise = Enterprise;
+  /* A rule for an event settled in cash: debit the claim, credit cash, tag the cash-flow line. */
+  function paid(claim, cfl, cf) {
+    return { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: claim, dr: e.amount }, { a: 'Cash', cr: e.amount }], cf: cf || 'operating', cfl }) };
+  }
+
+  /* ---------- Bespoke Canada: one month of a dealership, events first ---------- */
+  const dChart = {
+    Cash: 'asset', Receivables: 'asset', 'Vehicle inventory': 'asset',
+    'Floor-plan loan': 'liability', 'Customer deposits': 'liability', 'Payable to consignor': 'liability', 'Commissions payable': 'liability',
+    'Share capital': 'equity', 'Retained earnings': 'equity',
+    'Vehicle sales': 'revenue', 'Consignment commission': 'revenue',
+    'Cost of vehicles sold': 'expense', 'Floor-plan interest': 'expense', 'Sales commissions': 'expense'
+  };
+  const dRules = {
+    SaleOrder: null,
+    ShareIssue: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Cash', dr: e.amount }, { a: 'Share capital', cr: e.amount }], cf: 'financing', cfl: 'Shares issued' }) },
+    DepositReceipt: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Cash', dr: e.amount }, { a: 'Customer deposits', cr: e.amount }], cf: 'operating', cfl: 'Receipts from customers' }) },
+    VehicleAcquisition: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Vehicle inventory', dr: e.amount }, { a: 'Floor-plan loan', cr: e.amount }] }) },
+    InterestPayment: paid('Floor-plan interest', 'Interest paid'),
+    Transfer: { when: 'now', entry: e => ({ memo: e.memo, lines: [
+      { a: 'Customer deposits', dr: e.deposit }, { a: 'Receivables', dr: e.price - e.deposit }, { a: 'Vehicle sales', cr: e.price },
+      { a: 'Cost of vehicles sold', dr: e.cost }, { a: 'Vehicle inventory', cr: e.cost }] }) },
+    CustomerPayment: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Cash', dr: e.amount }, { a: 'Receivables', cr: e.amount }], cf: 'operating', cfl: 'Receipts from customers' }) },
+    CommissionEarned: { when: 'close', entry: e => ({ memo: e.memo, lines: [{ a: 'Sales commissions', dr: e.amount }, { a: 'Commissions payable', cr: e.amount }] }) },
+    LoanRepayment: paid('Floor-plan loan', 'Floor-plan loan repaid', 'financing'),
+    ConsignmentSale: { when: 'now', entry: e => ({ memo: e.memo, lines: [
+      { a: 'Cash', dr: e.price }, { a: 'Payable to consignor', cr: e.price - e.commission }, { a: 'Consignment commission', cr: e.commission }],
+      cf: 'operating', cfl: 'Receipts from customers' }) },
+    ConsignorPayment: paid('Payable to consignor', 'Paid to consignors')
+  };
+  /* One month, in date order. Floor-plan interest is 7% a year on $257,644 for the 30 days the car is held. */
+  const dSteps = [
+    { day: 1, type: 'ShareIssue', title: 'Owners subscribe capital', amount: 9000000, resource: 'Cash', from: 'Owners', to: 'Bespoke Canada', note: 'Cash comes in; the dual is the claim the owners now hold on the firm.' },
+    { day: 1, type: 'VehicleAcquisition', title: 'A Saguenay arrives on floor plan', amount: 257644, resource: 'One Saguenay', from: 'Aurivane, paid by the lender', to: 'Bespoke Canada', note: 'The lender pays the factory: a car and a debt, and no cash moves.' },
+    { day: 2, type: 'SaleOrder', commitment: true, title: 'A customer orders it', price: 298490, resource: 'The Saguenay, promised', from: 'Bespoke Canada', to: 'Customer', note: 'A commitment: both sides have promised and nothing has moved yet. No entry.' },
+    { day: 2, type: 'DepositReceipt', title: 'The customer pays a deposit', amount: 60000, resource: 'Cash', from: 'Customer', to: 'Bespoke Canada', note: 'Cash arrives before the car is handed over, so it is owed back in kind: a contract liability, not revenue.' },
+    { day: 12, type: 'ConsignmentSale', title: 'A consigned Saguenay is sold, as agent', price: 298490, commission: 20894.3, resource: 'Cash; the car was never the dealer’s', from: 'Buyer', to: 'Bespoke Canada, for the owner', note: 'Acting as agent, the dealer earns only the 7% commission; the rest is owed to the owner.' },
+    { day: 15, type: 'ConsignorPayment', title: 'The consignor is paid', amount: 277595.7, resource: 'Cash', from: 'Bespoke Canada', to: 'Consignor', note: 'Settles what was collected on the owner’s behalf.' },
+    { day: 30, type: 'Transfer', title: 'The car is delivered', price: 298490, deposit: 60000, cost: 257644, resource: 'One Saguenay', from: 'Bespoke Canada', to: 'Customer', note: 'Control passes: the deposit is applied, the rest is owed, and revenue and cost are recognised together.' },
+    { day: 30, type: 'CustomerPayment', title: 'The customer pays the balance', amount: 238490, resource: 'Cash', from: 'Customer', to: 'Bespoke Canada', note: 'The dual of the delivery: the customer’s debt is settled.' },
+    { day: 30, type: 'CommissionEarned', title: 'The salesperson earns 2% commission', amount: 5969.8, resource: 'Selling effort', from: 'Salesperson', to: 'Bespoke Canada', note: 'Earned today and paid next month: recognised at the close, as an accrual.' },
+    { day: 30, type: 'InterestPayment', title: 'Floor-plan interest is paid', amount: 1482.34, resource: 'Cash', from: 'Bespoke Canada', to: 'Lender', note: 'What holding the car cost: 7% a year for 30 days.' },
+    { day: 30, type: 'LoanRepayment', title: 'The floor-plan loan is repaid', amount: 257644, resource: 'Cash', from: 'Bespoke Canada', to: 'Lender', note: 'A financing outflow, although it paid for the car the dealer sold.' }
+  ];
+  function dealership(n, close) {
+    const E = new Enterprise(dChart, dRules);
+    for (const st of dSteps.slice(0, n == null ? dSteps.length : n)) {
+      const x = Object.assign({ date: 1, memo: st.title }, st);
+      if (st.commitment) E.commit(x); else E.record(x);
+    }
+    if (close) E.close(1);
+    return E;
+  }
+  M.dealership = { chart: dChart, rules: dRules, steps: dSteps, run: dealership };
+
+  /* ---------- The bottleneck: a deterministic factory scenario on REA ---------- */
   const ST = ['Fabrication', 'Wing hall', 'Fuselage', 'Final assembly', 'Interiors', 'Paint', 'Flight test'];
   const A = {
     months: 12, ticks: 2,                 // decisions monthly, flow in half-month ticks
-    price: 21, deposit: 2.1, varCost: 15.5, fixed: 38, late: 0.25,   // $M, concept values
+    price: 21, deposit: 2.1, materials: 15.5, wages: 24, crewWage: 0.5, overhead: 14, late: 0.25,   // $M, concept values
     otCost: 0.8, otBoost: 0.15, pmCost: 0.3,
-    bayCost: 12, bayDelay: 3, bayLife: 120, maxBays: 9, baseBays: 6,
+    bayCost: 12, bayDelay: 3, bayLife: 120, plantDep: 2.5, maxBays: 9, baseBays: 6,
     outPremium: 1.4, outLead: 2, outMax: 4,
     due: 4, demand: [130, 150], demandStep: 3,
     perBay: 365 / 12 / 15 * 0.9,          // 15-day cycle, 90% availability, per month
     cap: { Fabrication: 19.3, Fuselage: 12.3, 'Final assembly': 14.6, Interiors: 11.8, Paint: 20.8, 'Flight test': 14.8 },
-    breakWing: [0.2, 0.06], breakOther: [0.1, 0.03], shortage: 0.12
+    breakOther: [0.1, 0.03], shortage: 0.12,
+    wear0: 0.6, wearRate: 0.05, pmRepair: 0.08,
+    minCash: 25, draw: 5, rate: 0.065,
+    hireCost: 0.3, train: 2, severance: 0.6, maxCrews: 12,
+    morale0: 0.7, relax: 0.2, otMorale: 0.03, otSupport: 0.02,
+    support0: 0.42, certify: 0.5, lapse: 0.2, ask: 4, strikeHold: 0.35, strikeReject: 0.2, accept: 0.5
   };
+  /* Wing hall breakdown probability rises with physical wear; maintenance cuts it. */
+  const pWing = (wear, pm) => (0.05 + 0.25 * wear) * (pm ? 0.4 : 1);
   const chart = {
-    Cash: 'asset', 'Property, plant and equipment': 'asset', 'Accumulated depreciation': 'asset',
-    'Contract liability': 'liability', 'Share capital': 'equity', 'Retained earnings': 'equity',
-    Revenue: 'revenue', 'Cost of sales': 'expense', 'Operating costs': 'expense', Overtime: 'expense',
-    Maintenance: 'expense', 'Outsourcing premium': 'expense', 'Late penalties': 'expense', Depreciation: 'expense'
+    Cash: 'asset', Receivables: 'asset', Inventory: 'asset', 'Assets under construction': 'asset',
+    'Property, plant and equipment': 'asset', 'Accumulated depreciation': 'asset',
+    'Trade payables': 'liability', 'Wages payable': 'liability', 'Contract liability': 'liability', 'Revolving credit': 'liability',
+    'Share capital': 'equity', 'Retained earnings': 'equity',
+    Revenue: 'revenue', 'Cost of sales': 'expense', 'Wages and salaries': 'expense', Overtime: 'expense', Overhead: 'expense',
+    'Recruiting and training': 'expense', Severance: 'expense', Maintenance: 'expense', 'Outsourcing premium': 'expense',
+    'Late penalties': 'expense', Interest: 'expense', Depreciation: 'expense'
+  };
+  const rules = {
+    DepositReceipt: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Cash', dr: e.amount }, { a: 'Contract liability', cr: e.amount }], cf: 'operating', cfl: 'Receipts from customers' }) },
+    MaterialReceipt: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Inventory', dr: e.amount }, { a: 'Trade payables', cr: e.amount }] }) },
+    SupplierPayment: paid('Trade payables', 'Paid to suppliers'),
+    Transfer: { when: 'now', entry: e => ({ memo: e.memo, lines: [
+      { a: 'Contract liability', dr: e.n * e.deposit }, { a: 'Receivables', dr: e.n * (e.price - e.deposit) }, { a: 'Revenue', cr: e.n * e.price },
+      { a: 'Cost of sales', dr: e.n * e.cost }, { a: 'Inventory', cr: e.n * e.cost }] }) },
+    CustomerPayment: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Cash', dr: e.amount }, { a: 'Receivables', cr: e.amount }], cf: 'operating', cfl: 'Receipts from customers' }) },
+    LabourService: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: e.account, dr: e.amount }, { a: 'Wages payable', cr: e.amount }] }) },
+    WagePayment: paid('Wages payable', 'Paid to employees'),
+    ServiceAcquisition: paid('Overhead', 'Paid to suppliers'),
+    Maintenance: paid('Maintenance', 'Paid to suppliers'),
+    Recruiting: paid('Recruiting and training', 'Paid to suppliers'),
+    Separation: paid('Severance', 'Paid to employees'),
+    WingSetPurchase: paid('Outsourcing premium', 'Paid to suppliers'),
+    PenaltyClaim: paid('Late penalties', 'Penalties paid to customers'),
+    BayConstruction: paid('Assets under construction', 'Wing bays built', 'investing'),
+    Drawdown: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Cash', dr: e.amount }, { a: 'Revolving credit', cr: e.amount }], cf: 'financing', cfl: 'Revolving credit drawn' }) },
+    Repayment: paid('Revolving credit', 'Revolving credit repaid', 'financing'),
+    InterestPayment: paid('Interest', 'Interest paid'),
+    BayCommissioned: { when: 'now', entry: e => ({ memo: e.memo, lines: [{ a: 'Property, plant and equipment', dr: e.amount }, { a: 'Assets under construction', cr: e.amount }] }) },
+    Depreciation: { when: 'close', entry: e => ({ memo: e.memo, lines: [{ a: 'Depreciation', dr: e.amount }, { a: 'Accumulated depreciation', cr: e.amount }] }) },
+    /* Economic events the ledger does not see: they change the firm's state, not its balances. */
+    WingSetReceipt: null, Breakdown: null, Shortage: null, Strike: null, Quit: null
   };
   const OT = ['none', 'Wing hall', 'Interiors', 'Fuselage', 'Final assembly'];
+  const UNION = ['hold', 'offer', 'settle'];
   function norm(d) {
     d = d || {};
+    const int = (v, hi) => Math.max(0, Math.min(hi, Math.floor(+v || 0)));
     return {
       overtime: OT.includes(d.overtime) ? d.overtime : 'none',
       pm: !!d.pm,
-      outsource: Math.max(0, Math.min(A.outMax, Math.floor(+d.outsource || 0))),
-      bay: !!d.bay
+      outsource: int(d.outsource, A.outMax),
+      bay: !!d.bay,
+      hire: int(d.hire, 2),
+      layoff: int(d.layoff, 2),
+      raise: [0, 2, 4].includes(+d.raise) ? +d.raise : 0,
+      union: UNION.includes(d.union) ? d.union : 'hold'
     };
   }
   function create(seed) {
-    const L = new Ledger(chart);
+    const E = new Enterprise(chart, rules);
     const s = {
       seed: seed >>> 0, month: 0, bays: A.baseBays, pending: [], out: [],
       q: { fab: 7, wingQ: 8, wingDone: 11, fusQ: 6, fusDone: 13, int: 8, paint: 6, test: 8 },
-      orders: [], nextId: 1, delivered: 0, onTime: 0, lateDelivered: 0, ordersIn: 0,
-      history: [], decisions: [], ledger: L, credit: {}
+      orders: [], nextId: 1, delivered: 0, onTime: 0, lateDelivered: 0, ordersIn: 0, strikes: 0,
+      crews: A.baseBays, trainees: [], morale: A.morale0, wage: 1, wear: A.wear0, wagesDue: A.wages, revolver: 0, peakDraw: 0,
+      union: { support: A.support0, status: 'organizing' },
+      history: [], decisions: [], budgets: {}, credit: {}, ent: E, ledger: E.ledger
     };
     for (const k of ST) s.credit[k] = 0;
     for (const [n, due] of [[8, 1], [6, 2], [8, 2], [10, 3], [9, 4], [7, 5]])
       for (let i = 0; i < n; i++) s.orders.push({ id: s.nextId++, due });
-    L.post(0, 'Opening balances', [
-      { a: 'Cash', dr: 180 }, { a: 'Property, plant and equipment', dr: 620 },
-      { a: 'Contract liability', cr: 48 * A.deposit }, { a: 'Share capital', cr: 500 },
-      { a: 'Retained earnings', cr: 800 - 48 * A.deposit - 500 }
-    ], null);
+    E.commit({ type: 'SaleOrders', date: 0, n: s.orders.length, price: A.price, agent: 'Customers' });
+    const q = s.q, started = q.wingQ + q.wingDone + q.int + q.paint + q.test;
+    const assets = 180 + started * A.materials + 900 - 280, liabilities = A.wages + s.orders.length * A.deposit;
+    E.ledger.post(0, 'Opening position', [
+      { a: 'Cash', dr: 180 }, { a: 'Inventory', dr: started * A.materials },
+      { a: 'Property, plant and equipment', dr: 900 }, { a: 'Accumulated depreciation', cr: 280 },
+      { a: 'Wages payable', cr: A.wages }, { a: 'Contract liability', cr: s.orders.length * A.deposit },
+      { a: 'Share capital', cr: 500 }, { a: 'Retained earnings', cr: assets - liabilities - 500 }
+    ], null, { kind: 'opening' });
     return s;
   }
-  function step(s, dIn) {
-    const d = norm(dIn), m = s.month + 1, L = s.ledger, ev = [];
+  function cloneState(s) {
+    const c = {};
+    for (const k in s) if (k !== 'ent' && k !== 'ledger' && k !== 'history' && k !== 'budgets') c[k] = s[k];
+    const x = JSON.parse(JSON.stringify(c));
+    x.ent = s.ent.clone(); x.ledger = x.ent.ledger; x.history = []; x.budgets = {};
+    return x;
+  }
+  /* The budget for the coming month under decisions d: the same model run on a copy with expected
+     values in place of random draws (mean orders, expected breakdown and strike losses). Pure. */
+  function budget(s, d) {
+    const c = cloneState(s);
+    step(c, d, { plan: true });
+    const m = c.month, r = c.ledger.report(m - 1, m), h = c.history[0];
+    return { m, report: r, delivered: h.delivered, orders: h.orders, lateOpen: h.lateOpen, decisions: norm(d) };
+  }
+  function step(s, dIn, opt) {
+    opt = opt || {};
+    const plan = !!opt.plan, d = norm(dIn), m = s.month + 1, E = s.ent, U = s.union, ev = [];
+    if (s.month >= A.months) throw new Error('The year is over');
+    if (opt.budget && !plan) s.budgets[m] = budget(s, d);
     s.decisions.push(d);
+    const coo = t => ev.push({ who: 'coo', text: t }), cos = t => ev.push({ who: 'cos', text: t });
+    const rec = (type, x) => E.record(Object.assign({ type, date: m }, x));
+    const pl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+    const r4 = M.stream(s.seed, m, 4), uQuit = r4(), uOffer = r4(), uStrike = r4();
+
+    /* Wages earned last month are paid now. */
+    if (s.wagesDue > 0) rec('WagePayment', { amount: s.wagesDue, memo: 'Wages earned last month paid', agent: 'Employees' });
+    if (s.revolver > 0) rec('InterestPayment', { amount: s.revolver * A.rate / 12, memo: 'Interest on the revolving credit', agent: 'Bank' });
+
+    /* Workforce decisions. */
+    if (d.layoff > 0) {
+      const k = Math.min(d.layoff, s.crews - 1);
+      if (k > 0) {
+        s.crews -= k; s.morale = clamp(s.morale - 0.06 * k); U.support = clamp(U.support + 0.08 * k);
+        rec('Separation', { n: k, amount: k * A.severance, memo: 'Severance for ' + pl(k, 'crew'), agent: 'Employees' });
+        cos('Laid off ' + pl(k, 'crew') + ' with ' + fmtM(k * A.severance) + ' severance. ' + s.crews + ' crews remain; the floor took it badly.');
+      }
+    }
+    if (d.hire > 0) {
+      const k = Math.min(d.hire, A.maxCrews - s.crews - s.trainees.length);
+      if (k > 0) {
+        for (let i = 0; i < k; i++) s.trainees.push(m + A.train);
+        E.commit({ type: 'EmploymentContracts', date: m, n: k, agent: 'New crews' });
+        rec('Recruiting', { n: k, amount: k * A.hireCost, memo: 'Recruiting and training ' + pl(k, 'crew'), agent: 'Recruiters' });
+        cos('Hired ' + pl(k, 'crew') + '. In training until month ' + (m + A.train) + ', paid from today.');
+      }
+    }
+    if (d.raise > 0) {
+      s.wage *= 1 + d.raise / 100; U.support = clamp(U.support - 0.02 * d.raise);
+      E.commit({ type: 'WageIncrease', date: m, pct: d.raise, agent: 'Employees' });
+      cos('A ' + d.raise + '% raise takes effect this month.');
+    }
+    let strike = false, strikeRisk = 0;
+    if (U.status === 'bargaining') {
+      strikeRisk = d.union === 'hold' ? A.strikeHold : d.union === 'offer' ? (1 - A.accept) * A.strikeReject : 0;
+      if (d.union === 'settle') {
+        s.wage *= 1 + A.ask / 100; s.morale = clamp(s.morale + 0.08); U.status = 'contract';
+        E.commit({ type: 'CollectiveAgreement', date: m, pct: A.ask, agent: 'Union' });
+        cos('Contract signed at the union’s ' + A.ask + '%. Labour peace for the rest of the year.');
+      } else if (d.union === 'offer') {
+        if (plan || uOffer < A.accept) {
+          s.wage *= 1.02; s.morale = clamp(s.morale + 0.04); U.status = 'contract';
+          E.commit({ type: 'CollectiveAgreement', date: m, pct: 2, agent: 'Union' });
+          if (!plan) cos('The union accepted 2%. Contract signed.');
+        } else { strike = uStrike < A.strikeReject; cos('The union rejected 2% and is still bargaining.'); }
+      } else if (!plan) strike = uStrike < A.strikeHold;
+    }
+
+    /* Wing bays: build, commission, and dilute the hall's wear with new equipment. */
     if (d.bay && s.bays + s.pending.length < A.maxBays) {
       s.pending.push(m + A.bayDelay);
-      L.post(m, 'Commission a wing bay', [{ a: 'Property, plant and equipment', dr: A.bayCost }, { a: 'Cash', cr: A.bayCost }], 'investing');
-      ev.push('Ordered a wing bay; it comes online in month ' + (m + A.bayDelay) + '.');
+      E.commit({ type: 'ConstructionContract', date: m, amount: A.bayCost, agent: 'Contractor' });
+      rec('BayConstruction', { amount: A.bayCost, memo: 'Wing bay construction', agent: 'Contractor' });
+      const need = s.bays + s.pending.length - s.crews - s.trainees.length;
+      coo('Ordered a wing bay, online in month ' + (m + A.bayDelay) + '.' + (need > 0 ? ' It needs a crew to run it.' : ''));
     }
     const online = s.pending.filter(x => x <= m).length;
-    if (online) { s.bays += online; s.pending = s.pending.filter(x => x > m); ev.push(online + ' new wing bay' + (online > 1 ? 's' : '') + ' online: ' + s.bays + ' bays.'); }
+    if (online) {
+      s.wear = s.wear * s.bays / (s.bays + online);
+      s.bays += online; s.pending = s.pending.filter(x => x > m);
+      rec('BayCommissioned', { n: online, amount: online * A.bayCost, memo: pl(online, 'wing bay') + ' commissioned' });
+      coo(pl(online, 'new wing bay') + ' online: ' + s.bays + ' bays' + (s.crews < s.bays ? ', but only ' + s.crews + ' crews to run them.' : '.'));
+    }
+    const ready = s.trainees.filter(x => x <= m).length;
+    if (ready) { s.crews += ready; s.trainees = s.trainees.filter(x => x > m); cos(pl(ready, 'crew') + ' finished training: ' + s.crews + ' crews on the floor.'); }
+    if (!plan && s.morale < 0.55 && s.crews > 1 && uQuit < (0.55 - s.morale) * 2) {
+      s.crews--; rec('Quit', { n: 1, memo: 'A wing crew quit', agent: 'Employees' });
+      cos('A wing crew quit for a competitor. Morale is ' + Math.round(s.morale * 100) + '%; ' + s.crews + ' crews left.');
+    }
 
+    /* Orders: a sale commitment and its deposit. */
     const rate = (m <= A.demandStep ? A.demand[0] : A.demand[1]) / 12;
-    const n = poisson(rate, M.stream(s.seed, m, 1));
+    const n = plan ? Math.round(rate) : poisson(rate, M.stream(s.seed, m, 1));
     for (let i = 0; i < n; i++) s.orders.push({ id: s.nextId++, due: m + A.due });
     s.q.fab += n; s.ordersIn += n;
-    if (n) L.post(m, 'Deposits on ' + n + ' new orders', [{ a: 'Cash', dr: n * A.deposit }, { a: 'Contract liability', cr: n * A.deposit }], 'operating');
+    if (n) {
+      E.commit({ type: 'SaleOrders', date: m, n, price: A.price, agent: 'Customers' });
+      rec('DepositReceipt', { n, amount: n * A.deposit, memo: 'Deposits on ' + pl(n, 'new order'), agent: 'Customers' });
+    }
 
+    /* Make or buy. */
     if (d.outsource > 0) {
       const k = Math.min(d.outsource, s.q.wingQ);
       if (k > 0) {
         s.q.wingQ -= k; s.out.push({ m: m + A.outLead, n: k });
-        L.post(m, 'Outsourced ' + k + ' wing sets', [{ a: 'Outsourcing premium', dr: k * A.outPremium }, { a: 'Cash', cr: k * A.outPremium }], 'operating');
-        ev.push('Bought ' + k + ' wing set' + (k > 1 ? 's' : '') + ' from a supplier; due in month ' + (m + A.outLead) + '.');
+        rec('WingSetPurchase', { n: k, amount: k * A.outPremium, memo: 'Premium for ' + pl(k, 'outsourced wing set'), agent: 'Supplier' });
+        coo('Sent ' + pl(k, 'wing set') + ' to a supplier; due back in month ' + (m + A.outLead) + '.');
       }
     }
     const arr = s.out.filter(o => o.m <= m).reduce((t, o) => t + o.n, 0);
     s.out = s.out.filter(o => o.m > m);
-    if (arr) { s.q.wingDone += arr; ev.push(arr + ' outsourced wing set' + (arr > 1 ? 's' : '') + ' arrived.'); }
+    if (arr) { s.q.wingDone += arr; rec('WingSetReceipt', { n: arr, memo: pl(arr, 'outsourced wing set') + ' received' }); coo(pl(arr, 'outsourced wing set') + ' arrived at final assembly.'); }
 
+    /* Capacity this month: machines, crews, morale, wear and luck. */
     const r = M.stream(s.seed, m, 2), u1 = r(), u2 = r(), u3 = r(), u4 = r();
-    const cap = Object.assign({}, A.cap, { 'Wing hall': s.bays * A.perBay });
+    const prod = 1 + 0.15 * (s.morale - A.morale0);
+    const cap = Object.assign({}, A.cap, { 'Wing hall': Math.min(s.bays, s.crews) * A.perBay * prod });
     if (d.overtime !== 'none') cap[d.overtime] *= 1 + A.otBoost;
-    if (u1 < A.breakWing[d.pm ? 1 : 0]) { cap['Wing hall'] *= 0.65; ev.push('Wing hall breakdown: capacity down 35% this month.'); }
-    const other = ST.filter(x => x !== 'Wing hall')[Math.floor(u2 * 6)];
-    if (u3 < A.breakOther[d.pm ? 1 : 0]) { cap[other] *= 0.75; ev.push(other + ' breakdown: capacity down 25% this month.'); }
-    if (u4 < A.shortage) { cap.Fabrication *= 0.6; ev.push('Supplier shortage: forgings late, fabrication down 40% this month.'); }
+    const pW = pWing(s.wear, d.pm), pO = A.breakOther[d.pm ? 1 : 0];
+    if (plan) {
+      cap['Wing hall'] *= 1 - pW * 0.35;
+      for (const k of ST) if (k !== 'Wing hall') cap[k] *= 1 - pO * 0.25 / 6;
+      cap.Fabrication *= 1 - A.shortage * 0.4;
+      for (const k of ST) cap[k] *= 1 - strikeRisk * 0.5;
+    } else {
+      if (u1 < pW) { cap['Wing hall'] *= 0.65; rec('Breakdown', { station: 'Wing hall', memo: 'Wing hall breakdown' }); coo('Wing hall breakdown: capacity down 35% this month. Hall wear is ' + Math.round(s.wear * 100) + '%.'); }
+      const other = ST.filter(x => x !== 'Wing hall')[Math.floor(u2 * 6)];
+      if (u3 < pO) { cap[other] *= 0.75; rec('Breakdown', { station: other, memo: other + ' breakdown' }); coo(other + ' breakdown: capacity down 25% this month.'); }
+      if (u4 < A.shortage) { cap.Fabrication *= 0.6; rec('Shortage', { memo: 'Forgings late' }); coo('Supplier shortage: forgings late, fabrication down 40% this month.'); }
+      if (strike) {
+        for (const k of ST) cap[k] *= 0.5;
+        s.morale = clamp(s.morale - 0.1); s.strikes++;
+        rec('Strike', { memo: 'Strike', agent: 'Union' });
+        cos('The union walked out for half the month. Every station ran at half capacity.');
+      }
+    }
 
+    /* Flow. */
     const done = {}; for (const k of ST) done[k] = 0;
     /* Fractional capacity carries between ticks, capped at one unit, so idle time cannot be banked. */
-    const take = (k, q) => { const c = s.credit; c[k] = Math.min(c[k] + cap[k] / A.ticks, cap[k] / A.ticks + 1); const n = Math.min(q, Math.floor(c[k])); c[k] -= n; done[k] += n; return n; };
+    const take = (k, q) => { const c = s.credit; c[k] = Math.min(c[k] + cap[k] / A.ticks, cap[k] / A.ticks + 1); const x = Math.min(q, Math.floor(c[k])); c[k] -= x; done[k] += x; return x; };
     let out = 0, o;
     for (let t = 0; t < A.ticks; t++) {
       const q = s.q;   // downstream first, so work moves one stage per tick
@@ -215,48 +515,96 @@
       o = take('Fuselage', q.fusQ); q.fusQ -= o; q.fusDone += o;
       o = take('Fabrication', q.fab); q.fab -= o; q.wingQ += o; q.fusQ += o;
     }
+    /* Materials are bought as fabrication starts an aircraft, and paid in the month. */
+    if (done.Fabrication) {
+      const v = done.Fabrication * A.materials;
+      rec('MaterialReceipt', { n: done.Fabrication, amount: v, memo: 'Materials for ' + pl(done.Fabrication, 'aircraft') + ' started', agent: 'Suppliers' });
+      rec('SupplierPayment', { amount: v, memo: 'Materials paid', agent: 'Suppliers' });
+    }
     let onT = 0, lateD = 0;
     for (let i = 0; i < out; i++) { const ord = s.orders.shift(); if (m <= ord.due) onT++; else lateD++; }
     s.delivered += out; s.onTime += onT; s.lateDelivered += lateD;
     if (out) {
-      L.post(m, 'Delivered ' + out + ' aircraft', [{ a: 'Cash', dr: out * (A.price - A.deposit) }, { a: 'Contract liability', dr: out * A.deposit }, { a: 'Revenue', cr: out * A.price }], 'operating');
-      L.post(m, 'Production cost of delivered aircraft', [{ a: 'Cost of sales', dr: out * A.varCost }, { a: 'Cash', cr: out * A.varCost }], 'operating');
+      rec('Transfer', { n: out, price: A.price, deposit: A.deposit, cost: A.materials, memo: pl(out, 'aircraft') + ' delivered', agent: 'Customers' });
+      rec('CustomerPayment', { amount: out * (A.price - A.deposit), memo: 'Balance paid on ' + pl(out, 'aircraft'), agent: 'Customers' });
     }
-    L.post(m, 'Fixed operating costs', [{ a: 'Operating costs', dr: A.fixed }, { a: 'Cash', cr: A.fixed }], 'operating');
-    if (d.overtime !== 'none') L.post(m, 'Overtime: ' + d.overtime, [{ a: 'Overtime', dr: A.otCost }, { a: 'Cash', cr: A.otCost }], 'operating');
-    if (d.pm) L.post(m, 'Preventive maintenance', [{ a: 'Maintenance', dr: A.pmCost }, { a: 'Cash', cr: A.pmCost }], 'operating');
-    const nb = s.bays - A.baseBays;
-    if (nb > 0) L.post(m, 'Depreciation on new wing bays', [{ a: 'Depreciation', dr: nb * A.bayCost / A.bayLife }, { a: 'Accumulated depreciation', cr: nb * A.bayCost / A.bayLife }], null);
-    const lateOpen = s.orders.filter(x => x.due <= m).length;
-    if (lateOpen) L.post(m, 'Late-delivery penalties on ' + lateOpen + ' aircraft', [{ a: 'Late penalties', dr: lateOpen * A.late }, { a: 'Cash', cr: lateOpen * A.late }], 'operating');
 
+    /* Labour earned this month is owed until next month; other costs are paid as incurred. */
+    const strikeCut = plan ? strikeRisk * 0.4 : strike ? 0.4 : 0;
+    const labour = (A.wages + (s.crews + s.trainees.length - A.baseBays) * A.crewWage) * s.wage * (1 - strikeCut);
+    rec('LabourService', { account: 'Wages and salaries', amount: labour, memo: 'Wages earned', agent: 'Employees' });
+    s.wagesDue = labour;
+    if (d.overtime !== 'none') {
+      const ot = A.otCost * s.wage;
+      rec('LabourService', { account: 'Overtime', amount: ot, memo: 'Overtime earned: ' + d.overtime.toLowerCase(), agent: 'Employees' });
+      s.wagesDue += ot;
+    }
+    rec('ServiceAcquisition', { amount: A.overhead, memo: 'Plant overhead', agent: 'Suppliers' });
+    if (d.pm) rec('Maintenance', { amount: A.pmCost, memo: 'Preventive maintenance', agent: 'Contractor' });
+    const lateOpen = s.orders.filter(x => x.due <= m).length;
+    if (lateOpen) rec('PenaltyClaim', { n: lateOpen, amount: lateOpen * A.late, memo: 'Late-delivery penalties on ' + pl(lateOpen, 'aircraft'), agent: 'Customers' });
+
+    /* Treasury: the revolving credit keeps cash at its floor and is repaid from any surplus. */
+    const cashNow = E.ledger.balance('Cash') / 100;
+    if (cashNow < A.minCash) {
+      const x = Math.ceil((A.minCash - cashNow) / A.draw) * A.draw;
+      s.revolver += x; s.peakDraw = Math.max(s.peakDraw, s.revolver);
+      rec('Drawdown', { amount: x, memo: 'Revolving credit drawn', agent: 'Bank' });
+    } else if (s.revolver > 0 && cashNow >= A.minCash + A.draw) {
+      const x = Math.min(s.revolver, Math.floor((cashNow - A.minCash) / A.draw) * A.draw);
+      s.revolver -= x;
+      rec('Repayment', { amount: x, memo: 'Revolving credit repaid', agent: 'Bank' });
+    }
+
+    /* State that the ledger does not see: wear, morale, union support. */
     const util = {}; for (const k of ST) util[k] = cap[k] > 0 ? Math.min(1, done[k] / cap[k]) : 0;
-    const st = L.statements();
+    s.wear = clamp(s.wear + A.wearRate * util['Wing hall'] * (d.overtime === 'Wing hall' ? 1.3 : 1) - (d.pm ? A.pmRepair : 0));
+    s.morale = clamp(s.morale + A.relax * (A.morale0 + 2 * (s.wage - 1) - s.morale) - (d.overtime !== 'none' ? A.otMorale : 0));
+    U.support = clamp(U.support + 0.06 * (0.65 - s.morale) + (d.overtime !== 'none' ? A.otSupport : 0));
+    if (U.status === 'organizing' && U.support >= A.certify) {
+      U.status = 'bargaining';
+      cos('The union has won certification and asks for ' + A.ask + '%. Until we settle, every month we hold out risks a strike.');
+    } else if (U.status === 'organizing' && U.support < A.lapse) {
+      U.status = 'lapsed'; cos('The union drive has lapsed.');
+    } else if (U.status === 'lapsed' && U.support >= 0.35) {
+      U.status = 'organizing'; cos('Organisers are back on the floor.');
+    }
+
+    /* Month-end close: consumption of the plant's service potential, recognised as an adjusting entry. */
+    const dep = A.plantDep + (s.bays - A.baseBays) * A.bayCost / A.bayLife;
+    rec('Depreciation', { amount: dep, memo: 'Depreciation of plant and wing bays' });
+    E.close(m);
+    if (m === A.months && !plan) E.ledger.closeYear(m, 'Retained earnings');
+
     s.history.push({ m, orders: n, delivered: out, onTime: onT, late: lateD, lateOpen, wip: s.orders.length, util, done, cap,
-      wingWaiting: s.q.wingQ, fusWaiting: s.q.fusDone, cash: L.balances().Cash / 100, net: st.net / 100, events: ev, bays: s.bays });
+      wingWaiting: s.q.wingQ, fusWaiting: s.q.fusDone, bays: s.bays, crews: s.crews, trainees: s.trainees.length,
+      morale: s.morale, wage: s.wage, wear: s.wear, union: { support: U.support, status: U.status }, strike, revolver: s.revolver, events: ev });
     s.month = m;
     return s;
   }
-  function play(seed, policy, months) {
+  function fmtM(x) { return '$' + (Math.round(x * 10) / 10).toFixed(1) + 'M'; }
+  function play(seed, policy, months, opt) {
     const s = create(seed), n = months == null ? A.months : months;
-    for (let m = 1; m <= n; m++) step(s, typeof policy === 'function' ? policy(m, s) : (policy && policy[m - 1]) || {});
+    for (let m = 1; m <= n; m++) step(s, typeof policy === 'function' ? policy(m, s) : (policy && policy[m - 1]) || {}, opt);
     return s;
   }
   function fingerprint(s) {
-    return M.hash(JSON.stringify([s.month, s.q, s.credit, s.bays, s.delivered, s.onTime, s.orders.length, s.ledger.entries.length, s.ledger.balances()]));
+    return M.hash(JSON.stringify([s.month, s.q, s.credit, s.bays, s.crews, s.trainees, s.morale, s.wage, s.wear, s.union, s.revolver,
+      s.delivered, s.onTime, s.orders.length, s.ent.events.length, s.ledger.entries.length, s.ledger.balances()]));
   }
   function summary(s) {
-    const st = s.ledger.statements();
-    return { net: st.net / 100, cash: s.ledger.balances().Cash / 100, delivered: s.delivered,
+    const r = s.ledger.report(0, s.month);
+    return { net: r.income.net / 100, cash: r.cash.close / 100, delivered: s.delivered,
       onTimeRate: s.delivered ? s.onTime / s.delivered : 0, lateOpen: s.orders.filter(o => o.due <= s.month).length,
-      backlog: s.orders.length, bays: s.bays + s.pending.length, hash: fingerprint(s) };
+      backlog: s.orders.length, bays: s.bays + s.pending.length, crews: s.crews, morale: s.morale,
+      union: s.union.status, strikes: s.strikes, revolver: s.revolver, peakDraw: s.peakDraw, hash: fingerprint(s) };
   }
   const policies = {
     'Do nothing': () => ({}),
     'Wing overtime all year': () => ({ overtime: 'Wing hall' }),
-    'One wing bay in month 1': m => ({ bay: m === 1 }),
+    'One wing bay and a crew in month 1': m => ({ bay: m === 1, hire: m === 1 ? 1 : 0 }),
     'Outsource 2 wing sets a month': () => ({ outsource: 2 }),
-    'Two bays, then interiors overtime': m => ({ bay: m <= 2, overtime: m <= 4 ? 'Wing hall' : 'Interiors', pm: true })
+    'Two bays and crews, then interiors overtime': m => ({ bay: m <= 2, hire: m <= 2 ? 1 : 0, overtime: m <= 4 ? 'Wing hall' : 'Interiors', pm: true, union: 'settle' })
   };
   function pct(a, p) { const i = Math.min(a.length - 1, Math.max(0, Math.round(p * (a.length - 1)))); return a[i]; }
   /* Same seed for a like-for-like counterfactual, plus many seeds for the spread of outcomes. */
@@ -264,15 +612,36 @@
     const list = Object.keys(policies).map(k => [k, policies[k]]);
     if (mine && mine.length) list.push(['Your decisions', mine]);
     return list.map(([name, pol]) => {
-      const same = summary(play(seed, pol, mine && name === 'Your decisions' ? mine.length : A.months));
-      const nets = [], ot = [];
-      for (let i = 1; i <= runs; i++) { const x = summary(play((seed + i * 7919) >>> 0, pol, name === 'Your decisions' ? mine.length : A.months)); nets.push(x.net); ot.push(x.onTimeRate); }
+      const len = name === 'Your decisions' ? mine.length : A.months;
+      const same = summary(play(seed, pol, len));
+      const nets = [], ot = []; let strikes = 0;
+      for (let i = 1; i <= runs; i++) {
+        const x = summary(play((seed + i * 7919) >>> 0, pol, len));
+        nets.push(x.net); ot.push(x.onTimeRate); if (x.strikes) strikes++;
+      }
       nets.sort((a, b) => a - b);
       return { name, same, mean: nets.reduce((a, b) => a + b, 0) / runs, p10: pct(nets, 0.1), p50: pct(nets, 0.5), p90: pct(nets, 0.9),
-        onTime: ot.reduce((a, b) => a + b, 0) / runs };
+        onTime: ot.reduce((a, b) => a + b, 0) / runs, strikeRate: strikes / runs };
     });
   }
-  M.bottleneck = { stations: ST, A, chart, overtimeTargets: OT, norm, create, step, play, summary, fingerprint, policies, compare };
+  M.bottleneck = { stations: ST, A, chart, rules, overtimeTargets: OT, unionMoves: UNION, pWing, norm, create, step, budget, play, summary, fingerprint, policies, compare, clone: cloneState };
+
+  /* ---------- The five properties of one wing bay (research page) ----------
+     Productive capacity, physical condition, historical cost, carrying amount and market value
+     are different quantities driven by different things: use, maintenance, the ledger's rule, the market. */
+  M.machine = function (o) {
+    /* One bay wears more slowly than the whole hall in the game (rate 2% a month at full use); maintenance cuts wear by 60%. */
+    o = Object.assign({ months: 48, util: 0.95, pm: false, overtime: false, cost: A.bayCost, life: A.bayLife, wear: 0, market: 1, rate: 0.02 }, o);
+    const rows = []; let wear = o.wear;
+    for (let t = 0; t <= o.months; t++) {
+      const p = pWing(wear, o.pm);
+      rows.push({ t, wear, p, capacity: A.perBay * 12 * (1 - p * 0.35), cost: o.cost,
+        carrying: Math.max(0, o.cost * (1 - t / o.life)),
+        market: o.cost * o.market * (1 - 0.5 * wear) * Math.max(0, 1 - t / (o.life * 1.5)) });
+      wear = clamp(wear + o.rate * o.util * (o.overtime ? 1.3 : 1) * (o.pm ? 0.4 : 1));
+    }
+    return rows;
+  };
 
   /* ---------- longitudinal vehicle model (concept values, not the game's physics) ---------- */
   const car = {

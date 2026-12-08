@@ -4,68 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theory of the Firm</title>
-<meta name="claude:search" content="Theory page for the fictional Aurivane simulations: a working double-entry ledger that posts a Bespoke Canada dealership's deposit, floor-plan purchase, interest, delivery and consignment sale, then shows the journal, trial balance, income statement, balance sheet and cash flow. It also explains the Theory of Constraints and Little's law, the wholesale versus consignment break-even, and a constant-elasticity regional demand model with the Lerner pricing rule. Like an interactive accounting and economics textbook.">
+<meta name="claude:search" content="Theory page for the fictional Aurivane simulations. A Bespoke Canada dealership month is told events first, in the Resource-Event-Agent (REA) way: each step names the resource, the giving and receiving parties and whether it is a commitment or an economic event, and shows the economic state of cash, cars and claims. Statements appear only when the month is closed, with the accrued commission recognised as an adjusting entry, and the journal is shown as a derivation for study. It also explains the Theory of Constraints and Little's law, the wholesale versus consignment break-even, and a constant-elasticity regional demand model with the Lerner pricing rule. Like an interactive accounting and economics textbook.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
-.lgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,36px);margin-top:20px;align-items:start}
+.lgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,36px);margin-top:20px;align-items:start}
 .evs{list-style:none;margin:0;padding:0;border-top:2px solid var(--ice)}
-.evs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px;color:#cfe0e3}
+.evs li{display:grid;grid-template-columns:3.4em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:15px;color:#9fb9be}
 .evs li.done{color:#fff}
-.evs li.done span:first-child::before{content:"✓ ";color:#ff8aa0;font-weight:700}
 .evs li.next{color:#fff;font-weight:700}
+.evs .d{font-size:13px;color:var(--icem);font-variant-numeric:tabular-nums}
 .evs .amt{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--icem);font-size:14px}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
-.duo div{border-top:4px solid var(--ice);padding-top:8px}
+.evs .k{display:inline-block;font-size:12px;font-weight:700;border:1px dashed var(--icem);color:var(--icem);border-radius:999px;padding:0 7px;margin-left:6px;white-space:nowrap}
+.evs li.done .t::before{content:"✓ ";color:#ff8aa0;font-weight:700}
+.card2{background:var(--bg);color:var(--ink);padding:16px 18px;border-radius:6px}
+.card2 h3{margin:0 0 6px}
+.dark .card2 p{color:var(--ink)}
+.dark .card2 p.mute,.dark .card2 .mute{color:var(--mute)}
+.rea{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;margin:10px 0;font-size:15px}
+.rea dt{color:var(--mute)}
+.rea dd{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow b{font-weight:700}
+.rec{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:999px;border:1.5px solid var(--ink)}
+.rec.now{background:var(--ink);color:var(--bg)}
+.rec.close{border-color:var(--redink);color:var(--redink)}
+.rec.none{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.state{margin-top:14px}
+.state td{font-size:14px;padding:5px 8px 5px 0}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:6px 0 22px}
+.duo div{border-top:4px solid var(--rule);padding-top:8px}
 .duo div.rev{border-top-color:var(--red)}
 .duo b{display:block;font-stretch:112%;font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.duo span{color:var(--icem);font-size:14px}
-.jbox{background:var(--bg);color:var(--ink);padding:14px;border-radius:6px;max-height:360px;overflow:auto}
-.jbox td,.jbox th{font-size:14px;padding:5px 8px 5px 0}
-.jbox tr.memo td{padding-top:12px;font-weight:700}
-.jbox tr.fresh td{background:var(--redsoft)}
+.duo span{color:var(--mute);font-size:14px}
 .stmts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
 .stmts td{font-size:15px}
+.stmts tr.tot td{font-weight:700;border-top:1.5px solid var(--rule)}
+.stmts tr.sub td{color:var(--mute);font-size:13px;border-bottom:0;padding-bottom:0}
+.stmts td.ind{padding-left:12px}
+.open{border:2px dashed var(--hair);padding:22px;border-radius:6px;text-align:center}
+.open p{margin:0 auto 12px}
+details.study{margin-top:26px;border-top:2px solid var(--rule);padding-top:12px}
+details.study summary{cursor:pointer;font-weight:700;font-size:17px;min-height:44px;display:flex;align-items:center}
+.jbox{max-height:420px;overflow:auto;margin-top:8px}
+.jbox td,.jbox th{font-size:14px;padding:5px 8px 5px 0}
+.jbox tr.memo td{padding-top:12px;font-weight:700}
 .steps{counter-reset:s;list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
 .steps li{counter-increment:s;display:grid;grid-template-columns:2.4em minmax(0,1fr);gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--hair)}
 .steps li::before{content:counter(s);font-stretch:125%;font-weight:800;font-size:28px;line-height:1;color:var(--redink);grid-row:span 2}
 .steps b{display:block}
 .chart{height:320px;margin-top:10px}
 @media(max-width:860px){.lgrid,.stmts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}.evs li{grid-template-columns:3em minmax(0,1fr)}.evs .amt{grid-column:2}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="notes.html">Engineering notes</a></nav></div></header>
+<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="research.html">Research</a><a href="notes.html">Engineering notes</a></nav></div></header>
 
 <div class="band dark"><div class="wrap">
-  <h1>Cash is not revenue: every event posts two sides</h1>
+  <h1>Events first. The books follow.</h1>
+  <p class="lead" style="max-width:76ch;margin-top:12px">One month at Bespoke Canada, a dealer of the Saguenay, told the way the Resource–Event–Agent model tells it. Each step is something that happened between two parties to a resource. The statements are computed only when the month is closed.</p>
   <div class="lgrid">
     <div>
       <ol class="evs" id="evs"></ol>
-      <div class="row" style="margin-top:14px"><button type="button" class="primary" id="post">Post next event</button><button type="button" id="undo">Undo</button><button type="button" id="reset">Start over</button></div>
+      <div class="row" style="margin-top:14px"><button type="button" class="primary" id="post">Record next event</button><button type="button" id="undo">Undo</button><button type="button" id="reset">Start over</button></div>
     </div>
     <div>
-      <div class="duo" aria-live="polite"><div><b id="cashIn">$0</b><span>Cash received from customers</span></div><div class="rev"><b id="revRec">$0</b><span>Revenue recognised</span></div></div>
-      <div class="jbox"><table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody id="jr"></tbody></table></div>
-      <p class="note" style="color:var(--icem)" id="tb"></p>
+      <div class="card2" aria-live="polite" id="ev"></div>
+      <div class="card2 state"><h3 style="font-size:17px">Economic state</h3><p class="mute" style="font-size:14px;margin-bottom:6px">What the firm has, owes and has promised, straight from the events. No accounting rule is applied yet.</p><table><tbody id="state"></tbody></table></div>
     </div>
   </div>
 </div></div>
 
 <nav class="secnav" aria-label="Sections"><div class="scroll">
-  <a href="#statements">Statements</a><a href="#constraints">Theory of Constraints</a><a href="#dealer">Dealer economics</a><a href="#demand">Demand model</a>
+  <a href="#statements">Month-end statements</a><a href="#constraints">Theory of Constraints</a><a href="#dealer">Dealer economics</a><a href="#demand">Demand model</a><a href="research.html">REA research</a>
 </div></nav>
 
 <section class="band" id="statements"><div class="wrap">
-  <h2>Three statements from one ledger</h2>
-  <p>Each event above posts a balanced entry; the statements below are only views of the same balances. A deposit raises cash and a liability, never revenue. Revenue arrives when the car is handed over, and only the 7% commission is the dealer's revenue on a consigned car.</p>
-  <div class="stmts">
-    <div><h3>Income statement</h3><table><tbody id="is"></tbody></table></div>
-    <div><h3>Balance sheet</h3><table><tbody id="bs"></tbody></table></div>
-    <div><h3>Cash flow</h3><table><tbody id="cf"></tbody></table></div>
-  </div>
-  <p class="note">Amounts follow the Bespoke Canada figures in the review: $9M starting capital, a $314,200 Saguenay sold at 5% off, bought at 82% of MSRP on a 7% floor-plan loan for 90 days, and a 7% consignment commission.</p>
+  <h2>Statements exist only at the close</h2>
+  <p>Recognition rules turn events into entries: most at once, the salesperson’s commission only at the month end, the customer’s order never, because a promise is not yet an exchange. Closing the month applies the deferred rules as adjusting entries and computes the three statements from the result.</p>
+  <div id="closed"></div>
+  <p class="note">Concept figures: $9M of starting capital, a $314,200 Saguenay sold at 5% off for $298,490, bought at 82% of list for $257,644 on a 7% floor-plan loan, and a 7% commission on a consigned car. Bespoke Canada is fictional.</p>
 </div></section>
 
 <section class="band" id="constraints"><div class="wrap sec">
@@ -130,7 +150,7 @@
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="research.html">Research</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
 
 <script src="assets/models.js"></script>
 <script src="assets/site.js"></script>
@@ -140,44 +160,76 @@
   const $=id=>document.getElementById(id);
   const usd=x=>fmt.usd(x);
 
-  /* ---- ledger story ---- */
-  const chart={Cash:'asset','Vehicle inventory':'asset','Contract liability':'liability','Floor-plan loan':'liability','Payable to consignor':'liability','Share capital':'equity','Vehicle sales':'revenue','Commission revenue':'revenue','Cost of vehicles sold':'expense','Interest expense':'expense'};
-  const d=M.dealer({msrp:314200,holdDays:90,rate:.07,discount:.05});
-  const price=Math.round(d.price),cost=Math.round(d.cost),fin=Math.round(d.financing),com=Math.round(d.consign*100)/100,dep=60000;
-  const EV=[
-    ['Owners invest the starting capital',9000000,[{a:'Cash',dr:9e6},{a:'Share capital',cr:9e6}],'financing'],
-    ['A customer pays a deposit on a bespoke Saguenay',dep,[{a:'Cash',dr:dep},{a:'Contract liability',cr:dep}],'operating',dep,0],
-    ['Buy a Saguenay wholesale on the floor-plan loan',cost,[{a:'Vehicle inventory',dr:cost},{a:'Floor-plan loan',cr:cost}],null],
-    ['Pay 90 days of floor-plan interest',fin,[{a:'Interest expense',dr:fin},{a:'Cash',cr:fin}],'operating'],
-    ['Hand over the car and collect the balance',price,[{a:'Contract liability',dr:dep},{a:'Cash',dr:price-dep},{a:'Vehicle sales',cr:price},{a:'Cost of vehicles sold',dr:cost},{a:'Vehicle inventory',cr:cost}],'operating',price-dep,price],
-    ['Repay the floor-plan loan',cost,[{a:'Floor-plan loan',dr:cost},{a:'Cash',cr:cost}],'financing'],
-    ['Sell a consigned car for its owner',price,[{a:'Cash',dr:price},{a:'Payable to consignor',cr:price-com},{a:'Commission revenue',cr:com}],'operating',price,com],
-    ['Pay the consignor their proceeds',price-com,[{a:'Payable to consignor',dr:price-com},{a:'Cash',cr:price-com}],'operating']
-  ];
-  let n=Math.min(EV.length,Math.max(0,+(store.get('au-ledger')??3)));
-  function ledgerRender(){
-    const L=new M.Ledger(chart);
-    EV.slice(0,n).forEach((e,i)=>L.post(i+1,e[0],e[2],e[3]));
-    $('evs').innerHTML=EV.map((e,i)=>`<li class="${i<n?'done':i===n?'next':''}"><span>${esc(e[0])}</span><span class="amt">${usd(e[1])}</span></li>`).join('');
-    $('jr').innerHTML=L.entries.map(e=>`<tr class="memo${e.n===n?' fresh':''}"><td colspan="3">${e.n}. ${esc(e.memo)}</td></tr>`+e.lines.map(l=>`<tr${e.n===n?' class="fresh"':''}><td>${l.cr?'&emsp;':''}${l.a}</td><td class="n">${l.dr?fmt.n(l.dr/100,2):''}</td><td class="n">${l.cr?fmt.n(l.cr/100,2):''}</td></tr>`).join('')).join('')||'<tr><td colspan="3" class="mute">Nothing posted yet.</td></tr>';
-    const cin=EV.slice(0,n).reduce((t,e)=>t+(e[4]||0),0),rev=EV.slice(0,n).reduce((t,e)=>t+(e[5]||0),0);
-    $('cashIn').textContent=usd(cin);$('revRec').textContent=usd(rev);
-    const tb=L.trial(),st=L.statements();
-    $('tb').textContent=`Trial balance: debits ${fmt.usd(tb.dr/100,2)} = credits ${fmt.usd(tb.cr/100,2)}.`;
-    const row=(a,v,b)=>`<tr><td>${b?'<b>':''}${a}${b?'</b>':''}</td><td class="n">${b?'<b>':''}${fmt.usd(v/100,2)}${b?'</b>':''}</td></tr>`;
-    $('is').innerHTML=st.lines.revenue.map(r=>row(r[0],r[1])).join('')+st.lines.expense.map(r=>row(r[0],-r[1])).join('')+row('Net income',st.net,1);
-    $('bs').innerHTML=st.lines.asset.map(r=>row(r[0],r[1])).join('')+row('Total assets',st.assets,1)+st.lines.liability.map(r=>row(r[0],r[1])).join('')+st.lines.equity.map(r=>row(r[0],r[1])).join('')+row('Retained earnings (this period)',st.net)+row('Liabilities and equity',st.liabilities+st.equity,1);
-    const cf=L.cashFlow();
-    $('cf').innerHTML=row('Operating',cf.operating)+row('Investing',cf.investing)+row('Financing',cf.financing)+row('Change in cash',cf.operating+cf.investing+cf.financing,1)+`<tr><td colspan="2" class="mute" style="font-size:14px">Buying the car on the floor plan moved no cash, so it appears in no section.</td></tr>`;
-    $('post').disabled=n>=EV.length;$('undo').disabled=n===0;
-    $('post').textContent=n>=EV.length?'All events posted':'Post next event';
-    store.set('au-ledger',n);
+  /* ---- REA story: events, economic state, then the close ---- */
+  const D=M.dealership,ST=D.steps,KEY='au-rea';
+  const saved=store.get(KEY)||{};
+  let n=Math.min(ST.length,Math.max(0,Number.isFinite(saved.n)?saved.n:4)),closed=!!saved.closed&&n===ST.length;
+  const amt=st=>st.amount!=null?st.amount:st.price;
+  const usd2=x=>fmt.usd(x,Math.round(x*100)%100?2:0);
+  function recog(st){const r=D.rules[st.type];return st.commitment?['none','No entry: a commitment']:!r?['none','No entry']:r.when==='close'?['close','At the month-end close']:['now','When it happens'];}
+  function econ(k){
+    const x={cash:0,cars:0,promised:0,deposits:0,owed:0,lender:0,consignor:0,staff:0};
+    for(const st of ST.slice(0,k))switch(st.type){
+      case 'ShareIssue':x.cash+=st.amount;break;
+      case 'VehicleAcquisition':x.cars++;x.lender+=st.amount;break;
+      case 'SaleOrder':x.promised++;break;
+      case 'DepositReceipt':x.cash+=st.amount;x.deposits+=st.amount;break;
+      case 'ConsignmentSale':x.cash+=st.price;x.consignor+=st.price-st.commission;break;
+      case 'ConsignorPayment':x.cash-=st.amount;x.consignor-=st.amount;break;
+      case 'Transfer':x.cars--;x.promised--;x.owed+=st.price-st.deposit;x.deposits-=st.deposit;break;
+      case 'CustomerPayment':x.cash+=st.amount;x.owed-=st.amount;break;
+      case 'CommissionEarned':x.staff+=st.amount;break;
+      case 'InterestPayment':x.cash-=st.amount;break;
+      case 'LoanRepayment':x.cash-=st.amount;x.lender-=st.amount;break;
+    }
+    return x;
   }
-  $('post').addEventListener('click',()=>{if(n<EV.length){n++;ledgerRender();}});
-  $('undo').addEventListener('click',()=>{if(n>0){n--;ledgerRender();}});
-  $('reset').addEventListener('click',()=>{n=0;ledgerRender();});
-  ledgerRender();
+  function story(){
+    $('evs').innerHTML=ST.map((st,i)=>`<li class="${i<n?'done':i===n?'next':''}"><span class="d">Day ${st.day}</span><span class="t">${esc(st.title)}${st.commitment?'<span class="k">commitment</span>':''}</span><span class="amt">${usd2(amt(st))}</span></li>`).join('');
+    const st=ST[n-1];
+    if(!st)$('ev').innerHTML=`<h3>The month is open</h3><p style="margin:0">Nothing has happened yet. Record the first event.</p>`;
+    else{const [k,t]=recog(st);
+      $('ev').innerHTML=`<p class="mute" style="font-size:14px;margin:0">Day ${st.day} · ${st.commitment?'Commitment':'Economic event'} ${n} of ${ST.length}</p><h3>${esc(st.title)}</h3><dl class="rea"><dt>Resource</dt><dd>${esc(st.resource)}, ${usd2(amt(st))}</dd><dt>Agents</dt><dd class="flow"><b>${esc(st.from)}</b> <span aria-label="to">→</span> <b>${esc(st.to)}</b></dd><dt>Recognised</dt><dd><span class="rec ${k}">${t}</span></dd></dl><p style="margin:0">${esc(st.note)}</p>`;}
+    const x=econ(n),cnt=(v,w)=>`${v} ${w}${v===1?'':'s'}`;
+    const rows=[['Cash in the bank',usd2(x.cash)],['Cars in stock',cnt(x.cars,'Saguenay')],['Cars promised to customers',cnt(x.promised,'Saguenay')],['Deposits held for undelivered cars',usd2(x.deposits)],['Owed by customers',usd2(x.owed)],['Owed to the lender',usd2(x.lender)],['Owed to consignors',usd2(x.consignor)],['Earned by staff, not yet paid',usd2(x.staff)]];
+    $('state').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+    $('post').textContent=n<ST.length?'Record next event':closed?'Month closed':'Close the month';
+    $('post').disabled=closed;$('undo').disabled=n===0;
+    statements();
+    store.set(KEY,{n,closed});
+  }
+  function statements(){
+    const box=$('closed');
+    if(!closed){
+      box.innerHTML=`<div class="open"><p><b>The month is open.</b> ${n<ST.length?`${ST.length-n} event${ST.length-n>1?'s':''} still to record.`:'Every event is recorded.'} There is no income statement until the month is closed.</p><button type="button" class="primary" id="close2"${n<ST.length?' disabled':''}>Close the month</button></div>`;
+      $('close2').addEventListener('click',()=>{closed=true;story();});
+      return;
+    }
+    const E=D.run(null,true),r=E.ledger.report(0,1),I=r.income,P=r.position,C=r.cash;
+    const v=c=>c<0?`(${fmt.usd(-c/100,2).slice(1)})`:fmt.usd(c/100,2);
+    const row=(l,c,cls)=>`<tr${cls&&cls!=='ind'?` class="${cls}"`:''}><td${cls==='ind'?' class="ind"':''}>${esc(l)}</td><td class="n">${v(c)}</td></tr>`;
+    const nz=L=>L.filter(x=>x[1]);
+    let is=`<tr class="sub"><td colspan="2">Revenue</td></tr>`+nz(I.revenue).map(x=>row(x[0],x[1],'ind')).join('')+`<tr class="sub"><td colspan="2">Expenses</td></tr>`+nz(I.expense).map(x=>row(x[0],-x[1],'ind')).join('')+row('Net income',I.net,'tot');
+    let bs='';
+    for(const [k,lab,tot] of [['asset','Assets','assets'],['liability','Liabilities','liabilities'],['equity','Equity','equity']])bs+=`<tr class="sub"><td colspan="2">${lab}</td></tr>`+nz(P.lines[k]).map(x=>row(x[0],x[1],'ind')).join('')+row('Total '+tot,P[tot],'tot');
+    let cf='';
+    for(const [k,lab] of [['operating','Operating'],['investing','Investing'],['financing','Financing']]){const L=nz(C.lines[k]);if(!L.length)continue;cf+=`<tr class="sub"><td colspan="2">${lab} activities</td></tr>`+L.map(x=>row(x[0],x[1],'ind')).join('')+row('Net '+k,C[k],'tot');}
+    cf+=row('Change in cash',C.net,'tot')+`<tr><td colspan="2" class="mute" style="font-size:14px">The car came on the lender’s money, so operating cash flow looks rich and the repayment lands in financing.</td></tr>`;
+    const cin=ST.reduce((t,st)=>t+(['DepositReceipt','CustomerPayment'].includes(st.type)?st.amount:st.type==='ConsignmentSale'?st.price:0),0);
+    const kinds={event:'event',adjusting:'adjusting at the close'};
+    const jr=E.ledger.entries.map(e=>`<tr class="memo"><td colspan="3">${e.n}. ${esc(e.memo)} <span class="mute" style="font-weight:400">· from ${e.event}, ${kinds[e.kind]||e.kind}</span></td></tr>`+e.lines.map(l=>`<tr><td>${l.cr?'&emsp;':''}${l.a}</td><td class="n">${l.dr?fmt.n(l.dr/100,2):''}</td><td class="n">${l.cr?fmt.n(l.cr/100,2):''}</td></tr>`).join('')).join('');
+    const tb=E.ledger.trial();
+    box.innerHTML=`<div class="duo" aria-live="polite"><div><b id="cashIn">${fmt.usd(cin)}</b><span>Cash received from customers this month</span></div><div class="rev"><b id="revRec">${fmt.usd(I.rev/100)}</b><span>Revenue recognised this month</span></div></div>
+      <div class="stmts"><div><h3>Income statement</h3><table><tbody>${is}</tbody></table></div><div><h3>Financial position at month end</h3><table><tbody>${bs}</tbody></table></div><div><h3>Cash flows</h3><table><tbody>${cf}</tbody></table></div></div>
+      <p class="note" id="tb">${E.events.length} events and ${E.commitments.length} commitment produced ${E.ledger.entries.length} entries, one of them an adjusting entry at the close. Assets ${P.balanced?'equal':'do not equal'} liabilities plus equity; cash flow ${r.reconciles?'explains':'does not explain'} the change in cash.</p>
+      <details class="study"><summary>Level II, for study: the entries the events produced</summary><p class="mute" style="font-size:14px">Every entry names the event it came from. Debits ${fmt.usd(tb.dr/100,2)} = credits ${fmt.usd(tb.cr/100,2)}.</p><div class="jbox"><table><thead><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr></thead><tbody id="jr">${jr}</tbody></table></div></details>`;
+  }
+  $('post').addEventListener('click',()=>{if(n<ST.length)n++;else closed=true;story();});
+  $('undo').addEventListener('click',()=>{if(closed)closed=false;else if(n>0)n--;story();});
+  $('reset').addEventListener('click',()=>{n=0;closed=false;story();});
+  story();
 
+  const d=M.dealer({msrp:314200,holdDays:90,rate:.07,discount:.05});
   $('dw').textContent=usd(d.wholesale);$('dc').textContent=usd(d.consign);$('dt').textContent=fmt.n(d.breakevenDays);
 
   /* ---- demand model ---- */

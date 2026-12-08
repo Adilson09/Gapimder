@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simulations of the Firm</title>
-<meta name="claude:search" content="Landing page for Aurivane, Simulations of the Firm: a fictional industrial enterprise used to teach engineering, accounting and economics through playable simulations. It shows the decisions, simulation, consequences and learning loop, three entry points (explore, play, study), and a roadmap board marking what is implemented, tested or only proposed. Similar to a product site for a business-school case-study platform or management game.">
+<meta name="claude:search" content="Landing page for Aurivane, Simulations of the Firm: a fictional industrial enterprise used to teach engineering, accounting and economics through playable simulations built on an events-first (Resource-Event-Agent) accounting model. It shows the decisions, simulation, consequences and learning loop, four entry points (explore, play, study, research), and a roadmap board marking what is implemented, tested or only proposed. Similar to a product site for a business-school case-study platform or management game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -27,30 +27,34 @@
 .back::after{content:"";order:0;width:10px;height:10px;border-left:2px solid var(--ice);border-bottom:2px solid var(--ice);transform:rotate(45deg);margin-left:4px}
 .back span{order:1}
 .cards .card h3{font-size:22px}
+.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.cards.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cards.four{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.loop{grid-template-columns:repeat(2,minmax(0,1fr))}.loop li:nth-child(2)::after,.loop li:nth-child(2)::before{display:none}}
 @media(max-width:600px){.loop{grid-template-columns:minmax(0,1fr);gap:22px}.loop li::after{right:auto!important;left:24px;top:auto!important;bottom:-20px;width:2px!important;height:18px!important}.loop li::before{display:none!important}.loop li:nth-child(2)::after{display:block!important}}
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="notes.html">Engineering notes</a></nav></div></header>
+<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="research.html">Research</a><a href="notes.html">Engineering notes</a></nav></div></header>
 
 <div class="band dark hero"><div class="wrap">
   <div class="kicker">Aurivane</div>
   <h1>Simulations of the Firm</h1>
   <p class="lead">Experience the engineering, economics and management of a multinational industrial enterprise.</p>
   <ol class="loop" aria-label="The reusable architecture">
-    <li><b>Decisions</b><span>Add a wing bay, buy wing sets from a supplier, choose wholesale or consignment, set a price.</span><a href="play.html">Make one</a></li>
+    <li><b>Decisions</b><span>Add a wing bay, hire a crew, answer the union, choose wholesale or consignment, against a budget for the month.</span><a href="play.html">Make one</a></li>
     <li><b>Simulation</b><span>Fixed-step, seeded models. A phone and a desktop get the same result from the same decisions.</span><a href="notes.html#determinism">How</a></li>
-    <li><b>Consequences</b><span>Deliveries, late penalties and balanced journal entries flowing into three statements.</span><a href="theory.html">See the ledger</a></li>
+    <li><b>Consequences</b><span>Economic events first: deliveries, breakdowns, strikes. The books follow, and statements appear at each month end.</span><a href="theory.html">See the close</a></li>
     <li><b>Learning</b><span>A briefing first, and at the end the counterfactuals you did not choose, run on the same seed.</span><a href="play.html#debrief">Debrief</a></li>
   </ol>
   <div class="back"><span>Then the next decision</span></div>
 </div></div>
 
-<div class="band"><div class="wrap cards">
+<div class="band"><div class="wrap cards four">
   <a class="card" href="enterprise.html"><h3>Explore the enterprise</h3><p>Manufacturing, engineering and global operations: the wing-hall constraint, the Saguenay as a parametric product, Circuit du Fjord telemetry and the Bespoke Canada dealership.</p><span class="go">Explore</span></a>
-  <a class="card" href="play.html"><h3>Play the simulation</h3><p>Manage capital, make decisions and build your firm. Start with The bottleneck: twelve months to keep 150 aircraft a year flowing through a hall built for 131.</p><span class="go">Play</span></a>
-  <a class="card" href="theory.html"><h3>Study the underlying theory</h3><p>Mathematics, accounting, economics and engineering: a working double-entry ledger, the Theory of Constraints, dealer unit economics and a regional demand model.</p><span class="go">Study</span></a>
+  <a class="card" href="play.html"><h3>Play the simulation</h3><p>Twelve months to keep 150 aircraft a year flowing through a hall built for 131, with a CFO, a COO and a chief of staff reporting to you.</p><span class="go">Play</span></a>
+  <a class="card" href="theory.html"><h3>Study the underlying theory</h3><p>A dealership month told events first and closed into statements, the Theory of Constraints, dealer unit economics and a regional demand model.</p><span class="go">Study</span></a>
+  <a class="card" href="research.html"><h3>Read the research</h3><p>The firm as a hybrid system in three levels, after McCarthy’s Resource–Event–Agent model, with the literature classified paper by paper.</p><span class="go">Research</span></a>
 </div></div>
 
 <section class="band" id="unify"><div class="wrap sec">
@@ -66,7 +70,7 @@
         <tr><td>Factory</td><td>Industrial operations management</td><td><a href="play.html">The bottleneck</a>, <a href="enterprise.html#factory">capacity planner</a></td></tr>
         <tr><td>Saguenay</td><td>Product engineering and cost management</td><td><a href="enterprise.html#saguenay">Component data contract</a></td></tr>
         <tr><td>Drive</td><td>Research, testing and product validation</td><td><a href="enterprise.html#drive">Fixed-step telemetry rig</a></td></tr>
-        <tr><td>Bespoke Canada</td><td>Retail strategy, accounting and corporate finance</td><td><a href="theory.html">Ledger</a>, <a href="enterprise.html#bespoke">wholesale vs consignment</a></td></tr>
+        <tr><td>Bespoke Canada</td><td>Retail strategy, accounting and corporate finance</td><td><a href="theory.html">Events-first month</a>, <a href="enterprise.html#bespoke">wholesale vs consignment</a></td></tr>
         <tr><td>WebGPU notes</td><td>Engineering documentation and performance observatory</td><td><a href="notes.html">Engineering notes</a> with a device benchmark</td></tr>
       </tbody>
     </table></div>
@@ -112,16 +116,17 @@
   </div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="theory.html">Theory</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="theory.html">Theory</a> · <a href="research.html">Research</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
 
 <script src="assets/site.js"></script>
 <script>
 {
   const R=[
     ['P0','Shared simulation state and data contracts','1–2 weeks','tested','One shared model module used by every page, the worker and the tests; a component data contract for the Saguenay'],
-    ['P0','Double-entry accounting engine','1–2 weeks','tested','Balanced posting, trial balance, income statement, balance sheet and direct cash flow; used by the theory ledger and the bottleneck game'],
+    ['P0','Events-first accounting engine (REA)','1–2 weeks','tested','Events and commitments recorded first; recognition rules derive balanced entries; month-end adjusting entries, year-end close, period statements and direct cash flow'],
     ['P0','Real-device performance validation','1 week','impl','A benchmark in the engineering notes measures any visitor’s device and copies the results; no real-device results collected yet'],
-    ['P1','Factory capital investment and procurement','2 weeks','tested','The bottleneck: wing bays as capital spending, overtime, maintenance and outsourced wing sets'],
+    ['P1','Factory capital investment and procurement','2 weeks','tested','The bottleneck: wing bays as capital spending, overtime, maintenance, hall wear and outsourced wing sets'],
+    ['P1','Budgeting, workforce and labour relations','2 weeks','tested','A monthly budget from the same model on expected values, variances at the close; crews, training, layoffs, raises, morale and a union drive, voiced by three fictional executives'],
     ['P1','Vehicle engineering and telemetry','2–4 weeks','tested','A 240 Hz longitudinal drivetrain model with live telemetry; tyres, suspension and the parametric configurator are proposed'],
     ['P1','Campaign objectives and assessment','2 weeks','impl','One of eight scenarios is playable, with a briefing, an assessment and same-seed counterfactuals'],
     ['P2','Competitor AI and endogenous markets','3–4 weeks','impl','A partial-equilibrium demand explorer with the Lerner pricing rule; no competitor AI yet'],

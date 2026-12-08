@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research: the firm as a hybrid system</title>
+<meta name="claude:search" content="Research page for Simulation of the Firm, the fictional Aurivane teaching platform. It sets out William E. McCarthy's Resource-Event-Agent (REA) accounting ontology as the foundation of the simulation: a three-level hybrid dynamical system in which economic reality evolves, recognition rules derive ledger postings from events, and financial statements are computed at each close, with managerial decisions and budgets feeding back. An interactive chart shows five different properties of one machine (capacity, condition, historical cost, carrying amount, market value). It classifies thirteen REA publications from 1979 to 2022 and thirteen scholars with pigeonhole statements, maps research traditions to parts of the simulation, and lists research limitations. Like an annotated literature review with a working model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero h1{font-size:clamp(34px,5.4vw,58px);max-width:18ch}
+.thesis{font-size:clamp(18px,2vw,22px);line-height:1.45;color:#fff;border-left:4px solid var(--red);padding:4px 0 4px 18px;max-width:62ch;margin:18px 0 0}
+.levels{list-style:none;margin:clamp(24px,4vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.levels li{position:relative;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.04);padding:16px;display:flex;flex-direction:column;gap:8px}
+.levels li.dec{border-color:var(--red);background:rgba(228,0,43,.12)}
+.levels li:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:20px;height:2px;background:var(--ice)}
+.levels li:not(:last-child)::before{content:"";position:absolute;right:-25px;top:calc(50% - 5px);border:6px solid transparent;border-left:8px solid var(--ice);border-right:0;z-index:1}
+.levels .lv{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--icem);font-weight:700}
+.levels b{font-stretch:112%;font-size:clamp(19px,2vw,23px);color:#fff;line-height:1.15}
+.levels .m{font-family:"Times New Roman",Georgia,serif;font-size:clamp(18px,1.9vw,22px);color:#fff;white-space:nowrap;overflow-x:auto}
+.levels span{color:#cfe0e3;font-size:15px}
+.levels .via{font-size:13px;color:var(--icem);margin-top:auto}
+.back{margin-top:12px;display:flex;align-items:center;gap:10px;color:var(--icem);font-size:14px}
+.back::before{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--ice),transparent);order:2}
+.back::after{content:"";order:0;width:10px;height:10px;border-left:2px solid var(--ice);border-bottom:2px solid var(--ice);transform:rotate(45deg);margin-left:4px}
+.back span{order:1}
+.sym{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:6px 14px;margin:14px 0 0;font-size:15px}
+.sym dt{font-family:"Times New Roman",Georgia,serif;font-size:18px}
+.sym dd{margin:0}
+/* five properties */
+.viz{--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--ref:var(--mute)}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;align-items:end;margin-bottom:18px}
+.ctl .opt{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px;cursor:pointer}
+.ctl .opt input{width:22px;height:22px;accent-color:var(--red);margin:0}
+.charts{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,26px)}
+.ch h3{font-size:16px;margin-bottom:2px}
+.ch .u{font-size:13px;color:var(--mute);margin:0 0 6px}
+.ch .fig{height:230px;min-height:0}
+.ch svg text{font-size:12px;fill:var(--mute)}
+.ch svg text.lab{font-size:13px;font-weight:700;fill:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:0 0 6px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:16px;height:0;border-top:2px solid var(--c)}
+.key i.d{border-top-style:dashed}
+.tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--hair);border-radius:6px;padding:6px 9px;font-size:13px;line-height:1.4;box-shadow:0 6px 18px rgba(0,0,0,.14);white-space:nowrap;z-index:2;opacity:0}
+.tip.on{opacity:1}
+.tip b{font-variant-numeric:tabular-nums}
+.fiveK{margin-top:18px}
+details.tv{margin-top:14px}
+details.tv summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.cite{font-size:13px;color:var(--mute)}
+@media(max-width:1000px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}.levels li:nth-child(2)::after,.levels li:nth-child(2)::before{display:none}.charts{grid-template-columns:minmax(0,1fr)}.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.levels{grid-template-columns:minmax(0,1fr);gap:22px}.levels li::after{right:auto!important;left:24px;top:auto!important;bottom:-20px;width:2px!important;height:18px!important;display:block!important}.levels li::before{display:none!important}.levels li:last-child::after{display:none!important}.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="research.html">Research</a><a href="notes.html">Engineering notes</a></nav></div></header>
+
+<div class="band dark hero"><div class="wrap">
+  <div style="font-weight:700;color:var(--icem);font-size:15px">Simulation of the Firm · research foundations</div>
+  <h1 style="margin:6px 0 0">Economic events first, accounting second</h1>
+  <p class="thesis">The firm is a controllable, stochastic, hybrid economic system whose resource transformations and exchanges generate events, whose accounting representations arise through recognition and measurement rules, and whose future states are conditioned by managerial decisions.</p>
+  <ol class="levels" aria-label="The three levels and the decision loop">
+    <li><span class="lv">Level I</span><b>Economic reality</b><div class="m"><b style="font-size:inherit">ẋ</b> = <i>f</i>(<b style="font-size:inherit">x</b>, <b style="font-size:inherit">u</b>, <i>t</i>)</div><span>Resources, agents, commitments, physical operations and economic events.</span><span class="via">In the game: queues, bays, crews, hall wear, morale, union support, open orders.</span></li>
+    <li><span class="lv">Level II</span><b>Accounting recognition</b><div class="m"><b style="font-size:inherit">b</b>(<i>t<sub>k</sub></i><sup>+</sup>) = <b style="font-size:inherit">b</b>(<i>t<sub>k</sub></i><sup>−</sup>) + <i>M<sub>k</sub></i> <b style="font-size:inherit">z</b><sub><i>k</i></sub></div><span>Measurement and recognition rules turn each recorded event into a balanced posting.</span><span class="via">In the code: <code style="background:rgba(255,255,255,.1);color:#fff">Enterprise.record</code> and its rules.</span></li>
+    <li><span class="lv">Level III</span><b>Financial representation</b><div class="m"><b style="font-size:inherit">y</b><sub><i>m</i></sub> = <i>H<sub>m</sub></i>(<b style="font-size:inherit">b</b>, ℰ)</div><span>Statements for period <i>m</i>, computed from balances and the event record at the close.</span><span class="via">In the code: <code style="background:rgba(255,255,255,.1);color:#fff">Ledger.report</code> at each month end.</span></li>
+    <li class="dec"><span class="lv">Feedback</span><b>Managerial decisions</b><div class="m"><b style="font-size:inherit">u</b> = <i>π</i>(<b style="font-size:inherit">y</b>, budget)</div><span>Budgets, forecasts, optimisation and corrective action feed back into economic reality.</span><span class="via">In the game: the CFO’s budget is the same model run on expected values.</span></li>
+  </ol>
+  <div class="back"><span>Decisions change the state that generates the next events</span></div>
+</div></div>
+
+<nav class="secnav" aria-label="Sections"><div class="scroll">
+  <a href="#levels">Three levels</a><a href="#five">Five properties</a><a href="#papers">Literature</a><a href="#scholars">Scholars</a><a href="#synthesis">Synthesis</a><a href="#limits">Limitations</a>
+</div></nav>
+
+<section class="band" id="levels"><div class="wrap sec">
+  <div>
+    <h2>A hybrid dynamical system</h2>
+    <p>Continuous physical processes run between discrete economic and accounting events. The economic state vector and the accounting balance vector are related but not identical, and the distinction is indispensable.</p>
+    <p>This does not abolish double-entry bookkeeping. It separates economic reality from its accounting representation: the journal, the ledger and the statements become derived views, and the event is the primary object of computation.</p>
+  </div>
+  <div>
+    <dl class="sym">
+      <dt><b>x</b>, <b>u</b></dt><dd>Economic state (stocks of resources, capacities, condition, open commitments) and managerial decisions.</dd>
+      <dt><i>t<sub>k</sub></i>, <b>z</b><sub><i>k</i></sub></dt><dd>The time of economic event <i>k</i> and its measured attributes: resource, quantity, price, agents.</dd>
+      <dt><i>M<sub>k</sub></i></dt><dd>The recognition rule for that event type: which accounts move, by how much, and when. Some events wait for the close; commitments map to nothing.</dd>
+      <dt><b>b</b></dt><dd>The vector of account balances, changing only in jumps at recognised events.</dd>
+      <dt><i>H<sub>m</sub></i>, ℰ</dt><dd>The reporting map for period <i>m</i> and the event record it may consult: income statement, position, cash flows.</dd>
+    </dl>
+    <div class="scroll" style="margin-top:20px"><table class="stack">
+      <thead><tr><th>Level</th><th>In The bottleneck</th><th>Status here</th></tr></thead>
+      <tbody>
+        <tr><td>I. Economic reality</td><td>Seven stations advanced in half-month steps, wing bays and crews, hall wear, morale, union support, open orders and deposits. A stochastic difference system, the discrete counterpart of <i>f</i>.</td><td><span class="pill tested">Tested</span></td></tr>
+        <tr><td>II. Recognition</td><td><span id="nrules">Two dozen</span> event types, each with a rule: recognise now, at the month-end close (depreciation), or never (breakdowns, strikes, outsourced wing sets received). Commitments such as orders and contracts make no entry. Every entry names the event it came from.</td><td><span class="pill tested">Tested</span></td></tr>
+        <tr><td>III. Representation</td><td>Monthly and annual statements only: income statement against budget, financial position against the prior period, direct-method cash flows. Year-end closing entries move income to retained earnings.</td><td><span class="pill tested">Tested</span></td></tr>
+        <tr><td>Decisions</td><td>Production, capital, workforce and union choices each month, informed by a budget computed from the same model on expected values.</td><td><span class="pill tested">Tested</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Try it in <a href="play.html">The bottleneck</a>, or step through one dealership month on the <a href="theory.html">theory page</a>.</p>
+  </div>
+</div></section>
+
+<section class="band viz" id="five"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>One machine, five different numbers</h2>
+      <p>A wing bay’s productive capacity, its physical deterioration, its historical cost, its carrying amount and its market value are five different properties. They move for different reasons: use and maintenance change condition and capacity, the depreciation rule changes the carrying amount, and the market sets the price.</p>
+      <p>Turn maintenance on. Condition, capacity and market value respond; the two numbers the ledger keeps do not.</p>
+    </div>
+    <div>
+      <div class="ctl">
+        <div class="field"><label for="f-u">Utilisation <b id="f-u-v"></b></label><input id="f-u" type="range" min="0.5" max="1" step="0.05" value="0.95"></div>
+        <div class="field"><label for="f-mk">Market price index <b id="f-mk-v"></b></label><input id="f-mk" type="range" min="0.7" max="1.3" step="0.05" value="1"></div>
+        <label class="opt"><input type="checkbox" id="f-pm"><span>Preventive maintenance</span></label>
+        <label class="opt"><input type="checkbox" id="f-ot"><span>Overtime</span></label>
+      </div>
+    </div>
+  </div>
+  <div class="charts">
+    <div class="ch"><h3>Money</h3><p class="u">$M, one new wing bay</p><div class="key"><span style="--c:var(--ref)"><i class="d"></i>Historical cost</span><span style="--c:var(--s1)"><i></i>Carrying amount</span><span style="--c:var(--s2)"><i></i>Market value</span></div><div class="fig" id="c-money"><svg role="img" aria-label="Historical cost, carrying amount and market value by month"></svg><div class="tip"></div></div></div>
+    <div class="ch"><h3>Productive capacity</h3><p class="u">Expected wing sets a year, after breakdowns</p><div class="key">&nbsp;</div><div class="fig" id="c-cap"><svg role="img" aria-label="Expected capacity by month"></svg><div class="tip"></div></div></div>
+    <div class="ch"><h3>Physical condition</h3><p class="u">Wear, % (breakdown risk rises with it)</p><div class="key">&nbsp;</div><div class="fig" id="c-wear"><svg role="img" aria-label="Wear by month"></svg><div class="tip"></div></div></div>
+  </div>
+  <div class="kpis fiveK" id="fiveK" aria-live="polite"></div>
+  <details class="tv"><summary>Show the numbers as a table</summary><div class="scroll"><table><thead><tr><th>Month</th><th class="n">Capacity, sets a year</th><th class="n">Wear</th><th class="n">Breakdown risk a month</th><th class="n">Historical cost</th><th class="n">Carrying amount</th><th class="n">Market value</th></tr></thead><tbody id="f-tab"></tbody></table></div></details>
+  <p class="note">Concept model from the shared code (<code>M.machine</code>): a $12M bay depreciated straight-line over ten years; wear rises with use and overtime and falls with maintenance; market value tracks condition, age and a price index. Not an appraisal method.</p>
+</div></section>
+
+<section class="band" id="papers"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>Thirteen papers, thirteen pigeonholes</h2>
+      <p>A pigeonhole statement is a concise proposition that places a paper’s distinctive contribution within the wider body of accounting research and states its relevance to the simulation. These are synthetic interpretations, not quotations, and they have nothing to do with the mathematical pigeonhole principle.</p>
+      <p>The literature is organised by level of abstraction: semantic data modelling, economic ontology, computational implementation, enterprise integration and pedagogy.</p>
+    </div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Year</th><th>Authors and work</th><th>Theme</th><th>Pigeonhole statement</th></tr></thead>
+      <tbody id="pap"></tbody>
+    </table>
+    <p class="note">Bibliographic details are as supplied by the research brief, which notes that the comprehensive McCarthy, Geerts and Gal monograph is a 2022 publication and that the Haugen and McCarthy 2000 details still need verification. This page does not add venue or page details that were not verified.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="scholars"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>The scholars behind the tradition</h2>
+      <p>Classifications of each contribution to the tradition this simulation builds on, not descriptions of whole careers.</p>
+    </div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Scholar</th><th>Main line of research</th><th>General pigeonhole proposition</th></tr></thead>
+      <tbody id="sch"></tbody>
+    </table></div>
+  </div>
+</div></section>
+
+<section class="band" id="synthesis"><div class="wrap">
+  <div class="sec">
+    <div>
+      <h2>What each tradition does in the simulation</h2>
+      <p>The proposed contribution of Simulation of the Firm is to bring previously separate research traditions into one working model. The status column says how far this site has got with each.</p>
+      <div class="legend" style="margin-top:14px">
+        <span><i class="pill tested">Tested</i> covered by automated tests</span>
+        <span><i class="pill impl">Implemented</i> built, checked by hand</span>
+        <span><i class="pill prop">Proposed</i> not built</span>
+      </div>
+    </div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Research tradition</th><th>Function within the simulation</th><th>Here</th><th>Status</th></tr></thead>
+      <tbody id="syn"></tbody>
+    </table></div>
+  </div>
+  <div class="sec" style="margin-top:36px">
+    <div><h3>The educational purpose</h3></div>
+    <p class="lead">The student exercises managerial judgement inside the system, rather than answering questions about its historical financial statements. That is why the game shows the budget before a decision and the statements only after the close.</p>
+  </div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap sec">
+  <div><h2>Research limitations</h2></div>
+  <ul class="facts">
+    <li>From the research brief: the 2003 paper was read in full text; the 1982 paper only through its journal abstract and a scanned copy without extractable text; the supplied 1993 PDF was inaccessible; the Haugen and McCarthy 2000 bibliographic details need verification. Verified publication facts and interpretive classifications are kept apart.</li>
+    <li>The three Markdown research documents mentioned in the brief (event-driven simulation, monthly ERP reporting, research and pigeonhole statements) were not available to this build. This page and the code implement their ideas from the brief’s summary.</li>
+    <li>Level I in The bottleneck is a monthly stochastic difference system with half-month production steps, not a continuous differential equation. Budgets replace random draws with expected values; they are not optimised.</li>
+    <li>The engine is a teaching prototype in the browser. It is not an ERP system, a database implementation of REA or a validated simulation of any real firm. Aurivane, its executives and Bespoke Canada are fictional.</li>
+  </ul>
+</div></section>
+
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="theory.html">Theory</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
+
+<script src="assets/models.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+  const M=window.AurModels,{fmt,esc,store}=window.AU;
+  const $=id=>document.getElementById(id);
+
+  const PAPERS=[
+    ['1979','McCarthy','An Entity-Relationship View of Accounting Models','Representation','Accounting information can be reconstructed through entities and their relationships rather than being confined to traditional account classifications.'],
+    ['1982','McCarthy','The REA Accounting Model','Economic ontology','Economic resources, events, agents and their relationships constitute the foundational objects from which accounting information can be derived.'],
+    ['1985','Gal and McCarthy','Specification of Internal Accounting Controls in a Database Environment','Control','Accounting controls can be expressed as constraints upon database operations and relationships.'],
+    ['1986','Gal and McCarthy','Operation of a Relational Accounting System','Implementation','Relational database operations can provide the computational infrastructure for an accounting system.'],
+    ['1987','Denna and McCarthy','An Events Accounting Foundation for DSS','Decision support','Disaggregated economic events provide a richer information foundation for managerial decisions than predetermined accounting summaries.'],
+    ['1993','Cherrington, McCarthy, Andros, Roth and Denna','Event-Driven Business Solutions','Enterprise implementation','Event-oriented information architecture must be evaluated against the practical requirements of operating businesses.'],
+    ['1997','Dunn and McCarthy','The REA Accounting Model: Intellectual Heritage and Prospects for Progress','Theoretical synthesis','REA connects established accounting measurement theory with semantic representations of economic exchange.'],
+    ['1997','Geerts and McCarthy','Modeling Business Enterprises as Value-Added Process Hierarchies','Composition','The enterprise can be decomposed into economically related processes and reconstructed as a value-creation hierarchy.'],
+    ['1999','Rockwell and McCarthy','REACH','Automation','Accounting database design can be partially automated through formalized domain knowledge and implementation heuristics.'],
+    ['2000','Haugen and McCarthy','Supply-chain and demand-chain extension (details to verify)','Interenterprise integration','Economic events and resource flows can connect multiple enterprises within a common value network.'],
+    ['2002','Geerts and McCarthy','An Ontological Analysis of the Economic Primitives of the Extended-REA Enterprise Information Architecture','Ontological extension','Economic primitives can represent multiple levels of operational detail and extend beyond realized transactions into commitments and classifications.'],
+    ['2003','McCarthy','The REA Modeling Approach to Teaching Accounting Information Systems','Pedagogy','Accounting education can integrate transaction structures, business processes, commitments, policies and enterprise value chains.'],
+    ['2022','McCarthy, Geerts and Gal','The REA Accounting Model as an Accounting and Economic Ontology','Generalization','REA constitutes an extensible economic language for representing enterprises and their interactions, with conventional accounting as a derived representation.']
+  ];
+  const SCHOLARS=[
+    ['Peter Chen','Entity–relationship modeling','Reality can be represented through entities, attributes and relationships.'],
+    ['Edgar F. Codd','Relational database theory','Information can be organized and manipulated through formal relational structures.'],
+    ['Yuji Ijiri','Accounting measurement and accountability','Accounting measures economic changes within a structured system of accountability.'],
+    ['Richard Mattessich','Axiomatic accounting','Accounting systems can be constructed from formal premises and mathematical relationships.'],
+    ['George H. Sorter','Events approach to accounting','Accounting information should preserve underlying economic events for alternative decision models.'],
+    ['William E. McCarthy','REA accounting ontology','Economic phenomena precede and determine their accounting representations.'],
+    ['Graham Gal','Relational accounting and controls','Accounting integrity can be implemented through database structures and constraints.'],
+    ['Eric L. Denna','Event-driven decision support','Operational events constitute inputs to managerial decision systems.'],
+    ['Cheryl L. Dunn','Accounting ontology and intellectual foundations','Semantic accounting models connect economic exchange with accounting theory.'],
+    ['Guido L. Geerts','Enterprise ontology and process hierarchies','Economic activity can be modeled across levels of aggregation and time.'],
+    ['Robert Haugen','Supply-chain and value-network modeling','Economic relationships extend beyond the legal boundaries of individual firms.'],
+    ['Stephen R. Rockwell','Knowledge-based systems design','Accounting domain expertise can be formalized into automated design procedures.'],
+    ['J. Owen Cherrington, David P. Andros and Richard Roth','Collaborative event-driven implementation research','The feasibility of semantic enterprise models must be established through practical implementation.']
+  ];
+  const SYN=[
+    ['McCarthy’s REA','Economic ontology','Resources, events, agents and commitments; recognition rules per event type','tested'],
+    ['Chen and Codd','Information representation','Events and commitments are plain records with identifiers; no relational schema yet','impl'],
+    ['Ijiri and Mattessich','Accounting measurement and invariants','Every posting balances; position balances and cash flow reconciles every month','tested'],
+    ['Sorter’s events approach','Preservation of economic facts','The event record is kept beside the ledger; each entry names its event','tested'],
+    ['Differential equations','Evolution of economic stocks','Monthly difference equations for wear, morale and union support','impl'],
+    ['Discrete-event simulation','Business process execution','Seven stations advanced in half-month steps with fractional capacity','tested'],
+    ['Mathematical programming','Budgetary optimization','Budgets are computed, not optimised','prop'],
+    ['Monte Carlo methods','Risk and uncertainty','Seeded random streams; 200-year counterfactuals for every policy','tested'],
+    ['ERP architecture','Operational implementation','','prop'],
+    ['General equilibrium theory','Interaction between firms and markets','A partial-equilibrium demand model on the theory page','impl']
+  ];
+  const L={tested:'Tested',impl:'Implemented',prop:'Proposed'};
+  $('nrules').textContent=Object.keys(M.bottleneck.rules).length;
+  $('pap').innerHTML=PAPERS.map(p=>`<tr><td class="nw"><b>${p[0]}</b></td><td>${esc(p[1])}: <i>${esc(p[2])}</i></td><td>${esc(p[3])}</td><td>${esc(p[4])}</td></tr>`).join('');
+  $('sch').innerHTML=SCHOLARS.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('');
+  $('syn').innerHTML=SYN.map(p=>`<tr><td><b>${esc(p[0])}</b></td><td>${esc(p[1])}</td><td>${p[2]?esc(p[2]):'<span class="mute">Nothing yet</span>'}</td><td><span class="pill ${p[3]}">${L[p[3]]}</span></td></tr>`).join('');
+
+  /* ---- five properties of one wing bay ---- */
+  const KEY='au-five',F0={util:.95,pm:false,ot:false,market:1};
+  let F=Object.assign({},F0,store.get(KEY)||{}),rows=[],hover=null;
+  const ui={u:$('f-u'),mk:$('f-mk'),pm:$('f-pm'),ot:$('f-ot')};
+  const CH=[
+    {id:'c-money',max:()=>14,ticks:[0,4,8,12],fmt:v=>'$'+v+'M',series:[
+      {k:'cost',name:'Historical cost',c:'var(--ref)',dash:'5 4',f:v=>fmt.musd(v,1)},
+      {k:'carrying',name:'Carrying amount',c:'var(--s1)',f:v=>fmt.musd(v,1)},
+      {k:'market',name:'Market value',c:'var(--s2)',f:v=>fmt.musd(v,1)}]},
+    {id:'c-cap',max:()=>25,ticks:[0,5,10,15,20,25],fmt:v=>v,series:[{k:'capacity',name:'Capacity',c:'var(--ink)',f:v=>fmt.n(v,1)+' sets a year'}]},
+    {id:'c-wear',max:()=>100,ticks:[0,25,50,75,100],fmt:v=>v+'%',series:[{k:'wearp',name:'Wear',c:'var(--ink)',f:v=>fmt.n(v)+'%'}]}
+  ];
+  /* Static layer per chart, plus a crosshair layer synced across all three. */
+  function geo(c){const svg=$(c.id).querySelector('svg'),W=svg.clientWidth,H=svg.clientHeight,ml=40,mr=12,mt=10,mb=26,T=rows.length-1,ymax=c.max();
+    return {svg,W,H,ml,mr,mt,mb,T,X:t=>ml+t/T*(W-ml-mr),Y:v=>mt+(1-v/ymax)*(H-mt-mb)};}
+  function draw(c){
+    const G=geo(c),{svg,W,H,ml,mr,mt,mb,T,X,Y}=G;if(!W||!H)return;
+    let g='';
+    for(const v of c.ticks)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--hair)" stroke-width="1"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end">${c.fmt(v)}</text>`;
+    for(const t of [0,12,24,36,48])if(t<=T)g+=`<text x="${X(t)}" y="${H-8}" text-anchor="${t===0?'start':t===T?'end':'middle'}">${t?'Year '+t/12:'New'}</text>`;
+    for(const s of c.series){
+      const d=rows.map((r,i)=>`${i?'L':'M'}${X(r.t).toFixed(1)},${Y(r[s.k]).toFixed(1)}`).join('');
+      g+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"${s.dash?` stroke-dasharray="${s.dash}"`:''}/>`;
+    }
+    svg.innerHTML=g+'<g class="cross"></g>';
+    cross(c);
+  }
+  function cross(c){
+    const G=geo(c),{svg,W,H,mt,mb,X,Y}=G,box=$(c.id),tip=box.querySelector('.tip'),layer=svg.querySelector('.cross');
+    if(!layer)return;
+    if(hover==null){layer.innerHTML='';tip.classList.remove('on');return;}
+    const r=rows[hover];
+    layer.innerHTML=`<line x1="${X(r.t)}" x2="${X(r.t)}" y1="${mt}" y2="${H-mb}" stroke="var(--mute)" stroke-width="1"/>`+c.series.map(s=>`<circle cx="${X(r.t)}" cy="${Y(r[s.k])}" r="4.5" fill="${s.c}" stroke="var(--bg)" stroke-width="2"/>`).join('');
+    tip.innerHTML=`<div>${r.t?`Month ${r.t}`:'New'}</div>`+c.series.map(s=>`<div>${esc(s.name)} <b>${s.f(r[s.k])}</b></div>`).join('');
+    const x=X(r.t);tip.style.left=Math.max(0,x>W/2?x-tip.offsetWidth-10:x+10)+'px';tip.style.top='6px';tip.classList.add('on');
+  }
+  function drawAll(){for(const c of CH)draw(c);}
+  for(const c of CH){
+    const svg=$(c.id).querySelector('svg');
+    const at=e=>{const G=geo(c),r=svg.getBoundingClientRect();return Math.max(0,Math.min(G.T,Math.round((e.clientX-r.left-G.ml)/(G.W-G.ml-G.mr)*G.T)));};
+    svg.addEventListener('pointermove',e=>{hover=at(e);for(const x of CH)cross(x);});
+    svg.addEventListener('pointerleave',()=>{hover=null;for(const x of CH)cross(x);});
+  }
+  function five(){
+    rows=M.machine({months:48,util:F.util,pm:F.pm,overtime:F.ot,market:F.market}).map(r=>Object.assign(r,{wearp:r.wear*100}));
+    ui.u.value=F.util;ui.mk.value=F.market;ui.pm.checked=F.pm;ui.ot.checked=F.ot;
+    $('f-u-v').textContent=fmt.pct(F.util);$('f-mk-v').textContent=F.market.toFixed(2)+'×';
+    const e=rows[rows.length-1];
+    $('fiveK').innerHTML=[[fmt.n(e.capacity,1),'Capacity after 4 years, sets a year'],[fmt.pct(e.wear),'Wear after 4 years'],[fmt.musd(e.cost,1),'Historical cost'],[fmt.musd(e.carrying,1),'Carrying amount'],[fmt.musd(e.market,1),'Market value']].map(k=>`<div><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+    $('f-tab').innerHTML=rows.filter(r=>r.t%6===0).map(r=>`<tr><td>${r.t}</td><td class="n">${fmt.n(r.capacity,1)}</td><td class="n">${fmt.pct(r.wear)}</td><td class="n">${fmt.pct(r.p)}</td><td class="n">${fmt.musd(r.cost,1)}</td><td class="n">${fmt.musd(r.carrying,1)}</td><td class="n">${fmt.musd(r.market,1)}</td></tr>`).join('');
+    drawAll();store.set(KEY,F);
+  }
+  ui.u.addEventListener('input',()=>{F.util=+ui.u.value;five();});
+  ui.mk.addEventListener('input',()=>{F.market=+ui.mk.value;five();});
+  ui.pm.addEventListener('change',()=>{F.pm=ui.pm.checked;five();});
+  ui.ot.addEventListener('change',()=>{F.ot=ui.ot.checked;five();});
+  new ResizeObserver(drawAll).observe($('c-money'));
+  five();
+}
+</script>
+</body>
+</html>

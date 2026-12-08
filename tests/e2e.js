@@ -53,7 +53,7 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
   await new Promise(r => server.listen(0, r));
   const base = 'http://127.0.0.1:' + server.address().port;
   const browser = await chromium.launch({ args: ['--enable-unsafe-webgpu', '--use-angle=swiftshader', '--enable-features=Vulkan'] });
-  const pages = ['index.html', 'enterprise.html', 'play.html', 'theory.html', 'notes.html'];
+  const pages = ['index.html', 'enterprise.html', 'play.html', 'theory.html', 'research.html', 'notes.html'];
   const sizes = QUICK ? [[1280, 900]] : [[1280, 900], [720, 900], [390, 844]];
 
   for (const file of pages) for (const [w, h] of sizes) for (const scheme of (QUICK ? ['light'] : ['light', 'dark'])) {
@@ -67,18 +67,38 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
     await ctx.close();
   }
 
-  // Play: run the whole year, check the ledger and the worker counterfactuals.
+  // Play: budget before each month, statements only at the close, executives, the whole year, worker counterfactuals.
   {
     const { ctx, page, errors } = await open(browser, base, 'play.html', { width: 1280, height: 900, scheme: 'light' });
     await page.waitForSelector('#run');
+    check('play: no journal or trial balance on the board', await page.evaluate(() => !document.getElementById('jr') && !/trial balance|journal/i.test(document.querySelector('main').innerText)));
+    check('play: opening position only before month 1', await page.evaluate(() => document.getElementById('per').options.length === 1 && /Opening/.test(document.getElementById('bsh1').textContent) && /Appears at the close/.test(document.getElementById('is').textContent)));
+    const b0 = await page.textContent('#budis');
+    check('play: the CFO shows a budget for month 1', /Budgeted net income/.test(b0) && /Budget for month 1/.test(await page.textContent('#budh')), b0.slice(0, 60));
+    await page.waitForSelector('.pop', { timeout: 5000 }).catch(() => {});
+    check('play: executives pop in at the start', (await page.$$('.pop')).length > 0 && (await page.$$('#feed li')).length === 3);
     await page.selectOption('#ot', 'Wing hall');
     await page.check('#bay');
-    for (let i = 0; i < 12; i++) await page.click('#run');
+    await page.click('#hi\\+');
+    const say = await page.textContent('#budsay');
+    check('play: the budget responds to decisions', /Against doing nothing/.test(say) && /capital/.test(say), say.slice(0, 120));
+    await page.click('#run'); await sleep(300);
+    const fs1 = await page.evaluate(() => ({ per: document.getElementById('per').value, is: document.getElementById('is').innerText, h: document.getElementById('ish').textContent }));
+    check('play: month 1 statements show actual against budget', fs1.per === '1' && /Net income/.test(fs1.is) && /month 1/.test(fs1.h), fs1.h);
+    const feed = await page.textContent('#feed');
+    check('play: COO, chief of staff and CFO report after the month', /Daniel Okafor/.test(feed) && /Margaux Bélanger/.test(feed) && /Month 1 is closed/.test(feed));
+    for (let i = 1; i < 12; i++) await page.click('#run');
     await page.waitForFunction(() => /Worker|main thread/.test(document.getElementById('cfnote').textContent), null, { timeout: 30000 });
-    const note = await page.textContent('#cfnote'), tb = await page.textContent('#tb'), rows = await page.$$eval('#cf tr', r => r.length);
+    const note = await page.textContent('#cfnote'), rows = await page.$$eval('#cf tr', r => r.length);
     check('play: year completes and counterfactuals run in a Web Worker', /Web Worker/.test(note), note.slice(0, 90));
     check('play: six policies compared, including the player', rows === 6, `${rows} rows`);
-    check('play: trial balance and balance sheet agree', /assets equal liabilities plus equity/.test(tb), tb.slice(0, 80));
+    const yr = await page.evaluate(() => {
+      const num = t => { t = t.trim(); const n = +t.replace(/[(),]/g, ''); return /^\(/.test(t) ? -n : n; };
+      const bs = [...document.querySelectorAll('#bs tr')].map(r => [r.cells[0].textContent, r.cells[1] && r.cells[1].textContent]);
+      const get = l => { const x = bs.find(r => r[0] === l); return x ? num(x[1]) : NaN; };
+      return { per: document.getElementById('per').value, assets: get('Total assets'), le: get('Liabilities and equity'), budget: /Budget/.test(document.querySelector('#is').closest('table').tHead.textContent) };
+    });
+    check('play: annual statements after the year-end close balance', yr.per === 'year' && Math.abs(yr.assets - yr.le) < 0.15 && yr.budget, JSON.stringify(yr));
     check('play: replay fingerprint identical', /identical/.test(await page.textContent('#replay')));
     await page.reload(); await sleep(600);
     check('play: versioned save restores month 12', /Month 12 of 12/.test(await page.textContent('#month')));
@@ -88,17 +108,50 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
     await page.screenshot({ path: path.join(OUT, 'play-debrief.png'), fullPage: true });
     await ctx.close();
   }
-  // Theory: post every event.
+  // Play on a phone: one pop-in at a time, nothing overflows after a few months.
+  {
+    const { ctx, page, errors } = await open(browser, base, 'play.html', { width: 390, height: 844, scheme: 'dark' });
+    await page.waitForSelector('#run');
+    for (let i = 0; i < 3; i++) await page.click('#run');
+    await sleep(2600);
+    const vis = await page.$$eval('.pop', p => p.filter(x => getComputedStyle(x).display !== 'none').length);
+    check('play 390px: at most one pop-in visible', vis <= 1, `${vis} visible`);
+    const ov = await overflow(page);
+    check('play 390px: no sideways overflow after three months', ov <= 0, ov > 0 ? `${ov}px` : '');
+    check('play 390px: no page errors', !errors.length, errors.join(' | '));
+    await page.screenshot({ path: path.join(OUT, 'play-390-month3.png') });
+    await ctx.close();
+  }
+  // Theory: events first, statements only after the close.
   {
     const { ctx, page, errors } = await open(browser, base, 'theory.html', { width: 1280, height: 900, scheme: 'dark' });
     await page.click('#reset');
-    for (let i = 0; i < 8; i++) await page.click('#post');
-    const tb = await page.textContent('#tb'), m = tb.match(/debits (\S+) = credits (\S+)\./);
-    check('theory: all eight events post and the trial balance agrees', m && m[1] === m[2], tb);
+    for (let i = 0; i < 11; i++) await page.click('#post');
+    check('theory: all events recorded, statements still closed', /Close the month/.test(await page.textContent('#post')) && !!(await page.$('#closed .open')) && !(await page.$('#revRec')));
+    await page.click('#post');
+    const tb = await page.textContent('#tb');
+    check('theory: the close produces balanced statements with one adjusting entry', /one of them an adjusting entry/.test(tb) && /Assets equal/.test(tb) && /explains the change in cash/.test(tb), tb.slice(0, 120));
     check('theory: revenue recognised is less than cash received', await page.evaluate(() => {
       const n = s => +document.getElementById(s).textContent.replace(/[^0-9.]/g, ''); return n('revRec') < n('cashIn');
     }));
+    check('theory: every derived entry names its event', await page.evaluate(() => [...document.querySelectorAll('#jr tr.memo')].every(r => /from E\d+/.test(r.textContent))));
     check('theory: no page errors', !errors.length, errors.join(' | '));
+    await page.screenshot({ path: path.join(OUT, 'theory-closed.png'), fullPage: true });
+    await ctx.close();
+  }
+  // Research: maintenance moves condition and market value, not the ledger's numbers.
+  {
+    const { ctx, page, errors } = await open(browser, base, 'research.html', { width: 1280, height: 900, scheme: 'light' });
+    await sleep(300);
+    const k = () => page.$$eval('#fiveK b', b => b.map(x => x.textContent));
+    const before = await k(); await page.click('#f-pm'); await sleep(100); const after = await k();
+    check('research: maintenance changes wear and market value only', before[1] !== after[1] && before[4] !== after[4] && before[2] === after[2] && before[3] === after[3], `${before.join(' ')} → ${after.join(' ')}`);
+    await page.locator('#c-money svg').scrollIntoViewIfNeeded();
+    const bx = await page.locator('#c-money svg').boundingBox();
+    await page.mouse.move(bx.x + bx.width * 0.6, bx.y + bx.height * 0.5); await sleep(150);
+    check('research: chart crosshair shows every series', /Historical cost.*Carrying amount.*Market value/s.test(await page.textContent('#c-money .tip')) && (await page.$$('#c-wear .cross line')).length === 1);
+    check('research: thirteen papers and thirteen scholars', (await page.$$('#pap tr')).length === 13 && (await page.$$('#sch tr')).length === 13);
+    check('research: no page errors', !errors.length, errors.join(' | '));
     await ctx.close();
   }
   // Explore: telemetry advances on its own clock.

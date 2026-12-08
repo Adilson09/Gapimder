@@ -68,7 +68,7 @@ ol.src{margin:0;padding-left:1.4em}ol.src li{padding:6px 0}
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js"}}</script>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="notes.html">Engineering notes</a></nav></div></header>
+<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="research.html">Research</a><a href="notes.html">Engineering notes</a></nav></div></header>
 
 <header class="hero" id="top">
   <svg class="fjord" viewBox="0 0 1600 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -321,7 +321,7 @@ ol.src{margin:0;padding-left:1.4em}ol.src li{padding:6px 0}
   </ol>
 </div></section>
 
-<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="theory.html">Theory</a></p></div></footer>
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="play.html">Play</a> · <a href="theory.html">Theory</a> · <a href="research.html">Research</a></p></div></footer>
 
 <script src="assets/site.js"></script>
 <script>
@@ -347,6 +347,7 @@ ol.src{margin:0;padding-left:1.4em}ol.src li{padding:6px 0}
   const PR=[
     ['Rendering','GPU instancing, frustum culling, LOD and batching','impl','Snow is one instanced sprite draw. Culling, LOD and batching for the factory and car are proposed.'],
     ['Simulation','Fixed-timestep authoritative simulation','tested','Fixed-step accumulator in the shared models; node tests prove frame-rate independence.'],
+    ['Simulation','Events-first accounting (REA) with period closes','tested','Events and commitments recorded first; entries derived by recognition rules; statements only at month and year end.'],
     ['Concurrency','Web Workers for economic and operational calculations','tested','The bottleneck runs 1,200 counterfactual years in a worker, with a main-thread fallback.'],
     ['Vehicle physics','Independent physics and rendering frequencies','tested','240 Hz drivetrain model in the telemetry rig, rendered at display rate.'],
     ['Assets','Meshopt, KTX2 and progressive loading where supported','prop','Blocked here by the no-WebAssembly rule; for a normal web host.'],
@@ -368,7 +369,8 @@ ol.src{margin:0;padding-left:1.4em}ol.src li{padding:6px 0}
   const V=[
     ['Original','December 2026','Engineering notes as published: WebGPU-first renderer, fallback rules, tiers, viewer limits, SwiftShader testing.'],
     ['1.0','2026-12-08','Rebuilt from the published text with a live TSL snowfall scene, the backend chip, tiers and step-down. Fixed D3 and D4.'],
-    ['2.0','2026-12-08','Engineering observatory: feature status, device benchmark with distributions, diagnostics, text-only mode, complete tier table, budgets, architecture, determinism, coverage, defects and this history. Linked to the new Explore, Play and Theory pages.']
+    ['2.0','2026-12-08','Engineering observatory: feature status, device benchmark with distributions, diagnostics, text-only mode, complete tier table, budgets, architecture, determinism, coverage, defects and this history. Linked to the new Explore, Play and Theory pages.'],
+    ['2.1','2026-12-08','Shared models rebuilt events first (Resource–Event–Agent): recognition rules derive every entry, month-end and year-end closes, budgets from the same model on expected values. The bottleneck gains crews, morale, wages, a union and three fictional executives; statements appear only at each close. New Research page.']
   ];
   $('verRows').innerHTML=V.map(r=>`<tr><td><b>${r[0]}</b></td><td class="nw">${r[1]}</td><td>${r[2]}</td></tr>`).join('');
   const C=[
@@ -381,7 +383,7 @@ ol.src{margin:0;padding-left:1.4em}ol.src li{padding:6px 0}
     ['No sideways overflow at 1280, 720 and 390 px, light and dark','Pass','Pass']
   ];
   $('cov').innerHTML=C.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
-  $('covnote').textContent='Plus 16 node tests for the shared models: capacity, Little’s law, dealer economics, Lerner pricing, ledger balancing and statements, factory replay and frame-rate independence. Run them with npm test.';
+  $('covnote').textContent='Plus 25 node tests for the shared models: capacity, Little’s law, dealer economics, Lerner pricing, events-to-entries traceability, monthly balance and cash reconciliation, the year-end close, budgets, wear and maintenance, crews and the union, factory replay and frame-rate independence. Run them with npm test.';
 }
 </script>
 <script type="module">

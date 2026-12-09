@@ -92,6 +92,7 @@ table.t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;fo
 table.t th,table.t td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 table.t th:first-child,table.t td:first-child{text-align:left;white-space:normal}
 table.t thead th{background:var(--navy);color:#fff;font-weight:600}
+#cfgAll td:nth-child(2),#cfgAll th:nth-child(2),#cfgAll td:nth-child(3),#cfgAll th:nth-child(3){text-align:left}
 .scroll{overflow-x:auto}
 .ok{color:#1f8a4c;font-weight:600}.bad{color:#c0392b;font-weight:600}
 .bars{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:20px}
@@ -115,7 +116,7 @@ table.t thead th{background:var(--navy);color:#fff;font-weight:600}
     <button data-car="particle" aria-pressed="true">Particle-built car</button>
     <button data-car="detailed" aria-pressed="false">Detailed particle car</button>
     <button data-car="concept" aria-pressed="false">Original concept</button>
-    <button id="cam">Camera: chase</button><button id="rst">Reset</button>
+    <button id="cam">Camera: driver</button><button id="rst">Reset</button>
     <span class="mut" id="inputSrc">Input: keyboard, joystick and buttons · no controller</span>
   </div>
   <div id="stage">
@@ -133,7 +134,7 @@ table.t thead th{background:var(--navy);color:#fff;font-weight:600}
     <div id="pedals"><button id="hb" aria-label="Handbrake">Hand&shy;brake</button><button id="brk" aria-label="Brake">Brake</button><button id="gas" aria-label="Gas">Gas</button></div>
   </div>
   <section class="band"><div class="grid">
-    <div class="card"><h3>Controls</h3><p>Drag the <b>joystick</b> to steer; hold <b>Gas</b> and <b>Brake</b> (hold Brake when stopped to reverse). Keyboard: <kbd>W</kbd><kbd>S</kbd> or <kbd>↑</kbd><kbd>↓</kbd>, <kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd>, <kbd>Space</kbd> handbrake, <kbd>C</kbd> camera, <kbd>R</kbd> reset. Controller: left stick steers, right trigger gas, left trigger brake, A handbrake, Y camera, Start reset.</p></div>
+    <div class="card"><h3>Controls</h3><p>Drag the <b>joystick</b> to steer; hold <b>Gas</b> and <b>Brake</b> (hold Brake when stopped to reverse). Keyboard: <kbd>W</kbd><kbd>S</kbd> or <kbd>↑</kbd><kbd>↓</kbd>, <kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd>, <kbd>Space</kbd> handbrake, <kbd>C</kbd> camera (driver's seat by default, then chase, bonnet, orbit, top), <kbd>V</kbd> look back, drag the view to look around, <kbd>R</kbd> reset. Controller: left stick steers, right stick looks around, right trigger gas, left trigger brake, A handbrake, Y camera, Start reset.</p></div>
     <div class="card"><h3>What you are driving</h3><p class="mut" id="carinfo">Loading…</p></div>
     <div class="card"><h3>Vehicle model</h3><p class="mut">Dynamic bicycle model at 240 Hz with axle load transfer, a friction circle per axle, driven-axle traction, differential yaw locking, roll-stiffness grip balance, ABS and traction control. Every number comes from the Configure tab.</p></div>
   </div></section>
@@ -143,7 +144,9 @@ table.t thead th{background:var(--navy);color:#fff;font-weight:600}
   <h2>Configure every system</h2>
   <p class="mut">Each choice changes the car you drive: its physics, look, sound, console and cost. Saved in this browser.</p>
   <div class="pre" role="group" aria-label="Presets"><button data-pre="comfort">Comfort</button><button data-pre="trail">Trail</button><button data-pre="track">Track</button><button data-pre="eco">Eco</button><button data-pre="reset">Factory default</button></div>
+  <div class="pre" role="group" aria-label="Configuration file"><button id="cfgDown">Download configuration</button><button id="cfgUpBtn">Upload configuration</button><input type="file" id="cfgUp" accept=".json,application/json" hidden><span class="mut" id="cfgMsg" role="status" style="align-self:center"></span></div>
   <div class="cfg"><div id="groups" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"></div><aside class="card" id="sheet" aria-live="polite"></aside></div>
+  <section class="card scroll" style="margin-top:16px" aria-labelledby="h-all"><h3 id="h-all">Complete configuration details</h3><p class="mut">Every setting with its cost and mass. The download holds the same data plus the derived specification, the compute module and the bill of materials; uploading it here, or in the Aurivane business module, restores the car exactly.</p><table class="t stack" id="cfgAll"></table></section>
 </section></main>
 
 <main id="v-console" data-view hidden><section class="band">
@@ -171,11 +174,10 @@ table.t thead th{background:var(--navy);color:#fff;font-weight:600}
 </section></main>
 
 <script>
-{ // ================= shared state: catalogue, physics parameters, GPU model, audio, router (no 3D dependency) =================
-const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// ================= Drive Lab core: catalogue, physics parameters, performance, GPU roofline, BOM, full details =================
+// Pure functions of a configuration object; no DOM. The Aurivane business module and tools read the same data.
+window.LABCORE=(()=>{
 const fmt=(v,d=0)=>Number(v).toLocaleString('en-CA',{maximumFractionDigits:d,minimumFractionDigits:d});
-const cad=v=>(v<0?'−':'')+'$'+fmt(Math.abs(v));
-// field: k key, l label, t type (seg|rng|color|tog), v default, o options [id,label,cost CAD,mass kg], c cost(v), m mass(v)
 const G=[
  {id:'ext',n:'Exterior',f:[
   {k:'paint',l:'Paint colour',t:'color',v:'#aeb7bf',sw:['#aeb7bf','#1d2733','#8a1c1c','#ebe8e2','#2e5a3a','#c4651a','#17304d']},
@@ -241,18 +243,11 @@ const PRESETS={comfort:{finish:'metallic',rideH:10,springF:32,springR:30,damp:35
  trail:{rideH:60,layout:'awd',split:50,cdiff:'locked',rdiff:'locking',low:true,tyre:'allterrain',width:285,springF:38,springR:36,arbF:20,arbR:15,damp:45,assist:'hydraulic',ratio:18},
  track:{engine:'i4t',power:260,torque:450,gearbox:'6mt',final:3.9,layout:'rwd',rdiff:'lsd',tc:false,rideH:-40,springF:85,springR:80,damp:85,arbF:75,arbR:55,tyre:'performance',width:305,brakes:'performance',bias:62,assist:'variable',assistLv:40,ratio:13,seats:'sport'},
  eco:{engine:'bev',power:280,torque:520,gearbox:'1sp',layout:'awd',split:35,final:3.2,tyre:'allseason',width:245,rideH:-10,speakers:'6',amp:200,cu:96,clock:2.4,bw:768}};
-let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('drivelab-cfg-v1')||'{}'))}catch(e){}
-const subs=[];
-const LAB=window.LAB={cfg,on:f=>subs.push(f),map:{pts:[],keys:new Set(),traj:[],scans:0},vision:{dets:[],lanes:0,fps:0},tel:{v:0,hist:[],pose:{x:0,z:0,h:0}},miniApp:'map',overlay:true};
-function sanitize(){const e=ENG[cfg.engine];cfg.power=Math.min(e.p[1],Math.max(e.p[0],cfg.power));cfg.torque=Math.min(e.t[1],Math.max(e.t[0],cfg.torque));
- if(cfg.engine==='bev')cfg.gearbox='1sp';else if(cfg.gearbox==='1sp')cfg.gearbox='8at'}
-function set(k,v){cfg[k]=v;if(k==='engine'){const e=ENG[v];cfg.power=e.p[2];cfg.torque=e.t[2]}sanitize();save()}
-function save(){try{localStorage.setItem('drivelab-cfg-v1',JSON.stringify(cfg))}catch(e){}LAB.P=derive();subs.forEach(f=>f(cfg));render()}
 // ---- physics parameters derived from the configuration ----
-const GR={'8at':[4.71,3.14,2.11,1.67,1.29,1,.84,.67],'6mt':[4.0,2.3,1.5,1.13,.9,.75],'1sp':[2.6]};
+const GR={'8at':[4.71,3.14,2.11,1.67,1.29,1,.84,.67],'6mt':[4.0,2.3,1.5,1.13,.9,.75],'1sp':[1]};
 const RAD=.386,L=2.91,TRACK=1.62,g=9.81;
-function opt(k){const f=F[k];return f.o?f.o.find(o=>o[0]===cfg[k]):null}
-function derive(){const c=cfg,m0=2050;let mass=m0;Object.values(F).forEach(f=>{const o=f.o&&f.o.find(o=>o[0]===c[f.k]);if(o&&o[3])mass+=o[3];if(f.m)mass+=f.m(c[f.k])});
+function opt(k,c){const f=F[k];return f.o?f.o.find(o=>o[0]===c[k]):null}
+function derive(c){const m0=2050;let mass=m0;Object.values(F).forEach(f=>{const o=f.o&&f.o.find(o=>o[0]===c[f.k]);if(o&&o[3])mass+=o[3];if(f.m)mass+=f.m(c[f.k])});
  const wf=c.engine==='bev'||c.engine==='phev'?.5:.53,h=.68+c.rideH/1000,tyre={allseason:[.95,1,.013,.5],performance:[1.1,1.22,.012,.45],allterrain:[.86,.86,.017,.72]}[c.tyre];
  const mu=tyre[0]*(1+(c.width-265)*.0015),Ks=1+(c.width-265)*.003;
  const fs=c.layout==='rwd'?0:c.layout==='fwd'?1:c.split/100,Kf=c.springF+c.arbF*1.1,Kr=c.springR+c.arbR*1.1;
@@ -264,23 +259,65 @@ function derive(){const c=cfg,m0=2050;let mass=m0;Object.values(F).forEach(f=>{c
   power:c.power*1000,torque:c.torque,gears:GR[c.gearbox].map(x=>x*(c.low?2.72:1)),final:c.gearbox==='1sp'?c.final*2.6:c.final,redline:c.engine==='bev'?16000:c.engine==='i4t'?6800:6400,bev:c.engine==='bev'}}
 function driveForce(v,P){v=Math.abs(v);let best=0,gear=1,rpm=0;P.gears.forEach((gr,i)=>{const r=v/RAD*gr*P.final*60/(2*Math.PI);if(r>P.redline&&i<P.gears.length-1)return;
   const Ft=P.torque*gr*P.final*.9/RAD,Fp=P.power*.9/Math.max(v,.5),F=r>P.redline?0:Math.min(Ft,Fp);if(F>=best*.999){best=F;gear=i+1;rpm=Math.max(r,P.bev?0:850)}});return{F:best,gear,rpm}}
-LAB.driveForce=driveForce;LAB.RAD=RAD;LAB.L=L;LAB.TRACK=TRACK;
 function perf(P){let v=0,t=0,t100=null;const drag=v=>.66*v*v,trac=P.mu*g*P.mass*(P.fs*P.wf+(1-P.fs)*(1-P.wf))*1.05;
  while(t<40&&t100===null){const F=Math.min(driveForce(v,P).F,trac)-drag(v)-P.roll*P.mass*g;v+=F/P.mass*.01;t+=.01;if(v>=27.78)t100=t;if(F<=0)break}
  let vmax=0;for(let s=1;s<120;s+=.25){if(driveForce(s,P).F>drag(s)+P.roll*P.mass*g)vmax=s}
  const dec=Math.min(P.brakeMax/P.mass,P.mu*g*(P.abs?.95:.8));return{t100,vmax:vmax*3.6,stop:27.78**2/(2*dec)}}
 // ---- fictional GPU: roofline ----
-function gpu(){const c=cfg,C=c.cu,Ln=+c.lanes,f=c.clock,B=c.bw,peak=2*C*Ln*f/1000;
+function gpu(c){const C=c.cu,Ln=+c.lanes,f=c.clock,B=c.bw,peak=2*C*Ln*f/1000;
  const px={720:.92,1080:2.07,2160:8.29}[c.vres],W=[{n:'3D mapping (lidar)',d:c.rays*2*c.hz*420*60/1e12,I:4},{n:'Computer vision',d:px*1e6*c.vfps*2400/1e12,I:24},{n:'Telemetry and media',d:.04,I:2}];
  let util=0;W.forEach(w=>{w.bound=Math.min(peak,B*w.I/1000);w.u=w.d/w.bound;util+=w.u});const slow=Math.max(1,util);
  return{peak,W,util,slow,mapHz:c.hz/slow,visFps:c.vfps/slow,watts:25+.42*C*f*Math.min(1,util)*(Ln/64),vram:c.vram}}
-LAB.gpu=gpu;
 // ---- bill of materials ----
-function bom(){const rows=[['Body, chassis and particle skin','Base vehicle',14500]];
+function bom(cfg){const rows=[['Body, chassis and particle skin','Base vehicle',14500]];
  G.forEach(gr=>gr.f.forEach(f=>{let cost=0,label='';if(f.o){const o=f.o.find(o=>o[0]===cfg[f.k]);cost=o[2];label=o[1]}else if(f.c){cost=f.c(cfg[f.k]);label=f.t==='tog'?(cfg[f.k]?'Yes':'No'):fmt(cfg[f.k],f.step&&f.step<1?2:0)+(f.u||'')}else return;
   if(f.k==='split'&&cfg.layout!=='awd')return;if(cost||f.o)rows.push([`${gr.n}: ${f.l}`,label,Math.round(cost)])}));return rows}
+function sanitize(c){const e=ENG[c.engine]||ENG.v6;if(!ENG[c.engine])c.engine='v6';c.power=Math.min(e.p[1],Math.max(e.p[0],c.power));c.torque=Math.min(e.t[1],Math.max(e.t[0],c.torque));
+ if(c.engine==='bev')c.gearbox='1sp';else if(c.gearbox==='1sp')c.gearbox='8at';return c}
+const fv=(f,v)=>f.t==='tog'?(v?'On':'Off'):f.o?(f.o.find(o=>o[0]===v)||[,String(v)])[1]:f.t==='color'?v:fmt(v,f.step&&f.step<1?(f.step<.1?2:1):0)+(f.u||'');
+// Accept any object (an uploaded file, a saved state) and return a complete, valid configuration.
+function validate(src){const c={...DEF},bad=[];if(!src||typeof src!=='object')return{cfg:c,bad:['not an object']};
+ for(const f of Object.values(F)){if(!(f.k in src))continue;const v=src[f.k];
+  if(f.t==='seg'){if(f.o.some(o=>o[0]===String(v)))c[f.k]=String(v);else bad.push(f.k)}
+  else if(f.t==='tog'){if(typeof v==='boolean')c[f.k]=v;else bad.push(f.k)}
+  else if(f.t==='color'){if(/^#[0-9a-f]{6}$/i.test(v))c[f.k]=v.toLowerCase();else bad.push(f.k)}
+  else{const n=+v;if(Number.isFinite(n)){const st=f.step||1;c[f.k]=Math.min(f.max,Math.max(f.min,Math.round((n-f.min)/st)*st+f.min));c[f.k]=+c[f.k].toFixed(4)}else bad.push(f.k)}}
+ sanitize(c);return{cfg:c,bad}}
+// Every field with its value, cost and mass, plus the derived specification: the complete configuration details.
+function details(c,label){const P=derive(c),pf=perf(P),gp=gpu(c),b=bom(c),unit=b.reduce((s,r)=>s+r[2],0);
+ const groups=G.map(g=>({id:g.id,name:g.n,fields:g.f.map(f=>{const o=f.o&&f.o.find(o=>o[0]===c[f.k]);
+  return{key:f.k,label:f.l,value:c[f.k],display:fv(f,c[f.k]),unit:(f.u||'').trim()||null,cost_cad:Math.round(o?o[2]:f.c?f.c(c[f.k]):0),mass_kg:(o&&o[3])||(f.m?f.m(c[f.k]):0),
+   choices:f.o?f.o.map(o=>({id:o[0],label:o[1],cost_cad:o[2],mass_kg:o[3]||0})):undefined,range:f.t==='rng'?{min:f.min,max:f.max,step:f.step||1}:undefined}})}));
+ const turns=2*c.lock*c.ratio/360,tc=2*L/Math.sin(c.lock*Math.PI/180);
+ return{schema:'drivelab-configuration/1',label:label||'Particle Car configuration',generated:new Date().toISOString(),config:{...c},groups,
+  specification:{zero_to_100_s:pf.t100?+pf.t100.toFixed(2):null,top_speed_kmh:Math.round(pf.vmax),stop_100_0_m:+pf.stop.toFixed(1),power_kw:c.power,torque_nm:c.torque,
+   kerb_mass_kg:Math.round(P.mass),power_to_weight_kw_t:+(c.power/(P.mass/1000)).toFixed(1),weight_front_pct:Math.round(P.wf*100),drive_front_pct:Math.round(P.fs*100),
+   roll_stiffness_front_pct:Math.round(P.rf*100),balance:P.rf>.55?'understeer':P.rf<.47?'oversteer':'neutral',peak_lateral_g:+P.mu.toFixed(2),
+   lock_to_lock_turns:+turns.toFixed(2),turning_circle_m:+tc.toFixed(1),ride_height_mm:220+c.rideH,wheelbase_m:L,track_m:TRACK,tyre_radius_m:RAD,
+   gears:P.gears.map(x=>+x.toFixed(3)),final_drive:+P.final.toFixed(3),redline_rpm:P.redline},
+  compute:{peak_tflops:+gp.peak.toFixed(2),load_pct:Math.round(gp.util*100),map_hz:+gp.mapHz.toFixed(1),vision_fps:Math.round(gp.visFps),module_w:Math.round(gp.watts),
+   workloads:gp.W.map(w=>({name:w.n,demand_tflops:+w.d.toFixed(4),intensity_flop_per_byte:w.I,roofline_cap_tflops:+w.bound.toFixed(3),share_pct:+(w.u*100).toFixed(1)})),fictional:true},
+  bill_of_materials:{currency:'CAD',illustrative:true,rows:b.map(r=>({item:r[0],choice:r[1],cost:r[2]})),unit_cost:unit}}}
+return{G,F,DEF,ENG,PRESETS,GR,RAD,L,TRACK,g,fmt,fv,opt,derive,driveForce,perf,gpu,bom,sanitize,validate,details};
+})();
+</script>
+<script>
+{ // ================= shared state: catalogue, physics parameters, GPU model, audio, router (no 3D dependency) =================
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-CA',{maximumFractionDigits:d,minimumFractionDigits:d});
+const cad=v=>(v<0?'−':'')+'$'+fmt(Math.abs(v));
+// field: k key, l label, t type (seg|rng|color|tog), v default, o options [id,label,cost CAD,mass kg], c cost(v), m mass(v)
+const {G,F,DEF,ENG,PRESETS,GR,RAD,L,TRACK,driveForce,perf,fv}=LABCORE,g=LABCORE.g;
+let cfg={...DEF};try{cfg=LABCORE.validate(JSON.parse(localStorage.getItem('drivelab-cfg-v1')||'{}')).cfg}catch(e){}
+const subs=[];
+const LAB=window.LAB={cfg,on:f=>subs.push(f),map:{pts:[],keys:new Set(),traj:[],scans:0},vision:{dets:[],lanes:0,fps:0},tel:{v:0,hist:[],pose:{x:0,z:0,h:0}},miniApp:'map',overlay:true};
+function sanitize(){LABCORE.sanitize(cfg)}
+function set(k,v){cfg[k]=v;if(k==='engine'){const e=ENG[v];cfg.power=e.p[2];cfg.torque=e.t[2]}sanitize();save()}
+function save(){try{localStorage.setItem('drivelab-cfg-v1',JSON.stringify(cfg))}catch(e){}LAB.P=derive();subs.forEach(f=>f(cfg));render()}
+// ---- physics parameters, GPU and BOM come from LABCORE ----
+const opt=k=>LABCORE.opt(k,cfg),derive=()=>LABCORE.derive(cfg),gpu=()=>LABCORE.gpu(cfg),bom=()=>LABCORE.bom(cfg);
+LAB.driveForce=driveForce;LAB.RAD=RAD;LAB.L=L;LAB.TRACK=TRACK;LAB.gpu=gpu;
 // ---------------- rendering: configure ----------------
-const fv=(f,v)=>f.t==='tog'?(v?'On':'Off'):f.o?f.o.find(o=>o[0]===v)[1]:f.t==='color'?v:fmt(v,f.step&&f.step<1?(f.step<.1?2:1):0)+(f.u||'');
 function disabled(k){return(k==='split'&&cfg.layout!=='awd')||(k==='cdiff'&&cfg.layout!=='awd')||(k==='rdiff'&&cfg.layout==='fwd')}
 function optDis(k,id){return k==='gearbox'&&((cfg.engine==='bev')!==(id==='1sp'))}
 function ctl(f){const v=cfg[f.k],dis=disabled(f.k)?' disabled':'';
@@ -307,6 +344,18 @@ function syncCtl(){document.querySelectorAll('#groups [data-k]').forEach(el=>{co
 $('groups').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
  if(b.dataset.tog!==undefined)set(k,!cfg[k]);else{const prev=cfg.engine;set(k,b.dataset.v);if(k==='engine'&&prev!==cfg.engine)renderGroups()}});
 $('groups').addEventListener('input',e=>{const el=e.target;if(!el.dataset.k)return;set(el.dataset.k,el.type==='range'?+el.value:el.value)});
+function renderAll(){const d=LABCORE.details(cfg);$('cfgAll').innerHTML='<thead><tr><th>System</th><th>Setting</th><th>Value</th><th>Cost (CAD)</th><th>Mass (kg)</th></tr></thead><tbody>'+
+ d.groups.map(g=>g.fields.map((f,i)=>`<tr><td data-l="System">${i?'':esc(g.name)}</td><td data-l="Setting">${esc(f.label)}</td><td data-l="Value">${f.key==='paint'||f.key==='rim'||f.key==='ambient'?`<span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${esc(f.value)};vertical-align:-1px;margin-right:6px;border:1px solid var(--line)"></span>`:''}${esc(f.display)}</td><td data-l="Cost">${f.cost_cad?fmt(f.cost_cad):'–'}</td><td data-l="Mass">${f.mass_kg?(f.mass_kg>0?'+':'')+f.mass_kg:'–'}</td></tr>`).join('')).join('')+
+ `<tr><td data-l="System"><b>Total</b></td><td></td><td data-l="Value">${fmt(d.specification.kerb_mass_kg)} kg kerb mass</td><td data-l="Cost"><b>${fmt(d.bill_of_materials.unit_cost)}</b></td><td></td></tr></tbody>`;return d}
+let persistT=0;function persist(){clearTimeout(persistT);persistT=setTimeout(()=>{try{localStorage.setItem('drivelab-details-v1',JSON.stringify(LABCORE.details(cfg,'Drive Lab configuration')))}catch(e){}},250)}
+$('cfgDown').onclick=()=>{const d=LABCORE.details(cfg,'Particle Car configuration'),u=URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'})),a=document.createElement('a');
+ a.href=u;a.download='particle-car-configuration.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('cfgMsg').textContent='Downloaded particle-car-configuration.json'};
+$('cfgUpBtn').onclick=()=>$('cfgUp').click();
+$('cfgUp').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;
+ try{if(file.size>2e6)throw new Error('file is larger than 2 MB');const j=JSON.parse(await file.text()),src=j&&j.config&&typeof j.config==='object'?j.config:j,v=LABCORE.validate(src);
+  const n=Object.keys(F).filter(k=>k in src).length;if(!n)throw new Error('no Drive Lab settings in it');Object.assign(cfg,v.cfg);renderGroups();save();
+  $('cfgMsg').textContent=`Loaded ${n} of ${Object.keys(F).length} settings from ${file.name}`+(v.bad.length?`; kept defaults for ${v.bad.join(', ')}`:'')}
+ catch(err){$('cfgMsg').textContent='Could not load that file: '+err.message}};
 document.querySelector('.pre').addEventListener('click',e=>{const p=e.target.dataset.pre;if(!p)return;Object.assign(cfg,p==='reset'?DEF:PRESETS[p]);sanitize();renderGroups();save()});
 // ---------------- firm: value chain -> accounting cycle ----------------
 const FI=[['n','Vehicles in the batch',50],['cap','Opening capital (CAD)',3500000],['conv','Conversion cost per vehicle (labour, overhead)',6800],['mk','Markup on unit cost (%)',22],['dP','Procurement on day',1],['dM','Production starts on day',5],['dC','Completion on day',10],['dS','Sale on credit on day',15],['dK','Collection on day',45]];
@@ -376,7 +425,7 @@ setInterval(live,100);
 function route(){const v=(location.hash||'#drive').slice(1),ok=['drive','configure','console','firm'].includes(v)?v:'drive';LAB.view=ok;
  document.querySelectorAll('[data-view]').forEach(m=>m.hidden=m.id!=='v-'+ok);document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===ok));
  document.querySelectorAll('nav a[aria-current]').forEach(a=>a.setAttribute('aria-current','page'));if(ok==='firm')renderFirm();if(ok==='console')renderGpu();window.dispatchEvent(new Event('labresize'))}
-function render(){syncCtl();renderSheet();screenTheme();applyAudio();if(LAB.view==='firm')renderFirm();if(LAB.view==='console')renderGpu()}
+function render(){syncCtl();renderSheet();renderAll();persist();screenTheme();applyAudio();if(LAB.view==='firm')renderFirm();if(LAB.view==='console')renderGpu()}
 sanitize();LAB.P=derive();renderGroups();addEventListener('hashchange',route);route();render();
 }
 </script>
@@ -388,7 +437,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 {
 const LAB=window.LAB,$=id=>document.getElementById(id);
 // each car: hosted asset first, then the file beside this page (repo copy)
-const CARS={particle:{files:['/_blob/09558c8b5be54b0e33acb81d9e850700','particle_car.glb'],label:'Particle-built car'},detailed:{files:['/_blob/2dd03653c95bc87bb35994ac3511db35','particle_car_detailed.glb'],label:'Detailed particle car'},concept:{files:['/_blob/a653e2ac483528765460444969c7b9fc','concept_car.glb'],label:'Original concept'}};
+const CARS={particle:{files:['/_blob/1d57d96ca81a4567fc9e7e0f684cb7cc','particle_car.glb'],label:'Particle-built car'},detailed:{files:['/_blob/1293c047a1bd4d8b03f548c2523c97be','particle_car_detailed.glb'],label:'Detailed particle car'},concept:{files:['/_blob/a653e2ac483528765460444969c7b9fc','concept_car.glb'],label:'Original concept'}};
 const stage=$('stage'),ov=$('ov'),ox=ov.getContext('2d');
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;stage.prepend(R.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xbcd3e6,180,900);scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
@@ -442,7 +491,16 @@ function prep(gltf){const root=gltf.scene,find=re=>{let f=null;root.traverse(o=>
   else if(/paint/.test(n)&&!/dark/.test(n))paint.push(m);else if(wheelMats.has(m)&&/alum|chrome|rim|steel|metal/.test(n))rims.push(m)});
  const orient=new THREE.Group();orient.rotation.y=-Math.atan2(fwd.x,fwd.z);const shift=new THREE.Group();shift.position.set(-mid.x,-(pos.FL.y-rad),-mid.z);shift.add(root);orient.add(shift);const tilt=new THREE.Group();tilt.add(orient);
  let tris=0;root.traverse(o=>{if(o.isMesh)tris+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3});
- return{obj:tilt,root,y0:root.position.y,ws,rad,wb:front.distanceTo(rear),tris,paint,glass,rims}}
+ // Driver's eye and steering wheel. Sim exports carry them as extras (Blender frame: x, y = rearward, z = up -> glTF x, z, -y);
+ // other cars fall back to the leather rim's position.
+ const body=find(/^body$/),ex=body&&body.userData||{},g2=a=>new THREE.Vector3(a[0],a[2],-a[1]);let sw=null,eyeM=new THREE.Object3D();
+ const swn=find(/^steering$/);
+ if(swn&&ex.steer_axis){const pq=swn.parent.getWorldQuaternion(new THREE.Quaternion()).invert();sw={w:swn,q0:swn.quaternion.clone(),ax:g2(ex.steer_axis).normalize().applyQuaternion(pq)}}
+ if(ex.eye){eyeM.position.copy(g2(ex.eye));root.add(eyeM)}
+ else{const rim=find(/Steering_Leather_Rim/);if(rim){rim.add(eyeM);root.updateMatrixWorld(true);tilt.updateMatrixWorld(true);
+   const c=rim.getWorldPosition(new THREE.Vector3()),e2=c.clone().add(new THREE.Vector3(0,.276,-.40));rim.remove(eyeM);tilt.add(eyeM);eyeM.position.copy(e2)}
+  else{eyeM.position.set(.40,1.30,-.30);tilt.add(eyeM)}}
+ return{obj:tilt,root,y0:root.position.y,ws,rad,wb:front.distanceTo(rear),tris,paint,glass,rims,sw,eyeM}}
 function look(){if(!car)return;const c=LAB.cfg,fin={gloss:[.22,.1],metallic:[.32,.65],matte:[.78,.05]}[c.finish];
  car.paint.forEach(m=>{m.color.set(c.paint);m.roughness=fin[0];m.metalness=fin[1];m.clearcoat=c.finish==='matte'?0:(m.clearcoat||0)});
  car.glass.forEach(m=>{m.opacity=.18+c.tint/100*.72;m.color.set(0x1a222b)});car.rims.forEach(m=>m.color.set(c.rim));
@@ -453,7 +511,7 @@ async function loadCar(key){$('load').hidden=false;try{if(!cache[key])cache[key]
  catch(e){$('load').firstElementChild.textContent='Could not load '+CARS[key].label+': '+e.message;return}
  if(car)carRoot.remove(car.obj);car=cache[key];carKey=key;carRoot.add(car.obj);wheels=car.ws;look();$('load').hidden=true;
  document.querySelectorAll('[data-car]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.car===key));
- $('carinfo').textContent=`${CARS[key].label}: ${Math.round(car.tris).toLocaleString()} triangles, wheelbase ${car.wb.toFixed(2)} m, tyre radius ${car.rad.toFixed(3)} m. `+(key==='concept'?'The model you supplied, loaded unchanged.':key==='detailed'?'Detailed build: 6 mm target, 1.96 M particles, 3.18 M-face polished skin (decimated for real time).':'Standard build: 10 mm target, 712k particles, 1.47 M-face polished skin (decimated for real time).')+' Paint, glass, wheels and ride height follow the Configure tab.'}
+ $('carinfo').textContent=`${CARS[key].label}: ${Math.round(car.tris).toLocaleString()} triangles, wheelbase ${car.wb.toFixed(2)} m, tyre radius ${car.rad.toFixed(3)} m. `+(key==='concept'?'The model you supplied, loaded unchanged.':key==='detailed'?'Detailed build: 6 mm target, 1.96 M particles, 3.18 M-face polished skin, kept at 1.2 M triangles (twice the earlier export) with a turning steering wheel.':'Standard build: 10 mm target, 712k particles, 1.47 M-face polished skin, kept at 1.2 M triangles (twice the earlier export) with a turning steering wheel.')+' Paint, glass, wheels and ride height follow the Configure tab.'}
 // ---------- inputs: keyboard, joystick + buttons, gamepad ----------
 const S={x:0,z:0,h:0,vx:0,vy:0,r:0,steer:0,spin:0,idx:0,lap:0,t0:null,last:null,best:null,half:false,hits:0,pitch:0,roll:0,ax:0,ay:0,axF:0,ayF:0};
 const reset=()=>{const k=S.idx;Object.assign(S,{x:P[k].x,z:P[k].z,h:Math.atan2(T[k].x,T[k].z),vx:0,vy:0,r:0,steer:0})};
@@ -471,6 +529,7 @@ addEventListener('keyup',e=>{if(map[e.code])kb[map[e.code]]=0});
 let padPrev={},padName='';addEventListener('gamepadconnected',e=>{padName=e.gamepad.id});addEventListener('gamepaddisconnected',()=>{padName=''});
 function readInputs(){let pad=null;try{pad=[...(navigator.getGamepads?navigator.getGamepads():[])].find(p=>p&&p.connected)}catch(e){}
  let ps=0,pt=0,pb=0,ph=0;if(pad){const a=pad.axes[0]||0;ps=Math.abs(a)>.12?-(a-Math.sign(a)*.12)/.88:0;pt=pad.buttons[7]?.value||0;pb=pad.buttons[6]?.value||0;ph=pad.buttons[0]?.pressed?1:0;
+  const rx=Math.abs(pad.axes[2]||0)>.15?pad.axes[2]:0,ry=Math.abs(pad.axes[3]||0)>.15?pad.axes[3]:0;if(!lk.drag){if(rx||ry){lk.yaw=-rx*1.6;lk.pitch=-ry*.5;lk.pad=true}else lk.pad=false}
   const ed=i=>pad.buttons[i]?.pressed&&!padPrev[i];if(ed(3))cycleCam();if(ed(9))reset();padPrev={};pad.buttons.forEach((b,i)=>padPrev[i]=b.pressed);if(pt||pb)audio()}
  const ks=(kb.left?1:0)-(kb.right?1:0);IN.steer=joy.x?-joy.x:Math.abs(ps)>0?ps:ks;IN.thr=Math.max(kb.gas||0,btn.gas,pt);IN.brk=Math.max(kb.brake||0,btn.brake,pb);IN.hb=Math.max(kb.hb||0,btn.hb,ph);
  const src=[pad?'controller':null,joy.on||btn.gas||btn.brake?'touch':null,Object.values(kb).some(Boolean)?'keyboard':null].filter(Boolean);
@@ -539,11 +598,21 @@ function vision(){const W=ov.width,H=ov.height,dpr=ov.width/ov.clientWidth||1;ox
   ox.fillStyle='rgba(10,18,28,.7)';ox.fillRect(W/2-120*dpr,8*dpr,240*dpr,20*dpr);ox.fillStyle='#fff';ox.textAlign='center';ox.fillText(`Vision ${LAB.gpu().visFps.toFixed(0)} fps · ${dets.length} objects · lanes ${lanes}`,W/2,22*dpr);ox.textAlign='start'}
  else{for(let k=2;k<70;k+=30)lanes=2}LAB.vision.lanes=lanes}
 // ---------- cameras ----------
-const CAMS=['chase','cockpit','orbit','top'];let camMode=0,orb={a:.6,e:.35,d:9},drag=null;const camPos=new THREE.Vector3(0,5,-12);
-function cycleCam(){camMode=(camMode+1)%CAMS.length;$('cam').textContent='Camera: '+CAMS[camMode]}
+// First-person rig adopted from the Aurivane drive page: the driver's eye in the seat, head leaning against
+// longitudinal and lateral g, road buzz growing with speed, body roll partly cancelled, 9.5 degrees down,
+// at least 60 degrees of horizontal field; drag (or the right stick) to look around, V to look back.
+const CAMS=['cockpit','chase','bonnet','orbit','top'],CAMN={cockpit:'driver',chase:'chase',bonnet:'bonnet',orbit:'orbit',top:'top'};
+let camMode=0,orb={a:.6,e:.35,d:9},drag=null;const camPos=new THREE.Vector3(0,5,-12);
+const lk={yaw:0,pitch:0,back:false,drag:false,pad:false},calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let buzzY=0,buzzR=0,backYaw=0,seed=7,chaseH=null;const chaseVel=new THREE.Vector3(),head=new THREE.Vector3(),qE=new THREE.Quaternion(),eul=new THREE.Euler(0,0,0,'YXZ'),qC=new THREE.Quaternion();
+const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647)*2-1,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function cycleCam(){camMode=(camMode+1)%CAMS.length;chaseH=null;$('cam').textContent='Camera: '+CAMN[CAMS[camMode]]}
+$('cam').textContent='Camera: '+CAMN[CAMS[camMode]];
+addEventListener('keydown',e=>{if(e.code==='KeyV'&&LAB.view==='drive')lk.back=true});addEventListener('keyup',e=>{if(e.code==='KeyV')lk.back=false});
 $('cam').onclick=cycleCam;$('rst').onclick=reset;document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>loadCar(b.dataset.car));
-R.domElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY]});addEventListener('pointerup',()=>drag=null);
-addEventListener('pointermove',e=>{if(!drag||CAMS[camMode]!=='orbit')return;orb.a-=(e.clientX-drag[0])*.006;orb.e=Math.max(.05,Math.min(1.4,orb.e+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});
+R.domElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY,lk.yaw,lk.pitch];lk.drag=true});addEventListener('pointerup',()=>{drag=null;lk.drag=false});
+addEventListener('pointermove',e=>{if(!drag)return;if(CAMS[camMode]==='orbit'){orb.a-=(e.clientX-drag[0])*.006;orb.e=Math.max(.05,Math.min(1.4,orb.e+(e.clientY-drag[1])*.004));drag[0]=e.clientX;drag[1]=e.clientY;return}
+ const k=1/Math.max(300,stage.clientHeight);lk.yaw=clamp(drag[2]-(e.clientX-drag[0])*k*1.4,-1.75,1.75);lk.pitch=clamp(drag[3]-(e.clientY-drag[1])*k,-.55,.6)});
 R.domElement.addEventListener('wheel',e=>{if(CAMS[camMode]==='orbit'){orb.d=Math.max(4,Math.min(30,orb.d*(1+Math.sign(e.deltaY)*.1)));e.preventDefault()}},{passive:false});
 // ---------- loop ----------
 const fmtT=t=>t===null?'–':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
@@ -557,13 +626,29 @@ R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;readInp
  if(LAB.view!=='drive')return;
  carRoot.position.set(S.x,0,S.z);carRoot.rotation.y=S.h;const Pp=LAB.P,dmp=(3+Pp.damp/100*9)*(Pp.adaptive?1+Math.abs(S.vx)/30:1);
  S.pitch+=((-S.axF*Pp.pitchG)-S.pitch)*Math.min(1,dmp*dt);S.roll+=((S.ayF*Pp.rollG)-S.roll)*Math.min(1,dmp*dt);
- if(car){car.obj.rotation.x=S.pitch;car.obj.rotation.z=S.roll;for(const w of wheels){const q=new THREE.Quaternion().setFromAxisAngle(w.ax,S.spin);if(w.front)q.premultiply(new THREE.Quaternion().setFromAxisAngle(w.up,S.steer));w.w.quaternion.copy(q.multiply(w.q0))}}
+ if(car){car.obj.rotation.x=S.pitch;car.obj.rotation.z=S.roll;if(car.sw)car.sw.w.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(car.sw.ax,S.steer*LAB.cfg.ratio).multiply(car.sw.q0));for(const w of wheels){const q=new THREE.Quaternion().setFromAxisAngle(w.ax,S.spin);if(w.front)q.premultiply(new THREE.Quaternion().setFromAxisAngle(w.up,S.steer));w.w.quaternion.copy(q.multiply(w.q0))}}
  const s=Math.sin(S.h),c=Math.cos(S.h),f=new THREE.Vector3(s,0,c),cp=new THREE.Vector3(S.x,0,S.z),mode=CAMS[camMode];let tgt;
- if(mode==='chase'){camPos.lerp(cp.clone().addScaledVector(f,-8).setY(3),1-Math.exp(-5*dt));tgt=cp.clone().addScaledVector(f,3).setY(1.1)}
- else if(mode==='cockpit'){camPos.copy(cp).addScaledVector(f,-.15).setY(1.45+LAB.cfg.rideH/1000);tgt=cp.clone().addScaledVector(f,20).setY(1.2)}
- else if(mode==='orbit'){const a=S.h+orb.a;camPos.set(S.x-Math.sin(a)*orb.d*Math.cos(orb.e),orb.d*Math.sin(orb.e)+.8,S.z-Math.cos(a)*orb.d*Math.cos(orb.e));tgt=cp.clone().setY(.9)}
- else{camPos.lerp(cp.clone().setY(60).addScaledVector(f,-.01),1-Math.exp(-4*dt));tgt=cp}
- cam.position.copy(camPos);cam.lookAt(tgt);const kmh=Math.abs(S.vx)*3.6;cam.fov=58+Math.min(12,kmh/18);cam.updateProjectionMatrix();
+ const kmh=Math.abs(S.vx)*3.6,kt=tau=>1-Math.exp(-dt/tau);
+ if(!lk.drag&&!lk.pad){const sk=kt(.25);lk.yaw+=(0-lk.yaw)*sk;lk.pitch+=(0-lk.pitch)*sk}
+ backYaw+=((lk.back?Math.PI*.92:0)-backYaw)*kt(.12);
+ const buzzA=calm?0:.0004+Math.min(1,Math.abs(S.vx)/70)*.0011;buzzY+=(rnd()*buzzA-buzzY)*kt(.02);buzzR+=(rnd()*buzzA*1.6-buzzR)*kt(.03);
+ let vfov=68;
+ if((mode==='cockpit'||mode==='bonnet')&&car){car.obj.updateMatrixWorld(true);
+  if(mode==='cockpit'){head.copy(car.obj.worldToLocal(car.eyeM.getWorldPosition(new THREE.Vector3())));
+   head.z+=clamp(-S.axF*.0032,-.035,.04);head.x+=clamp(-S.ayF*.0036,-.045,.045);head.y+=buzzY;
+   eul.set(-.165+lk.pitch+clamp(S.axF*.0035,-.03,.03)+buzzR,Math.PI+lk.yaw+backYaw,-S.roll*.55+buzzR*.5)}
+  else{head.set(0,1.32+LAB.cfg.rideH/1000,.95);head.y+=buzzY*.6;eul.set(-.06+lk.pitch*.6,Math.PI+lk.yaw*.6+backYaw,0);vfov=62}
+  cam.position.copy(car.obj.localToWorld(head));car.obj.getWorldQuaternion(qC);cam.quaternion.copy(qC.multiply(qE.setFromEuler(eul)));cam.near=mode==='cockpit'?.04:.1}
+ else{cam.near=.2;
+  if(mode==='chase'){vfov=52+Math.min(10,kmh/20);if(chaseH===null){chaseH=S.h;camPos.set(S.x-s*7,2.3,S.z-c*7);chaseVel.set(0,0,0)}
+   let dh=S.h-chaseH;dh=Math.atan2(Math.sin(dh),Math.cos(dh));chaseH+=dh*kt(.28);const dist=6.8+Math.min(1.4,Math.abs(S.vx)*.02),bk=lk.back?-1:1,ch=chaseH+lk.yaw*1.2;
+   const tx=S.x-Math.sin(ch)*dist*bk,ty=2+lk.pitch*2.5,tz=S.z-Math.cos(ch)*dist*bk,om=2/.16,xx=om*dt,exk=1/(1+xx+.48*xx*xx+.235*xx*xx*xx);   // critically damped spring
+   for(const [k,t] of [['x',tx],['y',ty],['z',tz]]){const chg=camPos[k]-t,tmp=(chaseVel[k]+om*chg)*dt;chaseVel[k]=(chaseVel[k]-om*tmp)*exk;camPos[k]=t+(chg+tmp)*exk}
+   if(camPos.y<.6)camPos.y=.6;tgt=new THREE.Vector3(S.x+s*2.2*bk,1.05,S.z+c*2.2*bk)}
+  else if(mode==='orbit'){vfov=58;const a=S.h+orb.a;camPos.set(S.x-Math.sin(a)*orb.d*Math.cos(orb.e),orb.d*Math.sin(orb.e)+.8,S.z-Math.cos(a)*orb.d*Math.cos(orb.e));tgt=cp.clone().setY(.9)}
+  else{vfov=58;camPos.lerp(cp.clone().setY(60).addScaledVector(f,-.01),1-Math.exp(-4*dt));tgt=cp}
+  cam.position.copy(camPos);cam.up.set(0,1,0);cam.lookAt(tgt)}
+ const minV=2*Math.atan(Math.tan(30*Math.PI/180)/Math.max(.3,cam.aspect))*180/Math.PI;cam.fov=Math.min(100,Math.max(vfov,minV));cam.updateProjectionMatrix();
  sun.position.set(S.x+30,60,S.z+20);sun.target.position.set(S.x,0,S.z);
  $('kmh').textContent=Math.round(kmh);$('gear').textContent=LAB.tel.gear;$('rpm').textContent=Math.round(LAB.tel.rpm||0).toLocaleString();$('asst').textContent=assist;
  $('lap').textContent=S.lap;$('lt').textContent=S.t0===null?'0:00.00':fmtT((now-S.t0)/1000);$('ll').textContent=fmtT(S.last);$('lbst').textContent=fmtT(S.best);

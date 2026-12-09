@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   a programme office: the car's configuration turned into a plan, every figure traceable
+   IDEA    the value chain generates the accounting cycle: configure, build, sell, collect
+   PICTURE the balance sheet after each economic event, then the year it adds up to
+   COLOUR  Aurivane white, ink, Laurentian red for the chosen car, ice for live figures, good/bad for checks
+   TYPE    Archivo expanded for figures, Archivo for text
+   LAYOUT  source of the configuration first, then plan inputs beside results; tables full width */
+.lead { font-size: 19px; line-height: 1.5; max-width: 66ch; }
+section { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 30px; }
+.src { display: grid; gap: 16px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; }
+@media (max-width: 900px) { .src { grid-template-columns: minmax(0, 1fr); } }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.kv { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); margin: 8px 0; }
+.kv div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--muted); }
+.kv b { display: block; font-family: var(--display); font-stretch: 125%; font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.inputs { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr)); }
+.inputs label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; }
+.inputs input { width: 100%; }
+.ok { color: var(--good); font-weight: 600; } .bad { color: var(--bad); font-weight: 600; }
+.bars { display: grid; gap: 6px; margin-top: 8px; }
+.bar { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 7em; gap: 10px; align-items: center; font-size: 14px; }
+.bar .t { height: 14px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.bar .t i { display: block; height: 100%; background: var(--red); border-radius: 4px; }
+.bar span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+#status { min-height: 1.4em; }
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="business.html" aria-current="page">Business</a>
+    <a href="../drivelab/index.html">Car Lab</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+
+<main>
+<div class="band"><div class="wrap">
+  <h1>Business management</h1>
+  <p class="lead">The car you configure in the Particle Car Drive Lab becomes a production programme. Its bill of materials is procured, converted, completed, sold on credit and collected; every event posts a balanced journal entry, and the cycle adds up to a year of revenue, profit and capital.</p>
+
+  <div class="src">
+    <div class="panel">
+      <h2 style="font-size:22px">Configuration in use</h2>
+      <p id="srcName" class="small">Loading…</p>
+      <div class="btns">
+        <button type="button" class="btn primary" id="useLab">Use my Drive Lab configuration</button>
+        <button type="button" class="btn" id="upBtn">Upload configuration details</button>
+        <button type="button" class="btn" id="useDef">Factory default</button>
+        <input type="file" id="up" accept=".json,application/json" hidden>
+      </div>
+      <p id="status" class="small" role="status"></p>
+      <div class="kv" id="specKv"></div>
+      <p class="small">Change the car in the <a href="../drivelab/index.html#configure">Drive Lab configurator</a>, drive it from the <a href="../drivelab/index.html#drive">driver's seat</a>, or download its configuration there and upload it here. The default is <a href="data/drivelab-configuration.json">the factory configuration file</a>.</p>
+    </div>
+    <div class="panel">
+      <h2 style="font-size:22px">Plan</h2>
+      <div class="inputs" id="inputs"></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-unit">
+    <h2 id="h-unit">Unit economics</h2>
+    <div class="kv" id="unitKv"></div>
+    <h3 style="margin-top:18px">Cost by system</h3>
+    <div class="bars" id="sysBars"></div>
+  </section>
+
+  <section aria-labelledby="h-cycle">
+    <h2 id="h-cycle">One batch through the accounting cycle</h2>
+    <p>Stocks after each economic event, in CAD. Resource transformations keep total assets unchanged until the sale recognizes the margin; collection changes the composition of assets, not profit.</p>
+    <p id="checks"></p>
+    <div class="scroll"><table id="ev"></table></div>
+    <h3 style="margin-top:18px">Journal</h3>
+    <div class="scroll"><table id="jr"></table></div>
+  </section>
+
+  <section aria-labelledby="h-year">
+    <h2 id="h-year">The year</h2>
+    <div class="kv" id="yearKv"></div>
+    <div class="scroll" style="margin-top:12px"><table id="pl"></table></div>
+    <h3 style="margin-top:18px">Annualized cycle profit by cycle length</h3>
+    <div class="bars" id="turnBars"></div>
+    <p class="small">Simple annualized profit = cycle profit × 365 ÷ cycle days, as in the research note. It assumes repeatable cycles, constant margins and capital, no idle time and no compounding. It is not a forecast.</p>
+  </section>
+
+  <section aria-labelledby="h-bom">
+    <h2 id="h-bom">Bill of materials</h2>
+    <div class="scroll"><table class="stack" id="bom"></table></div>
+  </section>
+
+  <p class="builder-note" style="margin-top:28px"><strong>Illustrative figures.</strong> Component costs come from the Drive Lab's catalogue and are not supplier quotes. No taxes, financing costs or payables are modelled, and all conversion costs are capitalized into inventory. Method: <a href="../research/value-chain-accounting-cycle.pdf">The value chain as the generative mechanism of the accounting cycle</a> and <a href="../index.html#t-value-chain-and-the-accounting-cycle">topic 17 of the Mathematical Index</a>.</p>
+</div></div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="index.html">Back to the Fjord Campus</a></span></div></footer>
+<script src="js/business/main.js"></script>
+</body>
+</html>

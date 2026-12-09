@@ -1,0 +1,1176 @@
+{
+ "schema": "drivelab-configuration/1",
+ "label": "Factory default",
+ "generated": "2026-12-09T11:04:27.227Z",
+ "config": {
+  "paint": "#aeb7bf",
+  "finish": "metallic",
+  "tint": 35,
+  "rim": "#c9cdd1",
+  "rideH": 0,
+  "engine": "v6",
+  "power": 210,
+  "torque": 352,
+  "gearbox": "8at",
+  "final": 3.45,
+  "layout": "awd",
+  "split": 40,
+  "cdiff": "open",
+  "rdiff": "lsd",
+  "tc": true,
+  "low": false,
+  "assist": "electric",
+  "assistLv": 60,
+  "ratio": 15.5,
+  "lock": 34,
+  "springF": 45,
+  "springR": 42,
+  "damp": 50,
+  "arbF": 55,
+  "arbR": 45,
+  "adaptive": false,
+  "tyre": "allseason",
+  "width": 265,
+  "brakes": "standard",
+  "bias": 65,
+  "abs": true,
+  "seats": "leather",
+  "ambient": "#ff5a1f",
+  "speakers": "9s",
+  "amp": 500,
+  "bass": 2,
+  "mid": 0,
+  "treble": 1,
+  "screen": "10.1",
+  "theme": "night",
+  "rear": false,
+  "cu": 48,
+  "lanes": "64",
+  "clock": 2.2,
+  "bw": 512,
+  "vram": 24,
+  "rays": 360,
+  "hz": 10,
+  "vres": "1080",
+  "vfps": 30
+ },
+ "groups": [
+  {
+   "id": "ext",
+   "name": "Exterior",
+   "fields": [
+    {
+     "key": "paint",
+     "label": "Paint colour",
+     "value": "#aeb7bf",
+     "display": "#aeb7bf",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    },
+    {
+     "key": "finish",
+     "label": "Paint finish",
+     "value": "metallic",
+     "display": "Metallic",
+     "unit": null,
+     "cost_cad": 650,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "gloss",
+       "label": "Gloss",
+       "cost_cad": 0,
+       "mass_kg": 0
+      },
+      {
+       "id": "metallic",
+       "label": "Metallic",
+       "cost_cad": 650,
+       "mass_kg": 0
+      },
+      {
+       "id": "matte",
+       "label": "Matte",
+       "cost_cad": 1900,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "tint",
+     "label": "Glass tint",
+     "value": 35,
+     "display": "35%",
+     "unit": "%",
+     "cost_cad": 120,
+     "mass_kg": 0,
+     "range": {
+      "min": 0,
+      "max": 80,
+      "step": 1
+     }
+    },
+    {
+     "key": "rim",
+     "label": "Wheel finish",
+     "value": "#c9cdd1",
+     "display": "#c9cdd1",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    },
+    {
+     "key": "rideH",
+     "label": "Ride height",
+     "value": 0,
+     "display": "0 mm",
+     "unit": "mm",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": -40,
+      "max": 60,
+      "step": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "pt",
+   "name": "Powertrain",
+   "fields": [
+    {
+     "key": "engine",
+     "label": "Engine",
+     "value": "v6",
+     "display": "3.6 L V6",
+     "unit": null,
+     "cost_cad": 7800,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "v6",
+       "label": "3.6 L V6",
+       "cost_cad": 7800,
+       "mass_kg": 0
+      },
+      {
+       "id": "i4t",
+       "label": "2.0 L turbo I4",
+       "cost_cad": 6200,
+       "mass_kg": -60
+      },
+      {
+       "id": "phev",
+       "label": "Plug-in hybrid",
+       "cost_cad": 13900,
+       "mass_kg": 280
+      },
+      {
+       "id": "bev",
+       "label": "Dual-motor electric",
+       "cost_cad": 21500,
+       "mass_kg": 520
+      }
+     ]
+    },
+    {
+     "key": "power",
+     "label": "Peak power",
+     "value": 210,
+     "display": "210 kW",
+     "unit": "kW",
+     "cost_cad": 280,
+     "mass_kg": 0,
+     "range": {
+      "min": 150,
+      "max": 420,
+      "step": 1
+     }
+    },
+    {
+     "key": "torque",
+     "label": "Peak torque",
+     "value": 352,
+     "display": "352 Nm",
+     "unit": "Nm",
+     "cost_cad": 12,
+     "mass_kg": 0,
+     "range": {
+      "min": 300,
+      "max": 800,
+      "step": 1
+     }
+    },
+    {
+     "key": "gearbox",
+     "label": "Transmission",
+     "value": "8at",
+     "display": "8-speed automatic",
+     "unit": null,
+     "cost_cad": 3100,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "8at",
+       "label": "8-speed automatic",
+       "cost_cad": 3100,
+       "mass_kg": 0
+      },
+      {
+       "id": "6mt",
+       "label": "6-speed manual",
+       "cost_cad": 1900,
+       "mass_kg": -25
+      },
+      {
+       "id": "1sp",
+       "label": "Single-speed reduction",
+       "cost_cad": 900,
+       "mass_kg": -40
+      }
+     ]
+    },
+    {
+     "key": "final",
+     "label": "Final drive ratio",
+     "value": 3.45,
+     "display": "3.45:1",
+     "unit": ":1",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 2.8,
+      "max": 4.6,
+      "step": 0.05
+     }
+    }
+   ]
+  },
+  {
+   "id": "dt",
+   "name": "Drivetrain",
+   "fields": [
+    {
+     "key": "layout",
+     "label": "Driven wheels",
+     "value": "awd",
+     "display": "All-wheel",
+     "unit": null,
+     "cost_cad": 2400,
+     "mass_kg": 70,
+     "choices": [
+      {
+       "id": "rwd",
+       "label": "Rear",
+       "cost_cad": 600,
+       "mass_kg": 0
+      },
+      {
+       "id": "fwd",
+       "label": "Front",
+       "cost_cad": 500,
+       "mass_kg": -20
+      },
+      {
+       "id": "awd",
+       "label": "All-wheel",
+       "cost_cad": 2400,
+       "mass_kg": 70
+      }
+     ]
+    },
+    {
+     "key": "split",
+     "label": "AWD torque to front",
+     "value": 40,
+     "display": "40%",
+     "unit": "%",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 10,
+      "max": 60,
+      "step": 1
+     }
+    },
+    {
+     "key": "cdiff",
+     "label": "Centre differential",
+     "value": "open",
+     "display": "Open",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "open",
+       "label": "Open",
+       "cost_cad": 0,
+       "mass_kg": 0
+      },
+      {
+       "id": "lsd",
+       "label": "Limited-slip",
+       "cost_cad": 650,
+       "mass_kg": 0
+      },
+      {
+       "id": "locked",
+       "label": "Locked",
+       "cost_cad": 900,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "rdiff",
+     "label": "Rear differential",
+     "value": "lsd",
+     "display": "Limited-slip",
+     "unit": null,
+     "cost_cad": 650,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "open",
+       "label": "Open",
+       "cost_cad": 0,
+       "mass_kg": 0
+      },
+      {
+       "id": "lsd",
+       "label": "Limited-slip",
+       "cost_cad": 650,
+       "mass_kg": 0
+      },
+      {
+       "id": "locking",
+       "label": "Locking",
+       "cost_cad": 1150,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "tc",
+     "label": "Traction control",
+     "value": true,
+     "display": "On",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    },
+    {
+     "key": "low",
+     "label": "Low-range transfer case (2.72:1)",
+     "value": false,
+     "display": "Off",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    }
+   ]
+  },
+  {
+   "id": "st",
+   "name": "Power steering",
+   "fields": [
+    {
+     "key": "assist",
+     "label": "Assist type",
+     "value": "electric",
+     "display": "Electric",
+     "unit": null,
+     "cost_cad": 950,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "hydraulic",
+       "label": "Hydraulic",
+       "cost_cad": 700,
+       "mass_kg": 0
+      },
+      {
+       "id": "electric",
+       "label": "Electric",
+       "cost_cad": 950,
+       "mass_kg": 0
+      },
+      {
+       "id": "variable",
+       "label": "Electric, variable ratio",
+       "cost_cad": 1400,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "assistLv",
+     "label": "Assist level",
+     "value": 60,
+     "display": "60%",
+     "unit": "%",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    },
+    {
+     "key": "ratio",
+     "label": "Steering ratio",
+     "value": 15.5,
+     "display": "15.5:1",
+     "unit": ":1",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 12,
+      "max": 20,
+      "step": 0.5
+     }
+    },
+    {
+     "key": "lock",
+     "label": "Maximum wheel angle",
+     "value": 34,
+     "display": "34°",
+     "unit": "°",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 26,
+      "max": 42,
+      "step": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "su",
+   "name": "Suspension tuning",
+   "fields": [
+    {
+     "key": "springF",
+     "label": "Front spring rate",
+     "value": 45,
+     "display": "45 N/mm",
+     "unit": "N/mm",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 20,
+      "max": 95,
+      "step": 1
+     }
+    },
+    {
+     "key": "springR",
+     "label": "Rear spring rate",
+     "value": 42,
+     "display": "42 N/mm",
+     "unit": "N/mm",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 20,
+      "max": 95,
+      "step": 1
+     }
+    },
+    {
+     "key": "damp",
+     "label": "Damping",
+     "value": 50,
+     "display": "50%",
+     "unit": "%",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 10,
+      "max": 100,
+      "step": 1
+     }
+    },
+    {
+     "key": "arbF",
+     "label": "Front anti-roll bar",
+     "value": 55,
+     "display": "55%",
+     "unit": "%",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    },
+    {
+     "key": "arbR",
+     "label": "Rear anti-roll bar",
+     "value": 45,
+     "display": "45%",
+     "unit": "%",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 0,
+      "max": 100,
+      "step": 1
+     }
+    },
+    {
+     "key": "adaptive",
+     "label": "Adaptive dampers (firm up with speed)",
+     "value": false,
+     "display": "Off",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    }
+   ]
+  },
+  {
+   "id": "ty",
+   "name": "Tyres and brakes",
+   "fields": [
+    {
+     "key": "tyre",
+     "label": "Tyre compound",
+     "value": "allseason",
+     "display": "All-season",
+     "unit": null,
+     "cost_cad": 640,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "allseason",
+       "label": "All-season",
+       "cost_cad": 640,
+       "mass_kg": 0
+      },
+      {
+       "id": "performance",
+       "label": "Performance",
+       "cost_cad": 980,
+       "mass_kg": 0
+      },
+      {
+       "id": "allterrain",
+       "label": "All-terrain",
+       "cost_cad": 860,
+       "mass_kg": 12
+      }
+     ]
+    },
+    {
+     "key": "width",
+     "label": "Tyre width",
+     "value": 265,
+     "display": "265 mm",
+     "unit": "mm",
+     "cost_cad": 90,
+     "mass_kg": 0,
+     "range": {
+      "min": 235,
+      "max": 305,
+      "step": 10
+     }
+    },
+    {
+     "key": "brakes",
+     "label": "Brake package",
+     "value": "standard",
+     "display": "Standard",
+     "unit": null,
+     "cost_cad": 900,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "standard",
+       "label": "Standard",
+       "cost_cad": 900,
+       "mass_kg": 0
+      },
+      {
+       "id": "performance",
+       "label": "Performance, 6-piston",
+       "cost_cad": 2300,
+       "mass_kg": 12
+      }
+     ]
+    },
+    {
+     "key": "bias",
+     "label": "Front brake bias",
+     "value": 65,
+     "display": "65%",
+     "unit": "%",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 50,
+      "max": 80,
+      "step": 1
+     }
+    },
+    {
+     "key": "abs",
+     "label": "ABS",
+     "value": true,
+     "display": "On",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    }
+   ]
+  },
+  {
+   "id": "in",
+   "name": "Interior and audio",
+   "fields": [
+    {
+     "key": "seats",
+     "label": "Seats",
+     "value": "leather",
+     "display": "Leather",
+     "unit": null,
+     "cost_cad": 2600,
+     "mass_kg": 6,
+     "choices": [
+      {
+       "id": "cloth",
+       "label": "Cloth",
+       "cost_cad": 1100,
+       "mass_kg": 0
+      },
+      {
+       "id": "leather",
+       "label": "Leather",
+       "cost_cad": 2600,
+       "mass_kg": 6
+      },
+      {
+       "id": "sport",
+       "label": "Sport buckets",
+       "cost_cad": 3400,
+       "mass_kg": -8
+      }
+     ]
+    },
+    {
+     "key": "ambient",
+     "label": "Ambient lighting",
+     "value": "#ff5a1f",
+     "display": "#ff5a1f",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    },
+    {
+     "key": "speakers",
+     "label": "Speaker system",
+     "value": "9s",
+     "display": "9 speakers + subwoofer",
+     "unit": null,
+     "cost_cad": 1150,
+     "mass_kg": 9,
+     "choices": [
+      {
+       "id": "6",
+       "label": "6 speakers",
+       "cost_cad": 380,
+       "mass_kg": 4
+      },
+      {
+       "id": "9s",
+       "label": "9 speakers + subwoofer",
+       "cost_cad": 1150,
+       "mass_kg": 9
+      },
+      {
+       "id": "19s",
+       "label": "19 speakers + subwoofer",
+       "cost_cad": 2900,
+       "mass_kg": 16
+      }
+     ]
+    },
+    {
+     "key": "amp",
+     "label": "Amplifier power",
+     "value": 500,
+     "display": "500 W",
+     "unit": "W",
+     "cost_cad": 450,
+     "mass_kg": 0,
+     "range": {
+      "min": 120,
+      "max": 1200,
+      "step": 20
+     }
+    },
+    {
+     "key": "bass",
+     "label": "EQ bass",
+     "value": 2,
+     "display": "2 dB",
+     "unit": "dB",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": -12,
+      "max": 12,
+      "step": 1
+     }
+    },
+    {
+     "key": "mid",
+     "label": "EQ mid",
+     "value": 0,
+     "display": "0 dB",
+     "unit": "dB",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": -12,
+      "max": 12,
+      "step": 1
+     }
+    },
+    {
+     "key": "treble",
+     "label": "EQ treble",
+     "value": 1,
+     "display": "1 dB",
+     "unit": "dB",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": -12,
+      "max": 12,
+      "step": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "ent",
+   "name": "Entertainment console",
+   "fields": [
+    {
+     "key": "screen",
+     "label": "Centre screen",
+     "value": "10.1",
+     "display": "10.1 in",
+     "unit": null,
+     "cost_cad": 840,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "8.4",
+       "label": "8.4 in",
+       "cost_cad": 620,
+       "mass_kg": 0
+      },
+      {
+       "id": "10.1",
+       "label": "10.1 in",
+       "cost_cad": 840,
+       "mass_kg": 0
+      },
+      {
+       "id": "12.3",
+       "label": "12.3 in",
+       "cost_cad": 1250,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "theme",
+     "label": "Console theme",
+     "value": "night",
+     "display": "Night",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "night",
+       "label": "Night",
+       "cost_cad": 0,
+       "mass_kg": 0
+      },
+      {
+       "id": "day",
+       "label": "Day",
+       "cost_cad": 0,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "rear",
+     "label": "Rear-seat screens",
+     "value": false,
+     "display": "Off",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0
+    }
+   ]
+  },
+  {
+   "id": "gpu",
+   "name": "GPU compute module (fictional)",
+   "fields": [
+    {
+     "key": "cu",
+     "label": "Compute units",
+     "value": 48,
+     "display": "48",
+     "unit": null,
+     "cost_cad": 2724,
+     "mass_kg": 0,
+     "range": {
+      "min": 16,
+      "max": 128,
+      "step": 8
+     }
+    },
+    {
+     "key": "lanes",
+     "label": "Lanes per unit",
+     "value": "64",
+     "display": "64",
+     "unit": null,
+     "cost_cad": 420,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "32",
+       "label": "32",
+       "cost_cad": 0,
+       "mass_kg": 0
+      },
+      {
+       "id": "64",
+       "label": "64",
+       "cost_cad": 420,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "clock",
+     "label": "Clock",
+     "value": 2.2,
+     "display": "2.2 GHz",
+     "unit": "GHz",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 1,
+      "max": 3,
+      "step": 0.1
+     }
+    },
+    {
+     "key": "bw",
+     "label": "Memory bandwidth",
+     "value": 512,
+     "display": "512 GB/s",
+     "unit": "GB/s",
+     "cost_cad": 819,
+     "mass_kg": 0,
+     "range": {
+      "min": 128,
+      "max": 1024,
+      "step": 64
+     }
+    },
+    {
+     "key": "vram",
+     "label": "Memory",
+     "value": 24,
+     "display": "24 GB",
+     "unit": "GB",
+     "cost_cad": 528,
+     "mass_kg": 0,
+     "range": {
+      "min": 8,
+      "max": 48,
+      "step": 8
+     }
+    },
+    {
+     "key": "rays",
+     "label": "Lidar rays per scan",
+     "value": 360,
+     "display": "360",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 90,
+      "max": 720,
+      "step": 30
+     }
+    },
+    {
+     "key": "hz",
+     "label": "Lidar scan rate",
+     "value": 10,
+     "display": "10 Hz",
+     "unit": "Hz",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 5,
+      "max": 20,
+      "step": 1
+     }
+    },
+    {
+     "key": "vres",
+     "label": "Vision resolution",
+     "value": "1080",
+     "display": "1080p",
+     "unit": null,
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "choices": [
+      {
+       "id": "720",
+       "label": "720p",
+       "cost_cad": 0,
+       "mass_kg": 0
+      },
+      {
+       "id": "1080",
+       "label": "1080p",
+       "cost_cad": 0,
+       "mass_kg": 0
+      },
+      {
+       "id": "2160",
+       "label": "4K",
+       "cost_cad": 0,
+       "mass_kg": 0
+      }
+     ]
+    },
+    {
+     "key": "vfps",
+     "label": "Vision frame rate",
+     "value": 30,
+     "display": "30 fps",
+     "unit": "fps",
+     "cost_cad": 0,
+     "mass_kg": 0,
+     "range": {
+      "min": 10,
+      "max": 60,
+      "step": 5
+     }
+    }
+   ]
+  }
+ ],
+ "specification": {
+  "zero_to_100_s": 7.07,
+  "top_speed_kmh": 224,
+  "stop_100_0_m": 47.1,
+  "power_kw": 210,
+  "torque_nm": 352,
+  "kerb_mass_kg": 2135,
+  "power_to_weight_kw_t": 98.4,
+  "weight_front_pct": 53,
+  "drive_front_pct": 40,
+  "roll_stiffness_front_pct": 54,
+  "balance": "neutral",
+  "peak_lateral_g": 0.95,
+  "lock_to_lock_turns": 2.93,
+  "turning_circle_m": 10.4,
+  "ride_height_mm": 220,
+  "wheelbase_m": 2.91,
+  "track_m": 1.62,
+  "tyre_radius_m": 0.386,
+  "gears": [
+   4.71,
+   3.14,
+   2.11,
+   1.67,
+   1.29,
+   1,
+   0.84,
+   0.67
+  ],
+  "final_drive": 3.45,
+  "redline_rpm": 6400
+ },
+ "compute": {
+  "peak_tflops": 13.52,
+  "load_pct": 5,
+  "map_hz": 10,
+  "vision_fps": 30,
+  "module_w": 27,
+  "workloads": [
+   {
+    "name": "3D mapping (lidar)",
+    "demand_tflops": 0.0002,
+    "intensity_flop_per_byte": 4,
+    "roofline_cap_tflops": 2.048,
+    "share_pct": 0
+   },
+   {
+    "name": "Computer vision",
+    "demand_tflops": 0.149,
+    "intensity_flop_per_byte": 24,
+    "roofline_cap_tflops": 12.288,
+    "share_pct": 1.2
+   },
+   {
+    "name": "Telemetry and media",
+    "demand_tflops": 0.04,
+    "intensity_flop_per_byte": 2,
+    "roofline_cap_tflops": 1.024,
+    "share_pct": 3.9
+   }
+  ],
+  "fictional": true
+ },
+ "bill_of_materials": {
+  "currency": "CAD",
+  "illustrative": true,
+  "rows": [
+   {
+    "item": "Body, chassis and particle skin",
+    "choice": "Base vehicle",
+    "cost": 14500
+   },
+   {
+    "item": "Exterior: Paint finish",
+    "choice": "Metallic",
+    "cost": 650
+   },
+   {
+    "item": "Exterior: Glass tint",
+    "choice": "35%",
+    "cost": 120
+   },
+   {
+    "item": "Powertrain: Engine",
+    "choice": "3.6 L V6",
+    "cost": 7800
+   },
+   {
+    "item": "Powertrain: Peak power",
+    "choice": "210 kW",
+    "cost": 280
+   },
+   {
+    "item": "Powertrain: Peak torque",
+    "choice": "352 Nm",
+    "cost": 12
+   },
+   {
+    "item": "Powertrain: Transmission",
+    "choice": "8-speed automatic",
+    "cost": 3100
+   },
+   {
+    "item": "Drivetrain: Driven wheels",
+    "choice": "All-wheel",
+    "cost": 2400
+   },
+   {
+    "item": "Drivetrain: Centre differential",
+    "choice": "Open",
+    "cost": 0
+   },
+   {
+    "item": "Drivetrain: Rear differential",
+    "choice": "Limited-slip",
+    "cost": 650
+   },
+   {
+    "item": "Power steering: Assist type",
+    "choice": "Electric",
+    "cost": 950
+   },
+   {
+    "item": "Tyres and brakes: Tyre compound",
+    "choice": "All-season",
+    "cost": 640
+   },
+   {
+    "item": "Tyres and brakes: Tyre width",
+    "choice": "265 mm",
+    "cost": 90
+   },
+   {
+    "item": "Tyres and brakes: Brake package",
+    "choice": "Standard",
+    "cost": 900
+   },
+   {
+    "item": "Interior and audio: Seats",
+    "choice": "Leather",
+    "cost": 2600
+   },
+   {
+    "item": "Interior and audio: Speaker system",
+    "choice": "9 speakers + subwoofer",
+    "cost": 1150
+   },
+   {
+    "item": "Interior and audio: Amplifier power",
+    "choice": "500 W",
+    "cost": 450
+   },
+   {
+    "item": "Entertainment console: Centre screen",
+    "choice": "10.1 in",
+    "cost": 840
+   },
+   {
+    "item": "Entertainment console: Console theme",
+    "choice": "Night",
+    "cost": 0
+   },
+   {
+    "item": "GPU compute module (fictional): Compute units",
+    "choice": "48",
+    "cost": 2724
+   },
+   {
+    "item": "GPU compute module (fictional): Lanes per unit",
+    "choice": "64",
+    "cost": 420
+   },
+   {
+    "item": "GPU compute module (fictional): Memory bandwidth",
+    "choice": "512 GB/s",
+    "cost": 819
+   },
+   {
+    "item": "GPU compute module (fictional): Memory",
+    "choice": "24 GB",
+    "cost": 528
+   },
+   {
+    "item": "GPU compute module (fictional): Vision resolution",
+    "choice": "1080p",
+    "cost": 0
+   }
+  ],
+  "unit_cost": 41623
+ }
+}

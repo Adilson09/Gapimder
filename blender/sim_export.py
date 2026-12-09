@@ -96,17 +96,43 @@ def _build(name, data, mats, coll):
     return ob, len(f)
 
 
-def export_sim(blend, out_path, skin_ratio=0.08):
+STEER_RE = ("Steering_Airbag_Hub", "Steering_Button_", "Steering_Inner_Stitch", "Steering_Leather_Rim",
+            "Steering_Switch_Pack_", "Steering_Three_Spokes", "Steering_Wheel_Core_Spoke", "Steering_Wheel_Metal_Core")
+
+
+def _cabin(M):
+    """Driver eye point, steering-wheel centre and steering axis in the sim frame (None if absent)."""
+    rim = bpy.data.objects.get("Steering_Leather_Rim")
+    if rim is None:
+        return None
+    Mr = M @ rim.matrix_world
+    centre = Mr.translation.copy()
+    axis = (Mr.to_3x3() @ mathutils.Vector((0, 0, 1))).normalized()
+    if axis.y < 0:                                   # point from the wheel towards the driver (+Y = rearward)
+        axis = -axis
+    hr = bpy.data.objects.get("Driver_Headrest")
+    if hr is not None:
+        bb = [M @ hr.matrix_world @ mathutils.Vector(c) for c in hr.bound_box]
+        hc = sum(bb, mathutils.Vector()) / 8
+        zmin = min(v.z for v in bb)
+        eye = mathutils.Vector((centre.x, hc.y - 0.21, zmin + 0.02))
+    else:
+        eye = centre + axis * 0.42 + mathutils.Vector((0, 0, 0.27))
+    return dict(eye=list(eye), wheel_centre=list(centre), steer_axis=list(axis))
+
+
+def export_sim(blend, out_path, skin_ratio=0.08, keep_bevels=False, steering=False):
     t0 = time.time()
     bpy.ops.wm.open_mainfile(filepath=blend)
     wheels = {}
     for k, names in WHEELS.items():
         wheels[k] = next(bpy.data.objects[n] for n in names if n in bpy.data.objects)
     M, radius = _frame(wheels)
-    vis = {o for o in bpy.context.view_layer.objects if o.visible_get() and o.type in {"MESH", "CURVE"}}
+    vis = {o for o in bpy.context.view_layer.objects if o.visible_get() and o.type in {"MESH", "CURVE"}
+           and not o.name.startswith("Studio_")}       # the render studio's 200 m floor is not part of the car
     for o in vis:                                    # light version: no polish bevels
         for m in o.modifiers:
-            if m.name.startswith("Polish_"):
+            if m.name.startswith("Polish_") and not keep_bevels:
                 m.show_viewport = False
         if o.name.startswith("Skin_") and skin_ratio < 1:
             d = o.modifiers.new("Sim_Decimate", "DECIMATE"); d.ratio = skin_ratio
@@ -121,17 +147,28 @@ def export_sim(blend, out_path, skin_ratio=0.08):
         data = _accumulate(objs, M, dg, mats, pivot=hub)
         ob, nt = _build(f"wheel_{k}", data, mats, coll)
         ob.location = hub; stats[f"wheel_{k}"] = nt; parts.append(ob)
+    cabin = _cabin(M) if steering else None
+    if cabin:
+        sw = [o for o in vis if o.name.startswith(STEER_RE) and o not in used]
+        used |= set(sw)
+        c = mathutils.Vector(cabin["wheel_centre"])
+        ob, nt = _build("steering", _accumulate(sw, M, dg, mats, pivot=c), mats, coll)
+        ob.location = c; stats["steering"] = nt; parts.append(ob)
     body = _accumulate([o for o in vis if o not in used], M, dg, mats)
     ob, nt = _build("body", body, mats, coll); stats["body"] = nt; parts.append(ob)
+    if cabin:                                        # exported as glTF extras on the body node
+        for k, v in cabin.items():
+            ob[k] = [round(x, 4) for x in v]
     # export only the sim objects
     for o in bpy.context.view_layer.objects:
         o.select_set(o in parts)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     bpy.ops.export_scene.gltf(filepath=out_path, export_format="GLB", use_selection=True,
-                              export_apply=False, export_animations=False, export_yup=True)
+                              export_apply=False, export_animations=False, export_yup=True,
+                              export_extras=True)
     rep = dict(file=os.path.basename(out_path), bytes=os.path.getsize(out_path), triangles=stats,
                total_triangles=sum(stats.values()), materials=len(mats),
-               wheel_radius_m=round(radius, 3), skin_ratio=skin_ratio, seconds=round(time.time() - t0, 1))
+               wheel_radius_m=round(radius, 3), skin_ratio=skin_ratio, bevels=keep_bevels, cabin=cabin, seconds=round(time.time() - t0, 1))
     print("[sim]", rep)
     return rep
 
@@ -139,10 +176,12 @@ def export_sim(blend, out_path, skin_ratio=0.08):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--blend"); ap.add_argument("--out"); ap.add_argument("--skin-ratio", type=float, default=0.08)
+    ap.add_argument("--bevels", action="store_true", help="keep the polish bevels (about 4x the part triangles)")
+    ap.add_argument("--steering", action="store_true", help="export the steering wheel as its own node and the driver eye point")
     a = ap.parse_args([x for x in sys.argv[1:] if x != "--"])
     import json
     if a.blend:
-        reps = [export_sim(a.blend, a.out, a.skin_ratio)]
+        reps = [export_sim(a.blend, a.out, a.skin_ratio, a.bevels, a.steering)]
     else:
         reps = [export_sim(os.path.join(OUT, "Particle_Car.blend"), os.path.join(OUT, "sim", "particle_car.glb"), a.skin_ratio),
                 export_sim(source_blend(), os.path.join(OUT, "sim", "concept_car.glb"), 1.0)]

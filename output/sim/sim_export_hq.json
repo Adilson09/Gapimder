@@ -1,0 +1,9 @@
+{
+ "note": "Drive Lab cars, Dec 2026: higher detail, studio floor excluded, steering wheel as its own node, driver eye point in extras, packed with tools/glb_pack.py (KHR_mesh_quantization, 16-bit indices).",
+ "particle_car.glb": {"blend": "output/Particle_Car.blend", "skin_ratio": 0.30, "triangles": 1194645, "bytes": 16279732, "previous_triangles": 546037},
+ "particle_car_detailed.glb": {"blend": "output/detailed/Particle_Car.blend", "skin_ratio": 0.14, "triangles": 1200162, "bytes": 16500832, "previous_triangles": 563975},
+ "commands": [
+  "python blender/sim_export.py --blend output/Particle_Car.blend --out x.glb --skin-ratio 0.30 --steering && python tools/glb_pack.py x.glb sim/particle_car.glb",
+  "python blender/sim_export.py --blend output/detailed/Particle_Car.blend --out y.glb --skin-ratio 0.14 --steering && python tools/glb_pack.py y.glb sim/particle_car_detailed.glb"
+ ]
+}

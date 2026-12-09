@@ -177,8 +177,8 @@ table.t thead th,table.t th{font-weight:600;color:var(--mut);font-size:13px}
 
 <main id="v-drive" data-view>
   <div class="tool">
-    <button data-car="particle" aria-pressed="true">Particle-built car</button>
-    <button data-car="detailed" aria-pressed="false">Detailed particle car</button>
+    <button data-car="detailed" aria-pressed="true">Detailed particle car</button>
+    <button data-car="particle" aria-pressed="false">Particle-built car</button>
     <button data-car="concept" aria-pressed="false">Original concept</button>
     <button id="cam">Camera: driver</button><button id="rst">Reset</button>
     <span class="mut" id="inputSrc">Input: keyboard, joystick and buttons · no controller</span>
@@ -506,13 +506,13 @@ const LAB=window.LAB,$=id=>document.getElementById(id);
 // each car: hosted asset first, then the file beside this page (repo copy)
 const CARS={particle:{files:['particle_car.glb'],label:'Particle-built car'},detailed:{files:['particle_car_detailed.glb'],label:'Detailed particle car'},concept:{files:['concept_car.glb'],label:'Original concept'}};
 const stage=$('stage'),ov=$('ov'),ox=ov.getContext('2d');
-const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;stage.prepend(R.domElement);
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});const PR=Math.min(3,Math.max(2,devicePixelRatio));R.setPixelRatio(PR);const ANI=R.capabilities.getMaxAnisotropy();R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;stage.prepend(R.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xc9d6de,170,880);scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
 const cam=new THREE.PerspectiveCamera(58,1,0.1,2000);
-{const g=new THREE.SphereGeometry(1500,24,12),c=[],p=g.attributes.position;for(let i=0;i<p.count;i++){const t=Math.max(0,p.getY(i)/1500);const a=new THREE.Color(0xe9eef1).lerp(new THREE.Color(0x3f6f93),Math.pow(t,0.6));c.push(a.r,a.g,a.b)}
+{const g=new THREE.SphereGeometry(1500,64,32),c=[],p=g.attributes.position;for(let i=0;i<p.count;i++){const t=Math.max(0,p.getY(i)/1500);const a=new THREE.Color(0xe9eef1).lerp(new THREE.Color(0x3f6f93),Math.pow(t,0.6));c.push(a.r,a.g,a.b)}
  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));scene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false})))}
 scene.add(new THREE.HemisphereLight(0xe6f0f6,0x3f4a3a,0.9));
-const sun=new THREE.DirectionalLight(0xffffff,2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25,near:1,far:120});scene.add(sun,sun.target);
+const sun=new THREE.DirectionalLight(0xffffff,2.6);sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);sun.shadow.bias=-.00015;sun.shadow.normalBias=.015;sun.shadow.radius=3;Object.assign(sun.shadow.camera,{left:-22,right:22,top:22,bottom:-22,near:1,far:120});scene.add(sun,sun.target);
 // ---------- circuit ----------
 const ctrl=[[0,0],[220,0],[300,40],[310,130],[240,190],[150,170],[90,230],[0,240],[-90,200],[-120,120],[-80,60]].map(([x,z])=>new THREE.Vector3(x,0,z));
 const curve=new THREE.CatmullRomCurve3(ctrl,true,'centripetal');const N=900,HW=7,P=curve.getSpacedPoints(N).slice(0,N);
@@ -524,11 +524,11 @@ ribbon(HW,-HW,0.02,()=>[0.16,0.17,0.18]);
 ribbon(HW+1.2,HW,0.03,i=>(i>>1)%2?[0.8,0.1,0.08]:[0.95,0.95,0.95]);ribbon(-HW,-HW-1.2,0.03,i=>(i>>1)%2?[0.8,0.1,0.08]:[0.95,0.95,0.95]);
 ribbon(0.15,-0.15,0.035,i=>(i>>2)%2?[0.16,0.17,0.18]:[0.92,0.92,0.9]);
 {const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<2;j++){x.fillStyle=(i+j)%2?'#111':'#eee';x.fillRect(i*8,j*32,8,32)}
- const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(HW*2,3),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.atan2(-Lv[0].z,Lv[0].x);m.position.set(P[0].x,0.04,P[0].z);scene.add(m);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANI;const m=new THREE.Mesh(new THREE.PlaneGeometry(HW*2,3),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.atan2(-Lv[0].z,Lv[0].x);m.position.set(P[0].x,0.04,P[0].z);scene.add(m);
  for(const s of[-1,1]){const post=new THREE.Mesh(new THREE.BoxGeometry(.5,6,.5),new THREE.MeshStandardMaterial({color:0xc81e2c,roughness:.45,metalness:.2}));post.position.copy(P[0]).addScaledVector(Lv[0],s*(HW+2)).setY(3);post.castShadow=true;scene.add(post)}
  const beam=new THREE.Mesh(new THREE.BoxGeometry(HW*2+4.5,1,0.5),new THREE.MeshStandardMaterial({color:0x22292e,roughness:.5,metalness:.6}));beam.position.copy(P[0]).setY(6.3);beam.rotation.y=Math.atan2(-Lv[0].z,Lv[0].x);scene.add(beam)}
 {const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#5f7d3e';x.fillRect(0,0,256,256);for(let i=0;i<5000;i++){x.fillStyle=`hsl(${85+Math.random()*25},${30+Math.random()*20}%,${28+Math.random()*14}%)`;x.fillRect(Math.random()*256,Math.random()*256,2,2)}
- const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(300,300);t.colorSpace=THREE.SRGBColorSpace;
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(300,300);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANI;
  const g=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshStandardMaterial({map:t,roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g)}
 const nearest=(x,z,hint)=>{let bi=0,bd=1e18;const span=hint<0?N:40;for(let k=-span;k<=span;k++){const i=((hint<0?0:hint)+k+N)%N,d=(P[i].x-x)**2+(P[i].z-z)**2;if(d<bd){bd=d;bi=i}}return[bi,Math.sqrt(bd)]};
 const trees=[],blds=[];
@@ -553,7 +553,7 @@ function prep(gltf){const root=gltf.scene,find=re=>{let f=null;root.traverse(o=>
  const wheelMats=new Set();
  const ws=Object.entries(W).map(([k,w])=>{const pq=w.parent.getWorldQuaternion(new THREE.Quaternion()).invert();w.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>wheelMats.add(m))});
   return{w,front:k[0]==='F',q0:w.quaternion.clone(),p0:w.position.clone(),ax:axle.clone().applyQuaternion(pq),up:up.clone().applyQuaternion(pq)}});
- const mats=new Set();root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m))}});
+ const mats=new Set();root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{for(const k of['map','normalMap','roughnessMap','metalnessMap','aoMap'])if(m[k])m[k].anisotropy=ANI});(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m))}});
  const paint=[],glass=[],rims=[];mats.forEach(m=>{const n=(m.name||'').toLowerCase();if(m.transmission>0||/glass/.test(n)){m.transmission=0;m.transparent=true;m.depthWrite=false;glass.push(m)}
   else if(/paint/.test(n)&&!/dark/.test(n))paint.push(m);else if(wheelMats.has(m)&&/alum|chrome|rim|steel|metal/.test(n))rims.push(m)});
  const orient=new THREE.Group();orient.rotation.y=-Math.atan2(fwd.x,fwd.z);const shift=new THREE.Group();shift.position.set(-mid.x,-(pos.FL.y-rad),-mid.z);shift.add(root);orient.add(shift);const tilt=new THREE.Group();tilt.add(orient);
@@ -567,7 +567,33 @@ function prep(gltf){const root=gltf.scene,find=re=>{let f=null;root.traverse(o=>
  else{const rim=find(/Steering_Leather_Rim/);if(rim){rim.add(eyeM);root.updateMatrixWorld(true);tilt.updateMatrixWorld(true);
    const c=rim.getWorldPosition(new THREE.Vector3()),e2=c.clone().add(new THREE.Vector3(0,.276,-.40));rim.remove(eyeM);tilt.add(eyeM);eyeM.position.copy(e2)}
   else{eyeM.position.set(.40,1.30,-.30);tilt.add(eyeM)}}
- return{obj:tilt,root,y0:root.position.y,ws,rad,wb:front.distanceTo(rear),tris,paint,glass,rims,sw,eyeM}}
+
+ // Driver's arms and gloved hands. The hands grip the rim at a quarter past nine on a pivot that turns with the wheel
+ // (up to ±95°, past that the rim slides through them); each arm is a two-bone IK chain from a fixed shoulder.
+ let arms=null;{let rim=find(/Steering_Leather_Rim/);if(!rim&&swn)swn.traverse(o=>{if(!rim&&o.isMesh&&/leather/i.test((o.material&&o.material.name)||''))rim=o});
+ if(rim){root.updateWorldMatrix(true,true);const inv=root.matrixWorld.clone().invert(),V=()=>new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+  const bb=new THREE.Box3().setFromObject(rim).applyMatrix4(inv),sz=bb.getSize(V()),C=bb.getCenter(V()),dims=[sz.x,sz.y,sz.z],mi=dims.indexOf(Math.min(...dims));
+  const Aw=ex.steer_axis?g2(ex.steer_axis).normalize():new THREE.Vector3(mi===0?1:0,mi===1?1:0,mi===2?1:0);
+  const E=eyeM.getWorldPosition(V()).applyMatrix4(inv),An=Aw.clone().multiplyScalar(Aw.dot(E.clone().sub(C))>0?1:-1);
+  const U=up.clone().addScaledVector(An,-up.dot(An)).normalize(),Sd=new THREE.Vector3().crossVectors(U,An).normalize(),Bk=E.clone().sub(C).setY(0).normalize();
+  const tr=Math.min(.03,Math.min(...dims)/2),r=Math.max(...dims)/2-tr;
+  const glove=new THREE.MeshStandardMaterial({color:0x17191b,roughness:.55}),sleeve=new THREE.MeshStandardMaterial({color:0x2a3238,roughness:.85}),cuff=new THREE.MeshStandardMaterial({color:0xc81e2c,roughness:.5});
+  const g=new THREE.Group(),piv=new THREE.Group();g.name='driver_arms';piv.position.copy(C);g.add(piv);root.add(g);
+  const mesh=(geo,mat,par)=>{const m=new THREE.Mesh(geo,mat);m.castShadow=true;(par||g).add(m);return m};
+  const arc=1.55*Math.PI,finger=new THREE.TorusGeometry(tr+.011,.0115,8,18,arc).rotateZ(Math.PI-arc/2),ball=new THREE.SphereGeometry(1,18,12),thumbG=new THREE.CapsuleGeometry(.011,.04,4,10);
+  const unitCyl=(a,b)=>new THREE.CylinderGeometry(a,b,1,16,1,true),upG=unitCyl(.047,.042),foG=unitCyl(.041,.034),cuffG=unitCyl(.039,.039),wristG=unitCyl(.034,.036);
+  const sides=[1,-1].map(sg=>{const ang=sg>0?.26:Math.PI-.26,rad=Sd.clone().multiplyScalar(Math.cos(ang)).addScaledVector(U,Math.sin(ang)),grip=rad.clone().multiplyScalar(r);
+   const T=new THREE.Vector3().crossVectors(An,rad).normalize(),G=rad.clone().negate().addScaledVector(An,-.35).normalize(),Y=new THREE.Vector3().crossVectors(T,G),hand=new THREE.Group();
+   hand.position.copy(grip);hand.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(G,Y,T));piv.add(hand);
+   [-.03,-.01,.01,.03].forEach((z,i)=>{const m=mesh(finger,glove,hand);m.position.z=z;m.scale.setScalar(1-Math.abs(z)*1.6)});
+   const palm=mesh(ball,glove,piv);palm.position.copy(grip).addScaledVector(An,tr+.016).addScaledVector(rad,.012);palm.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(rad,An,new THREE.Vector3().crossVectors(rad,An)));palm.scale.set(.042,.022,.05);
+   const th=mesh(thumbG,glove,piv);th.position.copy(grip).addScaledVector(An,tr*.7).addScaledVector(rad,-tr*.9).addScaledVector(T,.012*sg);th.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),T.clone().addScaledVector(rad,-.4).normalize());
+   const wrist=grip.clone().addScaledVector(An,tr+.055).addScaledVector(rad,.03);
+   const sh=E.clone().addScaledVector(Sd,.2*sg).addScaledVector(up,-.21).addScaledVector(Bk,.07);
+   return{wrist,sh,pole:up.clone().negate().addScaledVector(Sd,.7*sg),upper:mesh(upG,sleeve),fore:mesh(foG,sleeve),elbow:mesh(ball,sleeve),shoulder:mesh(ball,sleeve),cuff:mesh(cuffG,cuff),glove:mesh(wristG,glove)}});
+  sides.forEach(s=>{s.elbow.scale.setScalar(.044);s.shoulder.scale.setScalar(.056);s.shoulder.position.copy(s.sh)});
+  arms={g,piv,Aw,sides,l1:.29,l2:.27}}}
+ return{obj:tilt,root,y0:root.position.y,ws,rad,wb:front.distanceTo(rear),tris,paint,glass,rims,sw,eyeM,arms}}
 function look(){if(!car)return;const c=LAB.cfg,fin={gloss:[.22,.1],metallic:[.32,.65],matte:[.78,.05]}[c.finish];
  car.paint.forEach(m=>{m.color.set(c.paint);m.roughness=fin[0];m.metalness=fin[1];m.clearcoat=c.finish==='matte'?0:(m.clearcoat||0)});
  car.glass.forEach(m=>{m.opacity=.18+c.tint/100*.72;m.color.set(0x1a222b)});car.rims.forEach(m=>m.color.set(c.rim));
@@ -700,8 +726,16 @@ addEventListener('pointermove',e=>{if(!drag)return;if(CAMS[camMode]==='orbit'){o
 R.domElement.addEventListener('wheel',e=>{if(CAMS[camMode]==='orbit'){orb.d=Math.max(4,Math.min(30,orb.d*(1+Math.sign(e.deltaY)*.1)));e.preventDefault()}},{passive:false});
 // ---------- loop ----------
 const fmtT=t=>t===null?'–':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=Math.min(devicePixelRatio,2);ov.width=w*d;ov.height=h*d}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=Math.min(devicePixelRatio,3);ov.width=w*d;ov.height=h*d}
 new ResizeObserver(resize).observe(stage);addEventListener('labresize',resize);
+const _d=new THREE.Vector3(),_p=new THREE.Vector3(),_w=new THREE.Vector3(),_e=new THREE.Vector3(),_y=new THREE.Vector3(0,1,0);
+function bone(m,a,b,extra=0){_d.subVectors(b,a);const L=_d.length();m.position.copy(a).addScaledVector(_d,.5);m.quaternion.setFromUnitVectors(_y,_d.divideScalar(L||1));m.scale.set(1,L+extra,1)}
+function poseArms(A,show){A.g.visible=show;if(!show)return;A.piv.quaternion.setFromAxisAngle(A.Aw,clamp(S.steer*LAB.cfg.ratio,-1.66,1.66));
+ for(const s of A.sides){_w.copy(s.wrist).applyQuaternion(A.piv.quaternion).add(A.piv.position);_d.subVectors(_w,s.sh);const D=_d.length(),L=Math.min(D,A.l1+A.l2-1e-4);_d.divideScalar(D||1);
+  const a=(A.l1*A.l1-A.l2*A.l2+L*L)/(2*L),hh=Math.sqrt(Math.max(0,A.l1*A.l1-a*a));_p.copy(s.pole).addScaledVector(_d,-s.pole.dot(_d)).normalize();
+  _e.copy(s.sh).addScaledVector(_d,a).addScaledVector(_p,hh);if(D>L)_w.copy(s.sh).addScaledVector(_d,L);
+  bone(s.upper,s.sh,_e,.02);bone(s.fore,_e,_w);s.elbow.position.copy(_e);
+  const fd=_w.clone().sub(_e).normalize();bone(s.cuff,_w.clone().addScaledVector(fd,-.035),_w.clone().addScaledVector(fd,-.02));bone(s.glove,_w.clone().addScaledVector(fd,-.02),_w.clone().addScaledVector(fd,.03))}}
 let last=performance.now(),histT=0;reset();
 R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;readInputs();
  const n=Math.ceil(dt/(1/240));for(let i=0;i<n;i++)step(dt/n);
@@ -710,7 +744,7 @@ R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;readInp
  if(LAB.view!=='drive')return;
  carRoot.position.set(S.x,0,S.z);carRoot.rotation.y=S.h;const Pp=LAB.P,dmp=(3+Pp.damp/100*9)*(Pp.adaptive?1+Math.abs(S.vx)/30:1);
  S.pitch+=((-S.axF*Pp.pitchG)-S.pitch)*Math.min(1,dmp*dt);S.roll+=((S.ayF*Pp.rollG)-S.roll)*Math.min(1,dmp*dt);
- if(car){car.obj.rotation.x=S.pitch;car.obj.rotation.z=S.roll;if(car.sw)car.sw.w.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(car.sw.ax,S.steer*LAB.cfg.ratio).multiply(car.sw.q0));for(const w of wheels){const q=new THREE.Quaternion().setFromAxisAngle(w.ax,S.spin);if(w.front)q.premultiply(new THREE.Quaternion().setFromAxisAngle(w.up,S.steer));w.w.quaternion.copy(q.multiply(w.q0))}}
+ if(car){car.obj.rotation.x=S.pitch;car.obj.rotation.z=S.roll;if(car.sw)car.sw.w.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(car.sw.ax,S.steer*LAB.cfg.ratio).multiply(car.sw.q0));if(car.arms)poseArms(car.arms,CAMS[camMode]==='cockpit');for(const w of wheels){const q=new THREE.Quaternion().setFromAxisAngle(w.ax,S.spin);if(w.front)q.premultiply(new THREE.Quaternion().setFromAxisAngle(w.up,S.steer));w.w.quaternion.copy(q.multiply(w.q0))}}
  const s=Math.sin(S.h),c=Math.cos(S.h),f=new THREE.Vector3(s,0,c),cp=new THREE.Vector3(S.x,0,S.z),mode=CAMS[camMode];let tgt;
  const kmh=Math.abs(S.vx)*3.6,kt=tau=>1-Math.exp(-dt/tau);
  if(!lk.drag&&!lk.pad){const sk=kt(.25);lk.yaw+=(0-lk.yaw)*sk;lk.pitch+=(0-lk.pitch)*sk}
@@ -739,7 +773,7 @@ R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;readInp
  if(eng&&LAB.audio.ctx){const on=LAB.audio.eng,rpm=LAB.tel.rpm||800,t=LAB.audio.ctx.currentTime;eng[0].o.frequency.setTargetAtTime(Math.max(30,rpm/60*(LAB.P.bev?.25:1.5)),t,.05);eng[1].o.frequency.setTargetAtTime(Math.max(20,rpm/60*(LAB.P.bev?.5:.75)),t,.05);
   eng.forEach((e,i)=>e.g.gain.setTargetAtTime(on?(.05+.12*IN.thr)*(i?.6:1)*(LAB.P.bev?.35:1):0,t,.08))}
  R.render(scene,cam);vision()});
-loadCar('particle');
+loadCar('detailed');
 }
 </script>
 </body>

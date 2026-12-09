@@ -32,6 +32,21 @@ section { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 30px
 .bar .t i { display: block; height: 100%; background: var(--red); border-radius: 4px; }
 .bar span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 #status { min-height: 1.4em; }
+/* The framed picture on the executive's wall: ebony frame, gilt slip, ivory mat; it stays a physical object in both themes */
+.frame-wall { display: grid; place-items: center; padding: 28px 0 6px; }
+.frame { margin: 0; width: min(100%, 820px); padding: clamp(14px, 2.4vw, 24px); background: linear-gradient(135deg, #2a2420, #121010 45%, #2a2420); border-radius: 4px; box-shadow: 0 1px 0 #ffffff14 inset, 0 18px 40px #0005, 0 4px 10px #0004; position: relative; }
+.frame::before { content: ""; position: absolute; left: 50%; top: -22px; width: 2px; height: 22px; background: #6b6259; }
+.frame .slip { padding: 3px; background: linear-gradient(135deg, #c9a86a, #8a6a35 50%, #d9bd84); }
+.frame .mat { background: #f4efe4; color: #1b1713; padding: clamp(18px, 4vw, 42px); display: grid; gap: 18px; grid-template-columns: minmax(0, 13em) minmax(0, 1fr); align-items: center; box-shadow: inset 0 0 0 1px #d8cfbd, inset 0 2px 8px #0002; }
+@media (max-width: 680px) { .frame .mat { grid-template-columns: minmax(0, 1fr); } .frame .art { max-width: 15em; margin: 0 auto; } }
+.frame .art { background: #e9e1cf; border: 1px solid #cbbfa6; padding: 10px; }
+.frame .art svg { display: block; width: 100%; height: auto; }
+.frame .art small { display: block; text-align: center; color: #5b5145; font-size: 12px; margin-top: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
+.frame blockquote { margin: 0; font-size: clamp(14px, 1.4vw, 15.5px); line-height: 1.6; color: #1b1713; }
+.frame blockquote p { max-width: none; margin: 0; }
+.frame blockquote p::first-letter { font-family: var(--display); font-stretch: 125%; font-weight: 800; color: #a8131f; font-size: 2.4em; float: left; line-height: 0.9; margin: 4px 8px 0 0; }
+.frame figcaption { margin-top: 10px; text-align: right; font-size: 12.5px; color: #5b5145; letter-spacing: 0.04em; }
+.frame-plate { margin-top: 12px; padding: 4px 14px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #3a2d17; background: linear-gradient(#e2c98f, #b89452); border-radius: 2px; box-shadow: 0 2px 4px #0004; }
 </style>
 </head>
 <body>
@@ -71,6 +86,28 @@ section { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 30px
       <h2 style="font-size:22px">Plan</h2>
       <div class="inputs" id="inputs"></div>
     </div>
+  </div>
+
+
+  <div class="frame-wall" aria-label="Framed picture on the wall">
+    <figure class="frame">
+      <div class="slip"><div class="mat">
+        <div class="art"><svg viewBox="0 0 240 150" role="img" aria-label="Engraving of a black touring car of the 1910s"><g fill="none" stroke="#1b1713" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 132h212" stroke-width="1.2" opacity=".5"/><path d="M8 140h224" stroke-width=".8" opacity=".35"/>
+<path fill="#16130f" d="M38 98h22c4-20 34-20 38 0h52c4-20 34-20 38 0h18l-2-22-26-6-20-2V46h-8v24H96L84 56H70l-6 16-22 6-6 10z"/>
+<path d="M150 46h34l10 4M150 46l-6 24M184 46l4 24" stroke-width="2.4"/><path d="M88 58l-8 14" stroke="#e9e1cf" stroke-width="1.4"/>
+<path d="M196 78l12 2v10" /><rect x="198" y="74" width="8" height="10" fill="#16130f"/><circle cx="60" cy="74" r="4" fill="#e9e1cf" stroke="#16130f"/>
+<path fill="#16130f" d="M30 96c6-8 30-8 36 0zM122 96c6-8 30-8 36 0z" opacity=".9"/></g>
+<g stroke="#1b1713" fill="#e9e1cf"><circle cx="79" cy="112" r="20" stroke-width="5"/><circle cx="169" cy="112" r="20" stroke-width="5"/><circle cx="79" cy="112" r="4" fill="#1b1713"/><circle cx="169" cy="112" r="4" fill="#1b1713"/></g>
+<g stroke="#1b1713" stroke-width="1.4"><path d="M79 94v36M61 112h36M66 99l26 26M92 99l-26 26M169 94v36M151 112h36M156 99l26 26M182 99l-26 26"/></g>
+<g stroke="#1b1713" stroke-width=".6" opacity=".35"><path d="M20 20h200M20 26h200M20 32h200M20 38h200M20 44h120"/></g></svg><small>Any colour, so long as it is black</small></div>
+        <div>
+          <blockquote><p>With regard to the color of the Model T’s (1919 - 1925), Henry Ford is quoted for having said that “Any color the customer wants, as long as it’s black.” This quote was never published in any newspaper, rather it appears in his (co-written) autobiography, “My Life and Work,” published in 1922. Ford recounted a sales meeting in 1909 when a salesman wanted him to add even more models. Instead, Ford state "he would build only one, “and I remarked: ‘Any customer can have a car painted any color that he wants so long as it is black.’”[1]  His black-only policy began in 1914, the year he cranked up his new moving assembly line.  Black was the cheapest color and using a single color meant the assembly line didn't have to be shut down for a change of paint color.  This policy was practiced until 1926 when some models were offered in green, maroon, and gray; all with back venders.</p></blockquote>
+          <figcaption>Henry Ford, <cite>My Life and Work</cite> (1922)</figcaption>
+        </div>
+      </div></div>
+    </figure>
+    <div class="frame-plate">One car, one colour, one line</div>
   </div>
 
   <section aria-labelledby="h-unit">

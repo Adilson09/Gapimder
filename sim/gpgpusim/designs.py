@@ -147,8 +147,13 @@ def main():
         dd = out / dsg["id"]
         dd.mkdir(exist_ok=True)
         (dd / "gpgpusim.config").write_text(cfg)
+        # the crossbar needs one node per cluster and per memory sub-partition; the template's k is sized for its own GPU
+        nsub = int(re.search(r"^-gpgpu_n_sub_partition_per_mchannel\s+(\d+)", cfg, re.M).group(1)) if re.search(r"^-gpgpu_n_sub_partition_per_mchannel\s+(\d+)", cfg, re.M) else 1
+        nodes = dsg["sms"] + info["n_mem"] * nsub
         for f in tdir.glob("*.icnt"):
-            shutil.copy(f, dd / f.name)
+            txt = f.read_text()
+            k = int(re.search(r"^k\s*=\s*(\d+)", txt, re.M).group(1))
+            (dd / f.name).write_text(re.sub(r"^k\s*=\s*\d+", f"k = {max(k, nodes)}", txt, flags=re.M) if nodes > k else txt)
         meta.append({**dsg, **info, "peak": peak(dsg), "kind": "design"})
     for tdir in sorted(GSIM.iterdir()):   # the unmodified tested configurations, as the baseline
         if not (tdir / "gpgpusim.config").is_file():

@@ -1,0 +1,247 @@
+{
+ "atc1_cgpu_revA": {
+  "reduce": {
+   "cycles": 16489,
+   "gbs": 0.1,
+   "gflops": 0.02
+  },
+  "sgemm": {
+   "cycles": 42574,
+   "gbs": 0.06,
+   "gflops": 0.62
+  },
+  "triad": {
+   "cycles": 20835,
+   "gbs": 0.24,
+   "gflops": 0.04
+  }
+ },
+ "atc1c_cgpu2_revB": {
+  "reduce": {
+   "cycles": 20876,
+   "gbs": 0.08,
+   "gflops": 0.02
+  },
+  "sgemm": {
+   "cycles": 59173,
+   "gbs": 0.04,
+   "gflops": 0.44
+  },
+  "triad": {
+   "cycles": 25429,
+   "gbs": 0.19,
+   "gflops": 0.03
+  }
+ },
+ "cgpu_sec7": {
+  "reduce": {
+   "cycles": 44893,
+   "gbs": 934.29,
+   "gflops": 233.57
+  },
+  "sgemm": {
+   "cycles": 185114,
+   "gbs": 42.48,
+   "gflops": 3625.27
+  },
+  "triad": {
+   "cycles": 113416,
+   "gbs": 1109.45,
+   "gflops": 184.91
+  }
+ },
+ "game_edge_module": {
+  "reduce": {
+   "cycles": 150918,
+   "gbs": 166.75,
+   "gflops": 41.69
+  },
+  "sgemm": {
+   "cycles": 906967,
+   "gbs": 5.2,
+   "gflops": 443.96
+  },
+  "triad": {
+   "cycles": 313671,
+   "gbs": 240.69,
+   "gflops": 40.11
+  }
+ },
+ "game_gaming_flagship": {
+  "reduce": {
+   "cycles": 40332,
+   "gbs": 1123.14,
+   "gflops": 280.79
+  },
+  "sgemm": {
+   "cycles": 183901,
+   "gbs": 46.18,
+   "gflops": 3941.12
+  },
+  "triad": {
+   "cycles": 100571,
+   "gbs": 1351.24,
+   "gflops": 225.21
+  }
+ },
+ "game_gaming_mid_range": {
+  "reduce": {
+   "cycles": 52131,
+   "gbs": 804.57,
+   "gflops": 201.14
+  },
+  "sgemm": {
+   "cycles": 203369,
+   "gbs": 38.67,
+   "gflops": 3299.86
+  },
+  "triad": {
+   "cycles": 147825,
+   "gbs": 851.2,
+   "gflops": 141.87
+  }
+ },
+ "game_index_g1_opening_product": {
+  "reduce": {
+   "cycles": 72226,
+   "gbs": 487.8,
+   "gflops": 121.95
+  },
+  "sgemm": {
+   "cycles": 310060,
+   "gbs": 21.31,
+   "gflops": 1818.08
+  },
+  "triad": {
+   "cycles": 200395,
+   "gbs": 527.44,
+   "gflops": 87.91
+  }
+ },
+ "game_workstation": {
+  "reduce": {
+   "cycles": 36035,
+   "gbs": 1070.84,
+   "gflops": 267.71
+  },
+  "sgemm": {
+   "cycles": 184162,
+   "gbs": 39.29,
+   "gflops": 3352.49
+  },
+  "triad": {
+   "cycles": 86698,
+   "gbs": 1335.24,
+   "gflops": 222.54
+  }
+ },
+ "ref_SM2_GTX480": {
+  "reduce": {
+   "cycles": 138255,
+   "gbs": 84.94,
+   "gflops": 21.24
+  },
+  "sgemm": {
+   "cycles": 931911,
+   "gbs": 2.36,
+   "gflops": 201.63
+  },
+  "triad": {
+   "cycles": 396067,
+   "gbs": 88.96,
+   "gflops": 14.83
+  }
+ },
+ "ref_SM3_KEPLER_TITAN": {
+  "reduce": {
+   "cycles": 89840,
+   "gbs": 156.31,
+   "gflops": 39.08
+  },
+  "sgemm": {
+   "cycles": 903965,
+   "gbs": 2.91,
+   "gflops": 248.55
+  },
+  "triad": {
+   "cycles": 178636,
+   "gbs": 235.83,
+   "gflops": 39.3
+  }
+ },
+ "ref_SM6_TITANX": {
+  "reduce": {
+   "cycles": 59266,
+   "gbs": 401.13,
+   "gflops": 100.28
+  },
+  "sgemm": {
+   "cycles": 415992,
+   "gbs": 10.72,
+   "gflops": 914.38
+  },
+  "triad": {
+   "cycles": 194579,
+   "gbs": 366.53,
+   "gflops": 61.09
+  }
+ },
+ "ref_SM75_RTX2060": {
+  "reduce": {
+   "cycles": 81056,
+   "gbs": 282.53,
+   "gflops": 70.63
+  },
+  "sgemm": {
+   "cycles": 521695,
+   "gbs": 8.23,
+   "gflops": 702.35
+  },
+  "triad": {
+   "cycles": 222591,
+   "gbs": 308.65,
+   "gflops": 51.44
+  }
+ },
+ "ref_SM75_RTX2060_S": {
+  "reduce": {
+   "cycles": 82555,
+   "gbs": 387.14,
+   "gflops": 96.79
+  },
+  "sgemm": {
+   "cycles": 415104,
+   "gbs": 14.44,
+   "gflops": 1231.91
+  },
+  "triad": {
+   "cycles": 223049,
+   "gbs": 429.87,
+   "gflops": 71.64
+  }
+ },
+ "ref_SM7_GV100": {
+  "reduce": {
+   "cycles": 34717,
+   "gbs": 699.27,
+   "gflops": 174.82
+  },
+  "triad": {
+   "cycles": 100835,
+   "gbs": 722.27,
+   "gflops": 120.38
+  }
+ },
+ "ref_SM7_QV100": {
+  "reduce": {
+   "cycles": 28846,
+   "gbs": 658.39,
+   "gflops": 164.6
+  },
+  "triad": {
+   "cycles": 80176,
+   "gbs": 710.63,
+   "gflops": 118.44
+  }
+ }
+}

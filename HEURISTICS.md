@@ -11,7 +11,7 @@ Lessons from the builds in this repo, written as rules. They are what `tools/bui
 | Include the **tyres in the span test only**, then **carve the arches** back out. | Without the tyres, the arches leak into the fill; leaving them in buries the wheels. |
 | Cap the fill **below the floor** (z floor). | Otherwise the underbody fills down to the ground plane. |
 | Turn the voxels into a **signed distance field**, Gaussian-smooth it (σ = 1.5 voxels), and define the solid as **sdf > 0**. | A binary dilation lets particles stick out of the surface by about one voxel; with sdf > 0 the overshoot is h/4 (12.5 mm became 2.5 mm). |
-| **Voxel size sets the smoothness on flat panels**: terrace width ≈ voxel ÷ slope. | A 10 mm voxel on a 6 % hood leaves 17 cm bands that no fairing removes without flattening real shape. A 6 mm voxel leaves 10 cm bands, which a 25 cm fairing removes. Choose voxel ≤ (fairing cutoff ÷ 2.5) × (lowest panel slope). |
+| **Voxel size sets the smoothness on flat panels**: terrace width ≈ voxel ÷ slope. | A 10 mm voxel on a 6 % hood leaves 17 cm bands that no fairing removes without flattening real shape. Measured on the detailed build (6 mm): the bands became narrower and fainter but did **not** vanish, and a row of small inward dimples appeared at the hood's front edge (the excess clamp only acts outward). Finer voxels help; they are not the whole fix. Next to try: an inward clamp too, or an anisotropic smoothing of the SDF along the panel. |
 
 ## 2. Particle fill (recursive, until nothing is empty)
 
@@ -50,7 +50,16 @@ Lessons from the builds in this repo, written as rules. They are what `tools/bui
 | The pip `bpy` wheel has **no Draco**: a full GLB is ~107 MB, over GitHub's 100 MB file limit. For real time, use `blender/sim_export.py`: one merged body, four hub-pivoted wheels, skin decimated to 8 %, polish bevels off. That gives ~13 MB in 10 s. | The simulator loads in seconds and the wheels can spin and steer. |
 | The artifact file server does not serve `.glb`. **Publish the page, declare `assets`, `upload_asset` the GLBs, and load them from `/_blob/<id>`** (keep a relative-file fallback for the repo copy). | That is the only hosting path for 3D models. |
 
-## 6. Working fast
+## 6. Measured builds
+
+| Profile | Voxel | Particles | Skin faces | Deviation mean / p95 | Bump mean | Time on 4 cores |
+|---|---|---|---|---|---|---|
+| standard | 10 mm | 712,525 | 1.47 M | 3.8 / 13.5 mm | 0.023 mm | about 15 min |
+| detailed | 6 mm | 1,961,952 | 3.18 M | 2.8 / 10.2 mm | 0.015 mm | 35 min: target 1.4, fill 8.2, skin 20, assemble 5 |
+
+The skin step dominates at high detail: fairing and the self-intersection relax scale with face count (the detailed build needed 3 relax rounds, 82 → 8 → 0).
+
+## 7. Working fast
 
 - Run each Blender step as **its own process** (memory is released between steps), in the background, and time it (`build_car.py` logs `build_log.json`).
 - **Diagnose with paired close-ups**, skin-only vs components-only, of the same spot. Every artifact in this project was found that way.

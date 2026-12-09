@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Particle Car Driving Sim</title>
-<meta name="claude:search" content="A browser driving simulator for an SUV that was rebuilt in Blender from particles, with the original concept model to compare. Drive laps of a kerbed circuit, knock over cones, drift with the handbrake and switch between chase, cockpit, orbit and top cameras. Like a small racing game or car configurator.">
+<meta name="claude:search" content="A browser driving simulator for an SUV that was rebuilt in Blender from particles, with a more detailed rebuild and the original concept model to compare. Drive laps of a kerbed circuit, knock over cones, drift with the handbrake and switch between chase, cockpit, orbit and top cameras. Like a small racing game or car configurator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-bottom-width:2px;bor
     <div class="hud" id="speed"><b id="kmh">0</b><span>km/h · gear <span id="gear">N</span></span></div>
     <div id="bar">
       <button data-car="particle" aria-pressed="true">Particle-built car</button>
+      <button data-car="detailed" aria-pressed="false">Detailed particle car</button>
       <button data-car="concept" aria-pressed="false">Original concept</button>
       <button id="cam">Camera: chase</button>
       <button id="rst">Reset</button>
@@ -81,7 +82,7 @@ kbd{font:600 13px Inter;border:1px solid var(--line);border-bottom-width:2px;bor
   <section class="band">
     <div class="grid">
       <div class="card"><h3>Drive</h3><p><kbd>W</kbd>/<kbd>↑</kbd> throttle · <kbd>S</kbd>/<kbd>↓</kbd> brake, then reverse · <kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> steer · <kbd>Space</kbd> handbrake · <kbd>C</kbd> camera · <kbd>R</kbd> reset. On a phone, use the on-screen pedals. Drag in orbit view to look around.</p></div>
-      <div class="card"><h3>The two cars</h3><p id="carinfo" class="mut">The particle-built car's body is the fused, polished particle skin (decimated for real time). The original concept is the model you supplied, loaded unchanged.</p></div>
+      <div class="card"><h3>The three cars</h3><p id="carinfo" class="mut">Two particle-built cars (standard and detailed builds, their bodies the fused, polished particle skin, decimated for real time) and the original concept you supplied, loaded unchanged.</p></div>
       <div class="card"><h3>Vehicle model</h3><p class="mut">A dynamic bicycle model at 240 Hz: 2,200 kg, 2.91 m wheelbase, 220 kW, tyre slip with grip limits. Grass halves the grip and quadruples rolling drag. The handbrake unloads the rear tyres so the tail slides.</p></div>
     </div>
   </section>
@@ -95,7 +96,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 {
 // each car: hosted asset first, then the file beside this page (repo copy)
-const CARS={particle:{files:['/_blob/09558c8b5be54b0e33acb81d9e850700','particle_car.glb'],label:'Particle-built car'},concept:{files:['/_blob/a653e2ac483528765460444969c7b9fc','concept_car.glb'],label:'Original concept'}};
+const CARS={particle:{files:['/_blob/09558c8b5be54b0e33acb81d9e850700','particle_car.glb'],label:'Particle-built car'},detailed:{files:['/_blob/2dd03653c95bc87bb35994ac3511db35','particle_car_detailed.glb'],label:'Detailed particle car'},concept:{files:['/_blob/a653e2ac483528765460444969c7b9fc','concept_car.glb'],label:'Original concept'}};
 const stage=document.getElementById('stage'),$=id=>document.getElementById(id);
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.toneMapping=THREE.ACESFilmicToneMapping;stage.prepend(R.domElement);
@@ -153,7 +154,7 @@ async function loadCar(key){$('load').hidden=false;try{if(!cache[key])cache[key]
  catch(e){$('load').firstElementChild.textContent='Could not load '+CARS[key].label+': '+e.message;return}
  if(car)carRoot.remove(car.obj);car=cache[key];carKey=key;carRoot.add(car.obj);wheels=car.ws;$('load').hidden=true;
  document.querySelectorAll('[data-car]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.car===key));
- $('carinfo').textContent=`${CARS[key].label}: ${Math.round(car.tris).toLocaleString()} triangles, wheelbase ${car.wb.toFixed(2)} m, tyre radius ${car.rad.toFixed(3)} m. `+(key==='particle'?'Body = fused, polished particle skin (decimated for real time) plus every visible component.':'The model you supplied, loaded unchanged.')}
+ $('carinfo').textContent=`${CARS[key].label}: ${Math.round(car.tris).toLocaleString()} triangles, wheelbase ${car.wb.toFixed(2)} m, tyre radius ${car.rad.toFixed(3)} m. `+(key==='concept'?'The model you supplied, loaded unchanged.':key==='detailed'?'Detailed build: 6 mm target, 1.96 M particles, 3.18 M-face polished skin (decimated for real time) plus every visible component.':'Standard build: 10 mm target, 712k particles, 1.47 M-face polished skin (decimated for real time) plus every visible component.')}
 // ---------- vehicle dynamics (bicycle model) ----------
 const S={x:0,z:0,h:0,vx:0,vy:0,r:0,steer:0,spin:0,idx:0,lap:0,t0:null,last:null,best:null,half:false,hits:0,pitch:0,roll:0,ax:0,ay:0};
 const reset=()=>{const k=S.idx;Object.assign(S,{x:P[k].x,z:P[k].z,h:Math.atan2(T[k].x,T[k].z),vx:0,vy:0,r:0,steer:0})};

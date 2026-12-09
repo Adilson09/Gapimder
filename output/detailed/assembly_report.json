@@ -1,0 +1,91 @@
+{
+  "addons": {
+    "rigacar": "enabled",
+    "molecularplus": "enabled",
+    "b3dsdf": "enabled",
+    "tissue": "enabled",
+    "EdgeFlow": "enabled",
+    "mesh_looptools": "enabled",
+    "object_boolean_tools": "enabled",
+    "object_print3d_utils": "enabled",
+    "object_fracture_cell": "enabled",
+    "mesh_auto_mirror": "enabled",
+    "mesh_f2": "enabled",
+    "space_view3d_align_tools": "enabled"
+  },
+  "component_polish": {
+    "method": "Bevel (circular profile, MITER_ARC) + Weighted Normal + smooth by angle",
+    "profiles": {
+      "CHASSIS": {
+        "segments": 8,
+        "width": "14% of thinnest dimension, 0.8-18 mm",
+        "edges_sharper_than_deg": 20
+      },
+      "default": {
+        "segments": 4,
+        "width": "6% of thinnest dimension, 0.4-6 mm",
+        "edges_sharper_than_deg": 30.0
+      }
+    },
+    "objects_polished": {
+      "default": 1394,
+      "CHASSIS": 350
+    }
+  },
+  "interior_tuck": {
+    "objects_tucked": 22,
+    "vertices_moved": 66,
+    "objects": [
+      "Cargo_Floor_Cover",
+      "Cargo_Side_Trim_L",
+      "Cargo_Side_Trim_R",
+      "Door_RL_Acoustic_Membrane",
+      "Door_RL_Inner_Card",
+      "Door_RL_Storage_Pocket",
+      "Door_RR_Acoustic_Membrane",
+      "Door_RR_Inner_Card",
+      "Door_RR_Storage_Pocket",
+      "Headliner_Front_Header",
+      "Interior_Rear_View_Mirror_Housing",
+      "Rear_40_Backrest",
+      "Rear_40_Cushion_Frame",
+      "Rear_40_Seat_Cushion",
+      "Rear_60_Backrest",
+      "Rear_60_Cushion_Frame",
+      "Rear_60_Seat_Cushion",
+      "Sill_Scuff_Rear_L",
+      "Sill_Scuff_Rear_R",
+      "Sun_Visor_L",
+      "Sun_Visor_R",
+      "Windscreen_camera_pod"
+    ]
+  },
+  "skin_pieces": 141,
+  "skin_closure_face_fraction": 0.0651,
+  "original_panels_replaced": 69,
+  "particles_visualised": 1961952,
+  "rendered_component_objects": 2075,
+  "per_system": {
+    "BODY": 248,
+    "CHASSIS": 365,
+    "POWER": 315,
+    "THERMAL": 155,
+    "CABIN": 266,
+    "ELECTRIC": 427,
+    "HARDWARE": 147,
+    "PARTICLE_SKIN": 141
+  },
+  "rigacar": {
+    "status": "generated",
+    "recentred_by_m": [
+      -0.0,
+      -1.4569,
+      0.001
+    ],
+    "rig": "Car Rig",
+    "bones": 55,
+    "deformation": "{'FINISHED'}",
+    "generation": "{'FINISHED'}"
+  },
+  "seconds": 297.0
+}

@@ -11,7 +11,7 @@ This project builds a complete SUV in **Blender 5.3** from the *Grand Cherokeeâ€
 
 ![convergence](output/renders/Particle_Convergence.png)
 
-**Drive it:** `sim/index.html` is a browser driving simulator, also published as a Claude artifact. It has both cars (the particle-built one and the original concept), a kerbed circuit, cones lap timing and four cameras. **Rebuild it:** one command, `tools/build_car.py --profile preview|standard|detailed`. The rules behind every stage are in [HEURISTICS.md](HEURISTICS.md), and the repo's Claude Code skill `particle-car` (`.claude/skills/particle-car/`) runs it all.
+**Drive it:** `sim/index.html` is a browser driving simulator, also published as a Claude artifact. It has three cars (the standard and detailed particle builds, and the original concept), a kerbed circuit, cones lap timing and four cameras. **Rebuild it:** one command, `tools/build_car.py --profile preview|standard|detailed`. The rules behind every stage are in [HEURISTICS.md](HEURISTICS.md), and the repo's Claude Code skill `particle-car` (`.claude/skills/particle-car/`) runs it all.
 
 ## Deliverables (`output/`)
 
@@ -98,6 +98,10 @@ $PY blender/sim_export.py                                  # game-ready GLBs for
 ```
 
 `build_car.py` runs each stage as its own process, times it and writes `<out>/build_log.json`. Presets live in its `PROFILES` table; `--set KEY=VALUE` overrides one knob. `tools/run_all.sh` still runs the plain standard pipeline.
+
+## Detailed build (`output/detailed/`)
+
+The same pipeline with `--profile detailed`: a 6 mm target (instead of 10 mm), 1,961,952 particles with 0 empty voxels, and a 3.18 M-face skin with 0 holes, 0 self-intersections and 0 edges over 30Â°. Mean deviation from the target is 2.8 mm (standard: 3.8 mm) and mean bump height 0.015 mm (0.023 mm). It took 35 minutes on 4 cores. Compare `output/renders/hood_closeup_standard.png` with `output/detailed/renders/hood_closeup_detailed.png`: the hood bands are narrower and fainter but still visible, and the detailed skin shows a row of small dimples near the hood's front edge. Its `Particle_Car.blend` (124 MB) is over GitHub's file limit and is rebuilt with the command above; its game export is `sim/particle_car_detailed.glb`.
 
 ## Driving simulator (`sim/`)
 

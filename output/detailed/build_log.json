@@ -8,6 +8,14 @@
     "fill": {
       "seconds": 491.4,
       "ok": true
+    },
+    "skin": {
+      "seconds": 1199.4,
+      "ok": true
+    },
+    "assemble": {
+      "seconds": 298.6,
+      "ok": true
     }
   },
   "knobs": {

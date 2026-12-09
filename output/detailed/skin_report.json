@@ -1,0 +1,59 @@
+{
+  "particles": 1961952,
+  "voxel_mm": 3.5,
+  "fillet_iterations": 1,
+  "mean_iterations": 3,
+  "symmetry": "bisect + Mirror modifier (Auto Mirror steps)",
+  "vertices": 3181013,
+  "faces": 3181066,
+  "deviation_from_target_mm": {
+    "mean": 2.81,
+    "p95": 10.22,
+    "max": 23.51
+  },
+  "polish": {
+    "method": "implicit bi-Laplacian fairing (I + tL^2)x'=x, cutoff wavelength 25 cm (t=10485, mean edge 3.2 mm) + volume restore + Taubin lambda|mu x30 + excess clamp (1.5 mm) + Taubin x8",
+    "cg_converged": false,
+    "vertices_clamped": 416292,
+    "before": {
+      "edges": 6362081,
+      "bump_height_mm": {
+        "mean": 0.1221,
+        "p99": 0.468,
+        "max": 1.004
+      },
+      "mean_dihedral_deg": 1.407,
+      "p99_dihedral_deg": 10.04,
+      "max_dihedral_deg": 38.64,
+      "sharp_edges_over_30deg": 31
+    },
+    "after": {
+      "edges": 6362081,
+      "bump_height_mm": {
+        "mean": 0.0154,
+        "p99": 0.113,
+        "max": 0.239
+      },
+      "mean_dihedral_deg": 0.698,
+      "p99_dihedral_deg": 6.33,
+      "max_dihedral_deg": 25.5,
+      "sharp_edges_over_30deg": 0
+    },
+    "self_intersection_fix": {
+      "self_intersecting_faces_per_round": [
+        82,
+        8,
+        0
+      ]
+    }
+  },
+  "print3d_toolbox": {
+    "non_manifold_edges": 0,
+    "boundary_edges_holes": 0,
+    "inconsistent_normals_edges": 0,
+    "self_intersecting_faces": 0,
+    "volume_m3": 8.3253,
+    "area_m2": 31.598
+  },
+  "seconds": 1198.3
+}

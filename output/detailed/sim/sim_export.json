@@ -1,0 +1,18 @@
+[
+  {
+    "file": "particle_car_detailed.glb",
+    "bytes": 13922688,
+    "triangles": {
+      "wheel_FL": 9648,
+      "wheel_FR": 9648,
+      "wheel_RL": 9648,
+      "wheel_RR": 9648,
+      "body": 525383
+    },
+    "total_triangles": 563975,
+    "materials": 28,
+    "wheel_radius_m": 0.386,
+    "skin_ratio": 0.04,
+    "seconds": 11.2
+  }
+]

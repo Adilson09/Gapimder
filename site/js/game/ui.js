@@ -202,6 +202,19 @@ function advice() {
 function tile(k, v, sub = '') { return `<div class="tile"><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ''}</dd></div>`; }
 function delta(a, b, f = money) { if (!fin(a) || !fin(b)) return ''; const d = a - b; return `<span class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '▲' : '▼'} ${f(Math.abs(d))}</span>`; }
 // ---------------------------------------------------------------- scenario panel: supplying Meta (hypothetical)
+// Where a decision's data lives: one line under each screen's title, linking only to pages that hold its numbers.
+const MI = 'https://mathematical-index.ample.run/';
+const SEEK = {
+  reports: [['How capitalising R&D changes each statement', MI + 'nandtotetris/capitalization.html#statements'], ['How fab spending reaches the statements', 'fab.html']],
+  products: [['Die cost, yield and wafers per node', MI + 'nandtotetris/index.html#engineering'], ['The fab that sets wafer cost', 'fab.html']],
+  design: [['Simulated speed of each design (gpgpu-sim)', MI + 'nandtotetris/index.html#gpgpusim'], ['What each architecture choice buys', MI + 'nandtotetris/theory.html'], ['Full specifications', 'specs.html']],
+  manufacturing: [['The automated fab, station by station', 'fab.html'], ['Yield and die-cost calculator', MI + 'nandtotetris/index.html#engineering']],
+  market: [['The Meta anchor deal and its figures', MI + 'nandtotetris/index.html#meta'], ['Deciding against a rival: alpha–beta and expected value', MI + '#t-the-art-of-computer-programming']],
+  dc: [['How a buyer depreciates GPU servers', MI + 'nandtotetris/index.html#meta']],
+  finance: [['When the cost of software becomes an asset', MI + 'nandtotetris/capitalization.html'], ['Measure, find the constraint, optimise', MI + '#t-scientific-management']],
+};
+const seek = (k) => `<p class="seek"><b>Where the data is</b> ${SEEK[k].map(([t, u]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>`;
+
 function metaPanel() {
   const c = st.contracts.find((x) => x.anchor), o = st.offers.find((x) => x.anchor), sc = st.scenario, F = META_FY2025;
   const delivered = sc.deliveries.reduce((s, x) => s + x.units, 0), value = sc.deliveries.reduce((s, x) => s + x.value, 0);
@@ -261,7 +274,7 @@ const VIEWS = {
   // -------------------------------------------------------------- reports
   reports() {
     const segBtn = (k, v, label) => `<button type="button" data-act="${k}:${v}" aria-pressed="${(k === 'stm' ? stm : per) === v}">${label}</button>`;
-    return `<h2>Financial reports</h2>
+    return `<h2>Financial reports</h2>${seek('reports')}
       <p class="lead">Statements are in US$ millions. Negative numbers are in parentheses. The preview column shows this month if you close it now with the decisions already made. Benchmarks are NVIDIA and AMD as reported.</p>
       <div class="seg" role="group" aria-label="Statement">${segBtn('stm', 'is', 'Income statement')}${segBtn('stm', 'bs', 'Balance sheet')}${segBtn('stm', 'cf', 'Cash flows')}${segBtn('stm', 'ratios', 'Ratios and benchmarks')}${segBtn('stm', 'journal', 'Journal')}</div>
       ${stm === 'ratios' || stm === 'journal' ? '' : `<div class="seg" role="group" aria-label="Period">${segBtn('per', 'month', 'Month')}${segBtn('per', 'quarter', 'Quarter')}${segBtn('per', 'ytd', 'Year to date')}${segBtn('per', 'ttm', 'Trailing 12 months')}</div>`}
@@ -272,7 +285,7 @@ const VIEWS = {
   products() {
     const live = st.products.filter((p) => p.status === 'production'), dev = st.products.filter((p) => p.status === 'design' || p.status === 'tapeout'), old = st.products.filter((p) => p.status === 'eol' || p.status === 'cancelled');
     const h = last();
-    return `<h2>Products and pricing</h2>
+    return `<h2>Products and pricing</h2>${seek('products')}
       <p class="lead">Set each product's price and the wafers to start this month in your own fab and at the outside foundry. Wafers take ${A.fabCycleMonths + A.assemblyMonths} months to become finished units. Expected demand follows from your price, performance and brand against the rival product in each segment.</p>
       <div class="scroll"><table class="tbl prod"><thead><tr><th scope="col">Product</th><th scope="col">Price ($)</th><th scope="col">Unit cost<br>and margin</th><th scope="col">Demand<br><span class="small">expected · last month sold / missed</span></th><th scope="col">Supply<br><span class="small">in stock · in the fab</span></th><th scope="col">Own-fab wafers</th><th scope="col">Foundry wafers</th><th></th></tr></thead><tbody>
       ${live.map((p) => {
@@ -306,7 +319,7 @@ const VIEWS = {
     const opt = (v, l, cur, dis = false) => `<option value="${esc(v)}" ${String(v) === String(cur) ? 'selected' : ''} ${dis ? 'disabled' : ''}>${esc(l)}</option>`;
     const hbm = MEMORY[draft.mem]?.kind === 'hbm';
     const sizes = hbm ? [24, 36, 48] : [1, 1.5, 2, 3, 4];
-    return `<h2>Design suite</h2>
+    return `<h2>Design suite</h2>${seek('design')}
       <p class="lead">Configure a GPU, check its performance against the rival product and its cost, then start the design. Engineering payroll is charged to R&amp;D every month while it runs. The mask set is expensed at tape-out.</p>
       <div class="seg" role="group" aria-label="Start from">${Object.keys(PRESETS).map((k) => `<button type="button" data-act="preset:${esc(k)}">${esc(k)}</button>`).join('')}</div>
       <div class="panel"><div class="f" id="ds-form">
@@ -337,7 +350,7 @@ const VIEWS = {
   fab() {
     const nodes = Object.keys(NODES).filter((n) => st.fabs.some((f) => f.node === n) || st.products.some((p) => p.status === 'production' && p.spec.node === n));
     const h = last();
-    return `<h2>Manufacturing</h2>
+    return `<h2>Manufacturing</h2>${seek('manufacturing')}
       <p class="lead">Each fab module starts up to 5,000 wafers a month. Its depreciation and fixed cost are charged whether it runs or not: the loaded share goes into inventory, the idle share straight to cost of revenue. Spare capacity can be sold to other chip companies as foundry wafers.</p>
       ${nodes.map((n) => {
         const N = NODES[n], mods = st.fabs.filter((f) => f.node === n), run = mods.filter((f) => f.status === 'running'), cap = run.length * 5000;
@@ -367,7 +380,7 @@ const VIEWS = {
   // -------------------------------------------------------------- market and OEMs
   market() {
     const h = last();
-    return `<h2>Market and OEMs</h2>${st.scenario?.key === 'meta' ? metaPanel() : ''}
+    return `<h2>Market and OEMs</h2>${seek('market')}${st.scenario?.key === 'meta' ? metaPanel() : ''}
       <p class="lead">Market sizes start from NVIDIA's and AMD's latest reported segment revenue, annualised, and grow from there. Your share depends on performance, price and brand. Brand grows with marketing, shipments and (in the data centre) the software ecosystem.</p>
       <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Market</th><th scope="col">Size, annual</th><th scope="col">Rival product</th><th scope="col">Your brand</th><th scope="col">Your unit share last month</th><th scope="col">Your products</th></tr></thead><tbody>
         ${Object.entries(SEGMENTS).map(([k, s]) => { const r = S.segmentRef(st, k); return `<tr><th scope="row">${s.label}</th><td>${money(st.tam[k])}</td><td>${perf(r.perf)} perf at ${usd(r.price)}</td><td>${st.brand[k].toFixed(2)}</td><td>${h ? pct(h.kpi.segShare[k] || 0, 2) : '–'}</td><td>${esc(st.products.filter((p) => p.segment === k && p.status === 'production').map((p) => p.name).join(', ') || '–')}</td></tr>`; }).join('')}
@@ -389,7 +402,7 @@ const VIEWS = {
   dc() {
     const liveDcs = st.dcs.filter((d) => d.status === 'live');
     const stock = st.products.filter((p) => (st.fg[p.id]?.units || 0) >= 1 && p.status !== 'eol');
-    return `<h2>Data centres and AI factories</h2>
+    return `<h2>Data centres and AI factories</h2>${seek('dc')}
       <p class="lead">Run your own GPUs: rent them by the hour in a cloud data centre, or sell inference tokens from an AI factory. The cloud price is $${A.cloudPricePerHour.toFixed(2)} per GPU-hour at launch, scaled by performance. Tokens start at $${A.tokenPricePerM} per million and fall ${pct(A.tokenPriceDecline, 0)} a month.</p>
       ${st.dcs.length ? `<div class="scroll"><table class="tbl"><thead><tr><th scope="col">Site</th><th scope="col">Status</th><th scope="col">Power</th><th scope="col">GPUs</th><th scope="col">Utilisation</th><th scope="col">Revenue last month</th></tr></thead><tbody>
         ${st.dcs.map((d) => { const used = d.gpus.reduce((s, g) => s + g.units * g.powerW * 1.5, 0) / 1e6; return `<tr><th scope="row">#${d.id} ${d.kind === 'factory' ? 'AI factory' : 'Cloud data centre'}<br><span class="small">${d.cooling} cooling, PUE ${d.pue}</span></th><td><span class="status ${d.status}">${STATUS[d.status]}</span>${d.status === 'building' ? ` ${d.left} months` : ''}</td><td>${used.toFixed(1)} of ${d.mw} MW</td><td>${int(d.gpus.reduce((s, g) => s + g.units, 0))}</td><td>${d.status === 'live' && d.gpus.length ? pct(d.util || 0, 0) : '–'}</td><td>${money(d.revenue || 0)}</td></tr>`; }).join('')}
@@ -421,7 +434,7 @@ const VIEWS = {
     const rdNow = P.rd.eng + P.rd.software + P.rd.process;
     const debt = -(st.bal.revolver + st.bal.term), e12 = st.history.slice(-12).reduce((s, x) => s + x.kpi.ebitda, 0);
     const mixSum = Object.values(P.mix).reduce((a, b) => a + b, 0) || 1;
-    return `<h2>Budgets and finance</h2>
+    return `<h2>Budgets and finance</h2>${seek('finance')}
       <div class="grid2">
       <section class="panel"><h3 style="margin-top:0">Monthly budgets ($ M)</h3><div class="f">
         <label>Design engineering<input id="rd-eng" data-bind="rd:eng" type="number" min="0" max="5000" step="1" value="${P.rd.eng}"><span class="small">${int(hc.eng)} engineers</span></label>

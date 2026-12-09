@@ -149,3 +149,7 @@ td input:not([type=range]) { min-width: 84px; }
 #ask::backdrop { background: rgb(4 12 24 / 0.6); }
 #ask p { margin: 0 0 16px; font-size: 15px; line-height: 1.5; }
 #ask .btns { display: flex; justify-content: flex-end; gap: 8px; }
+
+.main .seek { margin: -4px 0 14px; font-size: 13.5px; color: #b9cde3; }
+.main .seek b { font-weight: 600; color: #e8c872; margin-right: 6px; letter-spacing: .02em; }
+.main .seek a { color: #9fd0ff; }

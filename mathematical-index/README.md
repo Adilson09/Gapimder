@@ -8,3 +8,17 @@ Copy of the topic data published at https://mathematical-index.ample.run/ (topic
 
 Trails run newest to oldest, as in every topic in the index. Each entry names what it rests on from the entries below it, so reading down reduces a device to the earlier results it needs.
 The scripts read and write absolute scratch paths (`SRC`, `OUT`). Change these to rebuild elsewhere.
+
+## The Art of Computer Programming (topic 19)
+
+- 84 works, from Fascicle 7 (2025) back to Old Babylonian tablets: Knuth's own papers and volumes, plus all 55 works of the supplied ledger (`taocp-ledger/ledger.json`).
+- Every entry is filed in one of 15 pigeonholes, mapped by subject to a volume of the series, and stated three ways: a categorical sentence, a condition (if the task is this, the method is that), and a conclusion shown as interface (∴ result, with tags). Chips above the trail filter by pigeonhole; the figure is a cabinet of the pigeonholes set in type.
+- `tools/taocp_topic.py` holds the records; `tools/taocp_build.py` adds the topic and the trail renderer to `index.js`.
+
+## Software capitalization (`nandtotetris/capitalization.html`)
+
+A shorter rewrite of the supplied report, in the same three forms: each section gives its rule in one sentence, its conditions in a paragraph, and its conclusion in a ∴ box. The charts use plain SVG instead of d3. Figures are cited to HBS case 526-011, exhibits 4a and 4c.
+
+## The game
+
+Each screen of the Index Manufacturing game (`site/js/game/ui.js`) now has a "Where the data is" line, linking only to the pages that hold that screen's numbers.

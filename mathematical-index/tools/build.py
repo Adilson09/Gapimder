@@ -219,3 +219,4 @@ open(OUT + 'index.js', 'w').write(js)
 print(len(steps), 'steps;', len(A['order']), 'topics')
 
 exec(open('/tmp/claude-0/s/770039394836/scratchpad/tr/n2t_topic.py').read())
+exec(open('/tmp/claude-0/s/770039394836/scratchpad/tr/taocp_build.py').read())

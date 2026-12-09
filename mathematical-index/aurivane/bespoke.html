@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bespoke Cars Canada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   a dealer principal's Monday board: exact, calm, numbers first, never a slot machine
+   IDEA    the allocation board on the principal's wall: a map of Canada with pins, ships from Linz and stock tags
+   PICTURE the Canada map with showrooms, demand heat and ships in transit, and the unit-tag stock board under it
+   COLOUR  white or fjord-night ground, ink, Laurentian red for demand and the brand field, ice for selection and live data
+   TYPE    Archivo expanded bold for month, cash and figures; normal width for text, tables and controls
+   LAYOUT  title and KPI strip, then map, stock and chart left with the action panel right; phones stack title, map, controls */
+:root { --v6: light-dark(#5f6b73, #a9b4bb); --v8: light-dark(#c81e2c, #ff6b74); --v12: light-dark(#9a6b1f, #e0b866); --ev: light-dark(#1f7fa3, #8fd3ea); --heat: #c81e2c; }
+[hidden] { display: none !important; }
+main { display: block; }
+.top { padding-top: clamp(20px, 2.6vw, 36px); padding-bottom: 8px; }
+.hd { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; }
+.hd h1 { margin: 0; font-size: clamp(32px, 3.4vw, 44px); }
+.hd .lede { margin: 6px 0 10px; color: var(--muted); font-size: 16px; max-width: 64ch; }
+.hd .tag { display: inline-block; margin: 0; font-size: 14px; color: var(--muted); padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.hd .tag b { color: var(--ink); font-weight: 600; }
+.mode { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+.kpis { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.45fr) repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kpi { padding: 12px 14px 12px 0; container-type: inline-size; min-width: 0; }
+.kpi + .kpi { padding-left: 14px; border-left: 1px solid var(--line); }
+.kpi .l, .kpi .v, .kpi .s { display: block; }
+.kpi .l { font-size: 13px; color: var(--muted); }
+.kpi .v { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 20px; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: -0.01em; }
+.kpi .big { display: block; white-space: nowrap; font-size: clamp(24px, 2.5vw, 34px); margin: 2px 0; }
+/* Long month names ("September 2028") and eight-figure cash must fit their column at every width */
+#kMonth { font-size: clamp(18px, 15cqi, 34px); }
+#kCash { font-size: clamp(18px, calc(152cqi / var(--n, 12)), 34px); }
+.kpi .s { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.kpi.wide { grid-column: span 1; }
+.up { color: var(--good); } .down { color: var(--bad); }
+.meter { height: 6px; border-radius: 3px; background: var(--panel-2); overflow: hidden; margin-top: 6px; }
+.meter i { display: block; height: 100%; background: var(--ice); border-radius: 3px; }
+
+.board { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(330px, 1fr); gap: 24px; align-items: start; padding-top: 18px; }
+.left { display: grid; gap: 18px; }
+.card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); padding: 14px 16px; }
+.card h2, .acts h2 { font-size: 18px; letter-spacing: -0.01em; margin: 0 0 4px; line-height: 1.2; }
+.card .sub { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.mapfig { margin: 0; position: relative; }
+.mapbox { position: relative; width: 100%; height: var(--map-h, 420px); }
+.mapbox > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mapbox svg svg { overflow: hidden; }
+.mapbox .land { fill: light-dark(#e9edef, #1b2328); stroke: light-dark(#b9c2c7, #3a464d); stroke-width: 1; }
+.mapbox .ctx { fill: light-dark(#f4f6f7, #12181c); stroke: light-dark(#dde2e5, #222b31); stroke-width: 1; }
+.mapbox .route { fill: none; stroke: var(--ice); stroke-width: 1.5; stroke-dasharray: 4 5; opacity: 0.8; }
+.mapbox .heat { fill: var(--heat); }
+.mapbox .city { cursor: pointer; }
+.mapbox .city:focus-visible { outline: none; }
+.mapbox .city:focus-visible .hit { stroke: var(--ice); stroke-width: 3; }
+.mapbox .hit { fill: transparent; }
+.mapbox .pin { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.mapbox .pin.pop { fill: var(--bg); stroke: var(--ink); stroke-width: 2.5; }
+.mapbox .dot { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.mapbox .sel { fill: none; stroke: var(--ice); stroke-width: 2.5; }
+.mapbox text { font-family: var(--text); font-size: 13px; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 3.5px; stroke-linejoin: round; }
+.mapbox text.n { font-weight: 600; }
+.mapbox text.m { fill: var(--muted); font-size: 12px; }
+.mapbox .inset { fill: var(--bg); stroke: var(--line); }
+.mapbox .frame { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.mapbox .ship { fill: var(--ice); }
+.mapbox text.sh { fill: var(--ice); font-weight: 600; font-size: 12px; }
+.mapbox text.cap { fill: var(--muted); font-size: 12px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin: 10px 0 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.legend svg { width: 16px; height: 16px; flex: none; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+
+.inv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.inv h3 { font-size: 14px; margin: 0 0 6px; display: flex; justify-content: space-between; gap: 8px; }
+.inv h3 .num { font-family: var(--display); font-stretch: 125%; font-size: 18px; }
+.inv .what { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.u { width: 26px; height: 15px; display: block; }
+.u path { fill: currentColor; }
+.u.hollow path { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.u.aged { outline: 2px solid var(--warn); outline-offset: 1px; border-radius: 3px; }
+.stages { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.ships { margin: 10px 0 0; padding: 0; list-style: none; font-size: 14px; }
+.ships li { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); }
+
+.fig { position: relative; height: 260px; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fig text { font-family: var(--text); font-size: 12px; fill: var(--muted); }
+.fig .ttl { fill: var(--ink); font-weight: 600; font-size: 13px; }
+.fig .grid { stroke: var(--line); stroke-width: 1; }
+.fig .zero { stroke: var(--muted); stroke-width: 1; }
+.fig .cash { fill: none; stroke: var(--ink); stroke-width: 2; }
+.fig .area { fill: var(--ice); opacity: 0.14; }
+.fig .pos { fill: var(--good); } .fig .neg { fill: var(--bad); }
+.fig .xh { stroke: var(--muted); stroke-width: 1; }
+.fig .now { fill: var(--ink); stroke: var(--bg); stroke-width: 2; }
+.tip { position: absolute; pointer-events: none; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; line-height: 1.4; box-shadow: 0 4px 14px #0002; white-space: nowrap; z-index: 3; }
+.tip b { font-variant-numeric: tabular-nums; }
+
+.acts { position: sticky; top: calc(var(--nav-h) + 12px); max-height: calc(100vh - var(--nav-h) - 24px); display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+.acts .tabs { display: flex; gap: 4px; padding: 8px 8px 0; border-bottom: 1px solid var(--line); }
+.acts .tabs button { flex: 1; min-height: 44px; border: 0; border-bottom: 3px solid transparent; background: transparent; font-weight: 600; font-size: 15px; color: var(--muted); cursor: pointer; border-radius: 8px 8px 0 0; }
+.acts .tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--red); }
+.acts .body { overflow: auto; padding: 14px 16px; flex: 1; min-height: 0; overscroll-behavior: contain; }
+.acts .foot { border-top: 1px solid var(--line); padding: 12px 16px; display: grid; gap: 8px; background: var(--panel); border-radius: 0 0 var(--radius) var(--radius); }
+.foot .btn.primary { width: 100%; font-size: 17px; }
+.foot .burn { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.row + .row { border-top: 1px solid var(--line); }
+.row .k { font-size: 15px; }
+.row .k small { display: block; }
+.step { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); flex: none; }
+.step button { width: 44px; height: 44px; border: 0; background: transparent; font-size: 20px; cursor: pointer; color: var(--ink); border-radius: 8px; }
+.step button:disabled { opacity: 0.35; cursor: not-allowed; }
+.step output { min-width: 2ch; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+.citypick { display: grid; gap: 4px; margin: 0 0 12px; }
+.citycard h3 { font-size: 20px; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.facts div { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; }
+.facts .l { font-size: 12px; color: var(--muted); display: block; }
+.facts .v { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 15px; }
+.msg { font-size: 14px; padding: 8px 10px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); margin: 8px 0; }
+.msg.err { border-color: var(--bad); color: var(--bad); }
+.act-sec { margin-top: 14px; }
+.act-sec > h3 { font-size: 15px; margin: 0 0 6px; }
+.seg.sm button, .seg.sm label { min-height: 44px; padding: 6px 10px; font-size: 14px; }
+.orders { list-style: none; padding: 0; margin: 8px 0 0; font-size: 14px; }
+.orders li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); }
+.orders button { min-height: 36px; min-width: 44px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; }
+.deal { display: grid; gap: 4px; font-size: 14px; align-content: start; }
+.deal p { margin: 0; }
+select.full { width: 100%; }
+.pending { border: 1px solid var(--red); background: var(--bg); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.pending p { margin: 2px 0 8px; font-size: 14px; }
+.pending .btn { min-height: 44px; }
+label.tog { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; }
+label.tog input { width: 22px; height: 22px; accent-color: var(--red); flex: none; }
+
+.feed { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.feed li { padding: 6px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 10px; }
+.feed .when { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+.ledger-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px; margin-bottom: 8px; }
+.ledger td.car small { display: block; }
+.ledger td.car span { display: block; }
+.ledger tfoot td { font-weight: 700; border-top: 2px solid var(--line); }
+.ledger .tagd { font-size: 12px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.taxgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.src { padding-left: 18px; margin: 6px 0 0; font-size: 14px; }
+.src li { margin: 4px 0; }
+.howto { padding-left: 20px; margin: 0; }
+.howto li { margin: 6px 0; max-width: 68ch; }
+dialog { border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(560px, calc(100vw - 24px)); background: var(--bg); color: var(--ink); }
+dialog::backdrop { background: #0b0e10a6; }
+dialog .in { padding: 20px 22px 18px; }
+dialog h2 { font-size: 24px; margin: 0 0 8px; }
+dialog .kind { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+dialog .choices { display: grid; gap: 8px; margin-top: 14px; }
+dialog .choice { text-align: left; display: grid; gap: 2px; padding: 12px 14px; min-height: 56px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font: inherit; color: inherit; }
+dialog .choice:hover { border-color: var(--ink); }
+dialog .choice b { font-weight: 600; }
+dialog .choice span { font-size: 14px; color: var(--muted); }
+.grade { font-family: var(--display); font-stretch: 125%; font-weight: 800; font-size: 72px; line-height: 1; letter-spacing: -0.03em; }
+.parts { display: grid; gap: 8px; margin: 14px 0; }
+.parts .p { display: grid; grid-template-columns: 12em minmax(0, 1fr) 7em; gap: 10px; align-items: center; font-size: 14px; }
+.parts .p > .num { white-space: normal; line-height: 1.25; }
+.parts .bar { height: 8px; background: var(--panel-2); border-radius: 4px; overflow: hidden; }
+.parts .bar i { display: block; height: 100%; background: var(--ink); border-radius: 4px; }
+.drivers { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+.drivers li { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-top: 1px solid var(--line); }
+.dlg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.endbar { display: none; }
+
+@media (max-width: 1100px) { .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .kpi:nth-child(4) { border-left: 0; padding-left: 0; } .kpi:nth-child(n+4) { border-top: 1px solid var(--line); } }
+@media (max-width: 999px) {
+  .board { display: flex; flex-direction: column; align-items: stretch; gap: 18px; }
+  .left { display: contents; }
+  .mapfig { order: 1; } .acts { order: 2; } #invH { } .left > section:nth-of-type(1) { order: 3; } .left > section:nth-of-type(2) { order: 4; } .left > section:nth-of-type(3) { order: 5; }
+  .acts { position: static; max-height: none; }
+  .acts .foot { display: none; }
+  .endbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; gap: 10px; align-items: center; justify-content: space-between; padding: 10px max(var(--gutter), env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .endbar .btn { flex: none; }
+  .endbar .c { font-size: 13px; color: var(--muted); line-height: 1.3; }
+  .endbar .c b { display: block; color: var(--ink); font-size: 16px; font-variant-numeric: tabular-nums; }
+  body { padding-bottom: 76px; }
+  .mode { margin-left: 0; }
+  .taxgrid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi:nth-child(n) { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); }
+  .kpi:nth-child(-n+2) { border-top: 0; }
+  .kpi:nth-child(even) { padding-left: 12px; border-left: 1px solid var(--line); }
+  .inv { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .parts .p { grid-template-columns: minmax(0, 1fr) 6em; }
+  .parts .p .bar { grid-column: 1 / -1; grid-row: 2; }
+  .hd .mode { width: 100%; }
+  .fig { height: 240px; }
+  .card { padding: 12px; }
+  .feed li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .mode .btn { padding: 8px 12px; font-size: 15px; }
+  .ledger td.car span { text-align: right; }
+}
+/* Tablet widths: the ten-column ledger becomes a four-column card per sale */
+@media (min-width: 601px) and (max-width: 940px) {
+  .ledger .stack thead { display: none; }
+  .ledger .stack tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .ledger .stack td { display: block; border: 0; padding: 0; text-align: left; }
+  .ledger .stack td::before { content: attr(data-l); display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .ledger .stack td:empty { display: none; }
+  .ledger .stack td[colspan] { grid-column: 1 / -1; }
+  .ledger tfoot td { border-top: 0; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html" aria-current="page">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<main id="game">
+  <section class="band top" aria-labelledby="title">
+    <div class="wrap">
+      <div class="hd">
+        <div>
+          <h1 id="title">Bespoke Cars Canada</h1>
+          <p class="lede">Run the exclusive Canadian retailer and bespoke-commission house for the Saguenay, month by month from January 2027 to December 2029.</p>
+          <p class="tag" id="modeTag"><b>Sample game</b>, pre-played to April 2027</p>
+        </div>
+        <div class="mode">
+          <a class="btn" href="#how-to-play">How to play</a>
+          <button type="button" class="btn" id="undoBtn" disabled>Undo last month</button>
+          <button type="button" class="btn" id="newBtn">New game</button>
+        </div>
+      </div>
+      <div class="kpis" id="kpis" aria-live="polite">
+        <div class="kpi"><span class="l">Month</span><span class="big" id="kMonth">April</span><span class="s" id="kMonthN">2027 · month 4 of 36</span></div>
+        <div class="kpi"><span class="l">Cash</span><span class="big num" id="kCash">Loading</span><span class="s" id="kCashS"></span></div>
+        <div class="kpi"><span class="l">Profit last month</span><span class="v" id="kProfit"></span><span class="s" id="kProfitS"></span></div>
+        <div class="kpi"><span class="l">Reputation</span><span class="v" id="kRep"></span><div class="meter" aria-hidden="true"><i id="kRepBar"></i></div></div>
+        <div class="kpi"><span class="l">Floor plan drawn</span><span class="v" id="kFp"></span><span class="s" id="kFpS"></span></div>
+        <div class="kpi"><span class="l">Bank rate · EUR/CAD</span><span class="v" id="kRate"></span><span class="s" id="kRateS"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" aria-label="Game board">
+    <div class="wrap board">
+      <div class="left">
+        <figure class="card mapfig" aria-labelledby="mapH">
+          <h2 id="mapH">Showrooms, demand and ships from Linz</h2>
+          <p class="sub" id="mapSub">Circles show buyer leads a month by city. Select a city to plan it.</p>
+          <div class="mapbox" id="map" role="group" aria-label="Map of Canada with showrooms"></div>
+          <ul class="legend" id="mapLegend">
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="10" rx="2" fill="currentColor" style="color:var(--ink)"/></svg>Showroom</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="4" width="8" height="8" rx="1" transform="rotate(45 8 8)" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--ink)"/></svg>Seasonal pop-up</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Not open</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#c81e2c" opacity="0.3"/></svg>Leads a month</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 9h14l-3 4H4z M7 3h2v6H7z" fill="currentColor" style="color:var(--ice)"/></svg>Ship, cars and port arrival</li>
+          </ul>
+        </figure>
+        <section class="card" aria-labelledby="invH">
+          <h2 id="invH">Stock by deal</h2>
+          <p class="sub">One tag per car, coloured by engine. A ring marks a car you own that is past 90 days or a model year behind.</p>
+          <div class="inv" id="inv"></div>
+          <ul class="legend" id="engLegend"></ul>
+        </section>
+        <section class="card" aria-labelledby="chartH">
+          <h2 id="chartH">Cash and monthly profit</h2>
+          <p class="sub">Cash includes clients' bespoke deposits; profit books margins at sale or delivery and spreads fit-outs over ten years.</p>
+          <div class="fig" id="chart" role="img" aria-label="Cash and monthly profit by month"></div>
+        </section>
+        <section class="card" aria-labelledby="feedH">
+          <h2 id="feedH">News and decisions</h2>
+          <p class="sub">What happened, newest first.</p>
+          <ul class="feed" id="feed"></ul>
+        </section>
+      </div>
+      <aside class="acts" id="acts" aria-label="Plan this month">
+        <div class="tabs" role="tablist" aria-label="Plan">
+          <button type="button" role="tab" id="tab-cities" aria-selected="true" aria-controls="pane">Showrooms</button>
+          <button type="button" role="tab" id="tab-stock" aria-selected="false" aria-controls="pane">Stock</button>
+          <button type="button" role="tab" id="tab-money" aria-selected="false" aria-controls="pane">Prices and money</button>
+        </div>
+        <div class="body" id="pane" role="tabpanel" aria-labelledby="tab-cities"><p class="small">Loading the board.</p></div>
+        <div class="foot">
+          <div class="burn"><span id="burnL">Committed costs this month</span><b class="num" id="burnV"></b></div>
+          <button type="button" class="btn primary" id="endBtn">End month</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" aria-label="Ledger and news">
+    <div class="wrap">
+      <div class="card ledger">
+        <div class="ledger-h">
+          <div><h2 id="ledgerH">Sales ledger with tax breakdown</h2><p class="sub" id="ledgerSub" style="margin:0">Every sale or bespoke delivery, newest first. Taxes are collected from the buyer and remitted.</p></div>
+          <div class="seg sm" role="group" aria-label="Filter by deal" id="ledgerFilter">
+            <button type="button" data-f="all" aria-pressed="true">All</button>
+            <button type="button" data-f="consign" aria-pressed="false">Consignment</button>
+            <button type="button" data-f="wholesale" aria-pressed="false">Wholesale</button>
+            <button type="button" data-f="bespoke" aria-pressed="false">Bespoke</button>
+          </div>
+        </div>
+        <div class="scroll">
+          <table class="stack" aria-labelledby="ledgerH">
+            <thead><tr><th>Month</th><th>City</th><th>Deal</th><th>Car</th><th class="r">Price</th><th class="r">Luxury tax</th><th class="r">GST/HST</th><th class="r">PST/QST</th><th class="r">Out the door</th><th class="r">Your margin</th></tr></thead>
+            <tbody id="ledgerBody"><tr><td colspan="10">The ledger fills as you sell.</td></tr></tbody>
+            <tfoot id="ledgerFoot"></tfoot>
+          </table>
+        </div>
+        <p style="margin:10px 0 0"><button type="button" class="btn" id="ledgerMore" hidden>Show all</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" aria-labelledby="dealsH">
+    <div class="wrap card">
+      <h2 id="dealsH">Three ways to take stock</h2>
+      <div class="grid" style="margin-top:10px">
+        <div class="deal"><h3>Consignment (agency)</h3><p>Laurentide owns the cars on your floor. You earn about 7% of the price plus 10% of the options as your share of option margin. No inventory cost, but Laurentide caps how many cars you get each month and cuts the allocation at its quarterly review if fewer than 40% of consigned cars sell.</p></div>
+        <div class="deal"><h3>Wholesale</h3><p>You buy at 82% of MSRP, financed on a floor-plan line at the Bank of Canada rate plus 3.5 points. The margin is yours and so is the risk: interest and insurance while cars wait, discounts after 90 and 180 days, and a model-year discount after the September changeover.</p></div>
+        <div class="deal"><h3>Bespoke commission</h3><p>Built to order in Linz: a 20% deposit, then five to eight months for the build, the crossing to Halifax, Montréal or Vancouver and the pre-delivery inspection. Your atelier marks up the options. Laurentide invoices in euros, so you choose how much to hedge. If a client cancels, you keep the deposit.</p></div>
+      </div>
+      <p class="builder-note" style="margin-top:14px" id="builderNote"><strong>About the builder.</strong> <span id="builderText">Laurentide Vehicle Works is an invented company, and so are its plant in Linz and its role here (building the Saguenay and owning and selling its inventory at its own risk). Aurivane, the Saguenay and this business model are fictional too.</span></p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" aria-labelledby="taxH">
+    <div class="wrap card">
+      <h2 id="taxH">Tax rules used</h2>
+      <p class="sub" id="taxAsOf">Canadian sales taxes and the federal luxury tax, as used by every sale in this game.</p>
+      <div class="taxgrid">
+        <div>
+          <h3>Sales tax by province</h3>
+          <div class="scroll"><table id="provTable"><thead><tr><th>Province</th><th class="r">GST</th><th class="r">HST</th><th class="r">PST/QST</th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div>
+          <h3>Federal luxury tax</h3>
+          <p id="luxRule">Lesser of 10% of the full taxable value or 20% of the value above $100,000.</p>
+          <p class="note" id="luxBase">GST/HST and PST are charged on a base that includes the luxury tax.</p>
+          <h3 style="margin-top:14px">British Columbia vehicle PST tiers</h3>
+          <div class="scroll"><table id="bcTable"><thead><tr><th>Price from</th><th class="r">PST</th></tr></thead><tbody></tbody></table></div>
+          <p class="note" style="margin-top:8px">These tiers follow the BC PST 308 bulletin schedule. They could not be re-checked this session: check the bulletin before relying on them.</p>
+          <h3 style="margin-top:14px">Zero-emission proposal</h3>
+          <p id="evNote"></p>
+          <label class="tog"><input type="checkbox" id="evToggle2"> Use the proposed $150,000 threshold for the electric Saguenay (scenario, off by default)</label>
+          <h3 style="margin-top:14px">Corporate income tax and duty</h3>
+          <p id="corpNote">Profit is taxed once a year at 26.5%, the Ontario combined general rate (federal 15% plus Ontario 11.5%), with losses carried forward. Instalments are not modelled.</p>
+          <p id="dutyNote"></p>
+        </div>
+      </div>
+      <h3 style="margin-top:14px">Sources</h3>
+      <ul class="src" id="sources"></ul>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0" aria-labelledby="howH" id="how-to-play">
+    <div class="wrap card">
+      <h2 id="howH">How to play</h2>
+      <ol class="howto">
+        <li>Each turn is one month. Plan it in the panel, then press End month. The game runs 36 months, to December 2029.</li>
+        <li>Showrooms: open cities where the circles are large, staff them, and set marketing. Sales advisors handle walk-in buyers, bespoke designers handle commissions, technicians service the cars you have sold. Pop-ups in Whistler and Mont-Tremblant open only in their seasons.</li>
+        <li>Stock: walk-in buyers buy only what they can see today, preferably with their engine. Order consigned cars for next month or wholesale cars that cross the ocean in two or three months. Bespoke buyers wait for a designer and their car.</li>
+        <li>Prices and money: set your price against MSRP, the atelier mark-up and the euro hedge, and draw or repay the floor plan. Taxes change what buyers pay, so they change demand: British Columbia's 20% tier and Québec's QST weigh on the price.</li>
+        <li>Event cards ask for a decision. If cash and credit run out, the business closes. At the end you get a grade for profit, cash, reputation, cars sold, bespoke share and inventory days.</li>
+        <li>Your game saves in this browser. Undo last month steps back one turn.</li>
+      </ol>
+      <p class="note" style="margin-top:12px">Market sizes, leases, staff costs, lead rates and deal terms are game parameters for this concept, not market research. Tax rates come from the sources above.</p>
+    </div>
+  </section>
+</main>
+
+<div class="endbar" id="endbar"><div class="c"><b id="ebMonth">April 2027</b><span id="ebCash"></span></div><button type="button" class="btn primary" id="endBtn2">End month</button></div>
+
+<dialog id="eventDlg" aria-labelledby="evTitle">
+  <div class="in">
+    <p class="kind" id="evKind">Decision</p>
+    <h2 id="evTitle"></h2>
+    <p id="evBody"></p>
+    <div class="choices" id="evChoices"></div>
+    <p class="builder-note" id="evBuilder" style="margin:14px 0 0" hidden><strong>About the builder.</strong> <span id="evBuilderText">Laurentide Vehicle Works is an invented company, and so are its plant in Linz and its role here (building the Saguenay and owning and selling its inventory at its own risk). Aurivane, the Saguenay and this business model are fictional too.</span></p>
+    <div class="dlg-actions"><button type="button" class="btn" id="evLater">Decide later</button></div>
+  </div>
+</dialog>
+<dialog id="endDlg" aria-labelledby="endTitle">
+  <div class="in">
+    <p class="kind" id="endKind">Final report</p>
+    <div style="display:flex;align-items:end;gap:16px;flex-wrap:wrap"><span class="grade" id="endGrade"></span><h2 id="endTitle" style="margin:0 0 6px"></h2></div>
+    <div class="parts" id="endParts"></div>
+    <h3>What drove it</h3>
+    <ul class="drivers" id="endDrivers"></ul>
+    <div class="dlg-actions"><button type="button" class="btn primary" id="endNew">New game</button><button type="button" class="btn" id="endClose">Review the board</button></div>
+  </div>
+</dialog>
+<dialog id="newDlg" aria-labelledby="newTitle">
+  <div class="in">
+    <h2 id="newTitle">Start a new game?</h2>
+    <p>You start in January 2027 with $9,000,000, the Toronto flagship fitted out and staffed, and four consigned cars on the floor. Your current game will be replaced.</p>
+    <div class="dlg-actions"><button type="button" class="btn primary" id="newGo">Start in January 2027</button><button type="button" class="btn" id="newSample">Load the sample game</button><button type="button" class="btn" id="newCancel">Cancel</button></div>
+  </div>
+</dialog>
+
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
+<script type="module" src="js/game/main.js"></script>
+</body>
+</html>

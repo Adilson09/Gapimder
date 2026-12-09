@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive the Saguenay · Circuit du Fjord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   a test-day briefing from the circuit's own driving instructor: calm, specific, never hyped
+   IDEA    you are in the driver's seat on the grid; the page is the car's own instruments and a briefing card
+   PICTURE first person through the windscreen: gloved hands on the wheel, low winter sun, the fjord beyond the trees
+   COLOUR  the fjord-night stage in every theme; one red action (start the engine), ice for live data, warm amber for aids
+   TYPE    Archivo expanded bold for the speed, gear and lap times; normal width for the briefing and settings
+   LAYOUT  desktop: the scene fills the window under the top bar, a briefing panel on its left, a quiet HUD; phones: title, scene, controls */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; }
+.drive { position: relative; flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); }
+.drive .stage { grid-row: 1; grid-column: 1; min-height: 0; outline: none; color: #eef1f2; }
+.site-foot { display: none; }
+.stage-keys { display: contents; }
+
+/* Briefing (start) panel */
+.intro { grid-row: 1; grid-column: 1; align-self: start; justify-self: start; z-index: 20; position: relative; margin: 20px; width: min(430px, calc(100% - 40px)); max-height: calc(100% - 40px); overflow-y: auto; background: color-mix(in srgb, #0b0e10 86%, transparent); color: #eef1f2; border: 1px solid #ffffff22; border-radius: var(--radius); padding: 22px 22px 18px; backdrop-filter: blur(10px); }
+.intro[hidden], .pause[hidden], .loading[hidden], .toast[hidden] { display: none; }
+.intro h1 { margin: 0 0 6px; }
+.intro .lede { color: #c3ccd1; font-size: 15px; margin-bottom: 14px; }
+.intro .lede b { color: #eef1f2; font-weight: 600; }
+.engines { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 14px; border: 0; padding: 0; }
+.engines legend, .group legend { font-size: 13px; color: #a3acb2; margin-bottom: 6px; padding: 0; }
+.engines label { position: relative; display: block; min-height: 56px; padding: 9px 12px; border: 1px solid #ffffff26; border-radius: 8px; cursor: pointer; background: #ffffff08; }
+.engines label:hover { background: #ffffff12; }
+.engines input { position: absolute; opacity: 0; pointer-events: none; }
+.engines label:has(input:checked) { border-color: var(--ice); box-shadow: inset 0 0 0 1px var(--ice); background: #8fd3ea14; }
+.engines label:has(input:focus-visible) { outline: 3px solid #8fd3ea; outline-offset: 2px; }
+.engines b { display: block; font-stretch: 125%; font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+.engines small { display: block; color: #a3acb2; font-size: 12.5px; line-height: 1.35; margin-top: 2px; }
+.start-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.start-row .btn.primary { font-size: 16px; padding: 12px 22px; }
+.start-row small { color: #a3acb2; font-size: 13px; }
+.keys { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 13.5px; color: #c3ccd1; }
+.keys dt { color: #eef1f2; font-weight: 600; white-space: nowrap; }
+.keys dd { margin: 0; }
+kbd { font: inherit; font-weight: 600; padding: 0 5px; border: 1px solid #ffffff33; border-bottom-width: 2px; border-radius: 4px; background: #ffffff0d; color: #eef1f2; }
+.intro details { margin-top: 10px; font-size: 13.5px; color: #c3ccd1; }
+.intro summary { cursor: pointer; padding: 11px 0; color: #eef1f2; font-weight: 600; }
+.intro .fine { font-size: 12.5px; color: #a3acb2; margin: -4px 0 14px; }
+.intro .best { font-size: 13.5px; color: #8fd3ea; margin: 0 0 12px; }
+
+/* HUD over the scene */
+.hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; font-variant-numeric: tabular-nums; }
+.hud.off .hud-data { display: none; }
+.drive:not(.started) .hud-data, .drive:not(.started) .hud-tools { display: none; }
+.hud-lap { position: absolute; left: 16px; top: 14px; padding: 10px 14px 12px; background: #0b0e10a6; border-radius: 10px; backdrop-filter: blur(6px); min-width: 196px; }
+.hud-lap .now { font-stretch: 125%; font-weight: 700; font-size: 30px; line-height: 1.05; letter-spacing: -0.02em; }
+.hud-lap .no { font-size: 13px; color: #a3acb2; margin-bottom: 2px; }
+.hud-lap .delta { font-stretch: 125%; font-weight: 700; font-size: 18px; min-height: 22px; }
+.hud-lap .delta[data-sign=fast] { color: #6fd39a; }
+.hud-lap .delta[data-sign=slow] { color: #ff8a80; }
+.hud-lap dl { display: grid; grid-template-columns: auto auto; gap: 0 14px; margin: 4px 0 0; font-size: 13.5px; }
+.hud-lap dt { color: #a3acb2; }
+.hud-lap dd { margin: 0; text-align: right; font-weight: 600; }
+.sectors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 8px; font-size: 12px; text-align: center; }
+.sectors span { display: block; padding: 2px 4px; border-radius: 4px; background: #ffffff10; }
+.sectors span[data-ref="1"] { color: #8b969c; }
+.hud-map { position: absolute; right: 16px; top: 66px; width: clamp(150px, 16vw, 210px); padding: 8px; background: #0b0e10a6; border-radius: 10px; backdrop-filter: blur(6px); }
+.hud-map svg { display: block; width: 100%; height: auto; }
+.hud-map .m-edge { fill: none; stroke: #ffffff26; stroke-width: 34; stroke-linejoin: round; }
+.hud-map .m-road { fill: none; stroke: #8fd3ea; stroke-width: 12; stroke-linejoin: round; }
+.hud-map .m-line { stroke: #eef1f2; stroke-width: 10; }
+.hud-map .m-car { fill: #c81e2c; stroke: #fff; stroke-width: 8; }
+.hud-map p { margin: 6px 2px 0; font-size: 12.5px; color: #c3ccd1; min-height: 1.4em; max-width: none; }
+.hud-speed { position: absolute; left: 16px; bottom: 52px; display: grid; grid-template-columns: auto auto; align-items: end; gap: 0 14px; padding: 8px 18px 12px; background: #0b0e10a6; border-radius: 12px; backdrop-filter: blur(6px); }
+.hud-speed .v { font-stretch: 125%; font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.03em; min-width: 3ch; text-align: right; }
+.hud-speed .u { font-size: 13px; color: #a3acb2; }
+.hud-speed .g { font-stretch: 125%; font-weight: 800; font-size: 34px; line-height: 1; color: #8fd3ea; text-align: center; min-width: 1.4ch; }
+.hud-speed .rpm { grid-column: 1 / -1; position: relative; height: 5px; margin-top: 8px; background: #ffffff1f; border-radius: 3px; overflow: hidden; }
+.hud-speed .rpm i { position: absolute; inset: 0; background: #8fd3ea; transform-origin: left; transform: scaleX(0); }
+.hud-speed .rpm.hot i { background: #ff5c6a; }
+.hud-speed .rpm b { position: absolute; top: 0; bottom: 0; width: 2px; background: #ff5c6a; }
+.hud-aids { position: absolute; left: 16px; bottom: 14px; display: flex; gap: 6px; }
+.hud-aids span { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 700; color: #ffffff55; background: #0b0e10a6; }
+.hud-aids span.on { color: #1b1206; background: #ffc36b; }
+.hud-tools { position: absolute; right: 16px; top: 12px; display: flex; gap: 6px; pointer-events: auto; }
+.tool { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; border-radius: 999px; border: 1px solid #ffffff2e; background: #0b0e10b3; color: #eef1f2; cursor: pointer; backdrop-filter: blur(6px); }
+.tool:hover { background: #1a2227e6; }
+.tool svg { width: 20px; height: 20px; }
+.tool[aria-pressed=false] .on, .tool[aria-pressed=true] .offi { display: none; }
+.toast { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); z-index: 15; max-width: min(520px, calc(100% - 32px)); padding: 9px 16px; border-radius: 999px; background: #0b0e10d9; color: #eef1f2; font-size: 15px; font-weight: 600; text-align: center; pointer-events: none; transition: opacity 0.3s; }
+.toast.out { opacity: 0; }
+.drive.started .toast { top: 64px; }
+
+/* Pause menu */
+.pause { grid-row: 1 / -1; grid-column: 1; z-index: 30; position: relative; align-self: stretch; overflow-y: auto; background: #0b0e10cc; color: #eef1f2; backdrop-filter: blur(8px); padding: 20px; }
+.pause-card { max-width: 860px; margin: 0 auto; }
+.pause-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 12px; }
+.pause-head h2 { margin: 0 auto 0 0; }
+.pause-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px 24px; }
+.group { border: 0; padding: 0; margin: 0; min-width: 0; }
+.group .seg label { border-color: #ffffff2e; background: #ffffff08; color: #eef1f2; }
+.group .seg label:has(input:checked) { border-color: #8fd3ea; box-shadow: inset 0 0 0 1px #8fd3ea; }
+.group .seg input:checked + span { border: 0; box-shadow: none; }
+.group .seg label:has(input:focus-visible) { outline: 3px solid #8fd3ea; outline-offset: 2px; }
+.checks label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 15px; }
+.checks input { width: 20px; height: 20px; accent-color: #c81e2c; }
+.range label { display: flex; justify-content: space-between; font-size: 14px; color: #c3ccd1; }
+.range output { color: #eef1f2; font-weight: 600; }
+.pause .engines { grid-template-columns: 1fr 1fr; }
+.laps { margin-top: 18px; }
+.laps table { color: #eef1f2; }
+.laps th { color: #a3acb2; }
+.laps th, .laps td { border-color: #ffffff1f; }
+.laps tr.best td { color: #8fd3ea; font-weight: 600; }
+.laps td.empty { color: #a3acb2; }
+.pause .btn { color: #eef1f2; border-color: #eef1f2; }
+.pause .btn:hover { background: #ffffff14; }
+.pause .btn.primary { border-color: var(--red); }
+.pause-foot { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+/* Touch deck: steering pad, pedals, paddles */
+.deck { display: none; grid-row: 2; grid-column: 1; gap: 10px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: #0b0e10; color: #eef1f2; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; touch-action: none; user-select: none; -webkit-user-select: none; }
+@media (pointer: coarse) { .drive.started .deck { display: grid; } }
+.steer { position: relative; min-height: 96px; border-radius: 14px; background: #ffffff0d; border: 1px solid #ffffff22; display: grid; place-items: center; touch-action: none; }
+.steer::before { content: ""; position: absolute; left: 24px; right: 24px; top: 50%; height: 2px; background: #ffffff22; }
+.steer span { position: absolute; bottom: 6px; font-size: 12px; color: #a3acb2; }
+.knob { width: 56px; height: 56px; border-radius: 50%; background: #1f2a31; border: 2px solid #8fd3ea; transition: transform 0.12s; }
+.pedals { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; gap: 8px; }
+.pedal, .paddle { min-width: 64px; min-height: 44px; border-radius: 12px; border: 1px solid #ffffff2e; background: #ffffff0d; color: #eef1f2; font: inherit; font-weight: 700; touch-action: none; cursor: pointer; }
+.pedal { min-height: 64px; }
+.pedal[aria-pressed=true] { background: #8fd3ea33; border-color: #8fd3ea; }
+.pedal.gas[aria-pressed=true] { background: #c81e2c55; border-color: #c81e2c; }
+
+.stage .loading { z-index: 5; text-align: center; }
+.stage .loading p { margin: 0; max-width: 32ch; }
+
+@media (min-width: 600px) and (max-width: 959px) {
+  /* The wheel fills the width here: keep the readouts in the sky, clear of the hands. */
+  .hud-speed { bottom: auto; top: 14px; left: 50%; transform: translateX(-50%); }
+  .hud-aids { bottom: auto; top: 122px; left: 50%; transform: translateX(-50%); }
+}
+@media (pointer: coarse) and (min-width: 600px) {
+  .deck { position: absolute; left: 0; right: 0; bottom: 0; z-index: 12; background: transparent; pointer-events: none; padding: 0 16px 16px; }
+  .deck > * { pointer-events: auto; }
+  .steer { max-width: 340px; background: #0b0e1099; }
+  .drive.started .hud-speed { bottom: auto; top: 14px; left: 50%; transform: translateX(-50%); }
+  .drive.started .toast { top: 110px; }
+  .drive.started .hud-aids { display: none; }
+}
+@media (max-width: 599px) {
+  body { overflow-y: auto; }
+  .drive { display: flex; flex-direction: column; height: auto; min-height: calc(100dvh - var(--nav-h)); background: var(--scene); color: #eef1f2; }
+  .intro { display: contents; }
+  .intro[hidden] { display: none; }
+  .intro h1 { order: 1; padding: 14px 16px 0; margin: 0; font-size: 32px; }
+  .intro .lede { order: 2; padding: 6px 16px 10px; margin: 0; }
+  .drive .stage { order: 3; height: 54vh; min-height: 300px; flex: none; }
+  .intro .best, .intro fieldset, .intro .start-row, .intro .keys, .intro details, .intro .fine { order: 4; margin-left: 16px; margin-right: 16px; }
+  .intro fieldset { margin-top: 14px; }
+  .intro .best { margin-top: 12px; }
+  .intro details { margin-bottom: 20px; }
+  .intro .fine { margin-top: 0; }
+  .intro .start-row { order: 3; margin-top: 12px; } /* the start button right under the picture, before the engine choice */
+  .drive.started { height: calc(100dvh - var(--nav-h)); }
+  .drive.started .stage { flex: 1 1 auto; height: auto; min-height: 0; }
+  .deck { order: 5; }
+  .drive.started .deck { display: grid; }
+  .hud-lap { left: 8px; top: 8px; min-width: 0; padding: 6px 10px 8px; }
+  .hud-lap .now { font-size: 22px; }
+  .hud-lap dl, .sectors { display: none; }
+  .hud-map { display: none; }
+  .hud-speed { left: auto; right: 8px; bottom: 8px; padding: 6px 12px 8px; }
+  .hud-speed .v { font-size: 34px; }
+  .hud-speed .g { font-size: 26px; }
+  .hud-aids { display: none; }
+  .hud-tools { right: 8px; top: 8px; gap: 4px; }
+  .drive.started .toast { top: 70px; font-size: 14px; }
+  .pause { position: fixed; inset: var(--nav-h) 0 0 0; padding: 16px; }
+  .pause .engines { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .knob, .toast { transition: none; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html">Saguenay</a>
+    <a href="drive.html" aria-current="page">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<main class="drive" id="drive">
+  <section class="stage" id="stage" tabindex="-1" aria-label="Driving view: the Saguenay's cabin on the starting grid">
+    <canvas id="scene"></canvas>
+    <div class="loading" id="loading" role="status"><div><p id="loading-text">Loading the Saguenay</p><div class="bar"><i id="loading-bar"></i></div></div></div>
+    <div class="hud" id="hud">
+      <div class="hud-data">
+        <div class="hud-lap" aria-live="off">
+          <div class="no" id="hud-lapno">Cross the line to start</div>
+          <div class="now" id="hud-lap">Out lap</div>
+          <div class="delta" id="hud-delta" data-sign=""></div>
+          <dl><dt>Last</dt><dd id="hud-last">–</dd><dt>Best</dt><dd id="hud-best">–</dd></dl>
+          <div class="sectors" aria-label="Sector times"><span id="hud-s1">–</span><span id="hud-s2">–</span><span id="hud-s3">–</span></div>
+        </div>
+        <div class="hud-map"><svg id="hud-map" role="img" aria-label="Circuit map with the car's position"></svg><p id="hud-corner"></p></div>
+        <div class="hud-speed"><span class="v" id="hud-speed">0</span><span class="g" id="hud-gear">1</span><span class="u">km/h</span><span class="u" style="text-align:center">gear</span><span class="rpm" id="hud-rpm"><i id="hud-rpm-fill"></i><b id="hud-rpm-red"></b></span></div>
+        <div class="hud-aids" id="hud-aids"><span data-aid="abs">ABS</span><span data-aid="tc">TC</span><span data-aid="esc">ESC</span></div>
+      </div>
+      <div class="hud-tools">
+        <button type="button" class="tool" id="hud-sound" aria-pressed="false" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/><path class="offi" d="M17 9.5l4 5M21 9.5l-4 5"/></svg></button>
+        <button type="button" class="tool" id="hud-camera" aria-label="Change camera (C)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <button type="button" class="tool" id="hud-reset" aria-label="Back onto the circuit (R)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/></svg></button>
+        <button type="button" class="tool" id="hud-pause" aria-label="Pause and settings (P)"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" hidden></div>
+  </section>
+
+  <section class="intro" id="start" aria-labelledby="drive-title">
+    <h1 id="drive-title">Drive the Saguenay</h1>
+    <p class="lede">You are on pole at the <b>Circuit du Fjord</b>: 4.1 km and 13 named corners across a winter plateau above the Saguenay fjord, rising and falling 27 m. A solo session on a closed, dry track.</p>
+    <p class="best" id="start-best"></p>
+    <fieldset class="engines" id="start-engines-set"><legend>Engine</legend><div class="stage-keys" id="start-engines"></div></fieldset>
+    <p class="fine">Performance, range and lap figures come from a vehicle model with concept values for this fictional car.</p>
+    <div class="start-row"><button type="button" class="btn primary" id="start-btn">Start engine</button><small>Sound starts with the engine.</small></div>
+    <dl class="keys">
+      <dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>Throttle, brake (hold the brake when stopped for reverse)</dd>
+      <dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>Steer (arrow keys work too)</dd>
+      <dt><kbd>E</kbd> <kbd>Q</kbd></dt><dd>Shift up, shift down (paddles)</dd>
+      <dt><kbd>C</kbd> <kbd>V</kbd></dt><dd>Change camera, look back; drag the view to look around</dd>
+      <dt><kbd>R</kbd> <kbd>P</kbd></dt><dd>Back onto the circuit, pause and settings</dd>
+    </dl>
+    <details><summary>Gamepad, touch and more keys</summary>
+      <p>Gamepad: right trigger throttle, left trigger brake, left stick steers, bumpers shift, right stick looks around, Y changes camera, Start pauses.</p>
+      <p>Touch: the steering pad and pedals sit under the view on phones; the plus and minus buttons are the paddles.</p>
+      <p>Keys: Space handbrake, M mute, H hide the timing display, Shift and Ctrl shift up and down.</p>
+    </details>
+  </section>
+
+  <section class="pause" id="pause" hidden aria-labelledby="pause-title">
+    <div class="pause-card">
+      <div class="pause-head"><h2 id="pause-title">Paused</h2><button type="button" class="btn primary" id="resume-btn">Resume</button></div>
+      <div class="pause-grid">
+        <fieldset class="engines group" style="grid-column: 1 / -1"><legend>Engine (changing it starts a new lap)</legend><div class="stage-keys" id="pause-engines"></div></fieldset>
+        <fieldset class="group"><legend>Gearbox</legend><div class="seg"><label><input type="radio" name="gearbox" value="auto"><span>Automatic</span></label><label><input type="radio" name="gearbox" value="manual"><span>Manual paddles</span></label></div></fieldset>
+        <fieldset class="group checks"><legend>Driver aids</legend>
+          <label><input type="checkbox" id="opt-abs"> Anti-lock brakes</label>
+          <label><input type="checkbox" id="opt-tc"> Traction control</label>
+          <label><input type="checkbox" id="opt-esc"> Stability control</label>
+        </fieldset>
+        <fieldset class="group"><legend>Camera</legend><div class="seg"><label><input type="radio" name="camera" value="cockpit"><span>Driver’s seat</span></label><label><input type="radio" name="camera" value="bonnet"><span>Bonnet</span></label><label><input type="radio" name="camera" value="chase"><span>Chase</span></label></div></fieldset>
+        <div class="group range">
+          <label for="opt-fov">Field of view <output id="opt-fov-out">68°</output></label>
+          <input type="range" id="opt-fov" min="50" max="90" step="1" value="68">
+          <label for="opt-volume">Volume <output id="opt-volume-out">70%</output></label>
+          <input type="range" id="opt-volume" min="0" max="100" step="1" value="70">
+        </div>
+        <fieldset class="group"><legend>Quality (reloads the page)</legend><div class="seg"><label><input type="radio" name="quality" value="auto"><span>Automatic</span></label><label><input type="radio" name="quality" value="high"><span>High</span></label><label><input type="radio" name="quality" value="medium"><span>Medium</span></label><label><input type="radio" name="quality" value="low"><span>Low</span></label></div></fieldset>
+      </div>
+      <div class="laps scroll">
+        <h3>Laps this session</h3>
+        <table class="stack"><thead><tr><th>Lap</th><th class="r">Time</th><th class="r">Sector 1</th><th class="r">Sector 2</th><th class="r">Sector 3</th></tr></thead><tbody id="pause-laps"></tbody></table>
+      </div>
+      <div class="pause-foot"><button type="button" class="btn" id="grid-btn">Back to the grid</button><button type="button" class="btn" id="clear-btn">Clear best lap for this engine</button></div>
+    </div>
+  </section>
+
+  <section class="deck" id="deck" aria-label="Touch controls">
+    <div class="steer" id="deck-steer" role="slider" aria-label="Steering" aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0"><div class="knob" id="deck-knob"></div><span>Drag to steer</span></div>
+    <div class="pedals">
+      <button type="button" class="paddle" id="deck-down" aria-label="Shift down">−</button>
+      <button type="button" class="paddle" id="deck-up" aria-label="Shift up">+</button>
+      <button type="button" class="pedal" id="deck-brake" aria-pressed="false">Brake</button>
+      <button type="button" class="pedal gas" id="deck-throttle" aria-pressed="false">Throttle</button>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
+<script type="module" src="js/drive/main.js"></script>
+</body>
+</html>

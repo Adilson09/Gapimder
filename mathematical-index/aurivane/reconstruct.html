@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saguenay Reconstruction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   a metrology lab's run log: plain, exact, every figure read from the running code, this device or the stored comparison
+   IDEA    a probe, a cloud and a plan: particles settle onto the model's true surface, then the mesh returns split by split
+   PICTURE the Saguenay assembling on a dark build plate ruled with fine ice lines, then its mesh refining in place
+   COLOUR  fjord-night stage in both themes, ice for live particles and figures, Laurentian red only for the primary action
+   TYPE    Archivo expanded bold for the title and measured figures; normal width for steps, notes and tables
+   LAYOUT  desktop: stage left with controls under it, live measurements beside it; phones: title, stage, controls, measurements */
+[hidden] { display: none !important; }
+.sub-nav { border-bottom: 1px solid var(--line); padding: 0 var(--gutter); }
+.sub-nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.sub-nav a { flex: none; min-height: 44px; display: flex; align-items: center; padding: 6px 12px; color: var(--muted); text-decoration: none; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sub-nav a:hover { color: var(--ink); }
+.sub-nav a[aria-current=page] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+@media (max-width: 440px) { .sub-nav { padding: 0 8px; } .sub-nav a { padding: 6px 8px; font-size: 14px; } }
+.intro { padding-bottom: 20px; }
+.intro h1 { max-width: 22ch; }
+.intro .lede { font-size: 18px; color: var(--muted); max-width: 62ch; margin: 0; }
+.recon { padding: 0 max(var(--gutter), env(safe-area-inset-left, 0px)) clamp(28px, 4vw, 56px); }
+.recon-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.recon-stage { height: clamp(380px, 70vh, 740px); border-radius: var(--radius); }
+.recon-stage canvas { cursor: grab; }
+.stage-phase { position: absolute; left: 14px; top: 12px; margin: 0; padding: 4px 10px; border-radius: 6px; background: #0b0e10b3; color: #cfe9f3; font-size: 14px; pointer-events: none; }
+.stage-hint { position: absolute; left: 14px; bottom: 12px; margin: 0; color: #a3acb2; font-size: 13px; pointer-events: none; }
+.loading p { margin: 0; text-align: center; }
+.loading .small { color: #a3acb2; margin-top: 8px; }
+.gfx-fail p { margin-inline: auto; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0 0; }
+.controls .seg button { color: var(--ink); }
+.controls .btn[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--ink); background: var(--panel-2); }
+.geo { flex: 1 1 260px; display: grid; gap: 2px; min-width: 0; }
+.geo span { font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
+.geo output { color: var(--ink); font-variant-numeric: tabular-nums; }
+.readouts h2 { font-size: 18px; letter-spacing: -0.01em; margin-bottom: 10px; }
+.readouts dl { margin: 0; display: grid; gap: 0; }
+.readouts .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.readouts .row:last-child { border-bottom: 0; }
+.readouts dt { font-size: 14px; color: var(--muted); }
+.readouts dd { margin: 0; text-align: right; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
+.readouts dd small { font-family: var(--text); font-stretch: 100%; font-weight: 400; font-size: 12.5px; }
+.readouts .phase dd { color: light-dark(#17698a, var(--ice)); white-space: normal; }
+.readouts .note { margin-top: 12px; }
+.steps { list-style: none; padding: 0; margin: 18px 0 8px; display: grid; gap: 18px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); }
+.steps li { border-top: 1px solid var(--line); padding-top: 12px; }
+.steps h3 { margin-bottom: 6px; }
+.steps p { font-size: 15px; margin: 0; }
+.tier-note { max-width: 72ch; color: var(--muted); }
+.control-note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
+.defs { margin-top: 10px; }
+.defs summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 15px; }
+.defs p { font-size: 13.5px; color: var(--muted); margin: 0 0 8px; }
+.defs strong { color: var(--ink); font-weight: 600; }
+.intro-p { max-width: 72ch; }
+.methods td:first-child { font-weight: 600; min-width: 12em; }
+.methods td:nth-child(2) { min-width: 10em; color: var(--muted); }
+.methods td:nth-child(3) { white-space: nowrap; }
+.methods td:nth-child(4) { min-width: 22em; }
+.methods .used { color: var(--good); font-weight: 600; }
+.methods .measured { color: var(--ice); font-weight: 600; }
+.cmp-h { margin-top: 34px; font-size: 20px; }
+.cmp-intro { max-width: 72ch; }
+.cmp-block { margin: 14px 0 6px; font-size: 15px; font-weight: 600; }
+.cmp td.r { font-variant-numeric: tabular-nums; }
+.cmp tr.live td { background: var(--panel); }
+.cmp tr.live td:first-child { box-shadow: inset 3px 0 0 var(--ice); }
+.cmp .warn { color: var(--warn); font-weight: 600; }
+.cmp td.n { font-size: 13.5px; color: var(--muted); min-width: 16em; }
+.cmp-extra { font-size: 14px; color: var(--muted); max-width: 72ch; margin: 8px 0 0; }
+.cmp-wait { color: var(--muted); }
+.cost td:first-child { font-weight: 600; }
+.cost td.c { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cost .pass { color: var(--good); }
+.cost .fail { color: var(--bad); }
+.cost-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px; }
+.cost-actions p { margin: 0; font-size: 14px; color: var(--muted); }
+.sources ul { padding-left: 1.1em; margin: 0; max-width: 72ch; }
+.sources li { margin-bottom: 8px; }
+@media (max-width: 960px) {
+  .recon-grid { grid-template-columns: minmax(0, 1fr); }
+  .recon-stage { height: clamp(320px, 62vh, 560px); }
+}
+/* the methods and comparison tables are too wide for one column below 960 px: one card per row */
+@media (max-width: 960px) {
+  .methods.stack, .cmp.stack, .methods.stack tbody, .cmp.stack tbody { display: block; }
+  .methods.stack thead, .cmp.stack thead { display: none; }
+  .methods.stack tr, .cmp.stack tr { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 10px; border-bottom: 1px solid var(--line); }
+  .methods.stack td, .cmp.stack td { display: block; min-width: 0; white-space: normal; border: 0; padding: 3px 0; text-align: left; }
+  .methods.stack td::before, .cmp.stack td::before { content: attr(data-l); display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+  .cmp.stack td:empty { display: none; }
+  .cmp.stack td:nth-child(-n+2):not(.r) { order: -1; font-weight: 600; }
+  .cmp.stack tr.live { background: var(--panel); box-shadow: inset 3px 0 0 var(--ice); padding-inline: 12px; }
+  .cmp.stack tr.live td { background: none; box-shadow: none; }
+}
+@media (min-width: 601px) and (max-width: 960px) {
+  .cmp.stack tr { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 24px; row-gap: 4px; }
+  .cmp.stack td:not(.r) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  /* label left, value right; the value stays one inline run (it can hold a superscript) */
+  .cmp.stack td.r { text-align: right; }
+  .cmp.stack td.r::after { content: ''; display: block; clear: both; }
+  .cmp.stack td.r::before { display: inline; float: left; margin-right: 12px; font-size: 13px; text-align: left; }
+  .intro .lede { font-size: 16px; }
+  .controls { gap: 10px; }
+  .controls .seg { flex: 1 1 100%; }
+  .controls .seg button { flex: 1 1 0; justify-content: center; padding: 8px 6px; }
+  .stage-hint { display: none; }
+}
+</style>
+<noscript><style>#load-text, #load-bytes, .loading .bar, .controls, .control-note, .readouts .row.phase, #cmp-prov, #measure, #cost-status { display: none; }</style></noscript>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html" aria-current="page">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<nav class="sub-nav" aria-label="Saguenay pages"><div class="wrap">
+  <a href="saguenay.html">Configurator</a>
+  <a href="blueprint.html">Technical sheets</a>
+  <a href="reconstruct.html" aria-current="page">Reconstruction</a>
+</div></nav>
+
+<main>
+<section class="band intro">
+  <div class="wrap">
+    <h1>Reconstructing the Saguenay from <span id="title-n" hidden></span>particles</h1>
+    <p class="lede">Particles fly in from a mist around the car, land on the exact surface of its 3D model and spread out evenly over it. Then the mesh comes back one vertex split at a time<span class="pv" hidden>, from <span data-p="baseTris"></span> triangles to all <span data-p="trisFull"></span> of its modelled parts</span>.</p>
+  </div>
+</section>
+
+<section class="recon" aria-label="Reconstruction">
+  <div class="recon-grid">
+    <div>
+      <div class="stage recon-stage" id="stage">
+        <canvas id="c" role="img" aria-label="The Saguenay rebuilt from particles, then from its refining mesh. Drag to turn it."></canvas>
+        <div class="loading" id="loading"><div>
+          <p id="load-text">Loading the model and its refinement plan</p>
+          <div class="bar"><i id="load-bar"></i></div>
+          <p class="small" id="load-bytes">Waiting for the scripts</p>
+          <noscript><p class="small">This reconstruction runs in your browser: it needs JavaScript and WebGL 2.</p></noscript>
+        </div></div>
+        <p class="stage-phase" id="stage-phase" hidden></p>
+        <p class="stage-hint" id="stage-hint" hidden>Drag to turn, scroll or pinch to zoom</p>
+      </div>
+      <div class="controls" role="group" aria-label="Reconstruction controls">
+        <button class="btn primary" id="play" type="button" disabled>Replay</button>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" data-view="particles" aria-pressed="false">Particles</button>
+          <button type="button" data-view="mesh" aria-pressed="false">Mesh</button>
+          <button type="button" data-view="both" aria-pressed="true">Both</button>
+        </div>
+        <button class="btn" id="wire" type="button" aria-pressed="false" disabled>Wireframe</button>
+        <label class="geo" for="geo">
+          <span>Geometry, share of vertex splits <output id="geo-out" for="geo">0%</output></span>
+          <input type="range" id="geo" min="0" max="100" step="0.1" value="0" disabled>
+        </label>
+        <button class="btn" id="resume" type="button" hidden>Resume refining</button>
+      </div>
+      <p class="control-note">Moving the geometry slider pauses the automatic refinement at that level; Resume refining carries on from there to full detail.</p>
+    </div>
+
+    <aside class="panel readouts" aria-label="Live measurements">
+      <h2>Live measurements</h2>
+      <dl>
+        <div class="row phase"><dt>Phase</dt><dd id="r-phase" aria-live="polite">Loading</dd></div>
+        <div class="row"><dt>Particles locked</dt><dd id="r-locked">–</dd></div>
+        <div class="row"><dt>Births and deaths</dt><dd id="r-fission">–</dd></div>
+        <div class="row"><dt>Distance before the snap, 95th percentile</dt><dd id="r-resid">–</dd></div>
+        <div class="row"><dt>Deviation after the snap, max</dt><dd id="r-max">–</dd></div>
+        <div class="row"><dt>Deviation after the snap, mean</dt><dd id="r-mean">–</dd></div>
+        <div class="row"><dt>Surface covered, strict test</dt><dd id="r-cov">–</dd></div>
+        <div class="row"><dt>Largest hole</dt><dd id="r-hole">–</dd></div>
+        <div class="row"><dt>Spacing variation</dt><dd id="r-cv">–</dd></div>
+        <div class="row"><dt>Time to lock</dt><dd id="r-time">–</dd></div>
+        <div class="row"><dt>Triangles shown, each part once</dt><dd id="r-tris">–</dd></div>
+        <div class="row"><dt>Triangles drawn, repeated parts included</dt><dd id="r-drawn">–</dd></div>
+        <div class="row"><dt>Remaining error, estimate</dt><dd id="r-err">–</dd></div>
+        <div class="row"><dt>Probe field build</dt><dd id="r-field">–</dd></div>
+        <div class="row"><dt>Particle step</dt><dd id="r-step">–</dd></div>
+        <div class="row"><dt>Frame rate</dt><dd id="r-fps">–</dd></div>
+      </dl>
+      <details class="defs">
+        <summary>What these numbers mean</summary>
+        <p><strong>Distance before the snap</strong>: how far each particle that flew in from the start was from the triangle it locks on, at the moment it locked, recomputed on the CPU in double precision from positions read back from the GPU (newborns from fission are counted apart). This is the result of the physics<span class="pv" hidden>; the lock rule asks for less than <span data-p="lockMm"></span> mm, tested in single precision on the GPU, so the recomputed maximum can come out over it by that rounding, well under 0.001 mm</span>.</p>
+        <p><strong>Deviation after the snap</strong>: the same distance once the particle has been placed on its triangle. It is only floating-point rounding<span class="pv" hidden> (checked on <span data-p="devSample"></span> particles)</span>.</p>
+        <p><strong>Surface covered</strong>: the share of fixed test points, drawn on the surface in proportion to area, that have a particle close by<span class="pv" hidden> (<span data-p="testM"></span> points; a particle within <span data-p="coverH"></span> h, where h, <span data-p="hMm"></span> mm here, is the spacing an even cloud of this size would have)</span>. <strong>Largest hole</strong>: the largest distance from a test point to its nearest particle<span class="pv" hidden> (searched up to <span data-p="holeCapH"></span> h)</span>. Both come from a finite set of test points, the same for every method in the tables below, so they compare methods fairly; a denser set can find a somewhat larger hole between them. <strong>Spacing variation</strong>: the coefficient of variation of each particle's distance to its nearest neighbour; lower is more even<span class="pv" hidden> (over <span data-p="cvSample"></span> particles)</span>. <strong>Random</strong>: the same measures for as many points dropped on the surface at random, by area, the baseline an organised cloud has to beat.</p>
+        <p><strong>Time to lock</strong>: wall-clock seconds from the start of the run to the lock on this device, and the simulated seconds it took.</p>
+        <p><strong>Triangles</strong>: "each part once" counts every modelled mesh once; "drawn" also counts each repeated copy of a shared mesh in the scene.</p>
+        <p><strong>Remaining error, estimate</strong>: the largest error among the vertex splits still to come, as the bake estimated it from its quadrics. It is not a strict maximum<span class="pc" hidden>: on the painted panels the measured largest distance was <span data-c="ratio0"></span> times this estimate at <span data-c="ratioTris0"></span> triangles (comparison below)</span>.</p>
+        <p><strong>Frame rate</strong>: if it stays low<span class="pv" hidden> (under <span data-p="slowFps"></span> fps for <span data-p="slowS"></span> s)</span>, the page lowers the pixel ratio to 1, or, if it already is 1, halves the simulation's step rate: each frame does at most half as many steps, so frames come back sooner, while simulated time runs at half speed and the run takes longer. This row says which. Timings are from this device<span class="pv" hidden>; the measurements are taken every <span data-p="metricsEvery"></span> simulated s and acted on <span data-p="metricsLag"></span> simulated s later, so the frame rate does not change the run</span>.</p>
+      </details>
+    </aside>
+  </div>
+</section>
+
+<section class="band" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">How it works</h2>
+    <p class="tier-note">The page picks a quality tier from the device it finds: low for software renderers, touch devices and small-memory devices, medium otherwise. The high tier runs only when chosen with the chip in the corner of the stage, which changes the tier.<span class="pv" hidden> This run uses <span data-p="n"></span> particles at the <span data-p="tier"></span> tier (low <span data-p="tierLow"></span>, medium <span data-p="tierMedium"></span>, high <span data-p="tierHigh"></span>).</span> The time to lock grows with the particle count and shrinks with the GPU's speed: the high tier is meant for a fast GPU; under a software renderer it takes many minutes, most of them in the repulsion steps. The Time to lock readout shows what this device needs. Every figure below comes from the running code, its data files or this run's measurements.</p>
+    <ol class="steps">
+      <li><h3>Probe</h3><p>The car's own triangles are the scanner, an ideal active range probe. For every voxel of a grid around the car<span class="pv" hidden> (<span data-p="voxels"></span> voxels of <span data-p="voxelMm"></span> mm)</span>, the GPU stores a closest point on the surface and its triangle. In a thin band next to each triangle<span class="pv" hidden> (<span data-p="bandVox"></span> voxels wide)</span> it is the exact closest point, up to single-precision rounding. Everywhere else it comes from jump flooding, which hands the nearest triangle found so far to voxels one step away, starting with a step of about half the grid and halving it each pass<span class="pv" hidden> (<span data-p="jfaHalving"></span> passes from <span data-p="jfaFirst"></span> voxels down to 1, then <span data-p="jfaExtra"></span> more at 1)</span>. Jump flooding is an approximation: away from the band a voxel can keep a triangle that is not quite the nearest, so its point lies a little farther off than the true closest point. The particles use the field only to find candidate triangles.</p></li>
+      <li><h3>Spawn</h3><p>No particle is given a place on the car. Most start as a mist inside the probe box, each drawn at random until the field says the surface is near<span class="pv" hidden> (within <span data-p="mistMm"></span> mm, at most <span data-p="mistTries"></span> draws)</span>; the rest start in a cloud above the roof<span class="pv" hidden> (<span data-p="cloudPct"></span> %)</span>. They launch over a short moment<span class="pv" hidden> (<span data-p="launch0"></span> to <span data-p="launch1"></span> s)</span>, or all at once when reduced motion is on.</p></li>
+      <li><h3>Flight</h3><p>In flight a particle feels no other particle and has no target of its own, only a damped pull toward its closest surface point<span class="pv" hidden> (critically damped, <span data-p="omegaF"></span> rad/s)</span>, air drag<span class="pv" hidden> (<span data-p="drag"></span> per second)</span>, a swirl of divergence-free noise that fades out near the surface and is off under reduced motion, and the floor, which sends back part of its downward speed<span class="pv" hidden> (<span data-p="restitution"></span>)</span>. The closest point is computed exactly on a short list of triangles: those the field names at the eight voxel corners around the particle, plus the last step's best triangle and its edge neighbours. The nearest triangle of the whole car is almost always on that list<span class="pv" hidden> (in this run, at lock, <span data-p="cmN"></span> of <span data-p="cmChecked"></span> particles checked against every triangle had a nearer one, by at most <span data-p="cmGapMax"></span> mm)</span>. Steps have a fixed length<span class="pv" hidden> (<span data-p="stepHz"></span> per simulated second, at most <span data-p="maxSub"></span> per frame)</span>.</p></li>
+      <li><h3>Landing and lock</h3><p>Near the surface<span class="pv" hidden> (within <span data-p="landMm"></span> mm)</span> the pull stiffens<span class="pv" hidden> (<span data-p="omegaL"></span> rad/s)</span>. A particle locks once it is very close and nearly still<span class="pv" hidden> (closer than <span data-p="lockMm"></span> mm and slower than <span data-p="lockV"></span> mm/s)</span>: it is placed exactly on its closest point and keeps that triangle. Its distance just before this snap is the "distance before the snap" readout.</p></li>
+      <li><h3>Repulsion</h3><p>Once most particles have locked<span class="pv" hidden> (<span data-p="landPct"></span> %, or at <span data-p="lateS"></span> simulated s if fewer have)</span>, locked particles push their neighbours apart, along the surface only<span class="pv" hidden> (within <span data-p="repelH"></span> h, at most <span data-p="maxStepH"></span> h per step, with h = <span data-p="hMm"></span> mm)</span>. A move that leaves a triangle carries on across the edge into the neighbouring triangle, so the particle stays exactly on the surface. Neighbours come from a hashed grid that the GPU fills by stencil routing<span class="pv" hidden> (rebuilt every <span data-p="slotEvery"></span> steps, up to <span data-p="slotMax"></span> particles per cell)</span>.</p></li>
+      <li><h3>Fission and death</h3><p>Sliding cannot carry a particle from one panel to another, so a part that caught too few would stay thin. In rounds<span class="pv" hidden> (every <span data-p="roundSteps"></span> steps)</span>, the positions are read back and a worker compares each particle's local spacing with the median. Crowded particles die<span class="pv" hidden> (below <span data-p="cDeath"></span> times the median)</span> and are born again beside lonely ones<span class="pv" hidden> (above <span data-p="cBirth"></span> times)</span>, at an empty spot along the surface or across a gap to the next sheet<span class="pv" hidden> (<span data-p="birthStep"></span> median spacings out, at least <span data-p="empty"></span> median spacings from every particle; at most <span data-p="maxFracPct"></span> % of them per round)</span>. Particles that have not landed in time die first<span class="pv" hidden> (<span data-p="stragglerS"></span> s after launch)</span>. The spots come from exact closest-point queries on the triangles, made on the CPU through a grid of the triangles. A newborn starts there at rest: on a flat panel it is already on the surface and locks at once; where the surface curves away it is off it and flies in.</p></li>
+      <li><h3>Stop and measure</h3><p>Fission stops once the spacing is even and a round is quiet<span class="pv" hidden> (spacing variation <span data-p="cvStop"></span> or less, at most <span data-p="quietN"></span> births and no stragglers, after at least <span data-p="relaxMin"></span> simulated s)</span>, or at a time limit<span class="pv" hidden> (<span data-p="relaxMax"></span> simulated s)</span>. Repulsion goes on while the last newborns land<span class="pv" hidden> (until all have locked, at most <span data-p="graceS"></span> simulated s)</span>, then stops too, and the state that stays is measured once more: those are the numbers at lock.</p></li>
+      <li><h3>Hand over to the progressive mesh</h3><p>Offline, the car was collapsed edge by edge to a small base mesh<span class="pv" hidden> (<span data-p="baseTris"></span> triangles)</span>, always taking the collapse that changes shape and shading least (Garland and Heckbert's quadrics with Hoppe's term for normals). Replaying the collapses backwards as vertex splits returns every original triangle<span class="pv" hidden> (<span data-p="uniqueFull"></span> with each part once, <span data-p="drawnFull"></span> drawn)</span>, largest error on screen first<span class="pv" hidden>, over about <span data-p="refineS"></span> s</span>, each new vertex sliding out of its parent<span class="pv" hidden> (<span data-p="morphS"></span> s)</span>. A part's particles fade once its remaining error estimate is below the particle spacing. Under reduced motion nothing flies or slides on screen: the particles appear once all have locked, and the full mesh appears at once.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="methods" aria-labelledby="methods-h">
+  <div class="wrap">
+    <h2 id="methods-h">Methods considered</h2>
+    <p class="intro-p">The methods named in the Wikipedia article on 3D reconstruction, and those it leaves out that the field uses today. Quoted words are the article's, or the cited article's where named. The measured tables below compare the ones that can be run on the same model.</p>
+    <div class="scroll">
+      <table class="stack methods">
+        <thead><tr><th>Method</th><th>Kind</th><th>Here</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td data-l="Method">Active range probes: laser range finder, time of flight, structured light, mechanical depth gauge</td><td data-l="Kind">Active: they "actively interfere with the reconstructed object" to get a depth map</td><td data-l="Here" class="used">Used, in ideal form</td><td data-l="Why">We own the exact model, so the probe is a closest-point transform of its triangles (exact next to the surface, jump-flooded further out): the digital twin of a depth gauge measuring "a distance to a rotating object put on a turntable", or of a laser range finder, without noise, shadowed surfaces or trouble with chrome and glass.</td></tr>
+          <tr><td data-l="Method">Stereo vision</td><td data-l="Kind">Passive, two or more images</td><td data-l="Here">Not used</td><td data-l="Why">Depth comes from disparity between images, so accuracy "depends on the precision of correspondence"; the article also calls it "computationally intensive", and it "performs rather poorly when baseline distance is large". With the model itself in hand there are no images to match.</td></tr>
+          <tr><td data-l="Method">Photometric stereo</td><td data-l="Kind">Passive, one viewpoint, several lightings</td><td data-l="Here">Not used</td><td data-l="Why">"Images taken in different lighting conditions are used to solve the depth information", so "more than one image is required". It assumes a known reflectance, which clearcoat paint, chrome and glass do not have.</td></tr>
+          <tr><td data-l="Method">Shape from shading</td><td data-l="Kind">Passive, one image</td><td data-l="Here">Not used</td><td data-l="Why">It restores normals "by using Lambertian reflectance". Glossy paint, chrome and glass are far from Lambertian.</td></tr>
+          <tr><td data-l="Method">Shape from texture</td><td data-l="Kind">Passive, one image</td><td data-l="Here">Not used</td><td data-l="Why">It needs a "smooth surface covered by replicated texture units" and reads their distortion. The car's surfaces carry no such texture.</td></tr>
+          <tr><td data-l="Method">Apparent contours and the visual hull</td><td data-l="Kind">Passive, silhouettes from many views</td><td data-l="Here">Not used</td><td data-l="Why">Full recovery needs a family of contours that "do not contain cusps". A hull carved from silhouettes cannot see into hollows: wheel arches, the grille opening, the cabin.</td></tr>
+          <tr><td data-l="Method">Machine learning from a single image</td><td data-l="Kind">Passive, learned</td><td data-l="Here">Not used</td><td data-l="Why">"Deep neural networks have shown to be highly effective for 3D reconstruction from a single color image", even a car from a sketch. The result is a plausible shape, not a measured one, so it cannot be checked against the model to a fraction of a millimetre.</td></tr>
+          <tr><td data-l="Method">Marching cubes</td><td data-l="Kind">Zero-set contouring of a distance field</td><td data-l="Here" class="measured">Measured, not used</td><td data-l="Why">It turns a distance field into triangles, and "loss of the geometry precision in areas with extreme curvature, i.e., corners, edges is one of the main issues". The second table measures it against the progressive mesh at matched triangle counts, at sharp edges too.</td></tr>
+          <tr><td data-l="Method">Poisson surface reconstruction</td><td data-l="Kind">Zero set of an indicator function (Kazhdan and others, 2006)</td><td data-l="Here">Not used, not measured</td><td data-l="Why">It solves a Poisson equation for a smooth inside-outside function from oriented points, then contours its zero set, again with marching cubes. Its smooth inside-outside function rounds corners off (the article says the same of filtering, which "affects the definition of the corners by softening them"), it needs consistently oriented normals, and it closes thin open panels into solids.</td></tr>
+          <tr><td data-l="Method">Delaunay triangulation and alpha shapes</td><td data-l="Kind">Triangulating the point cloud</td><td data-l="Here">Not used</td><td data-l="Why">In the article's words, "the quality of points determines the feasibility of the method", and points off the surface "will be explicitly represented on reconstructed geometry". Re-meshing the cloud would also throw away the original mesh's connectivity, which the progressive mesh keeps exactly.</td></tr>
+          <tr><td data-l="Method">Voxel-grid filtering</td><td data-l="Kind">Point reduction, one point per voxel</td><td data-l="Here" class="measured">Measured, not used</td><td data-l="Why">The article names the "impossibility of defining the final number of points". Measured in the first table: the voxel size sets the count only indirectly<span class="pc" hidden>, and a bisection on it <span data-c="vbText"></span></span>.</td></tr>
+          <tr><td data-l="Method">Volume rendering</td><td data-l="Kind">Ray casting through a volume</td><td data-l="Here">Not used</td><td data-l="Why">It shows "an entire compact structure of the object" by compositing along rays. It draws a field; it gives no surface or points to measure.</td></tr>
+          <tr><td data-l="Method">Gaussian splatting</td><td data-l="Kind">Radiance field from photographs (not in the article)</td><td data-l="Here">Not used</td><td data-l="Why">It trains Gaussians from photographs posed by structure from motion. Its own Wikipedia article lists "splotchy" Gaussians, popping, higher memory use than NeRF and a high training memory peak. It renders appearance, not a measured surface.</td></tr>
+          <tr><td data-l="Method">Neural radiance fields (NeRF)</td><td data-l="Kind">Radiance field from photographs (not in the article)</td><td data-l="Here">Not used</td><td data-l="Why">A network learns colour and density from photographs; training and rendering are slow (the Gaussian splatting article compares hours of training and seconds per frame), and the surface is implicit.</td></tr>
+          <tr><td data-l="Method">Particles with repulsion, fission and death (Witkin and Heckbert, 1994)</td><td data-l="Kind">Sampling a zero set with physics (not in the article)</td><td data-l="Here" class="used">Used</td><td data-l="Why">Particles find the surface through the probe field and spread evenly over it; the count is set exactly. The live row of the first table measures them against random, voxel and Poisson-disk sampling.</td></tr>
+          <tr><td data-l="Method">Poisson-disk sampling by dart throwing</td><td data-l="Kind">Direct sampling of the triangles (not in the article)</td><td data-l="Here" class="measured">Measured, not used</td><td data-l="Why">It places points straight on the triangles, rejecting any too close to another, so it is a sampler rather than a reconstruction. The task here was particles that arrive at the shape by physics. It is the reference for an even cloud<span class="pc" hidden>: <span data-c="poissonVsLive"></span></span>.</td></tr>
+          <tr><td data-l="Method">Progressive meshes (Hoppe, 1996)</td><td data-l="Kind">Edge collapses replayed as vertex splits (not in the article)</td><td data-l="Here" class="used">Used</td><td data-l="Why">Its own Wikipedia article calls it "a 3d mesh analog of progressive jpeg": the base mesh appears at once and gains detail split by split, ending exactly at the original. The cost that article names is "considerable memory consumption compared to a simple static mesh".</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="cmp-h" id="cmp-sampling-h">Sampling the whole car</h3>
+    <p class="cmp-intro" id="cmp-sampling-intro">Each method places points on the full car; all are scored with the page's own measurements, on the same fixed test points. The stored rows come from <code>data/recon-compare.json</code>; the live row is this page's particles at lock, filled in when this run locks, in the block with the same count.</p>
+    <div id="cmp-sampling"><p class="cmp-wait">The comparison loads from <code>data/recon-compare.json</code> with the page's scripts.</p></div>
+
+    <h3 class="cmp-h" id="cmp-surface-h">Surfaces at matched triangle counts</h3>
+    <p class="cmp-intro" id="cmp-surface-intro">Marching cubes on the exact distance field against the progressive mesh at the same triangle count, on the painted body panels. Distances are measured both ways between each surface and the original, and separately along the original's sharp edges. Marching cubes builds its surface at an offset from the panels; each of its rows notes the distances with that offset taken off.</p>
+    <div id="cmp-surface"></div>
+    <p class="note" id="cmp-prov"></p>
+  </div>
+</section>
+
+<section class="band" id="cost" aria-labelledby="cost-h">
+  <div class="wrap">
+    <h2 id="cost-h">Cost</h2>
+    <p>Each stage is timed at several input sizes<span class="pv" hidden> (<span data-p="minSizes"></span> or more, spanning at least <span data-p="minSpan"></span> times)</span>. The slope is the fitted exponent of time against size, and the spread is the largest over the smallest of time divided by n log<sub>2</sub> n. A stage passes the quasilinear test when both stay within their limits<span class="pv" hidden> (slope <span data-p="slopeMax"></span> or less, spread <span data-p="spreadMax"></span> or less)</span>; a number over its limit is marked with an asterisk. T is triangles, V voxels, N particles, M surface samples. "Time here" is this run on this device, except the bake, which is timed offline in Node; the slope and spread of the bake and event-list rows come from the offline scaling test in Node.</p>
+    <div class="scroll">
+      <table class="stack cost" id="cost-table">
+        <thead><tr><th>Stage</th><th>Work</th><th class="r">Slope</th><th class="r">Spread</th><th class="r">Sizes</th><th class="r">Time here</th></tr></thead>
+        <tbody>
+          <tr data-k="setup"><td data-l="Stage">Surface set-up: world triangles, adjacency, area table</td><td data-l="Work">O(T)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="field"><td data-l="Stage">Probe field: band pass and jump flood</td><td data-l="Work">O(T + V log V)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="spawn"><td data-l="Stage">Spawn: mist and cloud by hashing</td><td data-l="Work">O(N)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="flight"><td data-l="Stage">Flight step: field pull, exact closest point</td><td data-l="Work">O(N)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="step"><td data-l="Stage">Relaxation step: neighbour slots, repulsion, walk on the surface</td><td data-l="Work">O(N)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="births"><td data-l="Stage">Fission births: scatter pass</td><td data-l="Work">O(births)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="fission"><td data-l="Stage">Fission round on the CPU</td><td data-l="Work">O(N log N)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="trigrid"><td data-l="Stage">Triangle grid for exact distances on the CPU</td><td data-l="Work">O(T)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="metrics"><td data-l="Stage">Measurements on the CPU</td><td data-l="Work">O(N log N + M)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="bake"><td data-l="Stage">Progressive mesh bake, offline</td><td data-l="Work">O(T log T)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="events"><td data-l="Stage">Split event lists</td><td data-l="Work">O(T + events)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="refine"><td data-l="Stage">Mesh refinement: applying vertex splits</td><td data-l="Work">O(events)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+          <tr data-k="undo"><td data-l="Stage">Mesh coarsening: undoing vertex splits</td><td data-l="Work">O(events)</td><td class="r c" data-l="Slope">–</td><td class="r c" data-l="Spread">–</td><td class="r c" data-l="Sizes">–</td><td class="r c" data-l="Time here">–</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cost-actions">
+      <button class="btn" id="measure" type="button" disabled>Measure</button>
+      <p id="cost-status" role="status">The scaling test runs on this device after the first full reconstruction (at the low tier, when Measure is pressed). The bake rows come from the offline test in Node.</p>
+    </div>
+    <p class="note">The refinement rows time the progressive mesh applying, then undoing, the first sixteenth, eighth, quarter, half and all of its vertex splits in error order, in this browser; n is the number of index writes those splits make. Uploading the changed indices to the GPU happens at the next frame and is not in these times. The quasilinear test is built to catch time growing faster than n log n; a time that grows more slowly than n, because the smallest prefix costs more per write, fails its spread limit too.<span id="refine-measured" hidden></span></p>
+  </div>
+</section>
+
+<section class="band sources" id="sources" aria-labelledby="src-h">
+  <div class="wrap">
+    <h2 id="src-h">Sources</h2>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/3D_reconstruction">3D reconstruction</a>, Wikipedia: the methods and the quoted phrases above.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Progressive_meshes">Progressive meshes</a> and <a href="https://en.wikipedia.org/wiki/Gaussian_splatting">Gaussian splatting</a>, Wikipedia.</li>
+      <li>Andrew P. Witkin and Paul S. Heckbert, Using particles to sample and control implicit surfaces, SIGGRAPH 1994: the particle physics, repulsion, fission and death.</li>
+      <li>Hugues Hoppe, <a href="https://doi.org/10.1145/237170.237216">Progressive meshes</a>, SIGGRAPH 1996.</li>
+      <li>Michael Garland and Paul S. Heckbert, <a href="https://www.cs.cmu.edu/~garland/Papers/quadrics.pdf">Surface simplification using quadric error metrics</a>, SIGGRAPH 1997.</li>
+      <li>Hugues Hoppe, New quadric metric for simplifying meshes with appearance attributes, IEEE Visualization 1999: the bake's term for normals.</li>
+      <li>Guodong Rong and Tiow-Seng Tan, <a href="https://www.comp.nus.edu.sg/~tants/jfa/i3d06.pdf">Jump flooding in GPU with applications to Voronoi diagram and distance transform</a>, I3D 2006.</li>
+      <li>William E. Lorensen and Harvey E. Cline, <a href="https://doi.org/10.1145/37402.37422">Marching cubes: a high resolution 3D surface construction algorithm</a>, SIGGRAPH 1987.</li>
+      <li>Michael Kazhdan, Matthew Bolitho and Hugues Hoppe, Poisson surface reconstruction, Eurographics Symposium on Geometry Processing 2006.</li>
+      <li>Herbert Edelsbrunner and Ernst Mücke, <a href="https://doi.org/10.1145/174462.156635">Three-dimensional alpha shapes</a>, ACM Transactions on Graphics 1994.</li>
+      <li>Michael McCool and Eugene Fiume, Hierarchical Poisson disk sampling distributions, Graphics Interface 1992: the dart throwing in the comparison.</li>
+      <li>Timothy J. Purcell and others, Photon mapping on programmable graphics hardware, Graphics Hardware 2003: stencil routing for the neighbour grid.</li>
+      <li>Christer Ericson, Real-Time Collision Detection, Morgan Kaufmann 2005: closest point on a triangle.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
+<script type="module" src="js/recon/compare.js"></script>
+<script type="module" src="js/recon/main.js"></script>
+</body>
+</html>

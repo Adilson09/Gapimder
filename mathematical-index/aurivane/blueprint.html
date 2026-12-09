@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saguenay Technical Sheets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   a drawing office's sheet set: exact and quiet; every figure is read from the model or marked as a concept value
+   IDEA    the reference sheets' format, redrawn from our own 3D model: elevations, cutaways and exploded assemblies with callouts
+   PICTURE ice-blue line work on deep navy drawing paper with a fine grid, ghosted surfaces, a leader to every named part
+   COLOUR  site ground around navy sheets; ice for line work and highlights; gold only for sheet titles; Laurentian red only in the top bar
+   TYPE    Archivo expanded bold for sheet numbers and titles; normal width for callouts (13 px and up), title blocks and notes
+   LAYOUT  sticky sheet chips under the nav; each sheet is a title block over a 12-column grid of panels; phones: one column, numbered lists */
+:root { --bp: #0a1d36; --bp-2: #0f2847; --bp-frame: rgba(143, 211, 234, 0.3); --bp-grid: rgba(143, 211, 234, 0.075); --bp-grid-2: rgba(143, 211, 234, 0.13); --bp-ink: #e9f4f9; --bp-muted: #a4c3d2; --bp-ice: #8fd3ea; --gold: #d8b563; --chips-h: 57px; --bp-load: 0; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(var(--nav-h) + var(--chips-h) + 14px); }
+.sub-nav { border-bottom: 1px solid var(--line); padding: 0 var(--gutter); }
+.sub-nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.sub-nav a { flex: none; min-height: 44px; display: flex; align-items: center; padding: 6px 12px; color: var(--muted); text-decoration: none; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sub-nav a:hover { color: var(--ink); }
+.sub-nav a[aria-current=page] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.intro { padding-bottom: 18px; }
+.intro .wrap { position: relative; }
+.intro h1 { max-width: 20ch; }
+.intro .lede { font-size: 18px; color: var(--muted); max-width: 64ch; margin: 0 0 10px; }
+.intro .status { font-size: 14px; color: var(--muted); margin: 0; min-height: 1.5em; font-variant-numeric: tabular-nums; }
+.badge-dock { position: relative; height: 44px; margin-top: 6px; }
+.badge-dock .gfx-badge { left: 0; right: auto; bottom: 6px; }
+.badge-dock .gfx-menu { left: 0; right: auto; }
+.fail-host { position: relative; min-height: 170px; background: var(--scene); border-radius: var(--radius); margin-top: 12px; }
+.sheet-nav { position: sticky; top: var(--nav-h); z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
+.sheet-nav .wrap { max-width: none; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 6px var(--gutter); }
+.sheet-nav .wrap::-webkit-scrollbar { display: none; }
+.sheet-nav a { flex: none; min-height: 44px; display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); text-decoration: none; font-size: 14px; }
+.sheet-nav a b { font-family: var(--display); font-stretch: 125%; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sheet-nav a:hover { color: var(--ink); background: var(--panel); }
+.sheet-nav a[aria-current=true] { color: var(--ink); border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.sheets { display: grid; gap: clamp(28px, 4vw, 56px); padding: clamp(18px, 3vw, 32px) max(var(--gutter), env(safe-area-inset-right, 0px)) clamp(28px, 4vw, 56px) max(var(--gutter), env(safe-area-inset-left, 0px)); }
+.sheet { width: 100%; max-width: 1360px; margin: 0 auto; background: var(--bp); color: var(--bp-ink); border-radius: 6px; padding: clamp(12px, 1.8vw, 22px); }
+.sheet a { color: var(--bp-ice); }
+.sheet-wait { color: var(--bp-muted); margin: 18px 0 0; }
+.tb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 14px 24px; align-items: end; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--bp-frame); }
+.tb h2 { color: var(--gold); margin: 0; font-size: clamp(26px, 3.2vw, 38px); }
+.tb-id { font-variant-numeric: tabular-nums; }
+.tb-sub { margin: 8px 0 0; color: var(--bp-muted); font-size: 15px; max-width: 76ch; }
+.tb-box { margin: 0; border: 1px solid var(--bp-frame); border-radius: 4px; font-size: 13px; }
+.tb-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); border-top: 1px solid var(--bp-frame); }
+.tb-row:first-child { border-top: 0; }
+.tb-row dt { padding: 6px 10px; color: var(--bp-muted); border-right: 1px solid var(--bp-frame); }
+.tb-row dd { margin: 0; padding: 6px 10px; color: var(--bp-ink); }
+.tb-scale { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.sbar { display: inline-block; height: 8px; min-width: 2px; }
+.sbar i, .pscale i { display: block; height: 8px; width: 0; border: 1px solid var(--bp-ink); border-top: 0; background: linear-gradient(90deg, var(--bp-ink) 50%, transparent 50%) bottom / 100% 3px no-repeat; }
+.sbar-n { color: var(--bp-muted); font-size: 12.5px; }
+.variant { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 0 0 14px; }
+.variant .seg button { background: transparent; color: var(--bp-ink); border-color: var(--bp-frame); }
+.variant .seg button[aria-pressed=true] { border-color: var(--bp-ice); box-shadow: inset 0 0 0 1px var(--bp-ice); }
+.variant-spec { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14px; color: var(--bp-muted); }
+.variant-spec li { font-variant-numeric: tabular-nums; }
+.panels { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; gap: 12px; }
+.pnl { margin: 0; grid-column: span 6; border: 1px solid var(--bp-frame); border-radius: 4px; display: flex; flex-direction: column; min-width: 0; }
+.pnl.span-12 { grid-column: span 12; }
+.pnl.span-8 { grid-column: span 8; }
+.pnl.span-4 { grid-column: span 4; }
+.pnl-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 10px 8px 12px; border-bottom: 1px solid var(--bp-frame); min-height: 52px; }
+.pnl-h h3 { margin: 0; font-size: 16px; color: var(--bp-ink); }
+.pnl-k { display: block; font-size: 13px; color: var(--bp-muted); margin-top: 2px; }
+.pbtn { flex: none; min-height: 44px; min-width: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--bp-frame); background: transparent; color: var(--bp-ink); font-size: 14px; cursor: pointer; }
+.pbtn:hover { border-color: var(--bp-ice); }
+.pbtn:disabled { opacity: 0.4; cursor: default; }
+.pnl-body { position: relative; flex: 1; display: flex; flex-direction: column; }
+.draw { position: relative; flex: 1; aspect-ratio: var(--ar, 1.3); min-height: var(--minh, 0); background: var(--bp); overflow: hidden; }
+.draw::after { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; background-image: linear-gradient(var(--bp-grid-2) 1px, transparent 1px), linear-gradient(90deg, var(--bp-grid-2) 1px, transparent 1px), linear-gradient(var(--bp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bp-grid) 1px, transparent 1px); background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px; }
+.ov { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none; overflow: visible; }
+.ov .ld { fill: none; stroke: #d6eef8; stroke-opacity: 0.7; stroke-width: 1; }
+.ov .ad { fill: #d6eef8; }
+.ov .on.ld { stroke: var(--bp-ice); stroke-opacity: 1; stroke-width: 1.8; }
+.ov .on.ad { fill: var(--bp-ice); r: 4px; }
+.ov .mk circle { fill: var(--bp); stroke: #d6eef8; stroke-width: 1.2; }
+.ov .mk text { fill: var(--bp-ink); font: 600 12px/1 var(--text); text-anchor: middle; }
+.ov .mk.sm text { font-size: 11px; }
+.ov .mk.on circle { fill: var(--bp-ice); stroke: var(--bp-ice); }
+.ov .mk.on text { fill: var(--bp); }
+.pscale { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 3; display: flex; align-items: flex-end; gap: 6px; color: var(--bp-muted); font-size: 12px; pointer-events: none; }
+.pscale span { line-height: 1; }
+.ph { position: absolute; inset: 0; z-index: 3; display: grid; place-content: center; text-align: center; color: var(--bp-muted); font-size: 14px; padding: 12px; }
+.ph p { margin: 0 auto; }
+.ph .bar { width: min(200px, 50vw); height: 3px; margin: 10px auto 0; background: rgba(143, 211, 234, 0.18); border-radius: 3px; overflow: hidden; }
+.ph .bar i { display: block; height: 100%; width: calc(var(--bp-load) * 100%); background: var(--bp-ice); transition: width 0.2s; }
+.callouts { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.co { position: absolute; left: 0; top: 0; width: var(--colw, 160px); pointer-events: auto; display: flex; gap: 6px; align-items: baseline; padding: 3px 6px; border-radius: 3px; background: rgba(10, 29, 54, 0.82); font-size: 13px; line-height: 1.3; color: var(--bp-ink); cursor: default; outline-offset: 1px; }
+.co[data-side=R] { text-align: left; }
+.co-n { display: none; flex: none; font-weight: 700; color: var(--bp-ink); min-width: 1.4em; }
+.numbered .co-n { display: inline; }
+.co-t { display: flex; flex-direction: column; min-width: 0; }
+.co-l { font-weight: 600; }
+.co-s { color: var(--bp-muted); font-size: 12px; }
+.numbered .co-s { display: none; }
+.co.on { box-shadow: inset 2px 0 0 var(--bp-ice); background: rgba(16, 48, 80, 0.95); }
+.co.on .co-l { color: #ffffff; }
+/* Until a panel is first drawn its labels have no layout yet (they would pile up at the top left): keep them
+   transparent but in the accessibility tree; phones and the no-3D fallback show them as a list at once. */
+@media (min-width: 600px) { .pnl:not(.is-drawn) .co { opacity: 0; } }
+.co.is-off { color: rgba(233, 244, 249, 0.42); }
+.co.is-off .co-n, .co.is-off .co-s { color: inherit; }
+.systab { margin-top: 18px; }
+.systab h3 { color: var(--bp-ink); margin-bottom: 8px; }
+.systab table { font-size: 14px; color: var(--bp-ink); }
+.systab th { color: var(--bp-muted); }
+.systab th, .systab td { border-bottom-color: var(--bp-frame); }
+.systab td:first-child { font-weight: 700; }
+.systab tr[data-only] td { color: var(--bp-ink); }
+.systab tr.is-off td { color: rgba(233, 244, 249, 0.42); }
+.systab .note { color: var(--bp-muted); border-left-color: var(--bp-frame); margin-top: 10px; }
+.notes .wrap { max-width: 1240px; }
+.notes p, .notes li { max-width: 72ch; }
+.notes ul { padding-left: 1.1em; }
+.notes li { margin-bottom: 6px; }
+.bp-canvas { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; display: block; will-change: transform; }
+/* No 3D: show every callout as a list, as on phones */
+.bp-no3d .callouts { position: static; padding: 10px 12px 12px; pointer-events: auto; }
+.bp-no3d .co { position: static; width: auto; transform: none !important; background: none; opacity: 1 !important; }
+.bp-no3d .co-n { display: inline; }
+.bp-no3d .ph { display: none; }
+@media (max-width: 1000px) {
+  .panels { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .pnl, .pnl.span-8, .pnl.span-12 { grid-column: span 6; }
+  .pnl.span-4 { grid-column: span 3; }
+  .tb { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599.98px) {
+  .intro .lede { font-size: 16px; }
+  .sheets { padding-left: 8px; padding-right: 8px; }
+  .sheet { padding: 12px 10px; border-radius: 4px; }
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .pnl, .pnl.span-4, .pnl.span-8, .pnl.span-12 { grid-column: 1 / -1; }
+  .draw { aspect-ratio: var(--mar, 1.15); min-height: 0; flex: none; }
+  .callouts { position: static; padding: 8px 10px 10px; pointer-events: auto; counter-reset: none; }
+  .co { position: static; width: auto; transform: none !important; background: none; padding: 6px 4px; min-height: 32px; border-radius: 4px; }
+  .co-n { display: inline; }
+  .numbered .co-s { display: flex; }
+  .co.on { background: rgba(16, 48, 80, 0.95); }
+  .tb-row { grid-template-columns: 64px minmax(0, 1fr); }
+  .variant .seg { flex: 1 1 100%; }
+  .variant .seg button { flex: 1 1 0; justify-content: center; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html" aria-current="page">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<nav class="sub-nav" aria-label="Saguenay pages"><div class="wrap">
+  <a href="saguenay.html">Configurator</a>
+  <a href="blueprint.html" aria-current="page">Technical sheets</a>
+  <a href="reconstruct.html">Reconstruction</a>
+</div></nav>
+
+<main>
+<section class="band intro">
+  <div class="wrap">
+    <h1>The Saguenay in eight technical sheets</h1>
+    <p class="lede">Elevations, cutaways and exploded assemblies, drawn live from the same 3D model as the configurator, with the plug-in hybrid and electric systems modelled to fit inside it. Hover or focus a callout to light up its parts. Figures are concept values.</p>
+    <p class="status" id="bp-status" aria-live="polite">Loading the sheet definitions</p>
+    <noscript><p class="status">The sheets are drawn in your browser from the 3D model: they need JavaScript and WebGPU or WebGL 2.</p></noscript>
+    <div class="badge-dock" id="bp-badge"></div>
+    <div class="fail-host" id="bp-fail" hidden></div>
+  </div>
+</section>
+
+<nav class="sheet-nav" aria-label="Sheets"><div class="wrap">
+  <a href="#b01"><b>B01</b> General arrangement</a>
+  <a href="#b02"><b>B02</b> Body + closures</a>
+  <a href="#b03"><b>B03</b> Suspension + brakes</a>
+  <a href="#b04"><b>B04</b> Engine + 4WD</a>
+  <a href="#b05"><b>B05</b> Thermal</a>
+  <a href="#b06"><b>B06</b> Cabin</a>
+  <a href="#b07"><b>B07</b> Electrical</a>
+  <a href="#b08"><b>B08</b> Plug-in hybrid</a>
+</div></nav>
+
+<div class="sheets" id="sheets">
+  <section class="sheet" id="b01"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B01</span> / General arrangement</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+  <section class="sheet" id="b02"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B02</span> / Body + closures</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+  <section class="sheet" id="b03"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B03</span> / Suspension + brakes</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+  <section class="sheet" id="b04"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B04</span> / Engine + four-wheel drive</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+  <section class="sheet" id="b05"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B05</span> / Thermal</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+  <section class="sheet" id="b06"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B06</span> / Cabin</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+  <section class="sheet" id="b07"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B07</span> / Electrical + electronics</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+  <section class="sheet" id="b08"><header class="tb"><div class="tb-main"><h2><span class="tb-id">B08</span> / Plug-in hybrid systems</h2></div></header><p class="sheet-wait">Loading the sheet</p></section>
+</div>
+
+<section class="band notes">
+  <div class="wrap">
+    <h2>How these sheets are drawn</h2>
+    <p>Every panel is the 3D model itself, drawn in the browser. Line work follows each part's creases sharper than 30 degrees and its open borders; surfaces are ghosted so that parts behind them still read faintly. Exploded views move each part away from its group's centre, or along an axis, by a distance taken from the part's own bounds.</p>
+    <ul>
+      <li>Elevations and plans are true to scale, each with its own scale bar. Three-quarter views are scaled at the centre of view. Panels are not to scale with each other.</li>
+      <li>The plug-in hybrid and electric systems (battery packs, motors, power electronics, high-voltage cables and charging) are concept models placed in the car's free space. On B08 the V12 is its own concept model, bolted to the same bell housing as the V6; in that state the V6 and the parts the V12 replaces or re-routes are hidden.</li>
+      <li>Dimensions marked as measured are read from the model; other figures are the Saguenay's concept specification.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
+<script type="module" src="js/blueprint/main.js"></script>
+</body>
+</html>

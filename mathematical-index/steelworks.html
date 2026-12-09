@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d6cebe">
+<title>Steel Works</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/","vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.runtime.esm-browser.prod.js"}}</script>
+<link rel="stylesheet" href="type.css">
+<style>
+/* One full-screen simulator module. Later models (an oil works, a rail yard) follow this same shell and the same start() contract. */
+:root{--paper:#d6cebe;--ink:#262321;--soft:#4f4841;--brass:#1f3a8a;--line:rgba(31,58,138,.45);--btn:rgba(255,255,255,.88);--on:#262321;--onink:#f4efe6;color-scheme:light}
+body.dark{--ink:#eef1f8;--soft:#c3cbe0;--brass:#6f8fe0;--line:rgba(31,58,138,.45);--btn:rgba(20,26,40,.78);--on:#6f8fe0;--onink:#141a28}
+html,body{height:100%;margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 var(--sans);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+header{position:fixed;inset:0 0 auto 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:linear-gradient(180deg,var(--paper) 62%,transparent)}
+h1{font:600 28px/1.05 var(--serif);margin:0 auto 0 0}h1 small{display:block;font:500 12px/1.4 var(--mono);color:var(--brass);letter-spacing:.06em}
+nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+button,a.btn,select{font:500 13px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--btn);border:1px solid var(--line);border-radius:3px;padding:7px 10px;cursor:pointer;text-decoration:none;white-space:nowrap}
+select{padding-right:6px;max-width:12.5em}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;flex:none}.seg button{border:0;border-radius:0;border-left:1px solid var(--line)}.seg button:first-child{border-left:0}
+button[aria-pressed="true"].mood{background:var(--on);color:var(--onink)}
+button:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid #86bbd8;outline-offset:-2px}
+footer{position:fixed;inset:auto 0 0 0;padding:22px 12px 10px;pointer-events:none;background:linear-gradient(0deg,var(--paper) 55%,transparent);display:flex;gap:14px;align-items:flex-end}
+#note{margin:0;font:12px/1.45 var(--mono);color:var(--soft);flex:1}
+.meters{display:flex;gap:3px;align-items:flex-end;height:26px;flex:none}.meters i{display:block;width:7px;height:calc(var(--p)*100%);min-height:2px;background:var(--brass);border-radius:1px;opacity:.85;transition:height .3s}.meters i.slow{background:#c2384d}
+@media (max-width:640px){nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;padding-bottom:2px}nav::-webkit-scrollbar{display:none}}
+</style>
+</head>
+<body>
+<canvas id="plant" tabindex="0" role="img" aria-label="Twin automated steelworks on an iron ore body, shown as a three-dimensional cutaway."></canvas>
+<div id="hud"><header><h1>Steel Works<small>Andrew Carnegie Foundry Simulator</small></h1></header><footer><p id="note">Lighting the furnaces…</p></footer></div>
+<script type="module">
+const $ = id => document.getElementById(id);
+try {
+  const { start } = await import('./foundry.js');
+  let board = null; try { ({ board } = await import('./board.js')); } catch (e) { console.warn('The board did not load.', e); }
+  const ENDING = 'crater/index.html#ending';
+  let vue = null; try { vue = await import('vue'); } catch (e) { console.warn('Vue did not load; the works runs without its control layer.'); }
+  if (!vue) { const ln = document.createElement('p'); $('note').after(ln); let sim = null; const B = board && board({ line: ln, run: v => sim && sim.run(v), takt: () => { sim.uneven(false); sim.setPace(null); }, crater: ENDING }); sim = start($('plant'), st => { $('note').textContent = st.note; if (B) B.update(st); }); }
+  else {
+    const { createApp, reactive, h, nextTick } = vue, MOODS = [['dawn', 'Dawn'], ['day', 'Day'], ['dusk', 'Dusk'], ['night', 'Night']], NAMES = ['Stockyard', 'Blast furnaces', 'Converters', 'Casters', 'Rolling mill', 'Coil yard'];
+    const S = reactive({ note: 'Lighting the furnaces…', tour: true, uneven: false, labels: true, mood: 'day', cycle: false, pace: [1, 1, 1, 1, 1, 1], line: 1, stations: [] });
+    let footH = 0; const room = () => { const f = $('foot'); if (f) { footH = f.offsetHeight; sim.inset($('top').offsetHeight, footH - 12); } };
+    let B = null, D = null;
+    const sim = start($('plant'), st => {
+      if (B) B.update(st);
+      S.note = st.note; S.tour = st.tour; S.pace = st.pace; S.line = st.line; S.cycle = st.cycle; if (st.cycle) S.mood = MOODS[Math.round(st.mood * 4) % 4][0];
+      document.body.classList.toggle('dark', st.dark); document.documentElement.style.setProperty('--paper', st.sky);
+      nextTick(() => { const f = $('foot'); if (f && f.offsetHeight !== footH) room(); });
+    });
+    S.stations = sim.stations();
+    if (board) B = board({ line: () => $('bdline'), run: v => sim.run(v), takt: () => { S.uneven = false; sim.uneven(false); sim.setPace(null); if (D) D.clear(); }, crater: ENDING });
+    import('./supply.js').then(m => { D = m.desk({ sim, board: B, open: location.hash === '#supply', top: () => $('top'), foot: () => $('foot') }); }).catch(e => console.warn('The supply desk did not load.', e));
+    const btn = (label, on, props = {}) => h('button', { type: 'button', onClick: on, ...props }, label);
+    createApp({ render: () => [
+      h('header', { id: 'top' }, [
+        h('h1', ['Steel Works', h('small', 'Andrew Carnegie Foundry Simulator')]),
+        h('nav', { 'aria-label': 'Simulator controls' }, [
+          h('select', { 'aria-label': 'Go to a station', value: '', onChange: e => { if (e.target.value !== '') sim.go(+e.target.value); e.target.value = ''; } }, [h('option', { value: '' }, 'Go to a station…'), ...S.stations.map((n, i) => h('option', { value: i }, n))]),
+          h('span', { class: 'seg', role: 'group', 'aria-label': 'Ambiance' }, [...MOODS.map(([k, label]) => btn(label, () => { S.mood = k; S.cycle = false; sim.mood(k); }, { class: 'mood', 'aria-pressed': String(!S.cycle && S.mood === k) })), btn('Cycle', () => { S.cycle = !S.cycle; sim.cycle(S.cycle); }, { class: 'mood', 'aria-pressed': String(S.cycle) })]),
+          btn(S.tour ? 'Tour on' : 'Tour off', () => sim.tour(!S.tour)),
+          btn(S.uneven ? 'Run stations in step' : 'Run stations unevenly', () => { S.uneven = !S.uneven; sim.uneven(S.uneven); }, { 'aria-pressed': String(S.uneven) }),
+          btn(S.labels ? 'Labels on' : 'Labels off', () => { S.labels = !S.labels; sim.labels(S.labels); }, { 'aria-pressed': String(S.labels) }),
+          btn('Supply desk', () => D && D.toggle()),
+          btn('Whole works', () => sim.look()),
+          h('a', { class: 'btn', href: 'crater/index.html' }, 'Crater Maker'),
+          h('a', { class: 'btn', href: 'index.html#foundry' }, 'Mathematical Index')])]),
+      h('footer', { id: 'foot' }, [
+        h('div', { style: 'flex:1;min-width:0' }, [h('p', { id: 'note' }, S.note), h('p', { id: 'bdline', class: 'bd-line' })]),
+        h('div', { class: 'meters', role: 'img', 'aria-label': 'Pace of the six stations: ' + S.pace.map((p, i) => NAMES[i] + ' ' + Math.round(p * 100) + '%').join(', ') }, S.pace.map((p, i) => h('i', { class: p - S.line < .004 && S.line < .995 ? 'slow' : '', title: NAMES[i], style: { '--p': Math.min(1, p / 1.6) } })))])] }).mount('#hud');
+    nextTick(room); addEventListener('resize', room);
+    document.addEventListener('visibilitychange', () => sim.visible(!document.hidden));
+  }
+} catch (err) { $('note').textContent = 'The simulator needs WebGL and a connection to load its 3D library.'; console.error(err); }
+</script>
+</body>
+</html>

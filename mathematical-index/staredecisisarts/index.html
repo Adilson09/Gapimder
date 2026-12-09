@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8ff">
+<meta name="description" content="StareDecisisArts: a film and game studio simulator in the Mathematical Index. Ten invented people at ten computers make one film or one game. Sell as many copies as you can without overspending, missing the quality bar or breaking the team.">
+<title>StareDecisisArts · Film and Game Studio Simulator · Mathematical Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../type.css">
+<link rel="stylesheet" href="css/studio.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="index.html" aria-label="StareDecisisArts, the game">
+    <span><b>StareDecisisArts</b><small>FILM AND GAME STUDIO SIMULATOR</small></span>
+  </a>
+  <nav aria-label="Pages">
+    <a href="index.html#studio" aria-current="page">Studio</a><a href="plan.html">Plan</a><a href="progress.html">Progress</a><a href="index.html#sources">Sources</a><a href="../index.html">Mathematical Index ↗</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="setup" aria-labelledby="hero-h">
+  <div class="shell hero-head">
+    <p class="eyebrow">Film production · Game design · Scientific management</p>
+    <div>
+      <h1 id="hero-h">Ten offices, <em>one release.</em></h1>
+      <p class="deck" style="margin-top:14px">Ten invented people at ten computers make one film or one game. Sell as many copies as you can without overspending, missing the quality bar or breaking the team.</p>
+      <div class="flagship" id="flagship" style="margin-top:18px"></div>
+    </div>
+    <form class="newgame" id="newgame" aria-labelledby="ng-h">
+      <h2 id="ng-h">New game</h2>
+      <fieldset>
+        <legend>What the studio makes</legend>
+        <span class="seg" role="radiogroup" aria-label="Production">
+          <label><input type="radio" name="mode" value="game" checked><span>Game: Civil Wars</span></label>
+          <label><input type="radio" name="mode" value="film"><span>Film: Long Patience</span></label>
+        </span>
+      </fieldset>
+      <div class="row">
+        <label>Seed<input type="number" id="ng-seed" min="1" max="4294967295" step="1" inputmode="numeric" style="width:9.5em"></label>
+        <label>Quality bar<select id="ng-bar"></select></label>
+        <label>QA plan<select id="ng-qa"><option value="1" selected>As planned</option><option value="1.5">Half again</option><option value="0.75">Three quarters</option></select></label>
+      </div>
+      <div class="row" id="ng-game">
+        <label>Storefront<select id="ng-store"><option value="main" selected>Main store</option><option value="alt">Alternative store</option></select></label>
+        <label>Engine<select id="ng-engine"><option value="licensed" selected>Licensed engine</option><option value="own">Our own engine</option></select></label>
+      </div>
+      <p class="hint" id="ng-hint"></p>
+      <div class="row">
+        <button class="btn primary" type="submit" id="ng-start">Start</button>
+        <button class="btn" type="button" id="ng-continue" hidden>Continue</button>
+      </div>
+      <p class="hint" id="ng-save" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section id="studio" aria-labelledby="studio-h">
+  <h2 id="studio-h" class="sr">The studio</h2>
+  <div class="plate" id="plate">
+    <div class="stage" id="stage">
+      <canvas tabindex="0" role="img" aria-label="A cut-away model of a studio with ten offices on two sides of a corridor. Back row, west to east: kitchen, producer, director, writer, storyboard artist, cinematographer. Front row, east to west: animator, programmer, editor, sound designer, QA lead, then the screening room. Each person sits at a desk with two screens."></canvas>
+      <div class="labels"></div>
+      <div class="tip" hidden></div>
+      <p class="plate-cap"><b>PLATE I.</b> The studio with its roof removed and every wall cut on one sloping plane. Ideas travel east along the back row; made work comes back west along the front.</p>
+      <p class="stage-note" id="stage-note">The model opens when it comes into view.</p>
+      <button class="btn primary stage-start" type="button" id="stage-start" hidden>Open the studio</button>
+      <div class="zoom"><button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><span>Drag to turn the model. Select a person.</span></div>
+    </div>
+    <aside class="card" id="card" aria-live="polite" aria-label="Selected office"></aside>
+  </div>
+  <div class="shell controls">
+    <div class="strip" id="strip" role="group" aria-label="Phases of the production, drawn to their planned weeks"></div>
+    <div class="strip-cap"><span>&larr; ideas</span><span>each phase is drawn to its planned weeks; the fill is work done against the plan</span><span>sales &rarr;</span></div>
+    <div class="tools">
+      <button class="btn" type="button" data-view="all" aria-pressed="true">Whole studio</button>
+      <button class="btn" type="button" data-view="office" aria-pressed="false">One office</button>
+      <button class="btn" type="button" data-view="plan" aria-pressed="false">From above</button>
+      <span class="gap"></span>
+      <button class="btn" type="button" id="t-num" aria-pressed="false">Figure numbers</button>
+    </div>
+    <div class="turn" id="turn" aria-labelledby="turn-h">
+      <h3 id="turn-h" class="sr">This week</h3>
+      <div class="stats" id="turn-stats" aria-live="polite"></div>
+      <div class="acts">
+        <button class="btn primary" type="button" id="play-week">Play a week</button>
+        <button class="btn primary" type="button" id="play-next">Play to the next decision</button>
+        <button class="btn" type="button" id="replay">Replay this seed</button>
+        <a class="btn" href="#setup" id="newgame-link">New game</a>
+      </div>
+      <p class="msg" id="turn-msg" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="shell" id="desk" aria-labelledby="desk-h">
+  <div class="sec-head">
+    <p class="eyebrow">The producer's desk</p>
+    <h2 id="desk-h">Who works on what, and how long.</h2>
+    <p class="deck">Choices take effect when you play the next week. Luck is tied to the seed, so there is no undo: a replay of the same seed meets the same luck.</p>
+  </div>
+  <div class="panel" id="team-panel">
+    <header><b>TEAM</b><span>Ten people, ten offices</span><em id="team-week"></em></header>
+    <div class="body">
+      <div class="form" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+        <label class="field">Hours for everyone<select id="all-hours"></select><small>In the game, output stops rising hour for hour above 49 h and hardly rises above 56 h. Game values, set to the levels reported by <a href="#src-gp-hours-output-curve">Pencavel (2015)</a>; primary not opened.</small></label>
+        <label class="field">Tasks for everyone<select id="all-tasks"></select><small>Own work: fixes first by the fixes rule, then the front phase or the next.</small></label>
+      </div>
+      <div class="table-wrap"><table class="team" id="team"></table></div>
+      <p class="gv">Morale, fatigue and load are game values (0–100; load is hours ÷ 40).</p>
+    </div>
+  </div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="panel" id="inbox-panel">
+      <header><b>INBOX</b><span>Creative chances and cases</span><em id="inbox-count"></em></header>
+      <div class="body"><div class="inbox" id="inbox" aria-live="polite"></div></div>
+    </div>
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="panel" id="market-panel">
+        <header><b>MARKET</b><span id="market-title">Market and release</span><em id="market-note"></em></header>
+        <div class="body" id="market"></div>
+      </div>
+      <div class="panel" id="quality-panel">
+        <header><b>QUALITY</b><span>Defects, review and the bar</span><em id="quality-note"></em></header>
+        <div class="body" id="quality"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shell" id="precedents" aria-labelledby="prec-h">
+  <div class="sec-head">
+    <p class="eyebrow">Stare decisis</p>
+    <h2 id="prec-h">Rules you decide become precedent.</h2>
+    <p class="deck">Under stare decisis, courts follow their earlier decisions when later cases raise the same or closely related issues. Here a rule you decide is cheap to follow and costly to overturn, and older rules cost more.</p>
+  </div>
+  <div class="cases" id="prec-list"></div>
+  <p class="gv" style="margin-top:12px">The doctrine as described in <a href="https://en.wikipedia.org/wiki/Precedent">Precedent, Wikipedia</a> (the article the name Stare decisis leads to). Follow, overturn and distinguish costs are game values.</p>
+</section>
+
+<section class="shell" id="ledger" aria-labelledby="led-h">
+  <div class="sec-head">
+    <p class="eyebrow">The ledger</p>
+    <h2 id="led-h">Where the money went.</h2>
+    <p class="deck">Canadian dollars, Montreal rent. Payroll is paid on 37.5 hours a week for everyone employed, busy or idle.</p>
+  </div>
+  <div class="grid2">
+    <div class="panel"><header><b>TOTALS</b><span>By category since week 0</span><em id="led-note"></em></header><div class="body"><div class="table-wrap"><table id="led-totals"></table></div></div></div>
+    <div class="panel"><header><b>WEEKS</b><span>The last twelve weeks</span></header><div class="body"><div class="table-wrap"><table id="led-weeks"></table></div></div></div>
+  </div>
+  <div class="charts" id="charts" style="margin-top:18px"></div>
+</section>
+
+<section class="shell" id="result" aria-labelledby="res-h" hidden>
+  <div class="sec-head">
+    <p class="eyebrow">The end of the run</p>
+    <h2 id="res-h">The result.</h2>
+    <p class="deck" id="res-deck"></p>
+  </div>
+  <div class="result" id="res-body" aria-live="polite"></div>
+</section>
+
+<section class="shell" id="sources" aria-labelledby="src-h">
+  <div class="sec-head">
+    <p class="eyebrow">What the engine stands on</p>
+    <h2 id="src-h">Sources.</h2>
+    <p class="deck">Each number in the engine is labelled. Quoted values come from a page that was opened. Measured values were computed from a public dataset. Reported values come from a search summary whose page was not opened, so they are used only as game values. Everything else is a game value.</p>
+  </div>
+  <ul class="srcs" id="src-list"></ul>
+  <details class="more" id="params-more"><summary>All engine parameters, with their labels</summary><div><div class="table-wrap"><table id="params"></table></div></div></details>
+  <div class="prose" style="margin-top:28px" id="calib"></div>
+</section>
+
+<section class="shell" id="help" aria-labelledby="help-h">
+  <div class="sec-head">
+    <p class="eyebrow">How to play</p>
+    <h2 id="help-h">Eight steps, and what is real here.</h2>
+    <p class="deck">A run is one production, played a week at a time, from the first idea to the end of a year of sales.</p>
+  </div>
+  <div class="grid2">
+    <ol class="steps">
+      <li>Pick a game or a film, a seed and a quality bar, then press Start. The game is Civil Wars; the film is Long Patience, set in the same world.</li>
+      <li>Select a person in the model or in the team table to see their task, hours, morale and fatigue.</li>
+      <li>Set hours and tasks. Long weeks add output at first, then fatigue, defects and lost morale take it back.</li>
+      <li>Move idle people to help a role that is behind. They start slowly and take time from the people who teach them.</li>
+      <li>Answer the cases as they come. Your first answer becomes precedent: it binds later weeks until you overturn it.</li>
+      <li>Weigh each creative chance against what the same people, weeks and money would earn elsewhere. The card shows both, computed over the same futures.</li>
+      <li>Set marketing, price and the release plan. The store review or the QC check can still send the work back.</li>
+      <li>Play a week at a time or to the next decision. The run ends a year after release, or if the money runs out.</li>
+    </ol>
+    <div class="prose" id="real"></div>
+  </div>
+  <div class="table-wrap" style="margin-top:24px"><table id="difficulties"></table></div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="shell">
+  <div><b class="w">StareDecisisArts</b><p>A film and game studio simulator in the Mathematical Index.</p><p style="margin-top:14px" id="build-date">First build, 7 December 2026.</p></div>
+  <div><h4>Elsewhere in the Index</h4><ul>
+    <li><a href="../index.html#staredecisisarts">The studio on the home page</a></li>
+    <li><a href="../index.html#t-film-production-story-boarding-and-cinematography">Film production: story boarding and cinematography</a></li>
+    <li><a href="../watchmaking/index.html">Swiss Watch Manufacturing</a></li>
+    <li><a href="plan.html">Measured plan and all ten offices</a></li>
+    <li><a href="progress.html">The production record</a></li>
+  </ul></div>
+  <div><h4>About this exhibit</h4><p>A design study. The studio and its people are invented. Wages, fees, sales shapes and the hard parts of production follow the sources listed on the game page; everything else is a game value and is marked as one.</p></div>
+</div></footer>
+
+<noscript><p class="shell" style="padding:20px 0">The game runs in JavaScript. The <a href="plan.html">measured plan</a> and the <a href="progress.html">production record</a> read without it.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

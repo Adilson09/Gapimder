@@ -1,0 +1,1419 @@
+[
+  {
+    "title": "Hyperbolic geometry",
+    "aliases": [
+      "Sources of Hyperbolic Geometry",
+      "non-Euclidean geometry",
+      "parallel postulate",
+      "Beltrami",
+      "Klein",
+      "Poincaré",
+      "Bolyai",
+      "Lobachevsky",
+      "Lobachevskii",
+      "geometry"
+    ],
+    "steps": [
+      {
+        "date": "1996",
+        "who": "John Stillwell, translator and commentator",
+        "claim": "Sources of Hyperbolic Geometry brings together English translations of papers by Beltrami, Klein, and Poincaré. It offers a route from the modern subject back to its original models, transformations, and arguments.",
+        "url": "https://doi.org/10.1090/hmath/010"
+      },
+      {
+        "date": "1882",
+        "who": "Henri Poincaré",
+        "claim": "Théorie des groupes fuchsiens studies discrete groups of transformations through non-Euclidean geometry. Hyperbolic geometry becomes a working tool for understanding functions and their symmetries, beyond the question of whether alternative geometries are possible.",
+        "url": "https://henripoincarepapers.univ-nantes.fr/en/bibliohp/ajax.php?bibkey=hp1882am"
+      },
+      {
+        "date": "1871",
+        "who": "Felix Klein",
+        "claim": "Über die sogenannte Nicht-Euklidische Geometrie connects non-Euclidean measurement with projective geometry. The projective approach places several geometries within a common mathematical framework.",
+        "url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN243240503/LOG_0031.pdf"
+      },
+      {
+        "date": "1868",
+        "who": "Eugenio Beltrami",
+        "claim": "Saggio di interpretazione della geometria Non-Euclidea supplies an interpretation of non-Euclidean geometry using established mathematics. This shifts the issue from a search for contradiction toward the construction and study of models.",
+        "url": "https://gdz.sub.uni-goettingen.de/id/PPN578631105"
+      },
+      {
+        "date": "1832",
+        "who": "János Bolyai",
+        "claim": "Bolyai's Appendix appears with his father Farkas Bolyai's Tentamen. It develops a geometry without settling the parallel axiom in advance, separating common geometric results from those that depend on the Euclidean assumption.",
+        "url": "https://real-eod.mtak.hu/1236/"
+      },
+      {
+        "date": "1829",
+        "who": "Nikolai Lobachevsky",
+        "claim": "Lobachevsky begins publishing his geometry in the Kazan Messenger. His independent account appears before Bolyai’s Appendix. In modern terms, more than one line through a point outside a given line can avoid meeting it in the hyperbolic plane.",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lobachevsky/"
+      },
+      {
+        "date": "c. 300 BCE",
+        "who": "Euclid",
+        "claim": "Book I of the Elements lists the parallel postulate separately from its other starting assumptions. Reading it backward from hyperbolic geometry reveals why changing a postulate can change the resulting mathematical world.",
+        "url": "https://www.maths.tcd.ie/~dwilkins/Courses/MA232A/MA232A_Mich2015/EuclidResources/EuclidAxiomSystem.php"
+      }
+    ],
+    "coverage": "This trail follows the parallel postulate into two independent nineteenth-century treatments and the later construction of models. The modern translation is a guide to historical papers.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · II.2, p. 83 (geometry)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=1"
+      },
+      {
+        "label": "The Princeton Companion to Mathematics · III.28, p. 208 (Fuchsian groups)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "title": "Reverse mathematics",
+    "aliases": [
+      "Reverse Mathematics: Proofs from the Inside Out",
+      "axioms",
+      "RCA0",
+      "WKL0",
+      "weak König's lemma",
+      "Friedman",
+      "Simpson",
+      "reverse math"
+    ],
+    "steps": [
+      {
+        "date": "2020",
+        "who": "Takayuki Kihara",
+        "claim": "The Brouwer Invariance Theorems in Reverse Mathematics answers a question highlighted in Stillwell's book: specified forms of Brouwer's invariance theorems are equivalent to weak König's lemma over RCA0. The formulation and base theory are essential parts of the result.",
+        "url": "https://arxiv.org/abs/2002.10715"
+      },
+      {
+        "date": "2018",
+        "who": "John Stillwell",
+        "claim": "Reverse Mathematics: Proofs from the Inside Out introduces the subject through basic analysis. Instead of asking only whether axioms prove a theorem, the reader asks whether that theorem can recover the required axiom over a weaker base.",
+        "url": "https://press.princeton.edu/books/hardcover/9780691177175/reverse-mathematics"
+      },
+      {
+        "date": "2009",
+        "who": "Stephen G. Simpson",
+        "claim": "The second edition of Subsystems of Second Order Arithmetic develops a systematic account of the axioms needed for theorems in analysis, algebra, and topology. Its case studies connect ordinary mathematics with precise subsystems of second-order arithmetic.",
+        "url": "https://www.cambridge.org/core/books/subsystems-of-second-order-arithmetic/EA16CB4305831530B7015D6BC46B7424"
+      },
+      {
+        "date": "1983",
+        "who": "Harvey Friedman, Stephen G. Simpson, and Rick L. Smith",
+        "claim": "Countable Algebra and Set Existence Axioms investigates how algebraic existence theorems correspond to set-existence principles. It is an early detailed application of the reverse-mathematical method to countable algebra.",
+        "url": "https://doi.org/10.1016/0168-0072(83)90012-X"
+      },
+      {
+        "date": "1975",
+        "who": "Harvey Friedman",
+        "claim": "Some Systems of Second Order Arithmetic and Their Use presents the foundational program through selected systems and mathematical theorems. The paper was published in the proceedings of the 1974 International Congress of Mathematicians; 1975 is its publication year.",
+        "url": "https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM1974.1/ICM1974.1.ocr.pdf"
+      }
+    ],
+    "coverage": "This trail follows a research programme in subsystems of second-order arithmetic. A reversal specifies a theorem, a base theory and an axiom recovered over that base.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · IV.23, p. 635 (logic and model theory)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "title": "Population dynamics and projections",
+    "aliases": [
+      "Population Dynamics and Projection Methods",
+      "population projections",
+      "demography",
+      "John Stillwell and Martin Clarke",
+      "cohort-component models",
+      "Leslie matrix",
+      "migration",
+      "population"
+    ],
+    "steps": [
+      {
+        "date": "2024",
+        "who": "United Nations DESA, Population Division",
+        "claim": "World Population Prospects 2024 advances populations by age and sex using assumptions about fertility, mortality and migration. The published methodology specifies how each component enters the projection. Changing an assumption can change the resulting population.",
+        "url": "https://population.un.org/wpp/assets/Files/WPP2024_Methodology.pdf"
+      },
+      {
+        "date": "2011",
+        "who": "John Stillwell and Martin Clarke, editors",
+        "claim": "Population Dynamics and Projection Methods collects work on population accounts, migration, multiregional projection and spatial microsimulation. Its co-editor John Stillwell is a Leeds geographer. The other Stillwell titles in this index are by the mathematician of the same name.",
+        "url": "https://link.springer.com/book/10.1007/978-90-481-8930-4"
+      },
+      {
+        "date": "1945",
+        "who": "P. H. Leslie",
+        "claim": "On the Use of Matrices in Certain Population Mathematics represents age-structured population change with a matrix. Fertility contributes new individuals, while survival moves existing cohorts between age classes, making repeated projection a linear-algebra calculation under fixed rates.",
+        "url": "https://www.math.utah.edu/~keener/classes/math5110/papers/leslie.pdf"
+      },
+      {
+        "date": "1693",
+        "who": "Edmond Halley",
+        "claim": "Halley's study of the Breslau bills of mortality constructs an age-based life table and applies it to life annuities. The work links observed deaths, survival by age, and calculations about future payments.",
+        "url": "https://jhanley.biostat.mcgill.ca/c609/material/Halley1693.pdf"
+      },
+      {
+        "date": "1662",
+        "who": "John Graunt",
+        "claim": "Natural and Political Observations Made upon the Bills of Mortality turns London's recorded births and deaths into quantitative questions about population and survival. It provides an early example of reasoning from incomplete administrative counts.",
+        "url": "https://wellcomecollection.org/works/ear22f7e"
+      }
+    ],
+    "coverage": "Read the life tables, the matrix model and the UN projections as three kinds of calculation. A survival table alone cannot project a population with births and migration.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · VII.2, p. 837 (mathematical biology)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=4"
+      },
+      {
+        "label": "The Princeton Companion to Applied Mathematics · IV.10, p. 263 (matrix analysis)",
+        "url": "https://assets.press.princeton.edu/chapters/c10592.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "title": "Algebra: equations and structures",
+    "aliases": [
+      "Elements of Algebra",
+      "Elements of Algebra: Geometry, Numbers, Equations",
+      "abstract algebra",
+      "groups",
+      "rings",
+      "fields",
+      "Galois theory",
+      "Noether",
+      "algebra"
+    ],
+    "steps": [
+      {
+        "date": "1994",
+        "who": "John Stillwell",
+        "claim": "Elements of Algebra: Geometry, Numbers, Equations motivates abstract structures through concrete problems, including geometric construction and solution by radicals. The historical problems explain why fields and groups belong in the same subject.",
+        "url": "https://link.springer.com/book/10.1007/978-1-4757-3976-3"
+      },
+      {
+        "date": "1930",
+        "who": "B. L. van der Waerden",
+        "claim": "The first volume of Moderne Algebra presents a structural approach drawing on lectures by Emmy Noether and Emil Artin. Groups, rings, and fields become organizing objects rather than separate collections of calculation techniques.",
+        "url": "https://link.springer.com/book/10.1007/978-3-662-41906-9"
+      },
+      {
+        "date": "1921",
+        "who": "Emmy Noether",
+        "claim": "Idealtheorie in Ringbereichen develops ideal theory through general conditions on rings, including chain conditions. Such hypotheses let one prove decomposition results for entire classes of algebraic objects.",
+        "url": "https://link.springer.com/article/10.1007/BF01464225"
+      },
+      {
+        "date": "1846",
+        "who": "Évariste Galois; published by Joseph Liouville",
+        "claim": "Galois's memoir on the conditions for solving equations by radicals is published posthumously. It relates allowable permutations of roots to algebraic solvability. The manuscript predates publication; the surviving papers belong to his work of the 1820s and early 1830s.",
+        "url": "https://bibnum.institutdefrance.fr/records/item/25215-manuscrits-d-evariste-galois"
+      },
+      {
+        "date": "1824",
+        "who": "Niels Henrik Abel",
+        "claim": "Abel publishes a proof that the general quintic equation has no solution by radicals. Particular quintics can be solved by radicals. Galois later describes how a group attached to an equation distinguishes the solvable cases.",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Abel/"
+      },
+      {
+        "date": "1545",
+        "who": "Girolamo Cardano",
+        "claim": "Cardano’s Ars Magna publishes solutions for types of cubic equation developed by Scipione del Ferro and Niccolò Tartaglia, and credits Lodovico Ferrari with the quartic method. The general quintic raised a different question about the limits of radical formulas.",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Cardan/"
+      },
+      {
+        "date": "c. 1070",
+        "who": "Omar Khayyam",
+        "claim": "In his algebraic treatise Khayyam classifies types of cubic equation and uses intersections of conics to construct positive roots. This gives a geometric approach to the cubic several centuries before methods by radicals appeared in print.",
+        "url": "https://www.iranicaonline.org/articles/khayyam-omar/khayyam-omar-xiv-as-mathematician/",
+        "atlasEntry": "khayyam"
+      },
+      {
+        "date": "c. 825",
+        "who": "Muhammad ibn Musa al-Khwarizmi",
+        "claim": "His Baghdad treatise groups linear and quadratic problems into types expressed in words. For quadratics involving a square and roots, completing a square gives a procedure with a geometric justification.",
+        "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/",
+        "atlasEntry": "khwar"
+      },
+      {
+        "date": "Early second millennium BCE",
+        "who": "Old Babylonian scribe, tablet BM 13901",
+        "claim": "The first problem combines an area and a square-side. In modern symbols it asks for a positive x satisfying x² + x = 3/4. The scribe’s instructions complete a square and give x = 1/2. The symbols are a modern translation of a worked problem.",
+        "url": "https://rucforsk.ruc.dk/ws/portalfiles/portal/37561378/Hoyrup_2012_b_Mathematical_justification_as_non_conceptualized_practice_S_.pdf#page=7"
+      }
+    ],
+    "coverage": "Trace equations from a specific Babylonian square problem through written quadratic and cubic procedures to the question of solvability by radicals. The trail also includes ideal theory as a separate strand of modern algebra.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · II.3, p. 95 (the rise of abstract algebra)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=1"
+      },
+      {
+        "label": "The Princeton Companion to Mathematics · V.21, p. 708 (the quintic)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "title": "Number theory: arithmetic to ideals",
+    "aliases": [
+      "Elements of Number Theory",
+      "Algebraic Number Theory for Beginners",
+      "Following a Path From Euclid to Noether",
+      "primes",
+      "Diophantine equations",
+      "ideal theory",
+      "Dedekind",
+      "Gauss",
+      "number theory",
+      "number"
+    ],
+    "steps": [
+      {
+        "date": "2022",
+        "who": "John Stillwell",
+        "claim": "Algebraic Number Theory for Beginners follows the problem of extending unique prime factorization to larger number systems. Its route leads from integer equations to rings, ideals, modules, and the conditions underlying Dedekind domains.",
+        "url": "https://www.cambridge.org/core/books/algebraic-number-theory-for-beginners/D5E1C434DCC197FD01AA9EF5634FECD8"
+      },
+      {
+        "date": "2003",
+        "who": "John Stillwell",
+        "claim": "Elements of Number Theory uses polynomial equations in integers to motivate rings and ideals. The date follows the publisher's 2003 edition designation; some catalogues record its initial release in December 2002.",
+        "url": "https://link.springer.com/book/10.1007/978-0-387-21735-2"
+      },
+      {
+        "date": "1995",
+        "who": "Andrew Wiles, with a companion paper by Richard Taylor and Wiles",
+        "claim": "Wiles proves modularity for semistable elliptic curves over the rationals, using a companion result with Richard Taylor. Combined with Ribet’s earlier work on what a counterexample to Fermat’s theorem would imply, this excludes such a counterexample.",
+        "url": "https://annals.math.princeton.edu/1995/141-3/p01",
+        "alsoRead": [
+          {
+            "label": "The Taylor–Wiles companion paper",
+            "url": "https://annals.math.princeton.edu/1995/141-3/p02"
+          }
+        ]
+      },
+      {
+        "date": "1877",
+        "who": "Richard Dedekind",
+        "claim": "Dedekind’s French exposition of ideal theory explains how every nonzero proper ideal of the ring of integers of a number field factors uniquely into prime ideals. Individual elements in the same ring can have inequivalent factorizations. His earlier account of ideals appeared in 1871.",
+        "url": "https://www.cambridge.org/core/books/theory-of-algebraic-integers/48966CBEAC125B756857E35428D75D79"
+      },
+      {
+        "date": "1801",
+        "who": "Carl Friedrich Gauss",
+        "claim": "Disquisitiones Arithmeticae organizes higher arithmetic through congruences, quadratic forms, and reciprocity. Its systematic treatment makes number theory a connected theory rather than a list of isolated numerical observations.",
+        "url": "https://www.e-rara.ch/zut/content/titleinfo/1254642"
+      },
+      {
+        "date": "c. 300 BCE",
+        "who": "Euclid",
+        "claim": "Elements IX.20 proves that no finite collection exhausts the primes. The argument constructs a number that forces a new prime divisor, showing how finite reasoning can establish an unlimited supply of mathematical objects.",
+        "url": "https://www.claymath.org/library/historical/euclid/files/elem.9.20.html"
+      }
+    ],
+    "coverage": "The trail follows prime factorization in number fields and the search for solutions of integer equations. It shows where these problems call for different tools.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · IV.1, p. 315 (algebraic numbers)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=2"
+      },
+      {
+        "label": "The Princeton Companion to Mathematics · V.10, p. 691 (Fermat’s last theorem)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "title": "Proof and mathematical foundations",
+    "aliases": [
+      "The Story of Proof",
+      "Logic and the History of Mathematics",
+      "proof theory",
+      "Hilbert",
+      "Gödel",
+      "Gentzen",
+      "Frege",
+      "formal systems",
+      "Elements of Mathematics",
+      "proof",
+      "logic"
+    ],
+    "steps": [
+      {
+        "date": "2022",
+        "who": "John Stillwell",
+        "claim": "The Story of Proof: Logic and the History of Mathematics traces the development of mathematical proof and of logic as a mathematical subject. It supplies a modern starting point for returning to the original arguments and their changing standards.",
+        "url": "https://press.princeton.edu/books/hardcover/9780691234366/the-story-of-proof"
+      },
+      {
+        "date": "1936",
+        "who": "Gerhard Gentzen",
+        "claim": "Gentzen proves the consistency of first-order Peano arithmetic using transfinite induction along an ordering of type ε₀. The metatheory supplies a form of induction whose full strength Peano arithmetic cannot establish internally.",
+        "url": "https://link.springer.com/article/10.1007/BF01565428"
+      },
+      {
+        "date": "1931",
+        "who": "Kurt Gödel",
+        "claim": "Gödel uses arithmetic to encode formulas and proofs. His original undecidability proof assumes ω-consistency for the two-sided result. The later Gödel–Rosser form shows that any consistent, effectively axiomatized theory extending sufficient arithmetic leaves some sentence undecided.",
+        "url": "https://doi.org/10.1007/BF01700692",
+        "alsoRead": [
+          {
+            "label": "Original and later consistency assumptions",
+            "url": "https://plato.stanford.edu/entries/goedel-incompleteness/"
+          }
+        ]
+      },
+      {
+        "date": "1930",
+        "who": "Kurt Gödel",
+        "claim": "The completeness theorem for first-order logic connects validity in every structure with formal provability. This semantic completeness differs from the claim that a chosen arithmetic theory decides every sentence; the 1930 and 1931 results address different properties.",
+        "url": "https://link.springer.com/article/10.1007/BF01696781"
+      },
+      {
+        "date": "1900",
+        "who": "David Hilbert",
+        "claim": "Hilbert's second problem asks for a proof of the consistency of arithmetic. His Paris problem agenda supplies a precise historical question against which later foundational successes and limitations can be assessed. The linked English translation was published in 1902.",
+        "url": "https://mathcs.clarku.edu/~djoyce/hilbert/problems.html"
+      },
+      {
+        "date": "1879",
+        "who": "Gottlob Frege",
+        "claim": "Begriffsschrift presents a formal notation for logical inference, including quantified relationships. It helps turn the form of an argument into something that can itself be studied mathematically.",
+        "url": "https://gdz.sub.uni-goettingen.de/download/pdf/PPN538957069/PPN538957069.pdf"
+      },
+      {
+        "date": "c. 300 BCE",
+        "who": "Euclid",
+        "claim": "The Elements organizes propositions around definitions, postulates, common notions, and demonstrations. Its deductive architecture is a historical point of comparison for later formal axiomatic systems, even though its standards are not identical to modern formal logic.",
+        "url": "https://www.claymath.org/library/historical/euclid/index.html"
+      }
+    ],
+    "coverage": "A consistent formal theory never proves both a sentence and its negation. A complete theory decides every sentence in its language. Completeness of a proof calculus is a third property. It derives every formula valid in all structures.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · II.6–II.7, pp. 129 and 142 (proof and foundations)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=1"
+      },
+      {
+        "label": "The Princeton Companion to Mathematics · V.15, p. 700 (Gödel’s theorem)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=2"
+      }
+    ]
+  },
+  {
+    "title": "Real numbers and analysis",
+    "aliases": [
+      "The Real Numbers",
+      "An Introduction to Set Theory and Analysis",
+      "real analysis",
+      "continuity",
+      "infinity",
+      "Dedekind cuts",
+      "Cantor",
+      "Riemann",
+      "Cauchy",
+      "analysis",
+      "calculus"
+    ],
+    "steps": [
+      {
+        "date": "2013",
+        "who": "John Stillwell",
+        "claim": "The Real Numbers connects constructions of the real number system with limits and calculus. For example, the least-upper-bound property says that every nonempty subset of the reals with an upper bound has a least upper bound in the reals.",
+        "url": "https://link.springer.com/book/10.1007/978-3-319-01577-4"
+      },
+      {
+        "date": "1874",
+        "who": "Georg Cantor",
+        "claim": "Cantor proves that the real algebraic numbers can be listed while a real interval cannot be exhausted by a sequence. His argument distinguishes sizes of infinite sets; the famous diagonal argument came later.",
+        "url": "https://geodesic.mathdoc.fr/item/JRAM_1874__77_148238/"
+      },
+      {
+        "date": "1872",
+        "who": "Richard Dedekind",
+        "claim": "Continuity and Irrational Numbers constructs real numbers through cuts in the rational numbers. This gives an arithmetic account of continuity without taking a geometric line as its unexplained foundation. The linked English translation is from 1901.",
+        "url": "https://www.gutenberg.org/files/21016/21016-pdf.pdf"
+      },
+      {
+        "date": "1872",
+        "who": "Georg Cantor",
+        "claim": "Cantor gives another construction of the real numbers using rational fundamental sequences, now called Cauchy sequences. Sequences that approach each other represent the same real number. This construction and Dedekind’s cuts give isomorphic complete ordered fields.",
+        "url": "https://plato.stanford.edu/entries/reverse-mathematics/"
+      },
+      {
+        "date": "1867",
+        "who": "Bernhard Riemann; published by Richard Dedekind",
+        "claim": "Riemann's work on representation by trigonometric series appears posthumously. Its investigation of integrability and highly discontinuous functions expands the questions analysis must answer. This is the publication date of an earlier habilitation manuscript.",
+        "url": "https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Trig/"
+      },
+      {
+        "date": "1821",
+        "who": "Augustin-Louis Cauchy",
+        "claim": "Cours d'analyse develops a systematic treatment of limits, continuity, convergence, and infinite series. Its definitions and arguments mark a major stage in the effort to make analysis precise, while leaving questions that later nineteenth-century work would refine.",
+        "url": "https://catalogue.bnf.fr/ark:/12148/cb302073247"
+      },
+      {
+        "date": "1660s–1684",
+        "who": "Isaac Newton and Gottfried Wilhelm Leibniz",
+        "claim": "Newton studies quantities generated by motion and their rates of change in the 1660s. Leibniz develops an independent differential calculus and publishes his rules in 1684. Nineteenth-century work later supplies arithmetic constructions of the real line on which to formulate limits.",
+        "url": "https://www.newton.ac.uk/about/isaac-newton/isaac-newtons-life/",
+        "atlasEntry": "calculus",
+        "alsoRead": [
+          {
+            "label": "Leibniz’s calculus notation",
+            "url": "https://mathshistory.st-andrews.ac.uk/Miller/mathsym/calculus/"
+          }
+        ]
+      },
+      {
+        "date": "c. 300 BCE",
+        "who": "Euclid, Elements XII.2",
+        "claim": "Euclid proves that the areas of two circles are in the ratio of the squares on their diameters. Inscribed polygons can reduce the remaining area below an assigned difference. This is a geometric antecedent for approximation arguments, centuries before the modern definition of a real number.",
+        "url": "https://www.claymath.org/library/historical/euclid/files/elem.12.2.html"
+      }
+    ],
+    "coverage": "Cuts and fundamental sequences construct the real numbers. Cardinality tells us how many reals there are, while integration asks which functions admit a well-defined area or signed accumulation. Completeness here concerns gaps in the ordered field of reals. The two earliest entries illustrate calculus and geometric exhaustion before those arithmetic constructions.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · II.5, p. 117 (rigor in analysis)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=1"
+      },
+      {
+        "label": "The Princeton Companion to Mathematics · III.11, p. 170 (cardinality)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=1"
+      }
+    ]
+  },
+  {
+    "title": "Computability and the limits of procedure",
+    "aliases": [
+      "Roads to Infinity",
+      "The Mathematics of Truth and Proof",
+      "computability",
+      "Turing machines",
+      "Church",
+      "algorithms",
+      "Entscheidungsproblem",
+      "computer architecture",
+      "computation"
+    ],
+    "steps": [
+      {
+        "date": "2010",
+        "who": "John Stillwell",
+        "claim": "Roads to Infinity: The Mathematics of Truth and Proof connects infinity with logic, computation, and proof. Read backward, its questions lead to the formal models and impossibility results of the twentieth century.",
+        "url": "https://www.routledge.com/Roads-to-Infinity-The-Mathematics-of-Truth-and-Proof/Stillwell/p/book/9780429104947"
+      },
+      {
+        "date": "1970",
+        "who": "Yuri Matiyasevich, building on Martin Davis, Hilary Putnam and Julia Robinson",
+        "claim": "The Davis–Putnam–Robinson–Matiyasevich theorem completes the negative solution of Hilbert’s tenth problem. No algorithm decides for every polynomial with integer coefficients whether it has an integer solution.",
+        "url": "https://mathshistory.st-andrews.ac.uk/Extras/Robinson_Hilbert_10th/"
+      },
+      {
+        "date": "1945",
+        "who": "John von Neumann",
+        "claim": "First Draft of a Report on the EDVAC describes an organization for electronic computation using memory, arithmetic, and control. This is an engineering-design strand alongside computability theory; the report belongs to the collaborative EDVAC project at the Moore School.",
+        "url": "https://archive.computerhistory.org/resources/text/Knuth_Don_X4100/PDF_index/k-8-pdf/k-8-u2593-Draft-EDVAC.pdf"
+      },
+      {
+        "date": "1939",
+        "who": "Alan Turing",
+        "claim": "Systems of Logic Based on Ordinals develops ordinal logics and introduces computation relative to an oracle. An oracle is a mathematical assumption about access to answers, not a proposed device that physically solves an uncomputable problem. The related Princeton doctorate was awarded in 1938.",
+        "url": "https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-15"
+      },
+      {
+        "date": "1936–1937",
+        "who": "Alan Turing",
+        "claim": "On Computable Numbers defines an idealized machine model, explains universal simulation, and establishes an unsolvability result for the Entscheidungsproblem. The paper was submitted and first issued in parts in 1936; it appears in volume 42, commonly dated 1937.",
+        "url": "https://turingarchive.kings.cam.ac.uk/publications-lectures-and-talks-amtb/amt-b-12"
+      },
+      {
+        "date": "1936",
+        "who": "Alonzo Church",
+        "claim": "An Unsolvable Problem of Elementary Number Theory uses precise notions of effective calculation to prove an unsolvability result. Equivalence between formal computational models is a theorem; identifying them with every informal effective method is the Church–Turing thesis.",
+        "url": "https://www.ics.uci.edu/~lopes/teaching/inf212W12/readings/church.pdf"
+      },
+      {
+        "date": "1928",
+        "who": "David Hilbert and Wilhelm Ackermann",
+        "claim": "Their textbook formulates the Entscheidungsproblem for first-order logic. Can one effective procedure always decide whether a formula is valid in every structure? Church and Turing give independent negative answers in the 1930s.",
+        "url": "https://plato.stanford.edu/entries/church-turing/decision-problem.html"
+      },
+      {
+        "date": "1900",
+        "who": "David Hilbert",
+        "claim": "Hilbert's tenth problem asks for a procedure deciding whether a Diophantine equation has an integer solution. It gives a concrete example of the demand for a general method, distinct from the later first-order Entscheidungsproblem.",
+        "url": "https://mathcs.clarku.edu/~djoyce/hilbert/problems.html"
+      }
+    ],
+    "coverage": "Two decision problems appear here. One asks whether a first-order formula is logically valid. The other asks whether an integer polynomial equation has an integer solution. The EDVAC report is a separate engineering development.",
+    "readings": [
+      {
+        "label": "The Princeton Companion to Mathematics · II.4, p. 106 (algorithms)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=1"
+      },
+      {
+        "label": "The Princeton Companion to Mathematics · V.20, p. 706 (the halting problem)",
+        "url": "https://assets.press.princeton.edu/chapters/c8350.pdf#page=2"
+      }
+    ]
+  },
+{
+  "title": "General equilibrium and computable general equilibrium",
+  "aliases": [
+    "CGE",
+    "CGE theory",
+    "computable general equilibrium",
+    "general equilibrium",
+    "CGE Observatory",
+    "political economy",
+    "computational economics",
+    "economic equilibrium",
+    "general equilibrium theory",
+    "CGE models",
+    "GTAP",
+    "observatory",
+    "trade theory",
+    "social accounting matrix",
+    "Ricardo",
+    "David Ricardo",
+    "Walras",
+    "Léon Walras",
+    "Leon Walras",
+    "Tirole",
+    "Tiroke",
+    "Jean Tiroke",
+    "Jean Tirole",
+    "Piketty",
+    "Thomas Piketty",
+    "Pikety",
+    "Adilson Candundo",
+    "Candundo",
+    "Arrow-Debreu",
+    "SMD",
+    "Harberger",
+    "Scarf",
+    "Johansen",
+    "Armington",
+    "GEMPACK",
+    "ORANI",
+    "Leontief",
+    "Adam Smith",
+    "Cournot",
+    "Menger",
+    "Jevons",
+    "Marshall",
+    "Wassily Leontief",
+    "Ken Arrow",
+    "Gérard Debreu",
+    "Pareto",
+    "Shoven",
+    "Whalley",
+    "Hertel",
+    "McKenzie",
+    "François Quesnay",
+    "Quesnay",
+    "Francis Edgeworth",
+    "Francis Ysidro Edgeworth",
+    "Vilfredo Pareto",
+    "Eli Heckscher",
+    "Bertil Ohlin",
+    "Shizuo Kakutani",
+    "Kakutani",
+    "Abraham Wald",
+    "John Hicks",
+    "Lionel McKenzie",
+    "Kenneth Arrow",
+    "Gerard Debreu",
+    "Herbert Scarf",
+    "Terje Hansen",
+    "Leif Johansen",
+    "Paul Armington",
+    "Thomas Hertel",
+    "John Shoven",
+    "John Whalley",
+    "Arnold Harberger",
+    "Richard Stone",
+    "Graham Pyatt",
+    "Jeffery Round",
+    "Irma Adelman",
+    "Sherman Robinson",
+    "Kemal Derviş",
+    "Peter Dixon",
+    "John Nash",
+    "Emmanuel Saez",
+    "Gabriel Zucman",
+    "Augustin Cournot",
+    "Antoine Augustin Cournot",
+    "William Stanley Jevons",
+    "Carl Menger",
+    "Alfred Marshall",
+    "Maurice Allais",
+    "Paul Samuelson",
+    "Roy Radner",
+    "S. Rao Aiyagari",
+    "Thomas Rutherford",
+    "Dominique van der Mensbrugghe",
+    "Irving Fisher",
+    "Luitzen Egbertus Jan Brouwer",
+    "L. E. J. Brouwer",
+    "Brouwer",
+    "Gustav Cassel",
+    "Takashi Negishi",
+    "Frank Hahn",
+    "Lars Mathiesen",
+    "Dale Jorgenson",
+    "Peter Wilcoxen",
+    "Jonathan Eaton",
+    "Samuel Kortum",
+    "Erwin Corong",
+    "Standard GTAP Model"
+  ],
+  "coverage": "This trail follows price formation, proof of equilibrium, construction of national accounts, computational solution, and applications to trade, regulation and distribution. Its latest entries include Adilson Candundo’s country-film collection and GTAP’s benchmark database.",
+  "steps": [
+    {
+      "date": "2026",
+      "who": "GTAP 12 extends the observed benchmark years",
+      "claim": "The February 2026 release added 2019 and 2023 to the earlier benchmark years 2004, 2007, 2011, 2014 and 2017. These reconciled snapshots support calibration and historical comparison. A modeller must still choose equations and a policy shock to produce a counterfactual and check how countries are grouped into model regions.",
+      "url": "https://www.gtap.agecon.purdue.edu/resources/res_display.asp?RecordID=7618",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-gtap12"
+        }
+      ]
+    },
+    {
+      "date": "2026",
+      "who": "Adilson Candundo presents the CGE Observatory country films",
+      "claim": "Candundo’s Mathematical Index connects the country-film collection to the economics and mathematics behind the CGE Observatory. To interpret a film, identify its country, indicator, units, dates and source. A displayed historical series can motivate a policy question. A simulated policy effect additionally needs a documented model run, baseline and shock.",
+      "url": "https://cge-observatory-atlas.adilsoncandundo.chatgpt.site",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-candundo"
+        }
+      ]
+    },
+    {
+      "date": "2024",
+      "who": "Dominique van der Mensbrugghe documents ENVISAGE 10.4",
+      "claim": "ENVISAGE relates regional economic activity to energy use and greenhouse-gas emissions in a recursively dynamic global model. The January 2024 documentation records a particular model version. A policy experiment needs a baseline path, a specified intervention and assumptions about how production, investment and energy substitution respond.",
+      "url": "https://www.gtap.agecon.purdue.edu/models/envisage.aspx",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-envisage"
+        }
+      ]
+    },
+    {
+      "date": "2018",
+      "who": "Piketty, Emmanuel Saez and Gabriel Zucman construct distributional national accounts",
+      "claim": "For the United States, the authors combined tax records, surveys and national accounts to estimate how pre-tax and post-tax national income are distributed. These are empirical estimates. An applied model that distinguishes household groups can compare its baseline or its predicted distributional changes against suitably aligned measures.",
+      "url": "https://doi.org/10.1093/qje/qjx043",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-dina"
+        }
+      ]
+    },
+    {
+      "date": "2017",
+      "who": "Erwin Corong and colleagues document standard GTAP model version 7",
+      "claim": "Erwin Corong, Thomas Hertel, Robert McDougall, Marinos Tsigas and Dominique van der Mensbrugghe documented the model’s equations and how they had changed since the 1997 volume. Separating commodities from producing activities allows one sector to make several products and several sectors to make the same product. Model version and database release identify different parts of a reproducible run.",
+      "url": "https://doi.org/10.21642/JGEA.020101AF",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-gtapmodel7"
+        }
+      ]
+    },
+    {
+      "date": "2013",
+      "who": "Thomas Piketty brings historical wealth distribution into view",
+      "claim": "Le Capital au XXIᵉ siècle and the historical data work with Gabriel Zucman draw attention to who owns capital and how wealth relates to national income over time. These series can inform a distributional benchmark or a comparison with a model’s results. Translating household wealth into a specific CGE model still requires definitions of assets, groups and transfers.",
+      "url": "https://piketty.pse.ens.fr/en/capitalisback",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-piketty"
+        }
+      ]
+    },
+    {
+      "date": "2012",
+      "who": "Ianchovichina, McDougall and Walmsley explain Dynamic GTAP",
+      "claim": "Elena Ianchovichina and Robert McDougall’s model chapter, in the volume edited by Ianchovichina and Terrie Walmsley, explains how GDyn links successive equilibria through investment, capital accumulation and international ownership. Adaptive expectations guide investment. Two policies with the same first-year effect can therefore produce different later capital stocks.",
+      "url": "https://www.cambridge.org/core/books/abs/dynamic-modeling-and-applications-for-global-economic-analysis/theoretical-structure-of-dynamic-gtap/11B676F4B33C472C19F80AD132E7A505",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-gdyn"
+        }
+      ]
+    },
+    {
+      "date": "2003",
+      "who": "Budy Resosudarmo studies air quality and household income in Indonesia",
+      "claim": "The Indonesian model linked production to urban air pollution and fed the economic consequences of air quality back into the economy. Comparing abatement policies then required looking at household groups as well as national output. This is a documented example of an environmental CGE application in a single country.",
+      "url": "https://researchportalplus.anu.edu.au/en/publications/computable-general-equilibrium-model-on-air-pollution-abatement-p/",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-indonesia"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "who": "Löfgren, Harris and Robinson publish a reusable country model",
+      "claim": "Hans Löfgren, Rebecca Lee Harris and Sherman Robinson documented a national CGE model in GAMS with an explicit social accounting matrix and alternative closures. For example, a labour market may clear through wage changes, or employment may adjust at a given wage. The choice changes how a shock reaches household incomes.",
+      "url": "https://www.un.org/en/development/desa/policy/mdg_workshops/training_material/lofgren_lee_and_robinson_2002.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-ifpri"
+        }
+      ]
+    },
+    {
+      "date": "2002",
+      "who": "Jonathan Eaton and Samuel Kortum quantify Ricardian sourcing across countries",
+      "claim": "When productivity varies by good and country, buyers can source each good from the producer with the lowest delivered cost. Eaton and Kortum connected those choices to bilateral trade shares, technology and geographic barriers. Their estimated general-equilibrium model makes a distinct prediction about sourcing from a specification that differentiates goods by country of origin.",
+      "url": "https://doi.org/10.1111/1468-0262.00352",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-eatonkortum"
+        }
+      ]
+    },
+    {
+      "date": "1999",
+      "who": "Thomas Rutherford formulates markets as complementarity problems",
+      "claim": "MPSGE lets researchers specify production, demand and endowments within GAMS. Complementarity pairs activity levels with zero-profit conditions and commodity prices with supply balances. It thereby accommodates inactive production activities and goods in excess supply without requiring positive output or prices everywhere.",
+      "url": "https://www.mpsge.org/mpsge/syntax.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-rutherford"
+        }
+      ]
+    },
+    {
+      "date": "1997",
+      "who": "Thomas Hertel and collaborators document GTAP",
+      "claim": "The 1997 volume describes a shared framework linking regional producers and households through bilateral trade. A tariff in one importing region changes sourcing, export demand and factor returns elsewhere. Common definitions for regions, sectors and taxes make those interactions comparable across the model.",
+      "url": "https://www.gtap.agecon.purdue.edu/resources/res_display.asp?RecordID=30",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-gtap"
+        }
+      ]
+    },
+    {
+      "date": "1996",
+      "who": "W. Jill Harrison and Ken Pearson document GEMPACK",
+      "claim": "GEMPACK translates an applied modeller’s equations into a system that can be solved for changes in prices and quantities. Its multistep methods use linearized equations along a path and control numerical error. This lets researchers separate a model’s economic specification from details of the numerical implementation.",
+      "url": "https://ideas.repec.org/a/kap/compec/v9y1996i2p83-127.html",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-gempack"
+        }
+      ]
+    },
+    {
+      "date": "1994",
+      "who": "S. Rao Aiyagari computes saving under uninsured individual risk",
+      "claim": "Households in Aiyagari’s growth model face individual income shocks, borrowing limits and incomplete insurance. They accumulate assets for precautionary reasons. Equilibrium links their saving decisions and the distribution of assets to aggregate capital and factor prices. This adjacent branch gives a country modeller a way to think about differences within a household group.",
+      "url": "https://academic.oup.com/qje/article-abstract/109/3/659/1838287",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-aiyagari"
+        }
+      ]
+    },
+    {
+      "date": "1991",
+      "who": "Narayana, Parikh and Srinivasan model India’s agricultural policies",
+      "claim": "N. S. S. Narayana, Kirit S. Parikh and T. N. Srinivasan developed an applied model of India to study food distribution, fertilizer subsidies, irrigation and rural employment. Following a price change through agricultural production and household budgets made its distributional consequences explicit.",
+      "url": "https://api.pageplace.de/preview/DT0400.9781483291062_A23885177/preview-9781483291062_A23885177.pdf#page=4",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-india"
+        }
+      ]
+    },
+    {
+      "date": "1990",
+      "who": "Dale Jorgenson and Peter Wilcoxen estimate a multisector U.S. policy model",
+      "claim": "Their study of U.S. environmental regulation used an econometric general-equilibrium model with 35 industries. They traced compliance costs through intermediate purchases, investment and economic growth. It illustrates a way to use historical observations to estimate behavioural responses that a single base-year transactions table cannot identify.",
+      "url": "https://doi.org/10.2307/2555426",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-jorgenson"
+        }
+      ]
+    },
+    {
+      "date": "1988",
+      "who": "Jean Tirole studies strategic firms and market power",
+      "claim": "The Theory of Industrial Organization treats pricing, entry and contracting when firms can influence market outcomes. This adjacent branch supplies alternatives for an applied trade or regulation model that needs oligopoly or asymmetric information. Introducing it requires specifying a game and its equilibrium conditions for the sector concerned.",
+      "url": "https://mitpress.mit.edu/9780262303781/the-theory-of-industrial-organization/",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-tirole"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "who": "Graham Pyatt and Jeffery Round assemble social accounting methods",
+      "claim": "Their edited volume explains how a social accounting matrix links industries, factors, households, government and the rest of the world. A payment appears as an expenditure in the payer’s column and a receipt in the payee’s row. Balancing the corresponding totals supplies a coherent starting economy for calibration.",
+      "url": "https://documents1.worldbank.org/curated/en/919371468765880931/pdf/Social-accounting-matrices-a-basis-for-planning.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-sam"
+        }
+      ]
+    },
+    {
+      "date": "1985",
+      "who": "Lars Mathiesen solves equilibrium systems through complementarity",
+      "claim": "An activity may be unprofitable and stay idle, or it may operate and exactly cover its cost. Mathiesen wrote economic conditions of this kind as paired inequalities and proposed solving the nonlinear equilibrium through a sequence of linear complementarity problems. This made changing patterns of active and inactive industries part of the calculation.",
+      "url": "https://windc.wisc.edu/downloads/summercourse_2021/tuesday/Mathiesen1985.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-mathiesen"
+        }
+      ]
+    },
+    {
+      "date": "1984",
+      "who": "John Shoven and John Whalley systematize policy counterfactuals",
+      "claim": "Their survey explained how researchers calibrated an economy to benchmark transactions, specified behavioural responses and recomputed equilibrium under alternative taxes or trade rules. Matching a benchmark is an accounting and calibration test. The credibility of a counterfactual also depends on the elasticities and closure choices.",
+      "url": "https://www.un.org/en/development/desa/policy/mdg_workshops/eclac_training_mdgs/shoven_whalley_jstor2725306.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-shoven"
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "who": "Kemal Derviş, Jaime de Melo and Sherman Robinson develop policy models",
+      "claim": "Their development-policy text tied multisector models to the institutions and data of particular economies. Questions about wages, investment and external financing require specifying which variables adjust to satisfy the accounts. Alternative choices can change the measured effects of the same policy.",
+      "url": "https://digitallibrary.un.org/record/333",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-dervis"
+        }
+      ]
+    },
+    {
+      "date": "1982",
+      "who": "Dixon, Parmenter, Sutton and Vincent document ORANI",
+      "claim": "Built in Australia in the late 1970s and documented in the 1982 monograph, ORANI applied the Johansen tradition to a detailed national economy. Its sector detail lets a tariff or productivity shock affect suppliers, competing industries and households through the same system of equations.",
+      "url": "https://www.copsmodels.com/oranibook.htm",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-orani"
+        }
+      ]
+    },
+    {
+      "date": "1978",
+      "who": "Irma Adelman and Sherman Robinson model distribution in Korea",
+      "claim": "Adelman and Robinson built a dynamic CGE model of the Republic of Korea to study policies affecting poverty and income distribution. Following income through employment, factor earnings and household groups made it possible to compare policies that looked similar in aggregate output.",
+      "url": "https://documents1.worldbank.org/curated/en/788551468773416261/pdf/multi0page.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-adelman"
+        }
+      ]
+    },
+    {
+      "date": "1974",
+      "who": "Sonnenschein, Mantel and Debreu reveal the limits of aggregation",
+      "claim": "Work by Hugo Sonnenschein, Rolf Mantel and Gérard Debreu showed how broadly aggregate excess demand can vary even when households satisfy standard rationality assumptions. Continuity, homogeneity and Walras’ law alone do little to constrain its shape. Numerical stability or uniqueness requires additional justification in a particular model.",
+      "url": "https://doi.org/10.1016/0304-4068(74)90032-9",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-smd"
+        }
+      ]
+    },
+    {
+      "date": "1973",
+      "who": "Scarf and Terje Hansen compute economic equilibria",
+      "claim": "The Computation of Economic Equilibria, by Herbert Scarf with Terje Hansen, developed fixed-point algorithms and economic examples. A constructive approach made it possible to calculate benchmark and counterfactual equilibria for specified models. Later applied systems also adopted linearization and other nonlinear solvers.",
+      "url": "https://cowles.yale.edu/research/cfm-24-computation-economic-equilibria",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-scarfhansen"
+        }
+      ]
+    },
+    {
+      "date": "1972",
+      "who": "Roy Radner studies trading through a sequence of markets",
+      "claim": "Radner modelled goods and securities traded at successive dates, with consumers and firms forming plans subject to a succession of budget constraints. He specified how expectations of future prices must agree in equilibrium. The timing of transactions and the available securities determine which future risks agents can trade.",
+      "url": "https://pages.stern.nyu.edu/~rradner/publishedpapers/25ExistenceofEquilbrium.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-radner"
+        }
+      ]
+    },
+    {
+      "date": "1971",
+      "who": "Kenneth Arrow and Frank Hahn distinguish existence, uniqueness and stability",
+      "claim": "General Competitive Analysis treated three questions separately. Can all markets clear at some prices? Are those equilibrium prices unique after the price unit is fixed? Would the specified adjustment process lead prices there? A solver can return one equilibrium while the second and third questions remain open for that model.",
+      "url": "https://books.google.com/books?id=woW5AAAAIAAJ",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-arrowhahn"
+        }
+      ]
+    },
+    {
+      "date": "1969",
+      "who": "Paul Armington distinguishes goods by place of production",
+      "claim": "A buyer can regard domestically made steel and steel imported from different suppliers as imperfect substitutes. Armington modelled demand for goods distinguished by origin. In applied trade models, the chosen elasticities govern how much expenditure shifts between sources after a tariff or price change.",
+      "url": "https://www.elibrary.imf.org/view/journals/024/1969/001/article-A007-en.xml",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-armington"
+        }
+      ]
+    },
+    {
+      "date": "1967",
+      "who": "Herbert Scarf makes a fixed point computable",
+      "claim": "Scarf used a labelled subdivision of a simplex to approximate a fixed point of a continuous mapping. The procedure turned a mathematical existence question into a numerical construction. Accuracy depends on the approximation and its assumptions.",
+      "url": "https://doi.org/10.1137/0115116",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-scarf"
+        }
+      ]
+    },
+    {
+      "date": "1962",
+      "who": "Arnold Harberger follows the burden of a corporate tax",
+      "claim": "Harberger used a two-sector general-equilibrium model to examine who ultimately bears a tax on corporate capital. Capital can move between sectors, altering output prices and factor returns. The incidence depends on technologies and demand responses, including those outside the taxed sector.",
+      "url": "https://doi.org/10.1086/258636",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-harberger"
+        }
+      ]
+    },
+    {
+      "date": "1962",
+      "who": "Richard Stone and the Cambridge Growth Project construct a social accounting matrix",
+      "claim": "A Social Accounting Matrix for 1960, published in 1962, arranged UK economic accounts in matrix form. The year in the title identifies the economy being measured. Later CGE applications use such benchmark accounts to link production and spending to the institutions that earn and spend the income.",
+      "url": "https://books.google.com/books?id=EPdqxAEACAAJ",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-stone"
+        }
+      ]
+    },
+    {
+      "date": "1961",
+      "who": "Arrow, Chenery, Minhas and Solow model substitution",
+      "claim": "Kenneth Arrow, Hollis Chenery, Bagicha Singh Minhas and Robert Solow introduced a production function with a constant elasticity of substitution between capital and labour. The elasticity determines how readily firms change their input mix when relative factor prices change. Modern models often arrange such functions in nests.",
+      "url": "https://msuweb.montclair.edu/~lebelp/ACMSCapLabSubREAS1961.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-ces"
+        }
+      ]
+    },
+    {
+      "date": "1960",
+      "who": "Leif Johansen computes a multisector model of Norway",
+      "claim": "Johansen’s A Multi-Sectoral Study of Economic Growth combined Norwegian sector accounts with production, consumption and equilibrium equations. Linearizing the system around a benchmark made numerical estimates of sectoral changes feasible. The subsequent Australian modelling tradition explicitly built on this approach.",
+      "url": "https://doi.org/10.1016/j.jpolmod.2016.02.009",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-johansen"
+        }
+      ]
+    },
+    {
+      "date": "1960",
+      "who": "Takashi Negishi recovers competitive equilibrium through welfare weights",
+      "claim": "Begin with a planner maximizing a weighted sum of household utilities subject to resources. In Negishi’s approach, the weights must make each household’s assigned bundle affordable at the supporting prices given its endowments and income. Under suitable assumptions, this recovers a competitive allocation and makes clear why arbitrary weights can imply transfers.",
+      "url": "https://doi.org/10.1111/j.1467-999X.1960.tb00275.x",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-negishi"
+        }
+      ]
+    },
+    {
+      "date": "1959",
+      "who": "Gérard Debreu makes delivery conditions part of the commodity",
+      "claim": "Theory of Value developed the axiomatic treatment of producers, consumers, equilibrium and welfare. Its chapter on uncertainty distinguishes deliveries by the event in which they are promised. A unit of grain available only after a failed harvest and a unit available only after a good harvest are distinct commodities in this description.",
+      "url": "https://cowles.yale.edu/publications/author/Gerard%20Debreu",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-debreuvalue"
+        }
+      ]
+    },
+    {
+      "date": "1954",
+      "who": "Lionel McKenzie proves existence in a trade model",
+      "claim": "McKenzie’s April 1954 paper studied equilibrium in Graham’s model of world trade and related competitive systems. His independent existence argument deserves its own place in the record. It also illustrates why international trade was integral to the development of general-equilibrium theory.",
+      "url": "https://doi.org/10.2307/1907539",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-mckenzie"
+        }
+      ]
+    },
+    {
+      "date": "1954",
+      "who": "Kenneth Arrow and Gérard Debreu prove competitive equilibrium exists",
+      "claim": "Arrow and Debreu specified conditions under which consumers’ choices, firms’ production and market clearing can coexist at a system of prices. A fixed-point proof established the result. Applying it to an actual economy still requires choices about markets and institutions, measured inputs and a numerical solution.",
+      "url": "https://web.stanford.edu/class/msande311/arrow-debreu.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-arrowdebreu"
+        }
+      ]
+    },
+    {
+      "date": "1950",
+      "who": "John Nash gives strategic equilibrium a distinct meaning",
+      "claim": "In an equilibrium of an n-person game, each player’s strategy is a best response to the others. This is useful when a few large firms anticipate each other’s prices or quantities. An applied model must specify whose choices are strategic when it departs from competitive price-taking.",
+      "url": "https://doi.org/10.1073/pnas.36.1.48",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-nash"
+        }
+      ]
+    },
+    {
+      "date": "1947",
+      "who": "Paul Samuelson formalizes comparative statics",
+      "claim": "Foundations of Economic Analysis investigated how equilibrium choices change when a parameter changes. For a differentiable system F(x,t) = 0 with an invertible Jacobian in x, the local response to t satisfies Fₓ dx/dt = −Fₜ. The formula explains why a small tax change can move many prices at once, and why a large reform can call for repeated numerical steps.",
+      "url": "https://books.google.com/books?id=5OgOAQAAMAAJ",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-samuelson"
+        }
+      ]
+    },
+    {
+      "date": "1945",
+      "who": "John von Neumann models a balanced rate of expansion",
+      "claim": "In the 1945 English publication of his earlier growth model, von Neumann described production processes by their inputs and outputs. He sought production intensities and prices compatible with uniform expansion. This offers a separate mathematical route to economy-wide growth and the use of complementary inequalities.",
+      "url": "https://doi.org/10.2307/2296111",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-vonneumann"
+        }
+      ]
+    },
+    {
+      "date": "1943",
+      "who": "Maurice Allais links competitive equilibrium and social efficiency",
+      "claim": "In À la recherche d’une discipline économique, Allais studied the connection between decentralized market choices and efficient production and consumption. This branch gives welfare comparisons an explicit criterion. If a simulated tariff creates gainers and losers, establishing the size of aggregate gains still leaves the distribution of those gains to be examined.",
+      "url": "https://www.fondationmauriceallais.org/leconomiste/marches/",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-allais"
+        }
+      ]
+    },
+    {
+      "date": "1941",
+      "who": "Shizuo Kakutani supplies a set-valued fixed-point theorem",
+      "claim": "A household may have several equally good choices at the same prices. Kakutani’s theorem accommodates this possibility. On a nonempty compact convex set in finite-dimensional space, an upper hemicontinuous correspondence with nonempty closed convex values in that set has a point belonging to its own image.",
+      "url": "https://doi.org/10.1215/S0012-7094-41-00838-4",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-kakutani"
+        }
+      ]
+    },
+    {
+      "date": "1941",
+      "who": "Wolfgang Stolper and Paul Samuelson trace real factor returns",
+      "claim": "In a competitive two-good, two-factor setting with both goods produced and the usual factor-intensity assumptions, a rise in one good’s relative price raises the real return to its intensive factor and lowers the other factor’s real return. A trade measure can redistribute income even when aggregate real income rises.",
+      "url": "https://fpeckert.me/teaching/readings/StolperRESTUD41.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-stolper"
+        }
+      ]
+    },
+    {
+      "date": "1939",
+      "who": "John Hicks compares equilibria",
+      "claim": "Value and Capital developed comparative statics and temporary equilibrium. An applied modeller can hold a set of parameters fixed, change one policy setting and compare the equilibria. The economic path between the two outcomes requires additional assumptions about time, expectations and adjustment.",
+      "url": "https://benjaminmoll.com/wp-content/uploads/2024/07/Hicks_Value_and_Capital.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-hicks"
+        }
+      ]
+    },
+    {
+      "date": "1936",
+      "who": "Abraham Wald establishes existence in early economic systems",
+      "claim": "Counting equations and unknowns cannot establish that economically admissible prices and quantities exist. In the 1930s Wald proved existence for particular systems of competitive equations. The assumptions under which a solution exists became a research question in their own right.",
+      "url": "https://cowles.yale.edu/sites/default/files/2022-12/50th-debreu.pdf#page=6",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-wald"
+        }
+      ]
+    },
+    {
+      "date": "1936",
+      "who": "Wassily Leontief measures interindustry requirements",
+      "claim": "Leontief estimated how U.S. industries supplied one another. In the open fixed-coefficient model, gross output x must cover intermediate requirements Ax and final demand f, giving x = Ax + f. A CGE model can retain the observed transactions while also allowing some input choices, prices and final demands to adjust.",
+      "url": "https://doi.org/10.2307/1927837",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-leontief"
+        }
+      ]
+    },
+    {
+      "date": "1933",
+      "who": "Eli Heckscher and Bertil Ohlin link trade to factor proportions",
+      "claim": "Heckscher’s 1919 essay and Ohlin’s Interregional and International Trade (1933) investigated how countries’ factor endowments and industries’ factor intensities shape trade. A region rich in capital can have a different pattern of specialization from a labour-abundant region even with common production technologies.",
+      "url": "https://swopec.hhs.se/iiessp/abs/iiessp0684.htm",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-ohlin"
+        }
+      ]
+    },
+    {
+      "date": "1918",
+      "who": "Gustav Cassel puts scarcity and production coefficients into one price system",
+      "claim": "Cassel’s Theoretische Sozialökonomie related demand for final goods to prices, linked the cost of each good to the prices of the factors it used, and matched factor requirements to available supplies. Writing out these conditions made the role of technical coefficients transparent. The next problem was whether the equations admitted economically meaningful prices and quantities.",
+      "url": "https://books.google.com/books?id=6BXRAAAAMAAJ",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-cassel"
+        }
+      ]
+    },
+    {
+      "date": "1911",
+      "who": "L. E. J. Brouwer proves a fixed-point result for continuous maps",
+      "claim": "A continuous map from a closed finite-dimensional ball to itself leaves at least one point fixed. The same conclusion holds on a nonempty compact convex subset of a finite-dimensional Euclidean space. To use it in economics one must construct a map whose fixed points actually clear the markets. The theorem by itself gives no numerical iteration rule.",
+      "url": "https://doi.org/10.1007/BF01456931",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-brouwer"
+        }
+      ]
+    },
+    {
+      "date": "1906",
+      "who": "Vilfredo Pareto distinguishes efficient allocations",
+      "claim": "Pareto’s Manuale developed the analysis of exchange, ordinal preferences and economic efficiency. An allocation is Pareto efficient if making anyone better off requires making someone else worse off. Two efficient allocations can distribute income very differently, an important distinction in interpreting a model’s welfare results.",
+      "url": "https://api.pageplace.de/preview/DT0400.9780191650635_A23595287/preview-9780191650635_A23595287.pdf",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-pareto"
+        }
+      ]
+    },
+    {
+      "date": "1891",
+      "who": "Irving Fisher builds a hydraulic model of exchange",
+      "claim": "Fisher’s 1891 Yale thesis described a mechanical device that used water levels, linked vessels and shaped components to represent an exchange economy. When the apparatus settled, its configuration encoded equilibrium prices and allocations for the specified preferences and endowments. The thesis appeared in print in 1892.",
+      "url": "https://cowles.yale.edu/node/139278",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-fisher"
+        }
+      ]
+    },
+    {
+      "date": "1890",
+      "who": "Alfred Marshall isolates a single market",
+      "claim": "In Principles of Economics, Marshall organized the study of a commodity around its demand and supply schedules. Holding surrounding conditions fixed lets a researcher isolate one adjustment, such as the response of wheat prices to a harvest. A general-equilibrium experiment adds the effects transmitted through wages, related goods and household incomes.",
+      "url": "https://rasmusen.org/g751/06a-readings/Marshall%20-Principles%20of%20Economics-Supply-and-demand.htm",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-marshall"
+        }
+      ]
+    },
+    {
+      "date": "1881",
+      "who": "Francis Ysidro Edgeworth and the contract curve",
+      "claim": "In Mathematical Psychics, the contract curve marks allocations at which two traders can no longer strike a bargain that benefits them both. This separates the question of mutual gains from the question of which bargain is reached. The distinction matters whenever a policy experiment compares household welfare.",
+      "url": "https://books.google.com/books?id=StokAAAAMAAJ",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-edgeworth"
+        }
+      ]
+    },
+    {
+      "date": "1874",
+      "who": "Léon Walras makes markets simultaneous",
+      "claim": "Published in instalments in 1874 and 1877, the Éléments linked demand, supply and exchange across markets. A change in the price of cloth changes both a household’s purchases and the earnings of the people who produce it. An equilibrium price vector must reconcile those decisions across the economy.",
+      "url": "https://assets.cambridge.org/97811070/64133/frontmatter/9781107064133_frontmatter.pdf#page=11",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-walras"
+        }
+      ]
+    },
+    {
+      "date": "1871",
+      "who": "William Stanley Jevons expresses marginal utility mathematically",
+      "claim": "Jevons asked what one additional unit contributes to satisfaction when a person already holds a given stock. In his theory of exchange, the marginal usefulness of goods on either side of a bargain helps determine the terms on which trading stops. His differential treatment belongs to the same marginalist generation as Menger and Walras.",
+      "url": "https://oll.libertyfund.org/titles/jevons-the-theory-of-political-economy",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-jevons"
+        }
+      ]
+    },
+    {
+      "date": "1871",
+      "who": "Carl Menger explains the value of a unit through the use forgone",
+      "claim": "In Grundsätze der Volkswirtschaftslehre, Menger reasoned that the value of one unit of an interchangeable stock depends on the least important use that would have to be sacrificed if that unit disappeared. His account developed independently through verbal reasoning about individual needs and scarce goods. Walras would formulate exchange across many markets as simultaneous equations.",
+      "url": "https://mises.de/en/werke/menger-grundsaetze-der-volkswirthschaftslehre-en/lesen/iii-the-theory-of-value",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-menger"
+        }
+      ]
+    },
+    {
+      "date": "1838",
+      "who": "Augustin Cournot studies firms that choose quantities",
+      "claim": "Cournot imagined two owners of mineral-water springs selling into the same market. Each chooses a quantity taking the other’s output as given, while the price depends on their combined supply. Where the two best responses meet, neither owner gains by changing output alone. The example gives Tirole’s industrial organization a concrete historical starting point.",
+      "url": "https://competitionpolicyinternational.com/assets/0d358061e11f2708ad9d62634c6c40ad/Cournot.pdf#page=2",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-cournot"
+        }
+      ]
+    },
+    {
+      "date": "1817",
+      "who": "David Ricardo and comparative advantage",
+      "claim": "In chapter 7 of the Principles, Ricardo’s England and Portugal can gain by exchanging cloth and wine even when one country uses less labour to produce either good. The comparison turns on what each country gives up to make an additional unit. Technology differences remain one possible source of trade in a calibrated model.",
+      "url": "https://oll-resources.s3.us-east-2.amazonaws.com/oll3/store/titles/113/Ricardo_0687-01_EBk_v6.0.pdf#page=117",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-ricardo"
+        }
+      ]
+    },
+    {
+      "date": "1776",
+      "who": "Adam Smith links specialization to the extent of the market",
+      "claim": "In Book I of The Wealth of Nations, Smith’s pin factory shows how dividing a process into tasks can raise output per worker. A larger market lets more people earn a living from specialized work. This poses a question that a trade model with fixed production technologies must handle separately from the gains generated by comparative advantage.",
+      "url": "https://files.libertyfund.org/files/220/Smith_0141-02_EBk_v6.0.pdf#page=75",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-smith"
+        }
+      ]
+    },
+    {
+      "date": "1758",
+      "who": "François Quesnay traces an economic circuit",
+      "claim": "The Tableau économique follows the annual circulation of expenditure and receipts among farmers, landowners and the other producing class in Quesnay’s scheme. Its enduring question is an accounting one. If one group pays out a sum, where does it enter the next group’s receipts?",
+      "url": "https://sourcelibrary.org/book/economic-table-tableau-oeconomique-quesnay",
+      "alsoRead": [
+        {
+          "label": "Explore the connected works",
+          "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html#scholar-quesnay"
+        }
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "label": "Open the CGE country films and interactive lineage",
+      "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html"
+    },
+    {
+      "label": "The Princeton Companion to Mathematics",
+      "url": "https://press.princeton.edu/books/hardcover/9780691118802/the-princeton-companion-to-mathematics"
+    },
+    {
+      "label": "The Princeton Companion to Applied Mathematics",
+      "url": "https://press.princeton.edu/books/hardcover/9780691150390/the-princeton-companion-to-applied-mathematics"
+    }
+  ],
+  "exhibit": "cge.html"
+}
+]

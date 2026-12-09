@@ -1,0 +1,2224 @@
+{
+ "units": "metres",
+ "axes": "b is GLB axes (Y up): [minX, minY, minZ, maxX, maxY, maxZ]; GLB z = -Blender y (GLB +z is the car right side)",
+ "source": "tools/blender/build_hybrid.py",
+ "glb": "assets/saguenay-hybrid.glb",
+ "groups": {
+  "HYBRID_PHEV": [
+   "HYBRID_PHEV_Battery_Enclosure",
+   "HYBRID_PHEV_Battery_Lid",
+   "HYBRID_PHEV_Battery_Cooling_Plate",
+   "HYBRID_PHEV_Battery_Module_01",
+   "HYBRID_PHEV_Battery_Module_02",
+   "HYBRID_PHEV_Battery_Module_03",
+   "HYBRID_PHEV_Battery_Module_04",
+   "HYBRID_PHEV_Battery_Module_05",
+   "HYBRID_PHEV_Battery_Module_06",
+   "HYBRID_PHEV_Battery_Module_07",
+   "HYBRID_PHEV_Battery_Module_08",
+   "HYBRID_PHEV_Battery_Module_09",
+   "HYBRID_PHEV_Battery_Module_10",
+   "HYBRID_PHEV_Module_Busbars",
+   "HYBRID_PHEV_Battery_Management_System",
+   "HYBRID_PHEV_Service_Disconnect",
+   "HYBRID_PHEV_Pack_HV_Connector",
+   "HYBRID_PHEV_Pack_Coolant_Ports",
+   "HYBRID_PHEV_Pack_Charge_Connector",
+   "HYBRID_PHEV_Battery_Heat_Shields",
+   "HYBRID_PHEV_Fuel_Tank_70L",
+   "HYBRID_PHEV_Fuel_Tank_Straps",
+   "HYBRID_PHEV_Fuel_Filler_Coupling",
+   "HYBRID_PHEV_Fuel_Filler_Hose",
+   "HYBRID_PHEV_Fuel_Tank_Crossover",
+   "HYBRID_PHEV_P2_Motor_Module",
+   "HYBRID_PHEV_P2_HV_Terminal_Box",
+   "HYBRID_PHEV_P2_Coolant_Lines",
+   "HYBRID_PHEV_Power_Electronics_Tray",
+   "HYBRID_PHEV_Traction_Inverter",
+   "HYBRID_PHEV_HV_Junction_Box",
+   "HYBRID_PHEV_DCDC_Converter",
+   "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+   "HYBRID_PHEV_HV_Cable_Junction_To_Inverter",
+   "HYBRID_PHEV_P2_Phase_Cables",
+   "HYBRID_PHEV_OBC_HV_Cable",
+   "HYBRID_PHEV_Battery_Coolant_Hoses"
+  ],
+  "HYBRID_EV": [
+   "HYBRID_EV_Battery_Tray",
+   "HYBRID_EV_Battery_Lid",
+   "HYBRID_EV_Battery_Module_01",
+   "HYBRID_EV_Battery_Module_02",
+   "HYBRID_EV_Battery_Module_03",
+   "HYBRID_EV_Battery_Module_04",
+   "HYBRID_EV_Battery_Module_05",
+   "HYBRID_EV_Battery_Module_06",
+   "HYBRID_EV_Battery_Module_07",
+   "HYBRID_EV_Battery_Module_08",
+   "HYBRID_EV_Battery_Module_09",
+   "HYBRID_EV_Battery_Module_10",
+   "HYBRID_EV_Battery_Module_11",
+   "HYBRID_EV_Battery_Module_12",
+   "HYBRID_EV_Battery_Cooling_Plate",
+   "HYBRID_EV_Battery_Disconnect_Unit",
+   "HYBRID_EV_Pack_Front_HV_Connector",
+   "HYBRID_EV_Pack_Rear_HV_Connector",
+   "HYBRID_EV_Pack_Coolant_Ports",
+   "HYBRID_EV_Front_Drive_Unit",
+   "HYBRID_EV_Front_Motor_L",
+   "HYBRID_EV_Front_Motor_R",
+   "HYBRID_EV_Front_Inverter",
+   "HYBRID_EV_HV_Junction_Box",
+   "HYBRID_EV_DCDC_Converter",
+   "HYBRID_EV_Rear_Drive_Unit",
+   "HYBRID_EV_Rear_Motor_L",
+   "HYBRID_EV_Rear_Motor_R",
+   "HYBRID_EV_Rear_Inverter",
+   "HYBRID_EV_HV_Cable_Pack_To_Front",
+   "HYBRID_EV_HV_Cable_Pack_To_Rear",
+   "HYBRID_EV_OBC_HV_Cable",
+   "HYBRID_EV_DC_Charge_Cable",
+   "HYBRID_EV_Battery_Coolant_Hoses"
+  ],
+  "HYBRID_MHEV": [
+   "HYBRID_MHEV_Belt_Starter_Generator",
+   "HYBRID_MHEV_Accessory_Belt",
+   "HYBRID_MHEV_48V_Battery",
+   "HYBRID_MHEV_48V_DCDC_Converter",
+   "HYBRID_MHEV_48V_Cable"
+  ],
+  "HYBRID_COMMON": [
+   "HYBRID_COMMON_Charge_Port_Door",
+   "HYBRID_COMMON_Charge_Socket",
+   "HYBRID_COMMON_Charge_Port_Actuator",
+   "HYBRID_COMMON_Onboard_Charger",
+   "HYBRID_COMMON_AC_Charge_Cable",
+   "HYBRID_COMMON_Battery_Chiller",
+   "HYBRID_COMMON_Electric_Coolant_Pump"
+  ],
+  "ELECTRIC_ADDED": [
+   "ELECTRIC_Firewall_Harness_Grommet",
+   "ELECTRIC_ABS_ESC_Control_Unit",
+   "ELECTRIC_Interior_Power_Distribution_Centre",
+   "ELECTRIC_Engine_Ground_Strap"
+  ]
+ },
+ "variants": {
+  "PHEV": "V12 plug-in hybrid: HYBRID_PHEV + HYBRID_COMMON; hide replaces.PHEV",
+  "EV": "E-Quad electric: HYBRID_EV + HYBRID_COMMON; hide replaces.EV",
+  "MHEV": "V6 / V8 48 V mild hybrid: HYBRID_MHEV; hide replaces.MHEV",
+  "ALL": "ELECTRIC_ADDED applies to every car"
+ },
+ "parts": [
+  {
+   "n": "HYBRID_PHEV_Battery_Enclosure",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V001",
+    "V006"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 1367,
+   "b": [
+    -1.045,
+    0.2365,
+    -0.53,
+    0.2,
+    0.4655,
+    0.6
+   ],
+   "d": "T-shaped cast-aluminium pack enclosure (tunnel stem + under-seat bar), 4 mm walls, rubber mount pads to the floor"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Lid",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V001",
+    "H001"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 3000,
+   "b": [
+    -1.0589,
+    0.2215,
+    -0.542,
+    0.2139,
+    0.235,
+    0.612
+   ],
+   "d": "Bottom cover of the pack with pressed ribs and 31 flange bolts (removable for module service)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Cooling_Plate",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V005"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 572,
+   "b": [
+    -1.035,
+    0.2355,
+    -0.52,
+    0.196,
+    0.267,
+    0.59
+   ],
+   "d": "Liquid cooling plates under the module rows, fed from the front coolant ports"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_01",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -1.035,
+    0.2455,
+    -0.121,
+    -0.855,
+    0.379,
+    0.121
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_02",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -0.848,
+    0.2455,
+    -0.121,
+    -0.668,
+    0.379,
+    0.121
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_03",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -0.661,
+    0.2455,
+    -0.121,
+    -0.481,
+    0.379,
+    0.121
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_04",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -0.474,
+    0.2455,
+    -0.121,
+    -0.294,
+    0.379,
+    0.121
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_05",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -0.287,
+    0.2455,
+    -0.121,
+    -0.107,
+    0.379,
+    0.121
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_06",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -0.1,
+    0.2455,
+    -0.121,
+    0.08,
+    0.379,
+    0.121
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_07",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -1.036,
+    0.388,
+    0.112,
+    -0.824,
+    0.447,
+    0.42
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_08",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -1.016,
+    0.388,
+    -0.42,
+    -0.824,
+    0.447,
+    -0.112
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_09",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -1.035,
+    0.2455,
+    0.429,
+    -0.895,
+    0.417,
+    0.591
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Module_10",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 300,
+   "b": [
+    -1.015,
+    0.2455,
+    -0.521,
+    -0.895,
+    0.417,
+    -0.429
+   ],
+   "d": "Battery module (prismatic lithium-ion cells, end plates, cell-sense board)"
+  },
+  {
+   "n": "HYBRID_PHEV_Module_Busbars",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 308,
+   "b": [
+    -1.02,
+    0.3755,
+    -0.068,
+    0.112,
+    0.3785,
+    0.068
+   ],
+   "d": "Copper busbars linking the module strings"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Management_System",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V003"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 368,
+   "b": [
+    0.095,
+    0.2455,
+    -0.116,
+    0.188,
+    0.345,
+    0.116
+   ],
+   "d": "Battery management controller with cell-sense and contactor drivers (inside the stem nose)"
+  },
+  {
+   "n": "HYBRID_PHEV_Service_Disconnect",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V004"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 404,
+   "b": [
+    0.2,
+    0.29,
+    -0.07,
+    0.2475,
+    0.342,
+    0.03
+   ],
+   "d": "Manual service disconnect with orange pull handle on the pack nose"
+  },
+  {
+   "n": "HYBRID_PHEV_Pack_HV_Connector",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V013"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 256,
+   "b": [
+    0.2,
+    0.2402,
+    -0.2315,
+    0.232,
+    0.2878,
+    -0.1185
+   ],
+   "d": "Pack HV output connector (DC+ / DC-) to the junction box"
+  },
+  {
+   "n": "HYBRID_PHEV_Pack_Coolant_Ports",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V005"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 560,
+   "b": [
+    0.2,
+    0.246,
+    0.1544,
+    0.236,
+    0.278,
+    0.2376
+   ],
+   "d": "Coolant inlet and outlet ports on the pack nose"
+  },
+  {
+   "n": "HYBRID_PHEV_Pack_Charge_Connector",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V013"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 88,
+   "b": [
+    -1.067,
+    0.2377,
+    0.4676,
+    -1.045,
+    0.2723,
+    0.5324
+   ],
+   "d": "Pack charge-input connector (from the onboard charger) on the right leg"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Heat_Shields",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V023"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 24,
+   "b": [
+    -1.0,
+    0.245,
+    -0.2695,
+    0.15,
+    0.335,
+    0.2695
+   ],
+   "d": "Aluminium heat shields on the stem flanks facing the exhaust pipes"
+  },
+  {
+   "n": "HYBRID_PHEV_Fuel_Tank_70L",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V017"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 1120,
+   "b": [
+    -0.633,
+    0.226,
+    -0.732,
+    0.145,
+    0.402,
+    0.732
+   ],
+   "d": "70 L blow-moulded saddle tank (two lobes either side of the pack), pump/sender and rollover valves"
+  },
+  {
+   "n": "HYBRID_PHEV_Fuel_Tank_Straps",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V017",
+    "H020"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 1200,
+   "b": [
+    -0.511,
+    0.2201,
+    -0.74,
+    0.041,
+    0.398,
+    0.74
+   ],
+   "d": "Steel tank straps (two per lobe)"
+  },
+  {
+   "n": "HYBRID_PHEV_Fuel_Filler_Coupling",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V017",
+    "H020"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 292,
+   "b": [
+    -1.04,
+    0.4234,
+    -0.6201,
+    -0.964,
+    0.5174,
+    -0.5424
+   ],
+   "d": "Hose coupling and clamp on the end of the existing filler neck (the neck end already sits in the floor slab in the base model)"
+  },
+  {
+   "n": "HYBRID_PHEV_Fuel_Filler_Hose",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V017",
+    "H020"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 652,
+   "b": [
+    -1.0201,
+    0.265,
+    -0.7,
+    -0.633,
+    0.4521,
+    -0.5601
+   ],
+   "d": "Filler hose down to the new tank, with clamp"
+  },
+  {
+   "n": "HYBRID_PHEV_Fuel_Tank_Crossover",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V017"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 348,
+   "b": [
+    -0.557,
+    0.348,
+    -0.4205,
+    -0.543,
+    0.407,
+    0.4205
+   ],
+   "d": "Fuel crossover line between the two lobes, passing over the pack stem"
+  },
+  {
+   "n": "HYBRID_PHEV_P2_Motor_Module",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V007"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 2080,
+   "b": [
+    0.728,
+    0.4577,
+    -0.192,
+    0.824,
+    0.8417,
+    0.192
+   ],
+   "d": "P2 traction motor module, 150 kW: stator, rotor and wet separation clutch in place of the torque converter"
+  },
+  {
+   "n": "HYBRID_PHEV_P2_HV_Terminal_Box",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V007",
+    "V013"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 516,
+   "b": [
+    0.742,
+    0.378,
+    -0.055,
+    0.818,
+    0.4205,
+    0.055
+   ],
+   "d": "Three-phase HV terminal box of the P2 motor, under the bellhousing"
+  },
+  {
+   "n": "HYBRID_PHEV_P2_Coolant_Lines",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V016"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 632,
+   "b": [
+    0.829,
+    0.3229,
+    -0.096,
+    0.9374,
+    0.4353,
+    0.096
+   ],
+   "d": "Coolant feed and return from the inverter to the P2 stator jacket"
+  },
+  {
+   "n": "HYBRID_PHEV_Power_Electronics_Tray",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V006",
+    "H001"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 628,
+   "b": [
+    0.355,
+    0.2245,
+    -0.23,
+    1.077,
+    0.33,
+    0.23
+   ],
+   "d": "Aluminium skid tray carrying the power electronics, bolted to the transmission crossmember and front cradle"
+  },
+  {
+   "n": "HYBRID_PHEV_Traction_Inverter",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V008"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 864,
+   "b": [
+    0.624,
+    0.236,
+    -0.15,
+    0.916,
+    0.362,
+    0.15
+   ],
+   "d": "Traction inverter for the P2 motor (liquid cooled), under the bellhousing"
+  },
+  {
+   "n": "HYBRID_PHEV_HV_Junction_Box",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V011"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 560,
+   "b": [
+    0.37,
+    0.236,
+    -0.205,
+    0.603,
+    0.34,
+    -0.004
+   ],
+   "d": "HV junction box: pack contactor-side distribution to inverter, DC/DC and auxiliaries"
+  },
+  {
+   "n": "HYBRID_PHEV_DCDC_Converter",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V010"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 352,
+   "b": [
+    0.39,
+    0.236,
+    0.03,
+    0.611,
+    0.332,
+    0.205
+   ],
+   "d": "DC/DC converter, 400 V to 12 V (replaces alternator charging duty)"
+  },
+  {
+   "n": "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V013"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 696,
+   "b": [
+    0.232,
+    0.2389,
+    -0.1955,
+    0.37,
+    0.2738,
+    -0.0926
+   ],
+   "d": "Twin shielded HV cables, pack to junction box, under the transmission crossmember"
+  },
+  {
+   "n": "HYBRID_PHEV_HV_Cable_Junction_To_Inverter",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V013"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 312,
+   "b": [
+    0.603,
+    0.2765,
+    -0.1055,
+    0.624,
+    0.3055,
+    -0.0745
+   ],
+   "d": "Short HV leads, junction box to inverter DC input"
+  },
+  {
+   "n": "HYBRID_PHEV_P2_Phase_Cables",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V013"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 96,
+   "b": [
+    0.7735,
+    0.3585,
+    -0.0365,
+    0.7865,
+    0.378,
+    0.0365
+   ],
+   "d": "Three-phase cables, inverter to P2 terminal box"
+  },
+  {
+   "n": "HYBRID_PHEV_OBC_HV_Cable",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V013",
+    "H020"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 1148,
+   "b": [
+    -1.858,
+    0.2359,
+    0.234,
+    -1.067,
+    0.2724,
+    0.517
+   ],
+   "d": "HV cable, onboard charger to the pack charge input, under the rear cradle, with clips"
+  },
+  {
+   "n": "HYBRID_PHEV_Battery_Coolant_Hoses",
+   "s": "HYBRID",
+   "variant": "PHEV",
+   "f": [
+    "V016",
+    "H020"
+   ],
+   "p": "HYBRID_PHEV",
+   "t": 2008,
+   "b": [
+    0.236,
+    0.2332,
+    0.1575,
+    1.9024,
+    0.38,
+    0.4503
+   ],
+   "d": "Battery coolant supply and return hoses, pack nose to the chiller/pump unit, with clips"
+  },
+  {
+   "n": "HYBRID_COMMON_Charge_Port_Door",
+   "s": "HYBRID",
+   "variant": "COMMON",
+   "f": [
+    "V012"
+   ],
+   "p": "HYBRID_COMMON",
+   "t": 776,
+   "b": [
+    -2.065,
+    0.947,
+    0.9321,
+    -1.875,
+    1.105,
+    0.9639
+   ],
+   "d": "Charge-port door on the right rear quarter (mirrors the fuel door on the left)"
+  },
+  {
+   "n": "HYBRID_COMMON_Charge_Socket",
+   "s": "HYBRID",
+   "variant": "COMMON",
+   "f": [
+    "V012"
+   ],
+   "p": "HYBRID_COMMON",
+   "t": 428,
+   "b": [
+    -2.045,
+    0.961,
+    0.8389,
+    -1.895,
+    1.091,
+    0.9139
+   ],
+   "d": "Combined AC/DC charge inlet housing behind the right rear quarter (AC used by the PHEV, AC + DC by the EV)"
+  },
+  {
+   "n": "HYBRID_COMMON_Charge_Port_Actuator",
+   "s": "HYBRID",
+   "variant": "COMMON",
+   "f": [
+    "V012"
+   ],
+   "p": "HYBRID_COMMON",
+   "t": 76,
+   "b": [
+    -2.061,
+    0.936,
+    0.8799,
+    -2.013,
+    0.958,
+    0.9099
+   ],
+   "d": "Charge-port door lock actuator and inlet temperature/lock module"
+  },
+  {
+   "n": "HYBRID_COMMON_Onboard_Charger",
+   "s": "HYBRID",
+   "variant": "COMMON",
+   "f": [
+    "V009"
+   ],
+   "p": "HYBRID_COMMON",
+   "t": 740,
+   "b": [
+    -2.1,
+    0.2447,
+    0.03,
+    -1.855,
+    0.4655,
+    0.302
+   ],
+   "d": "Onboard charger, 11 kW AC, liquid cooled, hung from the rear floor"
+  },
+  {
+   "n": "HYBRID_COMMON_AC_Charge_Cable",
+   "s": "HYBRID",
+   "variant": "COMMON",
+   "f": [
+    "V013",
+    "H020"
+   ],
+   "p": "HYBRID_COMMON",
+   "t": 828,
+   "b": [
+    -2.009,
+    0.2607,
+    0.302,
+    -1.931,
+    1.0505,
+    0.8389
+   ],
+   "d": "AC charging cable, inlet to onboard charger, down inside the quarter and under the floor"
+  },
+  {
+   "n": "HYBRID_COMMON_Battery_Chiller",
+   "s": "HYBRID",
+   "variant": "COMMON",
+   "f": [
+    "V014"
+   ],
+   "p": "HYBRID_COMMON",
+   "t": 464,
+   "b": [
+    1.845,
+    0.38,
+    0.35,
+    1.936,
+    0.5,
+    0.452
+   ],
+   "d": "Battery chiller (refrigerant-to-coolant plate heat exchanger) with refrigerant and coolant ports"
+  },
+  {
+   "n": "HYBRID_COMMON_Electric_Coolant_Pump",
+   "s": "HYBRID",
+   "variant": "COMMON",
+   "f": [
+    "V015"
+   ],
+   "p": "HYBRID_COMMON",
+   "t": 392,
+   "b": [
+    1.867,
+    0.285,
+    0.356,
+    1.919,
+    0.392,
+    0.418
+   ],
+   "d": "Electric coolant pump for the battery loop, on the chiller"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Tray",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V001",
+    "V006"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1576,
+   "b": [
+    -1.005,
+    0.21,
+    -0.842,
+    1.005,
+    0.4185,
+    0.842
+   ],
+   "d": "Floor-pack tray spanning the wheelbase: extruded side sills, cross-members, centre spine, rocker brackets"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Lid",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V001",
+    "H001"
+   ],
+   "p": "HYBRID_EV",
+   "t": 2096,
+   "b": [
+    -0.995,
+    0.38,
+    -0.76,
+    0.995,
+    0.39,
+    0.76
+   ],
+   "d": "Pack lid with stiffening beads and 46 perimeter bolts"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_01",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    -0.992,
+    0.256,
+    0.022,
+    -0.6697,
+    0.379,
+    0.715
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_02",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    -0.6597,
+    0.256,
+    0.022,
+    -0.3373,
+    0.379,
+    0.715
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_03",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    -0.3273,
+    0.256,
+    0.022,
+    -0.005,
+    0.379,
+    0.715
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_04",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    0.005,
+    0.256,
+    0.022,
+    0.3273,
+    0.379,
+    0.715
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_05",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    0.3373,
+    0.256,
+    0.022,
+    0.6597,
+    0.379,
+    0.715
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_06",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    0.6697,
+    0.256,
+    0.022,
+    0.992,
+    0.379,
+    0.715
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_07",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    -0.992,
+    0.256,
+    -0.715,
+    -0.6697,
+    0.379,
+    -0.022
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_08",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    -0.6597,
+    0.256,
+    -0.715,
+    -0.3373,
+    0.379,
+    -0.022
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_09",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    -0.3273,
+    0.256,
+    -0.715,
+    -0.005,
+    0.379,
+    -0.022
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_10",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    0.005,
+    0.256,
+    -0.715,
+    0.3273,
+    0.379,
+    -0.022
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_11",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    0.3373,
+    0.256,
+    -0.715,
+    0.6597,
+    0.379,
+    -0.022
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Module_12",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V002"
+   ],
+   "p": "HYBRID_EV",
+   "t": 300,
+   "b": [
+    0.6697,
+    0.256,
+    -0.715,
+    0.992,
+    0.379,
+    -0.022
+   ],
+   "d": "Battery module of the 118 kWh floor pack"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Cooling_Plate",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V005"
+   ],
+   "p": "HYBRID_EV",
+   "t": 88,
+   "b": [
+    -0.991,
+    0.25,
+    -0.715,
+    0.991,
+    0.256,
+    0.715
+   ],
+   "d": "Cooling plates under both module rows"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Disconnect_Unit",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V004",
+    "V003"
+   ],
+   "p": "HYBRID_EV",
+   "t": 152,
+   "b": [
+    -0.985,
+    0.387,
+    -0.3,
+    -0.835,
+    0.4585,
+    0.3
+   ],
+   "d": "Battery disconnect unit with contactors, pre-charge, fuses and BMS master; service plug on top"
+  },
+  {
+   "n": "HYBRID_EV_Pack_Front_HV_Connector",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V013"
+   ],
+   "p": "HYBRID_EV",
+   "t": 160,
+   "b": [
+    1.005,
+    0.2484,
+    0.0005,
+    1.033,
+    0.2916,
+    0.0995
+   ],
+   "d": "Pack HV connectors (front drive unit and front electronics)"
+  },
+  {
+   "n": "HYBRID_EV_Pack_Rear_HV_Connector",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V013"
+   ],
+   "p": "HYBRID_EV",
+   "t": 336,
+   "b": [
+    -1.033,
+    0.2484,
+    -0.1495,
+    -1.005,
+    0.2916,
+    0.6097
+   ],
+   "d": "Pack HV connectors (rear drive unit, onboard charger, DC fast charge)"
+  },
+  {
+   "n": "HYBRID_EV_Pack_Coolant_Ports",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V005"
+   ],
+   "p": "HYBRID_EV",
+   "t": 448,
+   "b": [
+    1.005,
+    0.2585,
+    0.3108,
+    1.041,
+    0.2815,
+    0.3832
+   ],
+   "d": "Coolant ports on the pack front face"
+  },
+  {
+   "n": "HYBRID_EV_Front_Drive_Unit",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V021"
+   ],
+   "p": "HYBRID_EV",
+   "t": 660,
+   "b": [
+    1.38,
+    0.3,
+    -0.169,
+    1.545,
+    0.545,
+    0.169
+   ],
+   "d": "Front drive unit housing with twin single-speed reduction gearsets, driving the existing front half-shafts"
+  },
+  {
+   "n": "HYBRID_EV_Front_Motor_L",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V022"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1352,
+   "b": [
+    1.548,
+    0.348,
+    -0.298,
+    1.702,
+    0.5115,
+    -0.03
+   ],
+   "d": "Front left traction motor (one per wheel), oil-cooled permanent-magnet machine"
+  },
+  {
+   "n": "HYBRID_EV_Front_Motor_R",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V022"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1352,
+   "b": [
+    1.548,
+    0.348,
+    0.03,
+    1.702,
+    0.5115,
+    0.298
+   ],
+   "d": "Front right traction motor (one per wheel), oil-cooled permanent-magnet machine"
+  },
+  {
+   "n": "HYBRID_EV_Front_Inverter",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V008"
+   ],
+   "p": "HYBRID_EV",
+   "t": 744,
+   "b": [
+    1.385,
+    0.5115,
+    -0.16,
+    1.64,
+    0.629,
+    0.16
+   ],
+   "d": "Dual silicon-carbide inverter for the two front motors, on top of the drive unit"
+  },
+  {
+   "n": "HYBRID_EV_HV_Junction_Box",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V011"
+   ],
+   "p": "HYBRID_EV",
+   "t": 196,
+   "b": [
+    1.374,
+    0.632,
+    -0.05,
+    1.585,
+    0.735,
+    0.155
+   ],
+   "d": "Front HV junction box (pack feed, heater, electric compressor, DC/DC)"
+  },
+  {
+   "n": "HYBRID_EV_DCDC_Converter",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V010"
+   ],
+   "p": "HYBRID_EV",
+   "t": 192,
+   "b": [
+    1.39,
+    0.632,
+    -0.23,
+    1.585,
+    0.717,
+    -0.075
+   ],
+   "d": "DC/DC converter, 800 V to 12 V"
+  },
+  {
+   "n": "HYBRID_EV_Rear_Drive_Unit",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V021"
+   ],
+   "p": "HYBRID_EV",
+   "t": 628,
+   "b": [
+    -1.545,
+    0.3,
+    -0.169,
+    -1.365,
+    0.46,
+    0.169
+   ],
+   "d": "Rear drive unit housing with twin reduction gearsets, driving the existing rear half-shafts"
+  },
+  {
+   "n": "HYBRID_EV_Rear_Motor_L",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V022"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1264,
+   "b": [
+    -1.3575,
+    0.2995,
+    -0.298,
+    -1.2065,
+    0.4505,
+    -0.03
+   ],
+   "d": "Rear left traction motor (one per wheel)"
+  },
+  {
+   "n": "HYBRID_EV_Rear_Motor_R",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V022"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1264,
+   "b": [
+    -1.3575,
+    0.2995,
+    0.03,
+    -1.2065,
+    0.4505,
+    0.298
+   ],
+   "d": "Rear right traction motor (one per wheel)"
+  },
+  {
+   "n": "HYBRID_EV_Rear_Inverter",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V008"
+   ],
+   "p": "HYBRID_EV",
+   "t": 384,
+   "b": [
+    -1.716,
+    0.24,
+    -0.15,
+    -1.5465,
+    0.37,
+    0.15
+   ],
+   "d": "Dual inverter for the two rear motors, behind the rear drive unit"
+  },
+  {
+   "n": "HYBRID_EV_HV_Cable_Pack_To_Front",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V013",
+    "H020"
+   ],
+   "p": "HYBRID_EV",
+   "t": 988,
+   "b": [
+    1.033,
+    0.2422,
+    0.0265,
+    1.374,
+    0.6985,
+    0.0735
+   ],
+   "d": "Twin HV cables, pack front connector to the front junction box, rising behind the drive unit"
+  },
+  {
+   "n": "HYBRID_EV_HV_Cable_Pack_To_Rear",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V013",
+    "H020"
+   ],
+   "p": "HYBRID_EV",
+   "t": 784,
+   "b": [
+    -1.568,
+    0.2404,
+    -0.1195,
+    -1.033,
+    0.2785,
+    0.0195
+   ],
+   "d": "Twin HV cables, pack rear connector to the rear inverter"
+  },
+  {
+   "n": "HYBRID_EV_OBC_HV_Cable",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V013",
+    "H020"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1148,
+   "b": [
+    -1.858,
+    0.2357,
+    0.234,
+    -1.033,
+    0.2775,
+    0.517
+   ],
+   "d": "HV cable, onboard charger to the pack"
+  },
+  {
+   "n": "HYBRID_EV_DC_Charge_Cable",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V013",
+    "H020"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1440,
+   "b": [
+    -2.0325,
+    0.217,
+    0.5504,
+    -1.033,
+    0.9965,
+    0.8489
+   ],
+   "d": "DC fast-charge cables (350 kW class), inlet to the pack rear connector"
+  },
+  {
+   "n": "HYBRID_EV_Battery_Coolant_Hoses",
+   "s": "HYBRID",
+   "variant": "EV",
+   "f": [
+    "V016",
+    "H020"
+   ],
+   "p": "HYBRID_EV",
+   "t": 1176,
+   "b": [
+    1.041,
+    0.234,
+    0.3087,
+    1.9025,
+    0.38,
+    0.4465
+   ],
+   "d": "Battery coolant hoses, pack front face to the chiller/pump unit"
+  },
+  {
+   "n": "HYBRID_MHEV_Belt_Starter_Generator",
+   "s": "HYBRID",
+   "variant": "MHEV",
+   "f": [
+    "V018"
+   ],
+   "p": "HYBRID_MHEV",
+   "t": 1876,
+   "b": [
+    1.465,
+    0.7225,
+    -0.442,
+    1.753,
+    0.8775,
+    -0.2625
+   ],
+   "d": "48 V belt starter-generator (water-cooled, integrated inverter) in place of the alternator"
+  },
+  {
+   "n": "HYBRID_MHEV_Accessory_Belt",
+   "s": "HYBRID",
+   "variant": "MHEV",
+   "f": [
+    "V018"
+   ],
+   "p": "HYBRID_MHEV",
+   "t": 424,
+   "b": [
+    1.738,
+    0.516,
+    -0.3999,
+    1.752,
+    0.9212,
+    0.3166
+   ],
+   "d": "Accessory belt re-routed around the starter-generator pulley (dual tensioner duty)"
+  },
+  {
+   "n": "HYBRID_MHEV_48V_Battery",
+   "s": "HYBRID",
+   "variant": "MHEV",
+   "f": [
+    "V019"
+   ],
+   "p": "HYBRID_MHEV",
+   "t": 416,
+   "b": [
+    -2.105,
+    0.232,
+    -0.295,
+    -1.893,
+    0.4655,
+    -0.035
+   ],
+   "d": "48 V lithium-ion battery, 1 kWh, with skid guard, hung from the rear floor"
+  },
+  {
+   "n": "HYBRID_MHEV_48V_DCDC_Converter",
+   "s": "HYBRID",
+   "variant": "MHEV",
+   "f": [
+    "V010"
+   ],
+   "p": "HYBRID_MHEV",
+   "t": 104,
+   "b": [
+    -1.893,
+    0.25,
+    -0.17,
+    -1.855,
+    0.36,
+    -0.05
+   ],
+   "d": "48 V to 12 V DC/DC converter on the 48 V battery"
+  },
+  {
+   "n": "HYBRID_MHEV_48V_Cable",
+   "s": "HYBRID",
+   "variant": "MHEV",
+   "f": [
+    "V020",
+    "H020"
+   ],
+   "p": "HYBRID_MHEV",
+   "t": 1548,
+   "b": [
+    -1.893,
+    0.225,
+    -0.4673,
+    1.877,
+    0.8073,
+    -0.1925
+   ],
+   "d": "48 V power cable, battery to starter-generator, along the left underbody, with clips"
+  },
+  {
+   "n": "ELECTRIC_Firewall_Harness_Grommet",
+   "s": "ELECTRIC",
+   "variant": "ALL",
+   "f": [
+    "V024"
+   ],
+   "p": "ELECTRIC_ADDED",
+   "t": 176,
+   "b": [
+    0.7873,
+    0.876,
+    -0.709,
+    0.7925,
+    1.0515,
+    -0.5417
+   ],
+   "d": "Rubber bulkhead seal around the powertrain ECU and engine harness where they pass through the firewall (driver side, engine bay face)"
+  },
+  {
+   "n": "ELECTRIC_ABS_ESC_Control_Unit",
+   "s": "ELECTRIC",
+   "variant": "ALL",
+   "f": [
+    "V026"
+   ],
+   "p": "ELECTRIC_ADDED",
+   "t": 196,
+   "b": [
+    0.985,
+    0.708,
+    -0.6838,
+    1.115,
+    0.826,
+    -0.6406
+   ],
+   "d": "ABS/ESC electronic control unit bolted to the outboard face of the hydraulic block"
+  },
+  {
+   "n": "ELECTRIC_Interior_Power_Distribution_Centre",
+   "s": "ELECTRIC",
+   "variant": "ALL",
+   "f": [
+    "V027"
+   ],
+   "p": "ELECTRIC_ADDED",
+   "t": 636,
+   "b": [
+    0.67,
+    0.69,
+    0.625,
+    0.729,
+    0.845,
+    0.735
+   ],
+   "d": "Interior fuse and relay box (cabin power distribution), passenger footwell"
+  },
+  {
+   "n": "ELECTRIC_Engine_Ground_Strap",
+   "s": "ELECTRIC",
+   "variant": "ALL",
+   "f": [
+    "V025"
+   ],
+   "p": "ELECTRIC_ADDED",
+   "t": 168,
+   "b": [
+    0.787,
+    0.896,
+    -0.013,
+    0.8595,
+    0.924,
+    0.013
+   ],
+   "d": "Braided engine-to-body ground strap (engine block side to firewall stud)"
+  }
+ ],
+ "register": [
+  {
+   "id": "V001",
+   "system": "HYBRID",
+   "sub": "HV battery",
+   "name": "Traction battery enclosures and lids",
+   "purpose": "Hold, seal and protect the cell modules; carry crash and mounting loads",
+   "variant": "PHEV + EV",
+   "level": "assembly",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V002",
+   "system": "HYBRID",
+   "sub": "HV battery",
+   "name": "Battery modules, cells and busbars",
+   "purpose": "Store traction energy: 25.9 kWh at 400 V (PHEV), 118 kWh usable at 800 V (EV)",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V003",
+   "system": "HYBRID",
+   "sub": "HV battery",
+   "name": "Battery management system",
+   "purpose": "Cell voltage and temperature sensing, balancing, state of charge, contactor control",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V004",
+   "system": "HYBRID",
+   "sub": "HV battery",
+   "name": "Service disconnect and battery disconnect unit",
+   "purpose": "Isolate the pack for service and in a crash; pre-charge and main contactors, fuses",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V005",
+   "system": "HYBRID",
+   "sub": "HV battery",
+   "name": "Battery cooling plates and coolant ports",
+   "purpose": "Hold cells at 20-35 \u00b0C for life, fast charge and Canadian winters",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V006",
+   "system": "HYBRID",
+   "sub": "HV battery",
+   "name": "Pack and power-electronics mounting brackets and trays",
+   "purpose": "Fix the pack and electronics to the body; skid protection",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V007",
+   "system": "HYBRID",
+   "sub": "Electric drive",
+   "name": "P2 traction motor module, 150 kW",
+   "purpose": "Electric drive, engine start and regeneration between engine and 8-speed gearbox",
+   "variant": "PHEV",
+   "level": "assembly",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V008",
+   "system": "HYBRID",
+   "sub": "Electric drive",
+   "name": "Traction inverters",
+   "purpose": "Convert pack DC to three-phase AC for the motors (silicon carbide on the EV)",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V009",
+   "system": "HYBRID",
+   "sub": "Charging",
+   "name": "Onboard charger, 11 kW",
+   "purpose": "AC charging from Level 2 home and public chargers",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V010",
+   "system": "HYBRID",
+   "sub": "Power conversion",
+   "name": "DC/DC converters",
+   "purpose": "Supply the 12 V network from the HV pack (400 V or 800 V) or from the 48 V battery",
+   "variant": "PHEV + EV + MHEV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V011",
+   "system": "HYBRID",
+   "sub": "Power distribution",
+   "name": "HV junction boxes",
+   "purpose": "Distribute and fuse HV power to inverters, DC/DC, heater and compressor",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V012",
+   "system": "HYBRID",
+   "sub": "Charging",
+   "name": "Charge port: door, combined AC/DC inlet, lock actuator",
+   "purpose": "Vehicle inlet on the right rear quarter, opposite the fuel filler",
+   "variant": "PHEV + EV",
+   "level": "assembly",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V013",
+   "system": "HYBRID",
+   "sub": "HV harness",
+   "name": "HV cables, connectors and clips",
+   "purpose": "Shielded orange HV links between pack, electronics, motors and charging",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V014",
+   "system": "HYBRID",
+   "sub": "Thermal",
+   "name": "Battery chiller",
+   "purpose": "Cool the battery loop with the air-conditioning refrigerant",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V015",
+   "system": "HYBRID",
+   "sub": "Thermal",
+   "name": "Electric coolant pump",
+   "purpose": "Circulate the battery and e-drive coolant independently of the engine",
+   "variant": "PHEV + EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V016",
+   "system": "HYBRID",
+   "sub": "Thermal",
+   "name": "Battery and e-drive coolant hoses",
+   "purpose": "Coolant routing between pack, chiller, pump, inverter and P2 motor",
+   "variant": "PHEV + EV",
+   "level": "consumable",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V017",
+   "system": "HYBRID",
+   "sub": "Fuel",
+   "name": "70 L fuel tank, straps, filler hose and crossover",
+   "purpose": "Smaller saddle tank that makes room for the PHEV pack",
+   "variant": "PHEV",
+   "level": "assembly",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V018",
+   "system": "HYBRID",
+   "sub": "Mild hybrid",
+   "name": "48 V belt starter-generator and belt",
+   "purpose": "Engine start-stop, torque assist (15 kW) and regeneration on the V6 accessory drive",
+   "variant": "MHEV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V019",
+   "system": "HYBRID",
+   "sub": "Mild hybrid",
+   "name": "48 V lithium-ion battery, 1 kWh",
+   "purpose": "Energy store for the starter-generator and 48 V chassis loads",
+   "variant": "MHEV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V020",
+   "system": "HYBRID",
+   "sub": "Mild hybrid",
+   "name": "48 V cables and clips",
+   "purpose": "Connect the 48 V battery, DC/DC and starter-generator",
+   "variant": "MHEV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V021",
+   "system": "HYBRID",
+   "sub": "Electric drive",
+   "name": "EV drive-unit housings and reduction gears",
+   "purpose": "Two single-speed reductions per axle driving the existing half-shafts",
+   "variant": "EV",
+   "level": "assembly",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V022",
+   "system": "HYBRID",
+   "sub": "Electric drive",
+   "name": "EV traction motors (four, one per wheel)",
+   "purpose": "680 kW combined; torque vectoring by motor",
+   "variant": "EV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V023",
+   "system": "HYBRID",
+   "sub": "HV battery",
+   "name": "Battery heat shields",
+   "purpose": "Shield the PHEV pack stem from the exhaust pipes",
+   "variant": "PHEV",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V024",
+   "system": "ELECTRIC",
+   "sub": "Electrical distribution",
+   "name": "Harness and cable grommets",
+   "purpose": "Seal cables where they pass through the firewall and floor",
+   "variant": "All",
+   "level": "consumable",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V025",
+   "system": "ELECTRIC",
+   "sub": "Electrical distribution",
+   "name": "Ground straps",
+   "purpose": "Low-resistance engine-to-body return path",
+   "variant": "All",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V026",
+   "system": "ELECTRIC",
+   "sub": "Control modules",
+   "name": "ABS/ESC electronic control unit",
+   "purpose": "Wheel-speed processing, ABS, traction and stability control; drives the hydraulic block",
+   "variant": "All",
+   "level": "component family",
+   "rep": "modeled concept family"
+  },
+  {
+   "id": "V027",
+   "system": "ELECTRIC",
+   "sub": "Electrical distribution",
+   "name": "Interior power distribution centre",
+   "purpose": "Cabin fuses and relays for body, comfort and infotainment loads",
+   "variant": "All",
+   "level": "component family",
+   "rep": "modeled concept family"
+  }
+ ],
+ "replaces": {
+  "PHEV": [
+   "Fuel_Tank_Lobe_-1",
+   "Fuel_Tank_Lobe_1",
+   "Fuel_Tank_Crossover",
+   "Fuel_Tank_Retaining_Strap_-1",
+   "Fuel_Tank_Retaining_Strap_1",
+   "InTank_Fuel_Pump_Sender",
+   "Tank_Rollover_Valve_L",
+   "Tank_Rollover_Valve_R",
+   "Tank_Vent_Branch_L",
+   "Tank_Vent_Branch_R",
+   "Torque_Converter"
+  ],
+  "EV": [
+   "POWER_V6_Engine_Assembly",
+   "POWER_Automatic_And_Transfer_Case",
+   "THERMAL_Induction_And_Fuel_Rails",
+   "CloseCoupled_Catalyst_-1",
+   "CloseCoupled_Catalyst_1",
+   "EGR_Cooler",
+   "EGR_Gas_Return",
+   "EGR_Valve",
+   "EVAP_Charcoal_Canister",
+   "EVAP_Vapour_Line",
+   "Engine_Elastomer_Mount_-1",
+   "Engine_Elastomer_Mount_1",
+   "Engine_Harness",
+   "Engine_Harness_Clip_0",
+   "Engine_Harness_Clip_1",
+   "Engine_Mount_Bracket_-1",
+   "Engine_Mount_Bracket_1",
+   "Exhaust_Body_Hook_L_0",
+   "Exhaust_Body_Hook_L_1",
+   "Exhaust_Body_Hook_R_0",
+   "Exhaust_Body_Hook_R_1",
+   "Exhaust_Centre_Pipe_-1",
+   "Exhaust_Centre_Pipe_1",
+   "Exhaust_Clamp_Bridge_L_0",
+   "Exhaust_Clamp_Bridge_L_1",
+   "Exhaust_Clamp_Bridge_R_0",
+   "Exhaust_Clamp_Bridge_R_1",
+   "Exhaust_Hanger_Isolator_L_0",
+   "Exhaust_Hanger_Isolator_L_1",
+   "Exhaust_Hanger_Isolator_R_0",
+   "Exhaust_Hanger_Isolator_R_1",
+   "Exhaust_Hanger_Pin_L_0",
+   "Exhaust_Hanger_Pin_L_1",
+   "Exhaust_Hanger_Pin_R_0",
+   "Exhaust_Hanger_Pin_R_1",
+   "Exhaust_Head_Outlet_-1",
+   "Exhaust_Head_Outlet_1",
+   "Exhaust_Heat_Shield_-1",
+   "Exhaust_Heat_Shield_1",
+   "Exhaust_Joint_Flange_L_0",
+   "Exhaust_Joint_Flange_L_1",
+   "Exhaust_Joint_Flange_R_0",
+   "Exhaust_Joint_Flange_R_1",
+   "Exhaust_Joint_Gasket_L_0",
+   "Exhaust_Joint_Gasket_L_1",
+   "Exhaust_Joint_Gasket_R_0",
+   "Exhaust_Joint_Gasket_R_1",
+   "Exhaust_tip_L",
+   "Exhaust_tip_R",
+   "Exhaust_tip_inner_L",
+   "Exhaust_tip_inner_R",
+   "Front_Axle_Prop_CV_Coupler",
+   "Front_Case_Prop_CV_Coupler",
+   "Front_Differential_Adjustment_Shim_-1",
+   "Front_Differential_Adjustment_Shim_1",
+   "Front_Differential_Carrier_Bearing_-1",
+   "Front_Differential_Carrier_Bearing_1",
+   "Front_Differential_Casing",
+   "Front_Differential_Cover",
+   "Front_Differential_Cover_Bolt_0",
+   "Front_Differential_Cover_Bolt_1",
+   "Front_Differential_Cover_Bolt_2",
+   "Front_Differential_Cover_Bolt_3",
+   "Front_Differential_Ring_Gear",
+   "Front_Returning_Propeller_Shaft",
+   "Fuel_Feed_Line",
+   "Fuel_Filler_Lock_Pin",
+   "Fuel_Filler_Neck",
+   "Fuel_Filler_Release_Solenoid",
+   "Fuel_Rail_-1",
+   "Fuel_Rail_1",
+   "Fuel_Tank_Crossover",
+   "Fuel_Tank_Lobe_-1",
+   "Fuel_Tank_Lobe_1",
+   "Fuel_Tank_Retaining_Strap_-1",
+   "Fuel_Tank_Retaining_Strap_1",
+   "Fuel_filler_door",
+   "InTank_Fuel_Pump_Sender",
+   "Oxygen_Sensor_Upstream_-1",
+   "Oxygen_Sensor_Upstream_1",
+   "Parking_Brake_Cable_-1",
+   "Parking_Brake_Cable_1",
+   "Parking_Brake_Pedal_Arm",
+   "Parking_Brake_Pedal_Pad",
+   "Parking_Brake_Primary_Cable",
+   "Parking_Brake_Ratchet_Pivot",
+   "Rear_Differential_Adjustment_Shim_-1",
+   "Rear_Differential_Adjustment_Shim_1",
+   "Rear_Differential_Carrier_Bearing_-1",
+   "Rear_Differential_Carrier_Bearing_1",
+   "Rear_Differential_Casing",
+   "Rear_Differential_Cover",
+   "Rear_Differential_Cover_Bolt_0",
+   "Rear_Differential_Cover_Bolt_1",
+   "Rear_Differential_Cover_Bolt_2",
+   "Rear_Differential_Cover_Bolt_3",
+   "Rear_Differential_Ring_Gear",
+   "Rear_Front_Prop_CV_Coupler",
+   "Rear_Muffler_-1",
+   "Rear_Muffler_1",
+   "Rear_Propeller_Shaft",
+   "Rear_Rear_Prop_CV_Coupler",
+   "Tailpipe_-1",
+   "Tailpipe_1",
+   "Tank_Rollover_Valve_L",
+   "Tank_Rollover_Valve_R",
+   "Tank_Vent_Branch_L",
+   "Tank_Vent_Branch_R",
+   "Transfer_Control_Module",
+   "Transfer_Control_Module_Connector_-1",
+   "Transfer_Control_Module_Connector_1",
+   "Transmission_Cooler_Core",
+   "Transmission_Cooler_Line_-1",
+   "Transmission_Cooler_Line_1",
+   "Transmission_Crossmember",
+   "Transmission_ECU",
+   "Transmission_ECU_Connector_-1",
+   "Transmission_ECU_Connector_1",
+   "Transmission_Elastomer_Mount",
+   "Transmission_Harness",
+   "Transmission_Harness_Clip_0",
+   "Transmission_Harness_Clip_1"
+  ],
+  "MHEV": [
+   "Alternator_Casing",
+   "Alternator_Cooling_Rib_0",
+   "Alternator_Cooling_Rib_1",
+   "Alternator_Cooling_Rib_2",
+   "Alternator_Cooling_Rib_3",
+   "Alternator_Cooling_Rib_4",
+   "Alternator_Cooling_Rib_5",
+   "Alternator_Pulley",
+   "Alternator_Pulley_Rim",
+   "Serpentine_Accessory_Belt"
+  ]
+ },
+ "notOn": {
+  "EV": [
+   "ELECTRIC_Engine_Ground_Strap"
+  ]
+ },
+ "checks": {
+  "objects": 87,
+  "objects_with_car_clash": 0,
+  "objects_with_inherited_clash_only": 4,
+  "new_vs_new_clash_coexisting": 0,
+  "new_vs_new_cross_variant_overlaps": 138,
+  "min_ground_z": 0.21,
+  "max_outline_over_y_mm": -10.1,
+  "max_outline_over_z_mm": -181.5,
+  "all_inside_x": true
+ }
+}

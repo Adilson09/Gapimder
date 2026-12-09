@@ -1,0 +1,198 @@
+{
+ "version": 1,
+ "generated": "2026-12-07T05:57:18.697Z",
+ "node": "v22.23.5",
+ "method": "median of repeated runs (bake: 31 runs at n <= 10k down to 2 at n > 600k; event lists: 31 down to 7) after a 1.5 s JIT warm-up; slope = least-squares fit of log(ms) on log(n); spread = max/min of ms/(n log2 n)",
+ "pass": {
+  "slopeMax": 1.2,
+  "spreadMax": 2.5
+ },
+ "stages": {
+  "bake": {
+   "slope": 1.111,
+   "spread": 1.546,
+   "families": {
+    "icosphere": {
+     "slope": 1.105,
+     "spread": 1.116
+    },
+    "torus": {
+     "slope": 1.119,
+     "spread": 1.246
+    }
+   },
+   "complexity": "O(n log n)"
+  },
+  "events": {
+   "slope": 1.122,
+   "spread": 2.068,
+   "families": {
+    "icosphere": {
+     "slope": 1.095,
+     "spread": 1.178
+    },
+    "torus": {
+     "slope": 1.141,
+     "spread": 1.919
+    }
+   },
+   "complexity": "O(n + events)"
+  }
+ },
+ "rows": [
+  {
+   "family": "icosphere",
+   "label": "ico s4",
+   "n": 5120,
+   "baseT": 102,
+   "splits": 2509,
+   "bakeMs": 35.8,
+   "events": 8488,
+   "eventsPerTri": 1.658,
+   "eventsMs": 0.19,
+   "reps": 31,
+   "evReps": 31,
+   "monotone": true
+  },
+  {
+   "family": "icosphere",
+   "label": "ico s5",
+   "n": 20480,
+   "baseT": 410,
+   "splits": 10035,
+   "bakeMs": 162.2,
+   "events": 34693,
+   "eventsPerTri": 1.694,
+   "eventsMs": 0.79,
+   "reps": 15,
+   "evReps": 15,
+   "monotone": true
+  },
+  {
+   "family": "icosphere",
+   "label": "ico s6",
+   "n": 81920,
+   "baseT": 1638,
+   "splits": 40141,
+   "bakeMs": 745,
+   "events": 137470,
+   "eventsPerTri": 1.678,
+   "eventsMs": 3.57,
+   "reps": 5,
+   "evReps": 7,
+   "monotone": true
+  },
+  {
+   "family": "icosphere",
+   "label": "ico s7",
+   "n": 327680,
+   "baseT": 6554,
+   "splits": 160563,
+   "bakeMs": 3472.7,
+   "events": 544480,
+   "eventsPerTri": 1.662,
+   "eventsMs": 15.98,
+   "reps": 3,
+   "evReps": 7,
+   "monotone": true
+  },
+  {
+   "family": "icosphere",
+   "label": "ico s8",
+   "n": 1310720,
+   "baseT": 26214,
+   "splits": 642253,
+   "bakeMs": 16433.1,
+   "events": 2147195,
+   "eventsPerTri": 1.638,
+   "eventsMs": 83.5,
+   "reps": 2,
+   "evReps": 7,
+   "monotone": true
+  },
+  {
+   "family": "torus",
+   "label": "torus 64x16",
+   "n": 2048,
+   "baseT": 40,
+   "splits": 1004,
+   "bakeMs": 16.5,
+   "events": 3462,
+   "eventsPerTri": 1.69,
+   "eventsMs": 0.08,
+   "reps": 31,
+   "evReps": 31,
+   "monotone": true
+  },
+  {
+   "family": "torus",
+   "label": "torus 128x32",
+   "n": 8192,
+   "baseT": 164,
+   "splits": 4014,
+   "bakeMs": 73.9,
+   "events": 13468,
+   "eventsPerTri": 1.644,
+   "eventsMs": 0.35,
+   "reps": 31,
+   "evReps": 31,
+   "monotone": true
+  },
+  {
+   "family": "torus",
+   "label": "torus 256x64",
+   "n": 32768,
+   "baseT": 656,
+   "splits": 16056,
+   "bakeMs": 337.2,
+   "events": 53243,
+   "eventsPerTri": 1.625,
+   "eventsMs": 1.41,
+   "reps": 15,
+   "evReps": 15,
+   "monotone": true
+  },
+  {
+   "family": "torus",
+   "label": "torus 512x128",
+   "n": 131072,
+   "baseT": 2622,
+   "splits": 64225,
+   "bakeMs": 1530.5,
+   "events": 214620,
+   "eventsPerTri": 1.637,
+   "eventsMs": 7.06,
+   "reps": 5,
+   "evReps": 7,
+   "monotone": true
+  },
+  {
+   "family": "torus",
+   "label": "torus 1024x256",
+   "n": 524288,
+   "baseT": 10486,
+   "splits": 256901,
+   "bakeMs": 8240.8,
+   "events": 871410,
+   "eventsPerTri": 1.662,
+   "eventsMs": 33.59,
+   "reps": 3,
+   "evReps": 7,
+   "monotone": true
+  },
+  {
+   "family": "torus",
+   "label": "torus 2048x512",
+   "n": 2097152,
+   "baseT": 41944,
+   "splits": 1027604,
+   "bakeMs": 37644.1,
+   "events": 3521111,
+   "eventsPerTri": 1.679,
+   "eventsMs": 242.39,
+   "reps": 2,
+   "evReps": 7,
+   "monotone": true
+  }
+ ]
+}

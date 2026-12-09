@@ -1,0 +1,12 @@
+/* One typographic set for every page of the site: a display serif, a text sans and a mono for figures and labels. */
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/600.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css');
+:root{--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+html{font-variant-numeric:lining-nums;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3{letter-spacing:.005em;text-wrap:balance}h1 small{letter-spacing:.06em;text-transform:none}
+button,select,input,a.btn{font-family:var(--sans)}
+@media print{@page{margin:22mm 20mm}canvas,nav,button,select,input,.hud,.beatbar,#mechanism{display:none!important}html,body{background:#fff!important;color:#000!important;overflow:visible!important}main>section,main>details,.plate{box-shadow:none!important;border:0!important;background:#fff!important;break-inside:avoid-page}a{color:inherit;text-decoration:none}h1,h2,h3{break-after:avoid}}

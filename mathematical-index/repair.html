@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Watch Repair Shop</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="type.css">
+<style>
+/* A trade game in the manner of the Atelier: studios/plate.js draws the room and the craftsman, studios/bench.js runs the game. */
+html,body{margin:0;background:#fff;color:#151a24;font:15px/1.55 var(--sans)}
+#room{display:block;width:100%;height:48vh;min-height:280px;touch-action:none;background:linear-gradient(#f7f8fb,#fff)}
+header{position:absolute;inset:0 0 auto 0;display:flex;gap:10px;align-items:flex-start;padding:10px 14px;pointer-events:none}
+header>*{pointer-events:auto}h1{font:600 28px/1.05 var(--serif);margin:0 auto 0 0}h1 small{display:block;font:500 12px/1.5 var(--mono);color:#1f3a8a;letter-spacing:.06em}
+header a{font:500 13px/1.2 var(--sans);color:#151a24;background:rgba(255,255,255,.9);border:1px solid #1f3a8a;border-radius:3px;padding:6px 10px;text-decoration:none;white-space:nowrap}
+@media (max-width:640px){h1{font-size:23px}}
+</style>
+</head>
+<body>
+<canvas id="room" role="img" aria-label="A watch repair shop drawn in the manner of the Atelier: the watchmaker at his bench facing the window, the customer counter at the front, and tools that appear as you buy them."></canvas>
+<header><h1>Watch Repair Shop<small>Horology · diagnose, repair and regulate</small></h1><a href="index.html#t-horology">Mathematical Index</a></header>
+<main id="bench"><p style="padding:14px">Opening the shop…</p></main>
+<script type="module">
+import { mountPlate } from './studios/plate.js';
+import { play } from './studios/bench.js';
+const D = (t, ok, why, o = {}) => ({ t, ok, why, ...o });
+const TRADE = {
+  unit: 'Day', close: 'Close the shop for the day', skip: 'Close early', takeLabel: 'Take it in', offersLabel: 'At the counter today', toolsLabel: 'Tools of the bench',
+  timeUnit: 'h', hoursPerTurn: 8, overhead: 120, credit: 1500, start: { cash: 800, rep: 20, skill: 20 },
+  intro: 'Customers bring their watches to the counter. Take one in, read the clues, say what is wrong, and choose how to repair it. Some clues show only with the right tools. A wrong diagnosis comes back under warranty.',
+  missed: 'The real fault was missed. The watch will be back under warranty within two days.', praise: 'The watch leaves keeping time to within seconds a day.', fair: 'It works, though a master would have done it better.',
+  bust: 'The bank stopped the overdraft, and the bench and tools were sold.', bustTitle: 'The shop closes',
+  footnote: 'A game. Customers and prices are invented; the faults, clues and repairs follow real watchmaking practice.',
+  clients: ['Mrs Okafor', 'Mr Lindqvist', 'Dr Haddad', 'Ms Tremblay', 'Mr Moreau', 'Mrs Castellanos', 'Mr Nakamura', 'Ms Achterberg', 'Mr Mensah', 'Mrs Duval'],
+  tools: [['Loupe, screwdrivers and tweezers', 0, 'The basic kit: you can see, open and adjust.'], ['Timegrapher', 900, 'Listens to the escapement and shows rate, amplitude and beat error.'], ['Ultrasonic cleaning machine', 1600, 'Cleans a movement faster and more thoroughly than by hand.'], ['Demagnetizer and pressure tester', 1200, 'Finds and removes magnetism, and proves a case is watertight.'], ['Watchmaker’s lathe and a parts cabinet', 4500, 'Turns new staffs and stems, and keeps spares to hand.']],
+  jobs: [
+    { title: 'Stops overnight', item: 'an automatic dress watch', price: [180, 260], brief: 'Fully wound, it stops before morning.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'The owner says it ran two days on a full wind when it was new; now it runs about twenty-six hours.'], [0, 'Under the loupe the movement looks clean, and the oil is still clear.'], [2, 'The timegrapher shows 285° of amplitude fully wound, falling below 180° after twenty hours.']],
+        options: [D('A tired mainspring', 1, 'A spring that has lost its strength gives a good swing at first and fades early. Clean oil rules out dirt.'), D('Old, dried oil', 0, 'The oil was still clear, so dirt does not explain the short run.'), D('A magnetized hairspring', 0, 'Magnetism makes a watch gain wildly; it does not shorten the power reserve.')] },
+      { q: 'How will you repair it?', options: [D('Fit a new mainspring', 1, 'The fault is the spring, so a new spring cures it.', { cost: 45, hours: 1.5 }), D('Full service with a new mainspring', .85, 'Thorough, but the movement was clean: the extra hours buy little.', { cost: 65, hours: 6 }), D('Let down the spring and oil the barrel', .3, 'Oil cannot restore a spring that has lost its strength.', { cost: 5, hours: 1 })] }] },
+    { title: 'Gains five minutes a day', item: 'a pilot’s watch', price: [90, 150], brief: 'It was fine until the owner began working beside a laptop with magnetic catches.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'It gains about five minutes a day, and the gain changes as the watch is turned.'], [2, 'Rate +310 seconds a day; amplitude normal; beat error small.'], [4, 'A compass needle swings hard when the watch is held over it.']],
+        options: [D('A magnetized hairspring', 1, 'The coils of a magnetized hairspring stick together, shortening the spring, and the watch races.'), D('The regulator has slipped', 0, 'A slipped regulator gives a steady error of seconds or a minute, not five minutes that changes with position.'), D('It needs a service', 0, 'A dirty watch usually loses time and amplitude; this one gains with good amplitude.')] },
+      { q: 'How will you repair it?', options: [D('Demagnetize it', 1, 'Seconds on the demagnetizer, and the coils spring apart.', { hours: .3, need: 4 }), D('Move the regulator to slow it', .2, 'It hides the symptom; the coils still stick and the rate jumps about.', { hours: .3 }), D('Replace the hairspring', .5, 'It works, at great cost, for a fault that takes seconds to remove.', { cost: 140, hours: 3 })] }] },
+    { title: 'Stopped after a fall', item: 'a mechanical diver', price: [220, 320], brief: 'Dropped on a tiled floor; it has not run since.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'The balance wheel wobbles and touches the bridge when nudged.'], [2, 'The timegrapher picks up nothing at all.'], [5, 'Under magnification, one pivot of the balance staff has snapped.']],
+        options: [D('A broken balance staff pivot', 1, 'A fall puts its force on the balance pivots, the finest point in the movement. A wobbling balance is the classic sign.'), D('A broken mainspring', 0, 'A broken spring leaves the balance still but true; this one wobbles.'), D('A dirty movement', 0, 'Dirt does not stop a watch the instant it hits the floor.')] },
+      { q: 'How will you repair it?', options: [D('Turn a new staff on the lathe and fit it', 1, 'The proper repair: a new staff made and fitted, the balance trued and poised.', { cost: 25, hours: 3, need: 5 }), D('Fit a complete balance from the supplier', .9, 'Fast and sound when the part exists; it costs the client more.', { cost: 160, hours: 1 }), D('Straighten the pivot', .1, 'A bent pivot can sometimes be eased back; a broken one cannot.', { hours: 1 })] }] },
+    { title: 'Mist under the crystal', item: 'a sports watch', price: [80, 140], brief: 'After a swim, the inside of the glass fogged up.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'The crown sits loose and the case-back gasket looks flattened.'], [0, 'There is no rust on the movement yet.'], [4, 'It fails the pressure test at one bar.']],
+        options: [D('Failed gaskets let water in', 1, 'A flattened gasket and a loose crown let water past; the pressure test proves it.'), D('Condensation from the cold', .4, 'Cold can fog a glass, but a flattened gasket and a loose crown mean water got in.'), D('A cracked crystal', 0, 'The glass is whole; the leak is at the seals.')] },
+      { q: 'How will you repair it?', options: [D('Dry the movement, fit new gaskets and test', 1, 'The water is out before rust starts, and the seal is proved.', { cost: 18, hours: 1.5 }), D('Full service with new gaskets', .85, 'Sound, but there was no rust yet: more than it needed.', { cost: 40, hours: 6 }), D('Dry it under a lamp and return it', .2, 'The water will come back with the next swim, and rust after it.', { hours: .3 })] }] },
+    { title: 'Runs, then stops at random', item: 'an heirloom pocket watch', price: [250, 380], brief: 'It belonged to the client’s grandfather. It stops and starts by itself.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'The oil at the pivots has turned brown and sticky.'], [0, 'Nothing looks broken.'], [2, 'Amplitude wanders between 140° and 200°.']],
+        options: [D('Dried oil and dirt: it needs a full service', 1, 'Old oil turns to varnish and robs the balance of energy; a wandering amplitude confirms it.'), D('A weak mainspring', .3, 'A tired spring loses amplitude steadily through the day; this one wanders from hour to hour.'), D('A damaged wheel tooth', 0, 'A bad tooth stops the watch at the same point each turn, not at random.')] },
+      { q: 'How will you repair it?', options: [D('Strip, clean by hand, inspect and oil', 1, 'The full service: every part apart, cleaned, inspected and oiled with the right oils.', { cost: 20, hours: 8 }), D('Clean in the ultrasonic machine, then oil', 1, 'The same service in half the time, and cleaner.', { cost: 20, hours: 4, need: 3 }), D('Add a drop of oil to the pivots', .2, 'New oil on old varnish makes paste.', { hours: .5 })] }] },
+    { title: 'The date will not change', item: 'a calendar watch', price: [70, 120], brief: 'The date sticks at the same number for days.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'Under the loupe, the date jumper spring is snapped.'], [0, 'The rest of the calendar turns freely.']],
+        options: [D('A broken date jumper spring', 1, 'The jumper holds each date in place and flicks it on; without it the disc drifts and sticks.'), D('The date was set during the dangerous hours', .4, 'Setting the date near midnight can damage a calendar, but the cause here is plain to see: a broken spring.'), D('A worn date wheel', 0, 'The wheel turns freely; the spring is the fault.')] },
+      { q: 'How will you repair it?', options: [D('Fit a new jumper spring', 1, 'A small part and an hour.', { cost: 8, hours: 1 }), D('Replace the whole calendar module', .6, 'It works, at many times the cost.', { cost: 120, hours: 1.5 }), D('Tell the client to set the date by hand', 0, 'That is not a repair.')] }] },
+    { title: 'The crown spins freely', item: 'an everyday automatic', price: [70, 130], brief: 'Turning the crown does nothing: no winding, no setting.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'The crown turns without resistance and pulls out too far.'], [0, 'With the case open, the stem has sheared at the setting lever.']],
+        options: [D('A broken winding stem', 1, 'A sheared stem leaves the crown turning nothing.'), D('A broken crown', .3, 'The crown is whole; the stem behind it has broken.'), D('The automatic winding has failed', 0, 'The rotor and the crown wind separately; even so, the crown would still set the time.')] },
+      { q: 'How will you repair it?', options: [D('Fit a new stem and cut it to length', 1, 'The stem must be cut to the exact length for this case and crown.', { cost: 15, hours: 1 }), D('Send it to the brand', .6, 'Safe, but the client waits weeks and you earn little.', { hours: .2 }), D('Glue the stem', 0, 'Glue will not carry the turning force.', { hours: .5 })] }] },
+    { title: 'Ticks with a limp', item: 'a vintage hand-wound watch', price: [60, 110], brief: 'The tick sounds uneven, like a limp, and it stops when left face up.', stages: [
+      { diagnose: true, q: 'What is wrong?', clues: [[0, 'Listening closely, every other tick is louder.'], [2, 'Beat error 4.8 milliseconds; the rate is fine.']],
+        options: [D('It is out of beat', 1, 'The balance rests off centre, so one side of each swing gets a weaker push. A large beat error is the sign.'), D('A worn escape wheel', .2, 'Wear would show in rate and amplitude, not only in the evenness of the tick.'), D('It needs a service', .3, 'Cleaning will not centre the balance.')] },
+      { q: 'How will you repair it?', options: [D('Turn the hairspring collet to put it in beat', 1, 'A careful turn of the collet centres the balance at rest.', { hours: .5 }), D('Replace the hairspring', .4, 'Expensive, and the new spring must be put in beat anyway.', { cost: 140, hours: 3 }), D('Full service', .5, 'Thorough, but cleaning will not fix the beat.', { cost: 20, hours: 8 })] }] },
+    { title: 'First service of a Wisemen W01', item: 'a Wisemen W01', price: [420, 620], minTools: 3, brief: 'The calendar movement, all 809 parts of it, is due its first full service.', stages: [
+      { diagnose: true, q: 'What does it need?', clues: [[0, 'It keeps good time, but the power reserve has fallen.'], [2, 'Amplitude 230° fully wound, against 300° when new.'], [3, 'The cleaning baskets will take every part of the movement.']],
+        options: [D('A full service of the movement and the calendar', 1, 'Lower amplitude and a shorter reserve after years of running: the oils are spent. Everything comes apart.'), D('Oil only', .3, 'Fresh oil over old oil leaves the wear and the dirt in place.'), D('A new mainspring only', .5, 'The spring may be fine; the oils are the cause.')] },
+      { q: 'How will you finish it?', options: [D('Service, then regulate in five positions', 1, 'A high-grade watch is regulated dial up, dial down and crown in three directions, on the timegrapher.', { cost: 60, hours: 9, need: 2 }), D('Service, and regulate dial up only', .7, 'Good on the table, worse on the wrist.', { cost: 60, hours: 8 }), D('Clean and return untested', .4, 'Without regulation, its rate is anyone’s guess.', { cost: 40, hours: 6 })] }] }],
+  events: [
+    { t: 'A customer says you scratched her watch', d: 'She points to a mark on the case side.', o: [['Polish it out for free', 'An hour of your time; she leaves happy.', S => { S.rep += 1; }], ['Show her your photographs from intake', 'If you took them, the matter ends there.', S => { S.rep += Math.random() < .6 ? 1 : -1; }], ['Refuse', 'She tells her friends.', S => { S.rep -= 3; }]] },
+    { t: 'Your parts supplier raises its prices', d: 'Mainsprings and gaskets cost a quarter more.', o: [['Pay the new prices', '$200 now on stock.', S => { S.cash -= 200; }], ['Open an account with a second supplier', '$60 in fees, and you are no longer tied to one.', S => { S.cash -= 60; S.skill += 1; }], ['Raise your own prices', 'Some customers grumble.', S => { S.rep -= 2; S.cash += 100; }]] },
+    { t: 'A magazine wants to feature your workshop', d: 'A photographer would need the bench for a day.', o: [['Agree', 'A day lost; your name gets about.', S => { S.cash -= 120; S.rep += 4; }], ['Ask for a fee', '$150, and a little less goodwill.', S => { S.cash += 150; S.rep += 1; }], ['Decline', 'Nothing gained, nothing lost.', () => {}]] },
+    { t: 'A young person asks to be your apprentice', d: 'Keen, careful hands, and no experience.', o: [['Take them on', '$300 a month, and teaching sharpens your own skill.', S => { S.cash -= 300; S.skill += 3; S.rep += 1; }], ['Recommend a watchmaking school', 'Goodwill, at no cost.', S => { S.rep += 1; }], ['Not now', 'They try elsewhere.', () => {}]] },
+    { t: 'A valuable watch has been unclaimed for a year', d: 'The ticket is lost and the phone number no longer works.', o: [['Keep it safe and keep trying', 'The right thing; it costs you nothing but space.', S => { S.rep += 1; }], ['Sell it to cover the bill', '$400 now; if the owner returns, your name suffers.', S => { S.cash += 400; S.rep -= 4; }], ['Hand it to the police as lost property', 'Clean and correct.', S => { S.rep += 1; }]] },
+    { t: 'The landlord raises the rent', d: 'The lease is up for renewal.', o: [['Pay it', '$400.', S => { S.cash -= 400; }], ['Negotiate', 'Even odds of paying $150 or $500.', S => { S.cash -= Math.random() < .5 ? 150 : 500; }], ['Offer to sign for five years', '$200 now; a little less room to move later.', S => { S.cash -= 200; }]] },
+    { t: 'A brand stops selling parts to independent watchmakers', d: 'You can no longer buy its genuine parts.', o: [['Buy from the grey market', 'Parts arrive, of uncertain origin.', S => { S.cash -= 150; S.rep -= 2; }], ['Apply for the brand’s service account', '$300 in training and fees; you gain standing.', S => { S.cash -= 300; S.rep += 2; S.skill += 2; }], ['Specialise in vintage watches', 'Older watches need parts made, not bought.', S => { S.rep += 1; }]] },
+    { t: 'Your hands are tired after a long week', d: 'Fine work needs steady hands.', o: [['Take a day off', 'One day of overheads with no work.', S => { S.cash -= 120; S.skill += 1; }], ['Push on', 'One in three chance of a costly slip.', S => { if (Math.random() < .33) { S.cash -= 200; S.rep -= 2; } }], ['Work only on simple jobs this week', 'Less money, no risk.', S => { S.cash -= 60; }]] }],
+  titles: [['Apprentice', S => S.done >= 3], ['Journeyman', S => S.rep >= 50], ['Master watchmaker', S => S.rep >= 80 && S.done >= 10 && S.right / S.done >= .8], ['A fully equipped bench', S => S.tools >= 5]]
+};
+
+let plate = null; try { plate = mountPlate(document.getElementById('room'), 'repair'); } catch (e) { console.error(e); document.getElementById('room').style.display = 'none'; }
+play(document.getElementById('bench'), TRADE, plate);
+document.addEventListener('visibilitychange', () => plate && plate.visible(!document.hidden));
+</script>
+</body>
+</html>

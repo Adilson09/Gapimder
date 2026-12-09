@@ -1,0 +1,5213 @@
+{
+ "version": 1,
+ "source": "tools/blender/write_sheets.py",
+ "car": "Aurivane Saguenay · concept study · drawn from the 3D model",
+ "conventions": {
+  "nodes": "Node names in assets/saguenay.glb, assets/saguenay-hybrid.glb or assets/saguenay-engines.glb, as written in the GLB; group names include their whole subtree. Names with a dot are found in three.js by their sanitized form (PropertyBinding.sanitizeNodeName removes the dot); no two names share one.",
+  "include": "Panel shows these nodes (and their subtrees); hide removes nodes (and subtrees) from that set.",
+  "views": {
+   "side": "from the left (GLB -z)",
+   "top": "from above (GLB +y)",
+   "bottom": "from below (GLB -y)",
+   "front": "from ahead (GLB +x)",
+   "rear": "from behind (GLB -x)",
+   "iso-fl": "front-left, above",
+   "iso-fr": "front-right, above",
+   "iso-rl": "rear-left, above",
+   "iso-rr": "rear-right, above"
+  },
+  "kinds": {
+   "ortho": "orthographic elevation",
+   "plan": "orthographic, usually top or bottom",
+   "persp": "perspective three-quarter",
+   "exploded": "perspective with explode offsets"
+  },
+  "explode": "radial: each node moves from the panel centroid along (node centre - centroid), scaled to at most amount metres. axis: each node moves along axis (GLB axes) by amount times its normalized position along that axis.",
+  "callouts": "label, sub (short line), nodes. B08 callouts also have n (1-30), spec, src (brand.js = js/data/brand.js; model = read from the hybrid model; build = design target of the hybrid build), and byVariant {PHEV, EV}: the nodes to point at for each toggle state; only = PHEV or EV when the system exists in one state only (the other state keeps the label, greyed, with no leader).",
+  "toggle": "B08 only. Selecting an option shows its show groups and hides its hide groups and replaced car parts (the 70 L tank replaces the 90 L saddle tank for the PHEV, and the V12 (ENGINE_V12, assets/saguenay-engines.glb) replaces the V6 and the parts it re-routes, data/engines.json v12.replaces; the EV removes engine, gearbox, exhaust and fuel system)."
+ },
+ "sheets": [
+  {
+   "id": "B01",
+   "title": "General arrangement",
+   "subtitle": "Elevations, cutaway, wheel and cabin layout. 4,822 mm long, 2,914 mm wheelbase.",
+   "panels": [
+    {
+     "id": "b01-side",
+     "title": "Side elevation",
+     "kind": "ortho",
+     "view": "side",
+     "include": [
+      "VEHICLE_ROOT"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Wheelbase",
+       "sub": "2,914 mm",
+       "nodes": [
+        "Wheel_FL",
+        "Wheel_RL"
+       ]
+      },
+      {
+       "label": "Overall height",
+       "sub": "1,779 mm at normal ride height",
+       "nodes": [
+        "Roof_rail_L",
+        "Single_panel_sunroof"
+       ]
+      },
+      {
+       "label": "Ground clearance",
+       "sub": "175 to 275 mm, air suspension",
+       "nodes": [
+        "Rocker_structure_L"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b01-top",
+     "title": "Plan",
+     "kind": "ortho",
+     "view": "top",
+     "include": [
+      "VEHICLE_ROOT"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Overall width",
+       "sub": "2,000 mm body; 2,154 mm with mirrors",
+       "nodes": [
+        "Mirror_housing_L",
+        "Mirror_housing_R"
+       ]
+      },
+      {
+       "label": "Track",
+       "sub": "1,623 mm front and rear",
+       "nodes": [
+        "Wheel_FL",
+        "Wheel_FR"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b01-front",
+     "title": "Front elevation",
+     "kind": "ortho",
+     "view": "front",
+     "include": [
+      "VEHICLE_ROOT"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Matrix LED headlamps",
+       "sub": "1.3 million pixel projection",
+       "nodes": [
+        "Headlamp_housing_L",
+        "Headlamp_lens_L",
+        "Projector_bezel_L_0.659",
+        "Projector_bezel_L_0.792",
+        "Projector_lens_L_0.659",
+        "Projector_lens_L_0.792"
+       ]
+      },
+      {
+       "label": "Approach / departure angle",
+       "sub": "28° / 26° at off-road height",
+       "nodes": [
+        "Front_lower_bumper"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b01-rear",
+     "title": "Rear elevation",
+     "kind": "ortho",
+     "view": "rear",
+     "include": [
+      "VEHICLE_ROOT"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Full-width rear lamp",
+       "sub": "Tail, stop and turn",
+       "nodes": [
+        "Rear_LED_signature_L",
+        "Rear_LED_signature_R",
+        "Rear_lamp_housing_L",
+        "Rear_lamp_housing_R",
+        "Rear_lamp_lens_L",
+        "Rear_lamp_lens_R"
+       ]
+      },
+      {
+       "label": "Liftgate",
+       "sub": "640 L seats up; 1,820 L seats folded",
+       "nodes": [
+        "Liftgate"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b01-cutaway",
+     "title": "Front three-quarter cutaway",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "VEHICLE_ROOT",
+      "HYBRID_MHEV"
+     ],
+     "hide": [
+      "Hood",
+      "Door_FL",
+      "Door_RL",
+      "Front_fender_L",
+      "Fender_upper_shoulder_L",
+      "Rear_quarter_L",
+      "Quarter_glass_L",
+      "Windshield",
+      "Alternator_Casing",
+      "Alternator_Cooling_Rib_0",
+      "Alternator_Cooling_Rib_1",
+      "Alternator_Cooling_Rib_2",
+      "Alternator_Cooling_Rib_3",
+      "Alternator_Cooling_Rib_4",
+      "Alternator_Cooling_Rib_5",
+      "Alternator_Pulley",
+      "Alternator_Pulley_Rim",
+      "Serpentine_Accessory_Belt"
+     ],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "3.0 V6 biturbo with 48 V starter-generator",
+       "sub": "330 kW, 620 Nm",
+       "nodes": [
+        "POWER_V6_Engine_Assembly",
+        "HYBRID_MHEV_Belt_Starter_Generator"
+       ]
+      },
+      {
+       "label": "Eight-speed automatic and two-speed transfer case",
+       "sub": "8 forward ratios",
+       "nodes": [
+        "POWER_Automatic_And_Transfer_Case"
+       ]
+      },
+      {
+       "label": "Double-wishbone front suspension",
+       "sub": "Double wishbone, two-chamber air springs, adaptive dampers",
+       "nodes": [
+        "CHASSIS_Front_Independent_Suspension"
+       ]
+      },
+      {
+       "label": "Five-link rear suspension",
+       "sub": "Five-link, two-chamber air springs, adaptive dampers",
+       "nodes": [
+        "CHASSIS_Rear_Independent_Suspension"
+       ]
+      },
+      {
+       "label": "Cooling pack",
+       "sub": "Radiator, fans and condenser",
+       "nodes": [
+        "AC_Condenser_Core",
+        "Cooling_Fan_Blade_-1_0",
+        "Cooling_Fan_Blade_-1_1",
+        "Cooling_Fan_Blade_-1_2",
+        "Cooling_Fan_Blade_-1_3",
+        "Cooling_Fan_Blade_-1_4",
+        "Cooling_Fan_Blade_-1_5",
+        "Cooling_Fan_Blade_-1_6",
+        "Cooling_Fan_Blade_1_0",
+        "Cooling_Fan_Blade_1_1",
+        "Cooling_Fan_Blade_1_2",
+        "Cooling_Fan_Blade_1_3",
+        "Cooling_Fan_Blade_1_4",
+        "Cooling_Fan_Blade_1_5",
+        "Cooling_Fan_Blade_1_6",
+        "Cooling_Fan_Motor_-1",
+        "Cooling_Fan_Motor_1",
+        "Cooling_Fan_Shroud_-1",
+        "Cooling_Fan_Shroud_1",
+        "Engine_Radiator_Core",
+        "Radiator_End_Tank_-1",
+        "Radiator_End_Tank_1",
+        "Radiator_Fin_Row_0",
+        "Radiator_Fin_Row_1",
+        "Radiator_Fin_Row_10",
+        "Radiator_Fin_Row_11",
+        "Radiator_Fin_Row_12",
+        "Radiator_Fin_Row_2",
+        "Radiator_Fin_Row_3",
+        "Radiator_Fin_Row_4",
+        "Radiator_Fin_Row_5",
+        "Radiator_Fin_Row_6",
+        "Radiator_Fin_Row_7",
+        "Radiator_Fin_Row_8",
+        "Radiator_Fin_Row_9"
+       ]
+      },
+      {
+       "label": "Saddle fuel tank",
+       "sub": "90 L (V6, V8); 70 L (V12 PHEV)",
+       "nodes": [
+        "Fuel_Tank_Crossover",
+        "Fuel_Tank_Lobe_-1",
+        "Fuel_Tank_Lobe_1"
+       ]
+      },
+      {
+       "label": "Exhaust",
+       "sub": "Close-coupled catalysts, mufflers",
+       "nodes": [
+        "CloseCoupled_Catalyst_-1",
+        "CloseCoupled_Catalyst_1",
+        "Rear_Muffler_-1",
+        "Rear_Muffler_1"
+       ]
+      },
+      {
+       "label": "12 V and start-stop batteries",
+       "sub": "12 V + 48 V (ICE); 800 V (EV)",
+       "nodes": [
+        "Auxiliary_StartStop_Battery",
+        "Main_12V_Battery"
+       ]
+      },
+      {
+       "label": "Front seats",
+       "sub": "Driver and front passenger",
+       "nodes": [
+        "Seat_Driver",
+        "Seat_Passenger"
+       ]
+      },
+      {
+       "label": "Dashboard and screens",
+       "sub": "12.3 in cluster, 14.5 in centre, 2 × 11.6 in rear",
+       "nodes": [
+        "Dashboard_Assembly"
+       ]
+      },
+      {
+       "label": "Electric steering rack",
+       "sub": "Electric rack, variable ratio; optional rear-axle steering ±5°",
+       "nodes": [
+        "Electric_Steering_Rack",
+        "Steering_Assist_Motor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b01-wheel",
+     "title": "Wheel and tire",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "Wheel_FL",
+      "Front_Left_Brake_Caliper",
+      "Front_Left_Brake_Disc",
+      "Front_Left_Disc_Hat",
+      "Front_Left_Rotor_Outer_Vent"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "22-inch split-spoke alloy",
+       "sub": "285/45 R22 or 285/40 R23 all-season; winter sets offered",
+       "nodes": [
+        "Alloy_barrel_FL",
+        "Rim_inner_lip_FL",
+        "Rim_outer_lip_FL",
+        "Split_spoke_FL_0_-1",
+        "Split_spoke_FL_0_1",
+        "Split_spoke_FL_1_-1",
+        "Split_spoke_FL_1_1",
+        "Split_spoke_FL_2_-1",
+        "Split_spoke_FL_2_1",
+        "Split_spoke_FL_3_-1",
+        "Split_spoke_FL_3_1",
+        "Split_spoke_FL_4_-1",
+        "Split_spoke_FL_4_1",
+        "Spoke_face_FL_0_-1",
+        "Spoke_face_FL_0_1",
+        "Spoke_face_FL_1_-1",
+        "Spoke_face_FL_1_1",
+        "Spoke_face_FL_2_-1",
+        "Spoke_face_FL_2_1",
+        "Spoke_face_FL_3_-1",
+        "Spoke_face_FL_3_1",
+        "Spoke_face_FL_4_-1",
+        "Spoke_face_FL_4_1"
+       ]
+      },
+      {
+       "label": "Tire",
+       "sub": "Moulded tread and sidewall",
+       "nodes": [
+        "Moulded_tread_FL",
+        "Sidewall_bead_FL0.6775",
+        "Sidewall_bead_FL0.9455",
+        "Tire_FL"
+       ]
+      },
+      {
+       "label": "Wheel nuts",
+       "sub": "Five-stud hub",
+       "nodes": [
+        "Wheel_lug_FL_0",
+        "Wheel_lug_FL_1",
+        "Wheel_lug_FL_2",
+        "Wheel_lug_FL_3",
+        "Wheel_lug_FL_4"
+       ]
+      },
+      {
+       "label": "Tire-pressure transmitter",
+       "sub": "On the valve stem",
+       "nodes": [
+        "Front_TPMS_Transmitter_L",
+        "Front_TPMS_Valve_Stem_L"
+       ]
+      },
+      {
+       "label": "Front brake",
+       "sub": "Front 420 mm, rear 380 mm discs; carbon-ceramic 440 / 410 mm",
+       "nodes": [
+        "Front_Left_Brake_Caliper",
+        "Front_Left_Brake_Disc",
+        "Front_Left_Disc_Hat",
+        "Front_Left_Rotor_Outer_Vent"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b01-cabin",
+     "title": "Cabin configuration",
+     "kind": "plan",
+     "view": "top",
+     "include": [
+      "Seat_Driver",
+      "Seat_Passenger",
+      "Rear_Seat_40_Split",
+      "Rear_Seat_60_Split",
+      "Centre_Console_Assembly",
+      "Dashboard_Assembly",
+      "Steering_Wheel_And_Column",
+      "Cabin_Main_Carpet",
+      "Cargo_floor",
+      "Cargo_Floor_Cover"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Driver seat",
+       "sub": "Left-hand drive; power, heated, memory",
+       "nodes": [
+        "Seat_Driver"
+       ]
+      },
+      {
+       "label": "Front passenger seat",
+       "sub": "Power, heated",
+       "nodes": [
+        "Seat_Passenger"
+       ]
+      },
+      {
+       "label": "Rear bench, 60 split",
+       "sub": "5, or 4 with rear lounge",
+       "nodes": [
+        "Rear_Seat_60_Split"
+       ]
+      },
+      {
+       "label": "Rear bench, 40 split",
+       "sub": "Folds flat",
+       "nodes": [
+        "Rear_Seat_40_Split"
+       ]
+      },
+      {
+       "label": "Centre console",
+       "sub": "Selector, terrain knob, storage",
+       "nodes": [
+        "Centre_Console_Assembly"
+       ]
+      },
+      {
+       "label": "Cargo floor",
+       "sub": "640 L seats up; 1,820 L seats folded",
+       "nodes": [
+        "Cargo_floor",
+        "Cargo_Floor_Cover"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "title": "Body + closures",
+   "subtitle": "Aluminium-intensive unitized body with steel A and B pillars",
+   "panels": [
+    {
+     "id": "b02-biw",
+     "title": "Body in white with closures, exploded",
+     "kind": "exploded",
+     "view": "iso-fl",
+     "include": [
+      "A_pillar_L",
+      "A_pillar_R",
+      "B_pillar_L",
+      "B_pillar_R",
+      "C_pillar_L",
+      "C_pillar_R",
+      "Cargo_floor",
+      "Cowl_plenum",
+      "D_pillar_L",
+      "D_pillar_R",
+      "Fender_upper_shoulder_L",
+      "Fender_upper_shoulder_R",
+      "Firewall",
+      "Front_Crush_Fold_L_-1",
+      "Front_Crush_Fold_L_0",
+      "Front_Crush_Fold_L_1",
+      "Front_Crush_Fold_R_-1",
+      "Front_Crush_Fold_R_0",
+      "Front_Crush_Fold_R_1",
+      "Front_Rail_Crush_Box_L",
+      "Front_Rail_Crush_Box_R",
+      "Front_Tower_Gusset_L",
+      "Front_Tower_Gusset_R",
+      "Front_Tower_Reinforcement_L",
+      "Front_Tower_Reinforcement_R",
+      "Front_crash_beam",
+      "Front_fender_L",
+      "Front_fender_R",
+      "Radiator_Carrier_Lower_Rail",
+      "Radiator_Carrier_Outer_Brace_L",
+      "Radiator_Carrier_Outer_Brace_R",
+      "Radiator_Carrier_Rail_Mount_L",
+      "Radiator_Carrier_Rail_Mount_R",
+      "Radiator_Carrier_Stile_L",
+      "Radiator_Carrier_Stile_R",
+      "Radiator_Carrier_Upper_Rail",
+      "Rear_Body_Liftgate_Sill",
+      "Rear_Body_Panel",
+      "Rear_Crush_Fold_L_-1",
+      "Rear_Crush_Fold_L_0",
+      "Rear_Crush_Fold_L_1",
+      "Rear_Crush_Fold_R_-1",
+      "Rear_Crush_Fold_R_0",
+      "Rear_Crush_Fold_R_1",
+      "Rear_Rail_Crush_Box_L",
+      "Rear_Rail_Crush_Box_R",
+      "Rear_crash_beam",
+      "Rear_quarter_L",
+      "Rear_quarter_R",
+      "Rocker_structure_L",
+      "Rocker_structure_R",
+      "Roof_front_header",
+      "Roof_rear",
+      "Roof_side_structure_L",
+      "Roof_side_structure_R",
+      "Roof_sunroof_side_L",
+      "Roof_sunroof_side_R",
+      "Transmission_tunnel",
+      "Unitized_floorpan",
+      "Front_door_L",
+      "Front_door_R",
+      "Hood_crease_L",
+      "Hood_crease_R",
+      "Hood_inner_stiffener",
+      "Hood_outer_skin",
+      "Liftgate_lower_skin",
+      "Rear_door_L",
+      "Rear_door_R"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "radial",
+      "amount": 0.45
+     },
+     "callouts": [
+      {
+       "label": "Unitized floor pan",
+       "sub": "Aluminium-intensive",
+       "nodes": [
+        "Unitized_floorpan"
+       ]
+      },
+      {
+       "label": "Crush boxes",
+       "sub": "Front and rear rail extensions",
+       "nodes": [
+        "Front_Crush_Fold_L_-1",
+        "Front_Crush_Fold_L_0",
+        "Front_Crush_Fold_L_1",
+        "Front_Crush_Fold_R_-1",
+        "Front_Crush_Fold_R_0",
+        "Front_Crush_Fold_R_1",
+        "Front_Rail_Crush_Box_L",
+        "Front_Rail_Crush_Box_R",
+        "Rear_Crush_Fold_L_-1",
+        "Rear_Crush_Fold_L_0",
+        "Rear_Crush_Fold_L_1",
+        "Rear_Crush_Fold_R_-1",
+        "Rear_Crush_Fold_R_0",
+        "Rear_Crush_Fold_R_1",
+        "Rear_Rail_Crush_Box_L",
+        "Rear_Rail_Crush_Box_R"
+       ]
+      },
+      {
+       "label": "Rockers",
+       "sub": "Inner and outer",
+       "nodes": [
+        "Rocker_structure_L",
+        "Rocker_structure_R"
+       ]
+      },
+      {
+       "label": "A and B pillars",
+       "sub": "Steel reinforcements",
+       "nodes": [
+        "A_pillar_L",
+        "A_pillar_R",
+        "B_pillar_L",
+        "B_pillar_R"
+       ]
+      },
+      {
+       "label": "Roof and side rails",
+       "sub": "Roof outer panel",
+       "nodes": [
+        "Roof_front_header",
+        "Roof_rear",
+        "Roof_side_structure_L",
+        "Roof_side_structure_R",
+        "Roof_sunroof_side_L",
+        "Roof_sunroof_side_R"
+       ]
+      },
+      {
+       "label": "Dash panel and cowl",
+       "sub": "Firewall",
+       "nodes": [
+        "Cowl_plenum",
+        "Firewall"
+       ]
+      },
+      {
+       "label": "Front-end carrier",
+       "sub": "Radiator support",
+       "nodes": [
+        "Radiator_Carrier_Lower_Rail",
+        "Radiator_Carrier_Outer_Brace_L",
+        "Radiator_Carrier_Outer_Brace_R",
+        "Radiator_Carrier_Rail_Mount_L",
+        "Radiator_Carrier_Rail_Mount_R",
+        "Radiator_Carrier_Stile_L",
+        "Radiator_Carrier_Stile_R",
+        "Radiator_Carrier_Upper_Rail"
+       ]
+      },
+      {
+       "label": "Hood",
+       "sub": "Aluminium skin and stiffener",
+       "nodes": [
+        "Hood_crease_L",
+        "Hood_crease_R",
+        "Hood_inner_stiffener",
+        "Hood_outer_skin"
+       ]
+      },
+      {
+       "label": "Side doors",
+       "sub": "Four doors",
+       "nodes": [
+        "Front_door_L",
+        "Front_door_R",
+        "Rear_door_L",
+        "Rear_door_R"
+       ]
+      },
+      {
+       "label": "Liftgate",
+       "sub": "Lower skin",
+       "nodes": [
+        "Liftgate_lower_skin"
+       ]
+      },
+      {
+       "label": "Front fenders",
+       "sub": "Bolt-on",
+       "nodes": [
+        "Fender_upper_shoulder_L",
+        "Fender_upper_shoulder_R",
+        "Front_fender_L",
+        "Front_fender_R"
+       ]
+      },
+      {
+       "label": "Bumper beams",
+       "sub": "Front and rear",
+       "nodes": [
+        "Front_crash_beam",
+        "Rear_crash_beam"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b02-door",
+     "title": "Front door, exploded",
+     "kind": "exploded",
+     "view": "iso-fl",
+     "include": [
+      "Door_FL"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "axis",
+      "axis": [
+       0,
+       0,
+       -1
+      ],
+      "amount": 0.3
+     },
+     "callouts": [
+      {
+       "label": "Door shell",
+       "sub": "Outer skin and inner frame",
+       "nodes": [
+        "Front_door_L"
+       ]
+      },
+      {
+       "label": "Side-intrusion beam",
+       "sub": "High-strength steel",
+       "nodes": [
+        "Intrusion_beam_FL"
+       ]
+      },
+      {
+       "label": "Door glass",
+       "sub": "Laminated",
+       "nodes": [
+        "Front_glass_L"
+       ]
+      },
+      {
+       "label": "Window regulator and motor",
+       "sub": "Guide channels",
+       "nodes": [
+        "Door_FL_Window_Drive_Motor",
+        "Door_FL_Window_Guide_A",
+        "Door_FL_Window_Guide_B",
+        "Door_FL_Window_Lift_Bar",
+        "Door_FL_Window_Regulator_Cable"
+       ]
+      },
+      {
+       "label": "Latch and lock actuator",
+       "sub": "Power closing",
+       "nodes": [
+        "Door_FL_Latch_Mechanism",
+        "Door_FL_Latch_Rotary_Catch",
+        "Door_Lock_Actuator_FL",
+        "Door_Lock_Actuator_Pushrod_FL"
+       ]
+      },
+      {
+       "label": "Outside handle",
+       "sub": "Flush",
+       "nodes": [
+        "Door_handle_FL",
+        "Handle_recess_FL"
+       ]
+      },
+      {
+       "label": "Mirror",
+       "sub": "Power fold, heated glass",
+       "nodes": [
+        "Mirror_Adjustment_Link_L_0",
+        "Mirror_Adjustment_Link_L_1",
+        "Mirror_Glass_Adjust_Motor_L_0",
+        "Mirror_Glass_Adjust_Motor_L_1",
+        "Mirror_Power_Fold_Motor_L",
+        "Mirror_arm_L",
+        "Mirror_glass_L",
+        "Mirror_housing_L"
+       ]
+      },
+      {
+       "label": "Door module",
+       "sub": "Window and mirror control",
+       "nodes": [
+        "Door_Control_Module_FL",
+        "Door_Control_Module_FL_Connector",
+        "Door_Control_Module_FL_Mounting_Tab"
+       ]
+      },
+      {
+       "label": "Trim card and armrest",
+       "sub": "Leather insert",
+       "nodes": [
+        "Door_FL_Armrest",
+        "Door_FL_Gunmetal_Trim",
+        "Door_FL_Inner_Card",
+        "Door_FL_Leather_Insert",
+        "Door_FL_Upper_Stitch"
+       ]
+      },
+      {
+       "label": "Speaker",
+       "sub": "Door woofer",
+       "nodes": [
+        "Door_FL_Speaker_Grille",
+        "Door_FL_Speaker_Rim"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b02-bumper",
+     "title": "Front bumper system, exploded",
+     "kind": "exploded",
+     "view": "iso-fl",
+     "include": [
+      "Fog_lamp_recess_L",
+      "Fog_lamp_recess_R",
+      "Fog_projector_L",
+      "Fog_projector_R",
+      "Forward_radar_face",
+      "Front_Crush_Fold_L_-1",
+      "Front_Crush_Fold_L_0",
+      "Front_Crush_Fold_L_1",
+      "Front_Crush_Fold_R_-1",
+      "Front_Crush_Fold_R_0",
+      "Front_Crush_Fold_R_1",
+      "Front_Rail_Crush_Box_L",
+      "Front_Rail_Crush_Box_R",
+      "Front_absorber",
+      "Front_crash_beam",
+      "Front_lower_bumper",
+      "Front_lower_satin_trim",
+      "Front_plate_mount",
+      "Front_tow_attachment_L",
+      "Front_tow_attachment_R",
+      "Front_upper_fascia",
+      "Lower_grille"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "axis",
+      "axis": [
+       1,
+       0,
+       0
+      ],
+      "amount": 0.35
+     },
+     "callouts": [
+      {
+       "label": "Upper and lower fascia",
+       "sub": "Painted, with lower guard",
+       "nodes": [
+        "Front_lower_bumper",
+        "Front_lower_satin_trim",
+        "Front_upper_fascia"
+       ]
+      },
+      {
+       "label": "Lower grille",
+       "sub": "Original pattern",
+       "nodes": [
+        "Lower_grille"
+       ]
+      },
+      {
+       "label": "Energy absorber",
+       "sub": "Foam",
+       "nodes": [
+        "Front_absorber"
+       ]
+      },
+      {
+       "label": "Bumper beam",
+       "sub": "Aluminium",
+       "nodes": [
+        "Front_crash_beam"
+       ]
+      },
+      {
+       "label": "Crush boxes",
+       "sub": "Bolted to the rails",
+       "nodes": [
+        "Front_Crush_Fold_L_-1",
+        "Front_Crush_Fold_L_0",
+        "Front_Crush_Fold_L_1",
+        "Front_Crush_Fold_R_-1",
+        "Front_Crush_Fold_R_0",
+        "Front_Crush_Fold_R_1",
+        "Front_Rail_Crush_Box_L",
+        "Front_Rail_Crush_Box_R"
+       ]
+      },
+      {
+       "label": "Fog lamps",
+       "sub": "Projector",
+       "nodes": [
+        "Fog_projector_L",
+        "Fog_projector_R"
+       ]
+      },
+      {
+       "label": "Forward radar",
+       "sub": "Long-range",
+       "nodes": [
+        "Forward_radar_face"
+       ]
+      },
+      {
+       "label": "Tow attachments",
+       "sub": "Front",
+       "nodes": [
+        "Front_tow_attachment_L",
+        "Front_tow_attachment_R"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b02-liftgate",
+     "title": "Liftgate, exploded",
+     "kind": "exploded",
+     "view": "iso-rl",
+     "include": [
+      "Liftgate"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "axis",
+      "axis": [
+       -1,
+       0,
+       0
+      ],
+      "amount": 0.3
+     },
+     "callouts": [
+      {
+       "label": "Liftgate lower skin",
+       "sub": "Power opening",
+       "nodes": [
+        "Liftgate_lower_skin"
+       ]
+      },
+      {
+       "label": "Upper glass",
+       "sub": "Heated",
+       "nodes": [
+        "Liftgate_upper_glass"
+       ]
+      },
+      {
+       "label": "Hinges and struts",
+       "sub": "Roof-mounted",
+       "nodes": [
+        "Liftgate_Hinge_Hatch_Leaf_L",
+        "Liftgate_Hinge_Hatch_Leaf_R",
+        "Liftgate_strut_L",
+        "Liftgate_strut_R"
+       ]
+      },
+      {
+       "label": "Latch",
+       "sub": "Power cinching",
+       "nodes": [
+        "Liftgate_Latch_Rotary_Catch",
+        "Liftgate_Lower_Latch_Mechanism"
+       ]
+      },
+      {
+       "label": "Spoiler and stop lamp",
+       "sub": "High-mounted stop lamp",
+       "nodes": [
+        "High_mount_stop_lamp",
+        "Rear_spoiler"
+       ]
+      },
+      {
+       "label": "Rear wiper",
+       "sub": "Arm and blade",
+       "nodes": [
+        "Rear_wiper_arm",
+        "Rear_wiper_blade"
+       ]
+      },
+      {
+       "label": "Reverse camera",
+       "sub": "In the plate recess",
+       "nodes": [
+        "Reverse_camera"
+       ]
+      },
+      {
+       "label": "Inner trim",
+       "sub": "Service cover",
+       "nodes": [
+        "Liftgate_Inner_Service_Cover",
+        "Liftgate_Inner_Trim_Panel",
+        "Liftgate_Interior_Pull_Handle"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B03",
+   "title": "Suspension + brakes",
+   "subtitle": "Double wishbone front, five-link rear. Brakes: Front 420 mm, rear 380 mm discs; carbon-ceramic 440 / 410 mm",
+   "panels": [
+    {
+     "id": "b03-front",
+     "title": "Front suspension",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "CHASSIS_Front_Independent_Suspension",
+      "Front_Cradle_Cross_-0.32",
+      "Front_Cradle_Cross_0.32",
+      "Front_Cradle_Isolator_-0.31_-1",
+      "Front_Cradle_Isolator_-0.31_1",
+      "Front_Cradle_Isolator_0.31_-1",
+      "Front_Cradle_Isolator_0.31_1",
+      "Front_Cradle_Side_-1",
+      "Front_Cradle_Side_1"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Upper wishbone",
+       "sub": "Forged aluminium",
+       "nodes": [
+        "Left_Upper_AArm_Leg_-1",
+        "Left_Upper_AArm_Leg_1",
+        "Right_Upper_AArm_Leg_-1",
+        "Right_Upper_AArm_Leg_1"
+       ]
+      },
+      {
+       "label": "Lower wishbone",
+       "sub": "Two-piece",
+       "nodes": [
+        "Left_Lower_AArm_Leg_-1",
+        "Left_Lower_AArm_Leg_1",
+        "Right_Lower_AArm_Leg_-1",
+        "Right_Lower_AArm_Leg_1"
+       ]
+      },
+      {
+       "label": "Knuckle",
+       "sub": "Cast aluminium",
+       "nodes": [
+        "Left_Front_Knuckle",
+        "Right_Front_Knuckle"
+       ]
+      },
+      {
+       "label": "Air spring and damper",
+       "sub": "Double wishbone, two-chamber air springs, adaptive dampers",
+       "nodes": [
+        "Left_Front_Coil_Spring",
+        "Left_Front_Damper_Body",
+        "Left_Front_Damper_Rod",
+        "Right_Front_Coil_Spring",
+        "Right_Front_Damper_Body",
+        "Right_Front_Damper_Rod"
+       ]
+      },
+      {
+       "label": "Anti-roll bar",
+       "sub": "48 V active anti-roll bars (Souverain and up)",
+       "nodes": [
+        "Front_AntiRoll_Bar"
+       ]
+      },
+      {
+       "label": "Front cradle",
+       "sub": "Isolated subframe",
+       "nodes": [
+        "Front_Cradle_Cross_-0.32",
+        "Front_Cradle_Cross_0.32",
+        "Front_Cradle_Side_-1",
+        "Front_Cradle_Side_1"
+       ]
+      },
+      {
+       "label": "Hub bearing",
+       "sub": "Wheel-speed sensor",
+       "nodes": [
+        "Front_Left_Hub_Bearing",
+        "Front_Left_WheelSpeed_Sensor",
+        "Front_Right_Hub_Bearing",
+        "Front_Right_WheelSpeed_Sensor"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b03-rear",
+     "title": "Rear suspension",
+     "kind": "persp",
+     "view": "iso-rl",
+     "include": [
+      "CHASSIS_Rear_Independent_Suspension",
+      "Rear_Cradle_Cross_-0.32",
+      "Rear_Cradle_Cross_0.32",
+      "Rear_Cradle_Side_-1",
+      "Rear_Cradle_Side_1"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Lower link",
+       "sub": "Five-link",
+       "nodes": [
+        "Left_Rear_Lower_Link",
+        "Right_Rear_Lower_Link"
+       ]
+      },
+      {
+       "label": "Upper and trailing links",
+       "sub": "Forged",
+       "nodes": [
+        "Left_Rear_Trailing_Link",
+        "Left_Rear_Upper_Link",
+        "Right_Rear_Trailing_Link",
+        "Right_Rear_Upper_Link"
+       ]
+      },
+      {
+       "label": "Toe link",
+       "sub": "Adjustable",
+       "nodes": [
+        "Left_Rear_Toe_Link",
+        "Right_Rear_Toe_Link"
+       ]
+      },
+      {
+       "label": "Wheel carrier",
+       "sub": "Cast aluminium",
+       "nodes": [
+        "Left_Rear_Wheel_Carrier",
+        "Right_Rear_Wheel_Carrier"
+       ]
+      },
+      {
+       "label": "Air spring and damper",
+       "sub": "Five-link, two-chamber air springs, adaptive dampers",
+       "nodes": [
+        "Left_Rear_Coil_Spring",
+        "Left_Rear_Shock_Body",
+        "Left_Rear_Shock_Rod",
+        "Right_Rear_Coil_Spring",
+        "Right_Rear_Shock_Body",
+        "Right_Rear_Shock_Rod"
+       ]
+      },
+      {
+       "label": "Anti-roll bar",
+       "sub": "48 V active anti-roll bars (Souverain and up)",
+       "nodes": [
+        "Rear_AntiRoll_Bar"
+       ]
+      },
+      {
+       "label": "Parking-brake shoes",
+       "sub": "Drum-in-hat",
+       "nodes": [
+        "Left_ParkingBrake_Shoes",
+        "Right_ParkingBrake_Shoes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b03-stack",
+     "title": "Wheel and brake stack, exploded",
+     "kind": "exploded",
+     "view": "front",
+     "include": [
+      "Wheel_FL",
+      "Front_Left_Brake_Caliper",
+      "Front_Left_Brake_Disc",
+      "Front_Left_Brake_Pad_-1",
+      "Front_Left_Brake_Pad_1",
+      "Front_Left_Brake_Shield",
+      "Front_Left_Disc_Hat",
+      "Front_Left_Hub_Bearing",
+      "Front_Left_Rotor_Outer_Vent",
+      "Front_Left_Wheel_Stud_1",
+      "Front_Left_Wheel_Stud_2",
+      "Front_Left_Wheel_Stud_3",
+      "Front_Left_Wheel_Stud_4",
+      "Front_Left_Wheel_Stud_5",
+      "Left_Front_Knuckle"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "axis",
+      "axis": [
+       0,
+       0,
+       -1
+      ],
+      "amount": 0.3
+     },
+     "callouts": [
+      {
+       "label": "Wheel and tire",
+       "sub": "285/45 R22 or 285/40 R23 all-season; winter sets offered",
+       "nodes": [
+        "Wheel_FL"
+       ]
+      },
+      {
+       "label": "Brake disc",
+       "sub": "Front 420 mm, rear 380 mm discs; carbon-ceramic 440 / 410 mm",
+       "nodes": [
+        "Front_Left_Brake_Disc",
+        "Front_Left_Disc_Hat",
+        "Front_Left_Rotor_Outer_Vent"
+       ]
+      },
+      {
+       "label": "Caliper",
+       "sub": "Fixed, multi-piston",
+       "nodes": [
+        "Front_Left_Brake_Caliper"
+       ]
+      },
+      {
+       "label": "Pads",
+       "sub": "Front pads",
+       "nodes": [
+        "Front_Left_Brake_Pad_-1",
+        "Front_Left_Brake_Pad_1"
+       ]
+      },
+      {
+       "label": "Hub bearing and studs",
+       "sub": "Sealed unit",
+       "nodes": [
+        "Front_Left_Hub_Bearing",
+        "Front_Left_Wheel_Stud_1",
+        "Front_Left_Wheel_Stud_2",
+        "Front_Left_Wheel_Stud_3",
+        "Front_Left_Wheel_Stud_4",
+        "Front_Left_Wheel_Stud_5"
+       ]
+      },
+      {
+       "label": "Knuckle",
+       "sub": "Cast aluminium",
+       "nodes": [
+        "Left_Front_Knuckle"
+       ]
+      },
+      {
+       "label": "Brake shield",
+       "sub": "Splash guard",
+       "nodes": [
+        "Front_Left_Brake_Shield"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b03-steer",
+     "title": "Steering and brake hydraulics",
+     "kind": "plan",
+     "view": "top",
+     "include": [
+      "CHASSIS_Steering_And_Brake_Hydraulics",
+      "Steering_Wheel_And_Column",
+      "ELECTRIC_ABS_ESC_Control_Unit"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Electric steering rack",
+       "sub": "Electric rack, variable ratio; optional rear-axle steering ±5°",
+       "nodes": [
+        "Electric_Steering_Rack",
+        "Steering_Assist_Motor"
+       ]
+      },
+      {
+       "label": "Tie rods and bellows",
+       "sub": "Adjustable",
+       "nodes": [
+        "Steering_Rack_Bellows_-1_0",
+        "Steering_Rack_Bellows_-1_1",
+        "Steering_Rack_Bellows_-1_2",
+        "Steering_Rack_Bellows_-1_3",
+        "Steering_Rack_Bellows_-1_4",
+        "Steering_Rack_Bellows_1_0",
+        "Steering_Rack_Bellows_1_1",
+        "Steering_Rack_Bellows_1_2",
+        "Steering_Rack_Bellows_1_3",
+        "Steering_Rack_Bellows_1_4",
+        "Steering_Tie_Rod_-1",
+        "Steering_Tie_Rod_1"
+       ]
+      },
+      {
+       "label": "Column and intermediate shaft",
+       "sub": "Collapsible, power tilt",
+       "nodes": [
+        "Collapsible_Column_Inner_Tube",
+        "Collapsible_Column_Outer_Tube",
+        "Intermediate_Steering_Shaft",
+        "Steering_Column_Breakaway_Bracket"
+       ]
+      },
+      {
+       "label": "Brake booster and master cylinder",
+       "sub": "Tandem",
+       "nodes": [
+        "Brake_Master_Cylinder",
+        "Brake_Vacuum_Booster"
+       ]
+      },
+      {
+       "label": "ABS / stability hydraulic unit",
+       "sub": "With pump motor",
+       "nodes": [
+        "ABS_Hydraulic_Block",
+        "ABS_Pump_Motor"
+       ]
+      },
+      {
+       "label": "ABS / stability electronics",
+       "sub": "Added in the hybrid model",
+       "nodes": [
+        "ELECTRIC_ABS_ESC_Control_Unit"
+       ]
+      },
+      {
+       "label": "Brake pipes",
+       "sub": "To each corner",
+       "nodes": [
+        "Chassis_Brake_Pipe_-1",
+        "Chassis_Brake_Pipe_1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B04",
+   "title": "Engine + four-wheel drive",
+   "subtitle": "3.0 V6 biturbo hybrid, 330 kW, 620 Nm; All-wheel drive with electronic centre and rear differentials (ICE); torque vectoring by motor (EV)",
+   "panels": [
+    {
+     "id": "b04-v6",
+     "title": "V6 mild hybrid, exploded",
+     "kind": "exploded",
+     "view": "iso-fl",
+     "include": [
+      "POWER_V6_Engine_Assembly",
+      "THERMAL_Induction_And_Fuel_Rails",
+      "HYBRID_MHEV_Belt_Starter_Generator",
+      "HYBRID_MHEV_Accessory_Belt"
+     ],
+     "hide": [
+      "Alternator_Casing",
+      "Alternator_Cooling_Rib_0",
+      "Alternator_Cooling_Rib_1",
+      "Alternator_Cooling_Rib_2",
+      "Alternator_Cooling_Rib_3",
+      "Alternator_Cooling_Rib_4",
+      "Alternator_Cooling_Rib_5",
+      "Alternator_Pulley",
+      "Alternator_Pulley_Rim",
+      "Serpentine_Accessory_Belt"
+     ],
+     "explode": {
+      "mode": "radial",
+      "amount": 0.4
+     },
+     "callouts": [
+      {
+       "label": "Cylinder block",
+       "sub": "V6, 90°",
+       "nodes": [
+        "V6_Cast_Aluminum_Block"
+       ]
+      },
+      {
+       "label": "Cylinder heads",
+       "sub": "Four valves per cylinder",
+       "nodes": [
+        "Left_Cylinder_Head",
+        "Right_Cylinder_Head"
+       ]
+      },
+      {
+       "label": "Crankshaft",
+       "sub": "Forged",
+       "nodes": [
+        "Crank_Web_0",
+        "Crank_Web_1",
+        "Crank_Web_2",
+        "V6_Crankshaft"
+       ]
+      },
+      {
+       "label": "Pistons and rods",
+       "sub": "6 cylinders, 3.0 L",
+       "nodes": [
+        "Left_Connecting_Rod_1",
+        "Left_Connecting_Rod_2",
+        "Left_Connecting_Rod_3",
+        "Left_Piston_1",
+        "Left_Piston_2",
+        "Left_Piston_3",
+        "Right_Connecting_Rod_1",
+        "Right_Connecting_Rod_2",
+        "Right_Connecting_Rod_3",
+        "Right_Piston_1",
+        "Right_Piston_2",
+        "Right_Piston_3"
+       ]
+      },
+      {
+       "label": "Camshafts",
+       "sub": "Variable valve timing",
+       "nodes": [
+        "Left_-1_Cam_Lobe_0",
+        "Left_-1_Cam_Lobe_1",
+        "Left_-1_Cam_Lobe_2",
+        "Left_-1_Camshaft",
+        "Left_1_Cam_Lobe_0",
+        "Left_1_Cam_Lobe_1",
+        "Left_1_Cam_Lobe_2",
+        "Left_1_Camshaft",
+        "Right_-1_Cam_Lobe_0",
+        "Right_-1_Cam_Lobe_1",
+        "Right_-1_Cam_Lobe_2",
+        "Right_-1_Camshaft",
+        "Right_1_Cam_Lobe_0",
+        "Right_1_Cam_Lobe_1",
+        "Right_1_Cam_Lobe_2",
+        "Right_1_Camshaft"
+       ]
+      },
+      {
+       "label": "Timing chains",
+       "sub": "At the front",
+       "nodes": [
+        "Cam_Timing_Sprocket_-1",
+        "Cam_Timing_Sprocket_1",
+        "Timing_Chain_-1",
+        "Timing_Chain_1"
+       ]
+      },
+      {
+       "label": "Oil sump and pump",
+       "sub": "Wet sump",
+       "nodes": [
+        "V6_Oil_Pump_Front_Cover",
+        "V6_Oil_Pump_Housing",
+        "V6_Oil_Pump_Inner_Rotor",
+        "V6_Oil_Pump_Outer_Rotor",
+        "V6_Oil_Sump"
+       ]
+      },
+      {
+       "label": "Intake plenum",
+       "sub": "Twin turbo feed",
+       "nodes": [
+        "Intake_Runner_-1_1",
+        "Intake_Runner_-1_2",
+        "Intake_Runner_-1_3",
+        "Intake_Runner_1_1",
+        "Intake_Runner_1_2",
+        "Intake_Runner_1_3",
+        "V6_Intake_Plenum"
+       ]
+      },
+      {
+       "label": "Ignition coils",
+       "sub": "Coil on plug",
+       "nodes": [
+        "Left_Ignition_Coil_1",
+        "Left_Ignition_Coil_2",
+        "Left_Ignition_Coil_3",
+        "Right_Ignition_Coil_1",
+        "Right_Ignition_Coil_2",
+        "Right_Ignition_Coil_3"
+       ]
+      },
+      {
+       "label": "Accessory drive",
+       "sub": "Belt, tensioner, pulleys",
+       "nodes": [
+        "Compressor_Pulley",
+        "Compressor_Pulley_Rim",
+        "Tensioner_Pulley",
+        "Tensioner_Pulley_Rim",
+        "Waterpump_Pulley",
+        "Waterpump_Pulley_Rim",
+        "HYBRID_MHEV_Accessory_Belt"
+       ]
+      },
+      {
+       "label": "48 V starter-generator",
+       "sub": "15 kW, in place of the alternator",
+       "nodes": [
+        "HYBRID_MHEV_Belt_Starter_Generator"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b04-gearbox",
+     "title": "Eight-speed automatic",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "POWER_Automatic_And_Transfer_Case"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Bell housing",
+       "sub": "Torque converter inside",
+       "nodes": [
+        "EightSpeed_Bellhousing",
+        "Torque_Converter"
+       ]
+      },
+      {
+       "label": "Main case",
+       "sub": "8 forward ratios",
+       "nodes": [
+        "EightSpeed_Bellhousing",
+        "EightSpeed_Main_Case",
+        "Gearbox_Cast_Rib_0.25",
+        "Gearbox_Cast_Rib_0.32",
+        "Gearbox_Cast_Rib_0.39",
+        "Gearbox_Cast_Rib_0.46",
+        "Gearbox_Cast_Rib_0.53",
+        "Gearbox_Cast_Rib_0.6"
+       ]
+      },
+      {
+       "label": "Planetary sets and clutches",
+       "sub": "Representative",
+       "nodes": [
+        "Clutch_Pack_0_-0.025",
+        "Clutch_Pack_0_0.025",
+        "Clutch_Pack_1_-0.025",
+        "Clutch_Pack_1_0.025",
+        "Clutch_Pack_2_-0.025",
+        "Clutch_Pack_2_0.025",
+        "Clutch_Pack_3_-0.025",
+        "Clutch_Pack_3_0.025",
+        "Planetary_Carrier_Representative_0",
+        "Planetary_Carrier_Representative_1",
+        "Planetary_Carrier_Representative_2",
+        "Planetary_Carrier_Representative_3"
+       ]
+      },
+      {
+       "label": "Valve body and oil pan",
+       "sub": "Electro-hydraulic",
+       "nodes": [
+        "Transmission_Oil_Pan",
+        "Transmission_Valve_Body"
+       ]
+      },
+      {
+       "label": "Transfer case",
+       "sub": "Two-speed, chain drive",
+       "nodes": [
+        "Transfer_Chain_Housing_Extension",
+        "TwoSpeed_Transfer_Case"
+       ]
+      },
+      {
+       "label": "Transfer clutch",
+       "sub": "Electronic centre coupling",
+       "nodes": [
+        "Transfer_Coupling_Clutch_Plate_0",
+        "Transfer_Coupling_Clutch_Plate_1",
+        "Transfer_Coupling_Clutch_Plate_2",
+        "Transfer_Coupling_Clutch_Plate_3",
+        "Transfer_Coupling_Clutch_Plate_4",
+        "Transfer_Coupling_Clutch_Plate_5",
+        "Transfer_Coupling_Drum"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b04-awd",
+     "title": "Four-wheel drive overview",
+     "kind": "plan",
+     "view": "top",
+     "include": [
+      "POWER_Four_Wheel_Driveline",
+      "POWER_Automatic_And_Transfer_Case",
+      "Wheel_FL",
+      "Wheel_FR",
+      "Wheel_RL",
+      "Wheel_RR"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Transfer case",
+       "sub": "Electronic centre differential",
+       "nodes": [
+        "Transfer_Chain_Housing_Extension",
+        "TwoSpeed_Transfer_Case"
+       ]
+      },
+      {
+       "label": "Front propeller shaft",
+       "sub": "Returns forward",
+       "nodes": [
+        "Front_Returning_Propeller_Shaft"
+       ]
+      },
+      {
+       "label": "Rear propeller shaft",
+       "sub": "With CV couplers",
+       "nodes": [
+        "Rear_Propeller_Shaft",
+        "Front_Axle_Prop_CV_Coupler",
+        "Front_Case_Prop_CV_Coupler",
+        "Rear_Front_Prop_CV_Coupler",
+        "Rear_Rear_Prop_CV_Coupler"
+       ]
+      },
+      {
+       "label": "Front differential",
+       "sub": "Front axle",
+       "nodes": [
+        "Front_Differential_Casing"
+       ]
+      },
+      {
+       "label": "Rear differential",
+       "sub": "Electronic locking",
+       "nodes": [
+        "Rear_Differential_Casing"
+       ]
+      },
+      {
+       "label": "Half-shafts",
+       "sub": "Four",
+       "nodes": [
+        "Front_HalfShaft_-1",
+        "Front_HalfShaft_1",
+        "Rear_HalfShaft_-1",
+        "Rear_HalfShaft_1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b04-diff",
+     "title": "Front differential, exploded",
+     "kind": "exploded",
+     "view": "iso-fr",
+     "include": [
+      "Front_Differential_Adjustment_Shim_-1",
+      "Front_Differential_Adjustment_Shim_1",
+      "Front_Differential_Carrier_Bearing_-1",
+      "Front_Differential_Carrier_Bearing_1",
+      "Front_Differential_Casing",
+      "Front_Differential_Cover",
+      "Front_Differential_Cover_Bolt_0",
+      "Front_Differential_Cover_Bolt_1",
+      "Front_Differential_Cover_Bolt_2",
+      "Front_Differential_Cover_Bolt_3",
+      "Front_Differential_Ring_Gear"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "radial",
+      "amount": 0.15
+     },
+     "callouts": [
+      {
+       "label": "Casing",
+       "sub": "Cast aluminium",
+       "nodes": [
+        "Front_Differential_Casing"
+       ]
+      },
+      {
+       "label": "Ring gear",
+       "sub": "Hypoid",
+       "nodes": [
+        "Front_Differential_Ring_Gear"
+       ]
+      },
+      {
+       "label": "Carrier bearings and shims",
+       "sub": "Preloaded",
+       "nodes": [
+        "Front_Differential_Adjustment_Shim_-1",
+        "Front_Differential_Adjustment_Shim_1",
+        "Front_Differential_Carrier_Bearing_-1",
+        "Front_Differential_Carrier_Bearing_1"
+       ]
+      },
+      {
+       "label": "Cover",
+       "sub": "Bolted",
+       "nodes": [
+        "Front_Differential_Cover",
+        "Front_Differential_Cover_Bolt_0",
+        "Front_Differential_Cover_Bolt_1",
+        "Front_Differential_Cover_Bolt_2",
+        "Front_Differential_Cover_Bolt_3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b04-cv",
+     "title": "CV joint and half-shaft",
+     "kind": "exploded",
+     "view": "front",
+     "include": [
+      "Front_HalfShaft_-1",
+      "Front_Inner_CV_Boot_-1_0",
+      "Front_Inner_CV_Boot_-1_1",
+      "Front_Inner_CV_Boot_-1_2",
+      "Front_Inner_CV_Boot_-1_3",
+      "Front_Inner_CV_Housing_-1",
+      "Front_Inner_CV_Retaining_Circlip_-1",
+      "Front_Outer_CV_Boot_-1_0",
+      "Front_Outer_CV_Boot_-1_1",
+      "Front_Outer_CV_Boot_-1_2",
+      "Front_Outer_CV_Boot_-1_3",
+      "Front_Outer_CV_Housing_-1"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "axis",
+      "axis": [
+       0,
+       0,
+       1
+      ],
+      "amount": 0.12
+     },
+     "callouts": [
+      {
+       "label": "Half-shaft",
+       "sub": "Front right",
+       "nodes": [
+        "Front_HalfShaft_-1"
+       ]
+      },
+      {
+       "label": "Inner CV housing",
+       "sub": "Tripod plunge joint",
+       "nodes": [
+        "Front_Inner_CV_Housing_-1"
+       ]
+      },
+      {
+       "label": "CV boots",
+       "sub": "Thermoplastic",
+       "nodes": [
+        "Front_Inner_CV_Boot_-1_0",
+        "Front_Inner_CV_Boot_-1_1",
+        "Front_Inner_CV_Boot_-1_2",
+        "Front_Inner_CV_Boot_-1_3",
+        "Front_Outer_CV_Boot_-1_0",
+        "Front_Outer_CV_Boot_-1_1",
+        "Front_Outer_CV_Boot_-1_2",
+        "Front_Outer_CV_Boot_-1_3"
+       ]
+      },
+      {
+       "label": "Retaining circlip",
+       "sub": "Snap ring",
+       "nodes": [
+        "Front_Inner_CV_Retaining_Circlip_-1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B05",
+   "title": "Thermal",
+   "subtitle": "Cooling, fuel, exhaust and climate",
+   "panels": [
+    {
+     "id": "b05-cooling",
+     "title": "Cooling",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "Coolant_Bleed_Screw",
+      "Coolant_Expansion_Return_Junction",
+      "Coolant_Expansion_Tank",
+      "Coolant_Pressure_Cap",
+      "Cooling_Fan_Blade_-1_0",
+      "Cooling_Fan_Blade_-1_1",
+      "Cooling_Fan_Blade_-1_2",
+      "Cooling_Fan_Blade_-1_3",
+      "Cooling_Fan_Blade_-1_4",
+      "Cooling_Fan_Blade_-1_5",
+      "Cooling_Fan_Blade_-1_6",
+      "Cooling_Fan_Blade_1_0",
+      "Cooling_Fan_Blade_1_1",
+      "Cooling_Fan_Blade_1_2",
+      "Cooling_Fan_Blade_1_3",
+      "Cooling_Fan_Blade_1_4",
+      "Cooling_Fan_Blade_1_5",
+      "Cooling_Fan_Blade_1_6",
+      "Cooling_Fan_Motor_-1",
+      "Cooling_Fan_Motor_1",
+      "Cooling_Fan_Shroud_-1",
+      "Cooling_Fan_Shroud_1",
+      "Engine_Lower_Hose_Clamp",
+      "Engine_Radiator_Core",
+      "Engine_Upper_Hose_Clamp",
+      "Heater_Coolant_Hose_-1",
+      "Heater_Coolant_Hose_1",
+      "Radiator_Drain_Cock",
+      "Radiator_End_Tank_-1",
+      "Radiator_End_Tank_1",
+      "Radiator_Fin_Row_0",
+      "Radiator_Fin_Row_1",
+      "Radiator_Fin_Row_10",
+      "Radiator_Fin_Row_11",
+      "Radiator_Fin_Row_12",
+      "Radiator_Fin_Row_2",
+      "Radiator_Fin_Row_3",
+      "Radiator_Fin_Row_4",
+      "Radiator_Fin_Row_5",
+      "Radiator_Fin_Row_6",
+      "Radiator_Fin_Row_7",
+      "Radiator_Fin_Row_8",
+      "Radiator_Fin_Row_9",
+      "Radiator_Lower_Hose",
+      "Radiator_Lower_Hose_Clamp",
+      "Radiator_Upper_Hose",
+      "Radiator_Upper_Hose_Clamp",
+      "Transmission_Cooler_Core",
+      "Transmission_Cooler_Line_-1",
+      "Transmission_Cooler_Line_1",
+      "Waterpump_Pulley",
+      "Waterpump_Pulley_Rim"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Radiator",
+       "sub": "Aluminium core, end tanks",
+       "nodes": [
+        "Engine_Radiator_Core",
+        "Radiator_End_Tank_-1",
+        "Radiator_End_Tank_1",
+        "Radiator_Fin_Row_0",
+        "Radiator_Fin_Row_1",
+        "Radiator_Fin_Row_10",
+        "Radiator_Fin_Row_11",
+        "Radiator_Fin_Row_12",
+        "Radiator_Fin_Row_2",
+        "Radiator_Fin_Row_3",
+        "Radiator_Fin_Row_4",
+        "Radiator_Fin_Row_5",
+        "Radiator_Fin_Row_6",
+        "Radiator_Fin_Row_7",
+        "Radiator_Fin_Row_8",
+        "Radiator_Fin_Row_9"
+       ]
+      },
+      {
+       "label": "Cooling fans",
+       "sub": "Electric, twin",
+       "nodes": [
+        "Cooling_Fan_Blade_-1_0",
+        "Cooling_Fan_Blade_-1_1",
+        "Cooling_Fan_Blade_-1_2",
+        "Cooling_Fan_Blade_-1_3",
+        "Cooling_Fan_Blade_-1_4",
+        "Cooling_Fan_Blade_-1_5",
+        "Cooling_Fan_Blade_-1_6",
+        "Cooling_Fan_Blade_1_0",
+        "Cooling_Fan_Blade_1_1",
+        "Cooling_Fan_Blade_1_2",
+        "Cooling_Fan_Blade_1_3",
+        "Cooling_Fan_Blade_1_4",
+        "Cooling_Fan_Blade_1_5",
+        "Cooling_Fan_Blade_1_6",
+        "Cooling_Fan_Motor_-1",
+        "Cooling_Fan_Motor_1",
+        "Cooling_Fan_Shroud_-1",
+        "Cooling_Fan_Shroud_1"
+       ]
+      },
+      {
+       "label": "Radiator hoses",
+       "sub": "Upper and lower",
+       "nodes": [
+        "Radiator_Lower_Hose",
+        "Radiator_Upper_Hose"
+       ]
+      },
+      {
+       "label": "Expansion tank",
+       "sub": "Pressure cap",
+       "nodes": [
+        "Coolant_Expansion_Tank",
+        "Coolant_Pressure_Cap"
+       ]
+      },
+      {
+       "label": "Heater hoses",
+       "sub": "To the HVAC core",
+       "nodes": [
+        "Heater_Coolant_Hose_-1",
+        "Heater_Coolant_Hose_1"
+       ]
+      },
+      {
+       "label": "Transmission cooler",
+       "sub": "Lines to the gearbox",
+       "nodes": [
+        "Transmission_Cooler_Core",
+        "Transmission_Cooler_Line_-1",
+        "Transmission_Cooler_Line_1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b05-fuel",
+     "title": "Fuel",
+     "kind": "plan",
+     "view": "top",
+     "include": [
+      "EVAP_Charcoal_Canister",
+      "EVAP_Vapour_Line",
+      "Fuel_Feed_Line",
+      "Fuel_Filler_Neck",
+      "Fuel_Rail_-1",
+      "Fuel_Rail_1",
+      "Fuel_Tank_Crossover",
+      "Fuel_Tank_Lobe_-1",
+      "Fuel_Tank_Lobe_1",
+      "Fuel_Tank_Retaining_Strap_-1",
+      "Fuel_Tank_Retaining_Strap_1",
+      "InTank_Fuel_Pump_Sender",
+      "Port_Fuel_Injector_-1_1",
+      "Port_Fuel_Injector_-1_2",
+      "Port_Fuel_Injector_-1_3",
+      "Port_Fuel_Injector_1_1",
+      "Port_Fuel_Injector_1_2",
+      "Port_Fuel_Injector_1_3",
+      "Tank_Rollover_Valve_L",
+      "Tank_Rollover_Valve_R",
+      "Tank_Vent_Branch_L",
+      "Tank_Vent_Branch_R",
+      "Fuel_filler_door"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Saddle tank",
+       "sub": "90 L (V6, V8); 70 L (V12 PHEV)",
+       "nodes": [
+        "Fuel_Tank_Crossover",
+        "Fuel_Tank_Lobe_-1",
+        "Fuel_Tank_Lobe_1"
+       ]
+      },
+      {
+       "label": "Tank straps",
+       "sub": "Steel",
+       "nodes": [
+        "Fuel_Tank_Retaining_Strap_-1",
+        "Fuel_Tank_Retaining_Strap_1"
+       ]
+      },
+      {
+       "label": "In-tank pump and sender",
+       "sub": "Level sensing",
+       "nodes": [
+        "InTank_Fuel_Pump_Sender"
+       ]
+      },
+      {
+       "label": "Feed line",
+       "sub": "To the fuel rails",
+       "nodes": [
+        "Fuel_Feed_Line"
+       ]
+      },
+      {
+       "label": "Fuel rails and injectors",
+       "sub": "Port injection shown",
+       "nodes": [
+        "Fuel_Rail_-1",
+        "Fuel_Rail_1",
+        "Port_Fuel_Injector_-1_1",
+        "Port_Fuel_Injector_-1_2",
+        "Port_Fuel_Injector_-1_3",
+        "Port_Fuel_Injector_1_1",
+        "Port_Fuel_Injector_1_2",
+        "Port_Fuel_Injector_1_3"
+       ]
+      },
+      {
+       "label": "Filler neck and door",
+       "sub": "Left rear quarter",
+       "nodes": [
+        "Fuel_Filler_Neck",
+        "Fuel_filler_door"
+       ]
+      },
+      {
+       "label": "Evaporative canister",
+       "sub": "Vapour line",
+       "nodes": [
+        "EVAP_Charcoal_Canister",
+        "EVAP_Vapour_Line"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b05-exhaust",
+     "title": "Exhaust",
+     "kind": "plan",
+     "view": "bottom",
+     "include": [
+      "CloseCoupled_Catalyst_-1",
+      "CloseCoupled_Catalyst_1",
+      "EGR_Cooler",
+      "EGR_Gas_Return",
+      "EGR_Valve",
+      "Exhaust_Body_Hook_L_0",
+      "Exhaust_Body_Hook_L_1",
+      "Exhaust_Body_Hook_R_0",
+      "Exhaust_Body_Hook_R_1",
+      "Exhaust_Centre_Pipe_-1",
+      "Exhaust_Centre_Pipe_1",
+      "Exhaust_Clamp_Bridge_L_0",
+      "Exhaust_Clamp_Bridge_L_1",
+      "Exhaust_Clamp_Bridge_R_0",
+      "Exhaust_Clamp_Bridge_R_1",
+      "Exhaust_Hanger_Isolator_L_0",
+      "Exhaust_Hanger_Isolator_L_1",
+      "Exhaust_Hanger_Isolator_R_0",
+      "Exhaust_Hanger_Isolator_R_1",
+      "Exhaust_Hanger_Pin_L_0",
+      "Exhaust_Hanger_Pin_L_1",
+      "Exhaust_Hanger_Pin_R_0",
+      "Exhaust_Hanger_Pin_R_1",
+      "Exhaust_Head_Outlet_-1",
+      "Exhaust_Head_Outlet_1",
+      "Exhaust_Heat_Shield_-1",
+      "Exhaust_Heat_Shield_1",
+      "Exhaust_Joint_Flange_L_0",
+      "Exhaust_Joint_Flange_L_1",
+      "Exhaust_Joint_Flange_R_0",
+      "Exhaust_Joint_Flange_R_1",
+      "Exhaust_Joint_Gasket_L_0",
+      "Exhaust_Joint_Gasket_L_1",
+      "Exhaust_Joint_Gasket_R_0",
+      "Exhaust_Joint_Gasket_R_1",
+      "Exhaust_tip_L",
+      "Exhaust_tip_R",
+      "Exhaust_tip_inner_L",
+      "Exhaust_tip_inner_R",
+      "Oxygen_Sensor_Upstream_-1",
+      "Oxygen_Sensor_Upstream_1",
+      "Rear_Muffler_-1",
+      "Rear_Muffler_1",
+      "Tailpipe_-1",
+      "Tailpipe_1"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Head outlets",
+       "sub": "Integrated manifolds",
+       "nodes": [
+        "Exhaust_Head_Outlet_-1",
+        "Exhaust_Head_Outlet_1"
+       ]
+      },
+      {
+       "label": "Close-coupled catalysts",
+       "sub": "One per bank",
+       "nodes": [
+        "CloseCoupled_Catalyst_-1",
+        "CloseCoupled_Catalyst_1"
+       ]
+      },
+      {
+       "label": "Oxygen sensors",
+       "sub": "Upstream",
+       "nodes": [
+        "Oxygen_Sensor_Upstream_-1",
+        "Oxygen_Sensor_Upstream_1"
+       ]
+      },
+      {
+       "label": "Centre pipes",
+       "sub": "Twin",
+       "nodes": [
+        "Exhaust_Centre_Pipe_-1",
+        "Exhaust_Centre_Pipe_1"
+       ]
+      },
+      {
+       "label": "Rear mufflers",
+       "sub": "Twin",
+       "nodes": [
+        "Rear_Muffler_-1",
+        "Rear_Muffler_1"
+       ]
+      },
+      {
+       "label": "Tailpipes",
+       "sub": "Twin outlets",
+       "nodes": [
+        "Exhaust_tip_L",
+        "Exhaust_tip_R",
+        "Exhaust_tip_inner_L",
+        "Exhaust_tip_inner_R",
+        "Tailpipe_-1",
+        "Tailpipe_1"
+       ]
+      },
+      {
+       "label": "Heat shields",
+       "sub": "Floor protection",
+       "nodes": [
+        "Exhaust_Heat_Shield_-1",
+        "Exhaust_Heat_Shield_1"
+       ]
+      },
+      {
+       "label": "EGR",
+       "sub": "Valve and cooler",
+       "nodes": [
+        "EGR_Cooler",
+        "EGR_Valve"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b05-hvac",
+     "title": "Climate (HVAC)",
+     "kind": "persp",
+     "view": "iso-fr",
+     "include": [
+      "AC_Compressor",
+      "AC_Condenser_Core",
+      "AC_Refrigerant_Line_0.87",
+      "AC_Refrigerant_Line_0.91",
+      "Compressor_Pulley",
+      "Compressor_Pulley_Rim",
+      "HVAC_Blower_Wheel",
+      "HVAC_Cabin_Filter",
+      "HVAC_Cabin_Plenum",
+      "HVAC_Door_Actuator_Link_0",
+      "HVAC_Door_Actuator_Link_1",
+      "HVAC_Door_Actuator_Link_2",
+      "HVAC_Door_Servo_0",
+      "HVAC_Door_Servo_1",
+      "HVAC_Door_Servo_2",
+      "HVAC_Evaporator",
+      "HVAC_Heater_Core",
+      "Rear_Footwell_Duct_L",
+      "Rear_Footwell_Duct_R",
+      "Rear_Footwell_Outlet_L",
+      "Rear_Footwell_Outlet_R",
+      "Windshield_Defrost_Duct_L",
+      "Windshield_Defrost_Duct_R",
+      "Windshield_Defroster_Nozzle_L",
+      "Windshield_Defroster_Nozzle_R"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Compressor",
+       "sub": "Belt-driven (ICE)",
+       "nodes": [
+        "AC_Compressor",
+        "Compressor_Pulley",
+        "Compressor_Pulley_Rim"
+       ]
+      },
+      {
+       "label": "Condenser",
+       "sub": "Ahead of the radiator",
+       "nodes": [
+        "AC_Condenser_Core"
+       ]
+      },
+      {
+       "label": "Evaporator and heater core",
+       "sub": "In the HVAC box",
+       "nodes": [
+        "HVAC_Evaporator",
+        "HVAC_Heater_Core"
+       ]
+      },
+      {
+       "label": "Blower and cabin filter",
+       "sub": "Fine-particle filter",
+       "nodes": [
+        "HVAC_Blower_Wheel",
+        "HVAC_Cabin_Filter"
+       ]
+      },
+      {
+       "label": "Air-mix doors",
+       "sub": "Servo actuators",
+       "nodes": [
+        "HVAC_Door_Actuator_Link_0",
+        "HVAC_Door_Actuator_Link_1",
+        "HVAC_Door_Actuator_Link_2",
+        "HVAC_Door_Servo_0",
+        "HVAC_Door_Servo_1",
+        "HVAC_Door_Servo_2"
+       ]
+      },
+      {
+       "label": "Ducts",
+       "sub": "Defrost and rear footwell",
+       "nodes": [
+        "Rear_Footwell_Duct_L",
+        "Rear_Footwell_Duct_R",
+        "Rear_Footwell_Outlet_L",
+        "Rear_Footwell_Outlet_R",
+        "Windshield_Defrost_Duct_L",
+        "Windshield_Defrost_Duct_R",
+        "Windshield_Defroster_Nozzle_L",
+        "Windshield_Defroster_Nozzle_R"
+       ]
+      },
+      {
+       "label": "Refrigerant lines",
+       "sub": "High and low side",
+       "nodes": [
+        "AC_Refrigerant_Line_0.87",
+        "AC_Refrigerant_Line_0.91"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B06",
+   "title": "Cabin",
+   "subtitle": "Seats: 5, or 4 with rear lounge. Screens: 12.3 in cluster, 14.5 in centre, 2 × 11.6 in rear",
+   "panels": [
+    {
+     "id": "b06-seats",
+     "title": "Seats",
+     "kind": "exploded",
+     "view": "iso-fl",
+     "include": [
+      "Seat_Driver",
+      "Seat_Passenger",
+      "Rear_Seat_40_Split",
+      "Rear_Seat_60_Split"
+     ],
+     "hide": [],
+     "explode": {
+      "mode": "radial",
+      "amount": 0.2
+     },
+     "callouts": [
+      {
+       "label": "Driver seat cushion and back",
+       "sub": "Power adjustable, heated",
+       "nodes": [
+        "Driver_Backrest_Bolster_-1",
+        "Driver_Backrest_Bolster_1",
+        "Driver_Backrest_Centre_Insert",
+        "Driver_Backrest_Stitch_-1",
+        "Driver_Backrest_Stitch_1",
+        "Driver_Cushion_Bolster_-1",
+        "Driver_Cushion_Bolster_1",
+        "Driver_Cushion_Quilt_0",
+        "Driver_Cushion_Quilt_1",
+        "Driver_Cushion_Quilt_2",
+        "Driver_Cushion_Stitch_-1",
+        "Driver_Cushion_Stitch_1",
+        "Driver_Seat_Backrest",
+        "Driver_Seat_Cushion",
+        "Driver_Seat_Cushion_Centre_Insert"
+       ]
+      },
+      {
+       "label": "Seat rails and risers",
+       "sub": "Power slide",
+       "nodes": [
+        "Driver_Seat_Backrest",
+        "Driver_Seat_Cushion_Frame",
+        "Driver_Seat_Riser_-1",
+        "Driver_Seat_Riser_1",
+        "Driver_Seat_Slide_Rail_-1",
+        "Driver_Seat_Slide_Rail_1"
+       ]
+      },
+      {
+       "label": "Seat motors",
+       "sub": "Power adjustment",
+       "nodes": [
+        "Driver_Seat_Adjuster_Motor_0",
+        "Driver_Seat_Adjuster_Motor_1"
+       ]
+      },
+      {
+       "label": "Side airbag",
+       "sub": "In the seat back",
+       "nodes": [
+        "Driver_Seat_Side_Airbag_Housing"
+       ]
+      },
+      {
+       "label": "Rear 60 split",
+       "sub": "Folding",
+       "nodes": [
+        "Rear_Seat_60_Split"
+       ]
+      },
+      {
+       "label": "Rear 40 split",
+       "sub": "Folding",
+       "nodes": [
+        "Rear_Seat_40_Split"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b06-dash",
+     "title": "Dashboard",
+     "kind": "persp",
+     "view": "rear",
+     "include": [
+      "Dashboard_Assembly",
+      "Steering_Wheel_And_Column"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Cross-car beam",
+       "sub": "Carries the dashboard",
+       "nodes": [
+        "Dashboard_Cross_Car_Beam"
+       ]
+      },
+      {
+       "label": "Upper pad and mouldings",
+       "sub": "Leather-wrapped",
+       "nodes": [
+        "Dash_Vent_Outer_0",
+        "Dash_Vent_Outer_1",
+        "Dash_Vent_Outer_2",
+        "Dash_Vent_Outer_3",
+        "Dash_Vent_Recess_0",
+        "Dash_Vent_Recess_1",
+        "Dash_Vent_Recess_2",
+        "Dash_Vent_Recess_3",
+        "Dash_Vent_Slats_0",
+        "Dash_Vent_Slats_1",
+        "Dash_Vent_Slats_2",
+        "Dash_Vent_Slats_3",
+        "Dashboard_Gunmetal_Cross_Trim",
+        "Dashboard_Lower_Skin",
+        "Dashboard_Upper_Pad"
+       ]
+      },
+      {
+       "label": "Instrument cluster",
+       "sub": "12.3 in",
+       "nodes": [
+        "Analog_Gauge_Chrome_Ring_0",
+        "Analog_Gauge_Chrome_Ring_1",
+        "Analog_Gauge_Face_0",
+        "Analog_Gauge_Face_1",
+        "Analog_Gauge_Ticks_0",
+        "Analog_Gauge_Ticks_1",
+        "Centre_Stack_Bezel",
+        "Cluster_Centre_Display",
+        "Cluster_Status_Bar_0",
+        "Cluster_Status_Bar_1",
+        "Cluster_Status_Bar_2",
+        "Cluster_Status_Bar_3",
+        "Driver_Instrument_Binnacle",
+        "Gauge_Needle_0",
+        "Gauge_Needle_1",
+        "Instrument_Gauge_Recess"
+       ]
+      },
+      {
+       "label": "Centre screen",
+       "sub": "14.5 in",
+       "nodes": [
+        "Infotainment_App_Tile_-1_-1",
+        "Infotainment_App_Tile_-1_1",
+        "Infotainment_App_Tile_1_-1",
+        "Infotainment_App_Tile_1_1",
+        "Infotainment_Black_Screen",
+        "Infotainment_Status_Line"
+       ]
+      },
+      {
+       "label": "Climate controls",
+       "sub": "Knurled metal",
+       "nodes": [
+        "Climate_Button_0",
+        "Climate_Button_1",
+        "Climate_Button_2",
+        "Climate_Button_3",
+        "Climate_Button_4",
+        "Climate_Control_Chrome_0",
+        "Climate_Control_Chrome_1",
+        "Climate_Rotary_Control_0",
+        "Climate_Rotary_Control_1"
+       ]
+      },
+      {
+       "label": "Passenger airbag",
+       "sub": "In the dash",
+       "nodes": [
+        "Passenger_Airbag_Closed_Module"
+       ]
+      },
+      {
+       "label": "Steering wheel",
+       "sub": "Three-spoke, heated",
+       "nodes": [
+        "Steering_Inner_Stitch",
+        "Steering_Leather_Rim",
+        "Steering_Switch_Pack_-1",
+        "Steering_Switch_Pack_1",
+        "Steering_Three_Spokes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b06-console",
+     "title": "Centre console",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "Centre_Console_Assembly"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Console structure",
+       "sub": "Gunmetal top",
+       "nodes": [
+        "Console_Gunmetal_Top",
+        "Console_Main_Structure",
+        "Console_Rear_Vent_Panel"
+       ]
+      },
+      {
+       "label": "Armrest lid",
+       "sub": "Stitched",
+       "nodes": [
+        "Console_Armrest_Lid",
+        "Console_Armrest_Stitch"
+       ]
+      },
+      {
+       "label": "Cupholders",
+       "sub": "Twin",
+       "nodes": [
+        "Console_Cupholder_Recess_0",
+        "Console_Cupholder_Recess_1",
+        "Console_Cupholder_Rim_0",
+        "Console_Cupholder_Rim_1"
+       ]
+      },
+      {
+       "label": "Gear selector",
+       "sub": "Leather boot",
+       "nodes": [
+        "Automatic_Shifter_Grip",
+        "Automatic_Shifter_Stem",
+        "Shifter_Leather_Boot",
+        "Shifter_Satin_Insert"
+       ]
+      },
+      {
+       "label": "Terrain selector",
+       "sub": "Rotary",
+       "nodes": [
+        "Terrain_Selector_Knob",
+        "Terrain_Selector_Trim"
+       ]
+      },
+      {
+       "label": "USB outlets",
+       "sub": "Front and rear",
+       "nodes": [
+        "Console_Rear_USB_-1",
+        "Console_Rear_USB_1",
+        "Console_USB_Outlet_Panel"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b06-trim",
+     "title": "Interior trim",
+     "kind": "persp",
+     "view": "iso-rl",
+     "include": [
+      "A_Pillar_Inner_Trim_L",
+      "A_Pillar_Inner_Trim_R",
+      "B_Pillar_Inner_Trim_L",
+      "B_Pillar_Inner_Trim_R",
+      "C_Pillar_Inner_Trim_L",
+      "C_Pillar_Inner_Trim_R",
+      "Cabin_Main_Carpet",
+      "Door_FL_Armrest",
+      "Door_FL_Gunmetal_Trim",
+      "Door_FL_Inner_Card",
+      "Door_FL_Leather_Insert",
+      "Door_FL_Upper_Stitch",
+      "Door_FR_Armrest",
+      "Door_FR_Gunmetal_Trim",
+      "Door_FR_Inner_Card",
+      "Door_FR_Leather_Insert",
+      "Door_FR_Upper_Stitch",
+      "Door_RL_Armrest",
+      "Door_RL_Gunmetal_Trim",
+      "Door_RL_Inner_Card",
+      "Door_RL_Leather_Insert",
+      "Door_RL_Upper_Stitch",
+      "Door_RR_Armrest",
+      "Door_RR_Gunmetal_Trim",
+      "Door_RR_Inner_Card",
+      "Door_RR_Leather_Insert",
+      "Door_RR_Upper_Stitch",
+      "Front_Floor_Mat_L",
+      "Front_Floor_Mat_R",
+      "Front_Kick_Panel_L",
+      "Front_Kick_Panel_R",
+      "Headliner_Front_Header",
+      "Headliner_Rear_Panel",
+      "Headliner_Side_Rail_L",
+      "Headliner_Side_Rail_R",
+      "Overhead_Console",
+      "Rear_Floor_Mat_L",
+      "Rear_Floor_Mat_R",
+      "Sill_Scuff_Front_L",
+      "Sill_Scuff_Front_R",
+      "Sill_Scuff_Rear_L",
+      "Sill_Scuff_Rear_R",
+      "Sun_Visor_L",
+      "Sun_Visor_R",
+      "Visor_Vanity_Mirror_L",
+      "Visor_Vanity_Mirror_R"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Headliner",
+       "sub": "Front header and rear panel",
+       "nodes": [
+        "Headliner_Front_Header",
+        "Headliner_Rear_Panel",
+        "Headliner_Side_Rail_L",
+        "Headliner_Side_Rail_R",
+        "Overhead_Console"
+       ]
+      },
+      {
+       "label": "Pillar trims",
+       "sub": "A, B and C",
+       "nodes": [
+        "A_Pillar_Inner_Trim_L",
+        "A_Pillar_Inner_Trim_R",
+        "B_Pillar_Inner_Trim_L",
+        "B_Pillar_Inner_Trim_R",
+        "C_Pillar_Inner_Trim_L",
+        "C_Pillar_Inner_Trim_R"
+       ]
+      },
+      {
+       "label": "Door trim cards",
+       "sub": "Leather inserts",
+       "nodes": [
+        "Door_FL_Gunmetal_Trim",
+        "Door_FL_Inner_Card",
+        "Door_FL_Leather_Insert",
+        "Door_FL_Upper_Stitch",
+        "Door_FR_Gunmetal_Trim",
+        "Door_FR_Inner_Card",
+        "Door_FR_Leather_Insert",
+        "Door_FR_Upper_Stitch",
+        "Door_RL_Gunmetal_Trim",
+        "Door_RL_Inner_Card",
+        "Door_RL_Leather_Insert",
+        "Door_RL_Upper_Stitch",
+        "Door_RR_Gunmetal_Trim",
+        "Door_RR_Inner_Card",
+        "Door_RR_Leather_Insert",
+        "Door_RR_Upper_Stitch"
+       ]
+      },
+      {
+       "label": "Carpet and mats",
+       "sub": "Front and rear",
+       "nodes": [
+        "Cabin_Main_Carpet",
+        "Front_Floor_Mat_L",
+        "Front_Floor_Mat_R",
+        "Rear_Floor_Mat_L",
+        "Rear_Floor_Mat_R"
+       ]
+      },
+      {
+       "label": "Sun visors",
+       "sub": "Vanity mirrors",
+       "nodes": [
+        "Sun_Visor_L",
+        "Sun_Visor_R",
+        "Visor_Vanity_Mirror_L",
+        "Visor_Vanity_Mirror_R"
+       ]
+      },
+      {
+       "label": "Kick panels and sill scuffs",
+       "sub": "Metal",
+       "nodes": [
+        "Front_Kick_Panel_L",
+        "Front_Kick_Panel_R",
+        "Sill_Scuff_Front_L",
+        "Sill_Scuff_Front_R",
+        "Sill_Scuff_Rear_L",
+        "Sill_Scuff_Rear_R"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B07",
+   "title": "Electrical + electronics",
+   "subtitle": "Architecture: 12 V + 48 V (ICE); 800 V (EV)",
+   "panels": [
+    {
+     "id": "b07-power",
+     "title": "Power and starting",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "Auxiliary_StartStop_Battery",
+      "Battery_Positive_Cable",
+      "Battery_Terminal_-1",
+      "Battery_Terminal_1",
+      "Battery_Tray",
+      "Main_12V_Battery",
+      "PDC_Visible_Fuse_0",
+      "PDC_Visible_Fuse_1",
+      "PDC_Visible_Fuse_2",
+      "PDC_Visible_Fuse_3",
+      "PDC_Visible_Fuse_4",
+      "PDC_Visible_Fuse_5",
+      "PDC_Visible_Fuse_6",
+      "PDC_Visible_Fuse_7",
+      "Starter_Motor",
+      "Starter_Solenoid",
+      "Underhood_Power_Distribution_Centre",
+      "ELECTRIC_Firewall_Harness_Grommet",
+      "ELECTRIC_ABS_ESC_Control_Unit",
+      "ELECTRIC_Interior_Power_Distribution_Centre",
+      "ELECTRIC_Engine_Ground_Strap",
+      "HYBRID_MHEV_Belt_Starter_Generator",
+      "HYBRID_MHEV_Accessory_Belt"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "12 V battery",
+       "sub": "Main",
+       "nodes": [
+        "Main_12V_Battery"
+       ]
+      },
+      {
+       "label": "Start-stop battery",
+       "sub": "Auxiliary",
+       "nodes": [
+        "Auxiliary_StartStop_Battery"
+       ]
+      },
+      {
+       "label": "Battery cables",
+       "sub": "Positive and terminals",
+       "nodes": [
+        "Battery_Positive_Cable",
+        "Battery_Terminal_-1",
+        "Battery_Terminal_1"
+       ]
+      },
+      {
+       "label": "48 V starter-generator",
+       "sub": "15 kW, in place of the alternator",
+       "nodes": [
+        "HYBRID_MHEV_Belt_Starter_Generator",
+        "HYBRID_MHEV_Accessory_Belt"
+       ]
+      },
+      {
+       "label": "Starter",
+       "sub": "Motor and solenoid",
+       "nodes": [
+        "Starter_Motor",
+        "Starter_Solenoid"
+       ]
+      },
+      {
+       "label": "Underhood fuse box",
+       "sub": "Fuses and relays",
+       "nodes": [
+        "PDC_Visible_Fuse_0",
+        "PDC_Visible_Fuse_1",
+        "PDC_Visible_Fuse_2",
+        "PDC_Visible_Fuse_3",
+        "PDC_Visible_Fuse_4",
+        "PDC_Visible_Fuse_5",
+        "PDC_Visible_Fuse_6",
+        "PDC_Visible_Fuse_7",
+        "Underhood_Power_Distribution_Centre"
+       ]
+      },
+      {
+       "label": "Interior fuse box",
+       "sub": "Added in the hybrid model",
+       "nodes": [
+        "ELECTRIC_Interior_Power_Distribution_Centre"
+       ]
+      },
+      {
+       "label": "Engine ground strap",
+       "sub": "Added in the hybrid model",
+       "nodes": [
+        "ELECTRIC_Engine_Ground_Strap"
+       ]
+      },
+      {
+       "label": "Firewall bulkhead seal",
+       "sub": "Around the ECU and engine harness; added in the hybrid model",
+       "nodes": [
+        "ELECTRIC_Firewall_Harness_Grommet"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b07-modules",
+     "title": "Control modules",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "VEHICLE_ROOT",
+      "ELECTRIC_ADDED"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Engine control module",
+       "sub": "Powertrain",
+       "nodes": [
+        "Powertrain_ECU"
+       ]
+      },
+      {
+       "label": "Transmission control module",
+       "sub": "On the gearbox",
+       "nodes": [
+        "Transmission_ECU"
+       ]
+      },
+      {
+       "label": "Body control module",
+       "sub": "Lighting, locks, comfort",
+       "nodes": [
+        "Body_Control_Module"
+       ]
+      },
+      {
+       "label": "ABS / stability electronics",
+       "sub": "Added in the hybrid model",
+       "nodes": [
+        "ELECTRIC_ABS_ESC_Control_Unit"
+       ]
+      },
+      {
+       "label": "Restraint controller",
+       "sub": "Fires 10 airbags, including front knee and rear side",
+       "nodes": [
+        "Restraint_Controller"
+       ]
+      },
+      {
+       "label": "Transfer-case control",
+       "sub": "4WD",
+       "nodes": [
+        "Transfer_Control_Module",
+        "Transfer_Range_Actuator"
+       ]
+      },
+      {
+       "label": "Door modules",
+       "sub": "One per door",
+       "nodes": [
+        "Door_Control_Module_FL",
+        "Door_Control_Module_FL_Connector",
+        "Door_Control_Module_FL_Mounting_Tab",
+        "Door_Control_Module_FR",
+        "Door_Control_Module_FR_Connector",
+        "Door_Control_Module_FR_Mounting_Tab",
+        "Door_Control_Module_RL",
+        "Door_Control_Module_RL_Connector",
+        "Door_Control_Module_RL_Mounting_Tab",
+        "Door_Control_Module_RR",
+        "Door_Control_Module_RR_Connector",
+        "Door_Control_Module_RR_Mounting_Tab"
+       ]
+      },
+      {
+       "label": "Seat modules",
+       "sub": "Memory",
+       "nodes": [
+        "Driver_Seat_Control_Module",
+        "Passenger_Seat_Control_Module"
+       ]
+      },
+      {
+       "label": "Telematics",
+       "sub": "Cellular",
+       "nodes": [
+        "Optional_Telematics_Module",
+        "Optional_Telematics_Module_Connector",
+        "Optional_Telematics_Module_Mounting_Tab",
+        "Telematics_Antenna_Coax",
+        "Telematics_Cellular_Antenna_Element"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b07-harness",
+     "title": "Harness routes (plan)",
+     "kind": "plan",
+     "view": "top",
+     "include": [
+      "Battery_Positive_Cable_Clip_0",
+      "Battery_Positive_Cable_Clip_1",
+      "CAN_Splice_Block_0",
+      "CAN_Splice_Block_1",
+      "CAN_Termination_Module",
+      "CAN_Twisted_Pair_Branch_0",
+      "CAN_Twisted_Pair_Branch_1",
+      "Dash_Harness",
+      "Dash_Harness_Clip_0",
+      "Door_Flex_Boot_FL",
+      "Door_Flex_Boot_FR",
+      "Door_Flex_Boot_RL",
+      "Door_Flex_Boot_RR",
+      "Door_Internal_Harness_FL",
+      "Door_Internal_Harness_FR",
+      "Door_Internal_Harness_RL",
+      "Door_Internal_Harness_RR",
+      "Engine_Harness",
+      "Engine_Harness_Clip_0",
+      "Engine_Harness_Clip_1",
+      "Front_Lighting_Harness",
+      "Front_Lighting_Harness_Clip_0",
+      "Front_Lighting_Harness_Clip_1",
+      "Left_Floor_Harness",
+      "Left_Floor_Harness_Clip_0",
+      "Left_Floor_Harness_Clip_1",
+      "Liftgate_Harness_Flex_Boot",
+      "Liftgate_Internal_Harness",
+      "Main_12V_Battery",
+      "OBD_Diagnostic_Bracket",
+      "OBD_Diagnostic_Connector",
+      "OBD_Pin_-1_0",
+      "OBD_Pin_-1_1",
+      "OBD_Pin_-1_2",
+      "OBD_Pin_-1_3",
+      "OBD_Pin_-1_4",
+      "OBD_Pin_-1_5",
+      "OBD_Pin_-1_6",
+      "OBD_Pin_-1_7",
+      "OBD_Pin_1_0",
+      "OBD_Pin_1_1",
+      "OBD_Pin_1_2",
+      "OBD_Pin_1_3",
+      "OBD_Pin_1_4",
+      "OBD_Pin_1_5",
+      "OBD_Pin_1_6",
+      "OBD_Pin_1_7",
+      "Optional_Trailer_Harness",
+      "Optional_Trailer_Socket",
+      "Optional_Trailer_Socket_Bracket",
+      "Optional_Trailer_Socket_Lid",
+      "Right_Floor_Harness",
+      "Right_Floor_Harness_Clip_0",
+      "Right_Floor_Harness_Clip_1",
+      "Roof_Header_Harness_Branch",
+      "Roof_Overhead_Harness",
+      "Transmission_Harness",
+      "Transmission_Harness_Clip_0",
+      "Transmission_Harness_Clip_1",
+      "Underhood_Power_Distribution_Centre"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Engine harness",
+       "sub": "With clips",
+       "nodes": [
+        "Engine_Harness"
+       ]
+      },
+      {
+       "label": "Transmission harness",
+       "sub": "Gearbox and transfer case",
+       "nodes": [
+        "Transmission_Harness"
+       ]
+      },
+      {
+       "label": "Front lighting harness",
+       "sub": "Bumper and lamps",
+       "nodes": [
+        "Front_Lighting_Harness"
+       ]
+      },
+      {
+       "label": "Dash harness",
+       "sub": "Instrument panel",
+       "nodes": [
+        "Dash_Harness"
+       ]
+      },
+      {
+       "label": "Floor harnesses",
+       "sub": "Left and right",
+       "nodes": [
+        "Left_Floor_Harness",
+        "Right_Floor_Harness"
+       ]
+      },
+      {
+       "label": "Door harnesses",
+       "sub": "Flex boots",
+       "nodes": [
+        "Door_Flex_Boot_FL",
+        "Door_Flex_Boot_FR",
+        "Door_Flex_Boot_RL",
+        "Door_Flex_Boot_RR",
+        "Door_Internal_Harness_FL",
+        "Door_Internal_Harness_FR",
+        "Door_Internal_Harness_RL",
+        "Door_Internal_Harness_RR"
+       ]
+      },
+      {
+       "label": "Roof harness",
+       "sub": "Overhead",
+       "nodes": [
+        "Roof_Header_Harness_Branch",
+        "Roof_Overhead_Harness"
+       ]
+      },
+      {
+       "label": "CAN splices",
+       "sub": "Network",
+       "nodes": [
+        "CAN_Splice_Block_0",
+        "CAN_Splice_Block_1",
+        "CAN_Termination_Module",
+        "CAN_Twisted_Pair_Branch_0",
+        "CAN_Twisted_Pair_Branch_1"
+       ]
+      },
+      {
+       "label": "Diagnostic connector",
+       "sub": "OBD",
+       "nodes": [
+        "OBD_Diagnostic_Bracket",
+        "OBD_Diagnostic_Connector",
+        "OBD_Pin_-1_0",
+        "OBD_Pin_-1_1",
+        "OBD_Pin_-1_2",
+        "OBD_Pin_-1_3",
+        "OBD_Pin_-1_4",
+        "OBD_Pin_-1_5",
+        "OBD_Pin_-1_6",
+        "OBD_Pin_-1_7",
+        "OBD_Pin_1_0",
+        "OBD_Pin_1_1",
+        "OBD_Pin_1_2",
+        "OBD_Pin_1_3",
+        "OBD_Pin_1_4",
+        "OBD_Pin_1_5",
+        "OBD_Pin_1_6",
+        "OBD_Pin_1_7"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b07-sensors",
+     "title": "Sensors and driver assistance",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "VEHICLE_ROOT"
+     ],
+     "hide": [
+      "Seat_Driver",
+      "Seat_Passenger",
+      "Rear_Seat_40_Split",
+      "Rear_Seat_60_Split"
+     ],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Forward radar",
+       "sub": "Long-range",
+       "nodes": [
+        "Forward_radar_face"
+       ]
+      },
+      {
+       "label": "Windscreen camera",
+       "sub": "Behind the windscreen",
+       "nodes": [
+        "Windscreen_camera_pod"
+       ]
+      },
+      {
+       "label": "Reverse camera",
+       "sub": "Liftgate",
+       "nodes": [
+        "Reverse_camera"
+       ]
+      },
+      {
+       "label": "Blind-spot radars",
+       "sub": "Rear corners",
+       "nodes": [
+        "Rear_Blind_Spot_Radar_L",
+        "Rear_Blind_Spot_Radar_L_Connector",
+        "Rear_Blind_Spot_Radar_L_Mounting_Tab",
+        "Rear_Blind_Spot_Radar_R",
+        "Rear_Blind_Spot_Radar_R_Connector",
+        "Rear_Blind_Spot_Radar_R_Mounting_Tab"
+       ]
+      },
+      {
+       "label": "Rain and light sensor",
+       "sub": "Windscreen",
+       "nodes": [
+        "Rain_Ambient_Light_Sensor"
+       ]
+      },
+      {
+       "label": "Wheel-speed sensors",
+       "sub": "Four",
+       "nodes": [
+        "Front_Left_WheelSpeed_Sensor",
+        "Front_Right_WheelSpeed_Sensor",
+        "Rear_Left_WheelSpeed_Sensor",
+        "Rear_Right_WheelSpeed_Sensor"
+       ]
+      },
+      {
+       "label": "Tire-pressure transmitters",
+       "sub": "Four",
+       "nodes": [
+        "Front_TPMS_Transmitter_L",
+        "Front_TPMS_Transmitter_R",
+        "Front_TPMS_Valve_Stem_L",
+        "Front_TPMS_Valve_Stem_R",
+        "Rear_TPMS_Transmitter_L",
+        "Rear_TPMS_Transmitter_R",
+        "Rear_TPMS_Valve_Stem_L",
+        "Rear_TPMS_Valve_Stem_R"
+       ]
+      },
+      {
+       "label": "Parking sensors",
+       "sub": "Four in each bumper",
+       "nodes": [
+        "Park_sensor_-2.42_-0.39",
+        "Park_sensor_-2.42_-0.79",
+        "Park_sensor_-2.42_0.39",
+        "Park_sensor_-2.42_0.79",
+        "Park_sensor_2.43_-0.39",
+        "Park_sensor_2.43_-0.79",
+        "Park_sensor_2.43_0.39",
+        "Park_sensor_2.43_0.79"
+       ]
+      },
+      {
+       "label": "Yaw and acceleration sensor",
+       "sub": "Stability control",
+       "nodes": [
+        "Yaw_Acceleration_Sensor",
+        "Yaw_Acceleration_Sensor_Connector",
+        "Yaw_Acceleration_Sensor_Mounting_Tab"
+       ]
+      },
+      {
+       "label": "Engine sensors",
+       "sub": "Crank, cam, temperature, pressure",
+       "nodes": [
+        "Cam_Position_Sensor_-1_0_Hex_Shoulder",
+        "Cam_Position_Sensor_-1_0_Plug",
+        "Cam_Position_Sensor_-1_0_Probe",
+        "Cam_Position_Sensor_-1_1_Hex_Shoulder",
+        "Cam_Position_Sensor_-1_1_Plug",
+        "Cam_Position_Sensor_-1_1_Probe",
+        "Cam_Position_Sensor_1_0_Hex_Shoulder",
+        "Cam_Position_Sensor_1_0_Plug",
+        "Cam_Position_Sensor_1_0_Probe",
+        "Cam_Position_Sensor_1_1_Hex_Shoulder",
+        "Cam_Position_Sensor_1_1_Plug",
+        "Cam_Position_Sensor_1_1_Probe",
+        "Coolant_Temperature_Sensor_Hex_Shoulder",
+        "Coolant_Temperature_Sensor_Plug",
+        "Coolant_Temperature_Sensor_Probe",
+        "Crank_Position_Sensor_Hex_Shoulder",
+        "Crank_Position_Sensor_Plug",
+        "Crank_Position_Sensor_Probe",
+        "Oil_Pressure_Sensor_Hex_Shoulder",
+        "Oil_Pressure_Sensor_Plug",
+        "Oil_Pressure_Sensor_Probe"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "b07-light",
+     "title": "Lighting and infotainment",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "VEHICLE_ROOT"
+     ],
+     "hide": [],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Matrix LED headlamps",
+       "sub": "1.3 million pixel projection",
+       "nodes": [
+        "Headlamp_housing_L",
+        "Headlamp_housing_R",
+        "Headlamp_lens_L",
+        "Headlamp_lens_R",
+        "Projector_bezel_L_0.659",
+        "Projector_bezel_L_0.792",
+        "Projector_bezel_R_-0.659",
+        "Projector_bezel_R_-0.792",
+        "Projector_lens_L_0.659",
+        "Projector_lens_L_0.792",
+        "Projector_lens_R_-0.659",
+        "Projector_lens_R_-0.792"
+       ]
+      },
+      {
+       "label": "Daytime-running lamps",
+       "sub": "Signature",
+       "nodes": [
+        "Amber_marker_L",
+        "Amber_marker_R",
+        "DRL_signature_L",
+        "DRL_signature_R"
+       ]
+      },
+      {
+       "label": "Rear lamps",
+       "sub": "Full width",
+       "nodes": [
+        "Rear_LED_signature_L",
+        "Rear_LED_signature_R",
+        "Rear_lamp_housing_L",
+        "Rear_lamp_housing_R",
+        "Rear_lamp_lens_L",
+        "Rear_lamp_lens_R"
+       ]
+      },
+      {
+       "label": "High-mounted stop lamp",
+       "sub": "In the spoiler",
+       "nodes": [
+        "High_mount_stop_lamp"
+       ]
+      },
+      {
+       "label": "Instrument cluster",
+       "sub": "12.3 in",
+       "nodes": [
+        "Analog_Gauge_Face_0",
+        "Analog_Gauge_Face_1",
+        "Analog_Gauge_Ticks_0",
+        "Analog_Gauge_Ticks_1",
+        "Cluster_Centre_Display",
+        "Cluster_Status_Bar_0",
+        "Cluster_Status_Bar_1",
+        "Cluster_Status_Bar_2",
+        "Cluster_Status_Bar_3",
+        "Gauge_Needle_0",
+        "Gauge_Needle_1",
+        "Instrument_Gauge_Recess"
+       ]
+      },
+      {
+       "label": "Centre screen",
+       "sub": "14.5 in",
+       "nodes": [
+        "Infotainment_App_Tile_-1_-1",
+        "Infotainment_App_Tile_-1_1",
+        "Infotainment_App_Tile_1_-1",
+        "Infotainment_App_Tile_1_1",
+        "Infotainment_Black_Screen",
+        "Infotainment_Status_Line"
+       ]
+      },
+      {
+       "label": "Amplifier and speakers",
+       "sub": "Surround audio",
+       "nodes": [
+        "Audio_Amplifier_Cooling_Rib_0",
+        "Audio_Amplifier_Cooling_Rib_1",
+        "Audio_Amplifier_Cooling_Rib_2",
+        "Audio_Amplifier_Cooling_Rib_3",
+        "Audio_Amplifier_Cooling_Rib_4",
+        "Audio_Amplifier_Cooling_Rib_5",
+        "Audio_Amplifier_Cooling_Rib_6",
+        "Door_FL_Speaker_Grille",
+        "Door_FL_Speaker_Rim",
+        "Door_FR_Speaker_Grille",
+        "Door_FR_Speaker_Rim",
+        "Door_RL_Speaker_Grille",
+        "Door_RL_Speaker_Rim",
+        "Door_RR_Speaker_Grille",
+        "Door_RR_Speaker_Rim",
+        "Optional_Audio_Amplifier",
+        "Optional_Audio_Amplifier_Connector",
+        "Optional_Audio_Amplifier_Mounting_Tab"
+       ]
+      },
+      {
+       "label": "Antenna",
+       "sub": "Roof fin",
+       "nodes": [
+        "Shark_fin_antenna"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "B08",
+   "title": "Plug-in hybrid systems",
+   "subtitle": "6.0 V12 biturbo plug-in hybrid and E-Quad four-motor electric: thirty systems. Concept values.",
+   "toggle": {
+    "id": "powertrain",
+    "default": "PHEV",
+    "options": [
+     {
+      "id": "PHEV",
+      "label": "V12 PHEV",
+      "show": [
+       "HYBRID_PHEV",
+       "HYBRID_COMMON",
+       "ELECTRIC_ADDED",
+       "ENGINE_V12"
+      ],
+      "hide": [
+       "HYBRID_EV",
+       "HYBRID_MHEV",
+       "Fuel_Tank_Lobe_-1",
+       "Fuel_Tank_Lobe_1",
+       "Fuel_Tank_Crossover",
+       "Fuel_Tank_Retaining_Strap_-1",
+       "Fuel_Tank_Retaining_Strap_1",
+       "InTank_Fuel_Pump_Sender",
+       "Tank_Rollover_Valve_L",
+       "Tank_Rollover_Valve_R",
+       "Tank_Vent_Branch_L",
+       "Tank_Vent_Branch_R",
+       "Torque_Converter",
+       "POWER_V6_Engine_Assembly",
+       "Battery_Positive_Cable",
+       "CloseCoupled_Catalyst_-1",
+       "CloseCoupled_Catalyst_1",
+       "Coolant_Bleed_Screw",
+       "Crankcase_Vent_Hose",
+       "EGR_Cooler",
+       "EGR_Gas_Return",
+       "EGR_Valve",
+       "EVAP_Vapour_Line",
+       "Electronic_Throttle_Body",
+       "Engine_Elastomer_Mount_-1",
+       "Engine_Elastomer_Mount_1",
+       "Engine_Lower_Hose_Clamp",
+       "Engine_Upper_Hose_Clamp",
+       "Exhaust_Head_Outlet_-1",
+       "Exhaust_Head_Outlet_1",
+       "Flexplate_Starter_Ring",
+       "Fuel_Feed_Line",
+       "Fuel_Rail_-1",
+       "Fuel_Rail_1",
+       "Heater_Coolant_Hose_-1",
+       "Heater_Coolant_Hose_1",
+       "Intake_Duct",
+       "Intake_Runner_-1_1",
+       "Intake_Runner_-1_2",
+       "Intake_Runner_-1_3",
+       "Intake_Runner_1_1",
+       "Intake_Runner_1_2",
+       "Intake_Runner_1_3",
+       "Oxygen_Sensor_Upstream_-1",
+       "Oxygen_Sensor_Upstream_1",
+       "Port_Fuel_Injector_-1_1",
+       "Port_Fuel_Injector_-1_2",
+       "Port_Fuel_Injector_-1_3",
+       "Port_Fuel_Injector_1_1",
+       "Port_Fuel_Injector_1_2",
+       "Port_Fuel_Injector_1_3",
+       "Radiator_Lower_Hose",
+       "Radiator_Upper_Hose",
+       "V6_Intake_Plenum"
+      ],
+      "spec": [
+       "6.0 V12 biturbo plug-in hybrid: 588 kW, 1,000 Nm",
+       "Battery 25.9 kWh lithium-ion, 400 V; motor 150 kW",
+       "Fuel tank 70 L; 3.1 L/100 km weighted, 62 km electric (concept)",
+       "0–100 km/h 3.7 s; 305 km/h; 2,840 kg"
+      ]
+     },
+     {
+      "id": "EV",
+      "label": "Electric",
+      "show": [
+       "HYBRID_EV",
+       "HYBRID_COMMON",
+       "ELECTRIC_ADDED"
+      ],
+      "hide": [
+       "HYBRID_PHEV",
+       "HYBRID_MHEV",
+       "ENGINE_V12",
+       "POWER_V6_Engine_Assembly",
+       "POWER_Automatic_And_Transfer_Case",
+       "THERMAL_Induction_And_Fuel_Rails",
+       "CloseCoupled_Catalyst_-1",
+       "CloseCoupled_Catalyst_1",
+       "EGR_Cooler",
+       "EGR_Gas_Return",
+       "EGR_Valve",
+       "EVAP_Charcoal_Canister",
+       "EVAP_Vapour_Line",
+       "Engine_Elastomer_Mount_-1",
+       "Engine_Elastomer_Mount_1",
+       "Engine_Harness",
+       "Engine_Harness_Clip_0",
+       "Engine_Harness_Clip_1",
+       "Engine_Mount_Bracket_-1",
+       "Engine_Mount_Bracket_1",
+       "Exhaust_Body_Hook_L_0",
+       "Exhaust_Body_Hook_L_1",
+       "Exhaust_Body_Hook_R_0",
+       "Exhaust_Body_Hook_R_1",
+       "Exhaust_Centre_Pipe_-1",
+       "Exhaust_Centre_Pipe_1",
+       "Exhaust_Clamp_Bridge_L_0",
+       "Exhaust_Clamp_Bridge_L_1",
+       "Exhaust_Clamp_Bridge_R_0",
+       "Exhaust_Clamp_Bridge_R_1",
+       "Exhaust_Hanger_Isolator_L_0",
+       "Exhaust_Hanger_Isolator_L_1",
+       "Exhaust_Hanger_Isolator_R_0",
+       "Exhaust_Hanger_Isolator_R_1",
+       "Exhaust_Hanger_Pin_L_0",
+       "Exhaust_Hanger_Pin_L_1",
+       "Exhaust_Hanger_Pin_R_0",
+       "Exhaust_Hanger_Pin_R_1",
+       "Exhaust_Head_Outlet_-1",
+       "Exhaust_Head_Outlet_1",
+       "Exhaust_Heat_Shield_-1",
+       "Exhaust_Heat_Shield_1",
+       "Exhaust_Joint_Flange_L_0",
+       "Exhaust_Joint_Flange_L_1",
+       "Exhaust_Joint_Flange_R_0",
+       "Exhaust_Joint_Flange_R_1",
+       "Exhaust_Joint_Gasket_L_0",
+       "Exhaust_Joint_Gasket_L_1",
+       "Exhaust_Joint_Gasket_R_0",
+       "Exhaust_Joint_Gasket_R_1",
+       "Exhaust_tip_L",
+       "Exhaust_tip_R",
+       "Exhaust_tip_inner_L",
+       "Exhaust_tip_inner_R",
+       "Front_Axle_Prop_CV_Coupler",
+       "Front_Case_Prop_CV_Coupler",
+       "Front_Differential_Adjustment_Shim_-1",
+       "Front_Differential_Adjustment_Shim_1",
+       "Front_Differential_Carrier_Bearing_-1",
+       "Front_Differential_Carrier_Bearing_1",
+       "Front_Differential_Casing",
+       "Front_Differential_Cover",
+       "Front_Differential_Cover_Bolt_0",
+       "Front_Differential_Cover_Bolt_1",
+       "Front_Differential_Cover_Bolt_2",
+       "Front_Differential_Cover_Bolt_3",
+       "Front_Differential_Ring_Gear",
+       "Front_Returning_Propeller_Shaft",
+       "Fuel_Feed_Line",
+       "Fuel_Filler_Lock_Pin",
+       "Fuel_Filler_Neck",
+       "Fuel_Filler_Release_Solenoid",
+       "Fuel_Rail_-1",
+       "Fuel_Rail_1",
+       "Fuel_Tank_Crossover",
+       "Fuel_Tank_Lobe_-1",
+       "Fuel_Tank_Lobe_1",
+       "Fuel_Tank_Retaining_Strap_-1",
+       "Fuel_Tank_Retaining_Strap_1",
+       "Fuel_filler_door",
+       "InTank_Fuel_Pump_Sender",
+       "Oxygen_Sensor_Upstream_-1",
+       "Oxygen_Sensor_Upstream_1",
+       "Parking_Brake_Cable_-1",
+       "Parking_Brake_Cable_1",
+       "Parking_Brake_Pedal_Arm",
+       "Parking_Brake_Pedal_Pad",
+       "Parking_Brake_Primary_Cable",
+       "Parking_Brake_Ratchet_Pivot",
+       "Rear_Differential_Adjustment_Shim_-1",
+       "Rear_Differential_Adjustment_Shim_1",
+       "Rear_Differential_Carrier_Bearing_-1",
+       "Rear_Differential_Carrier_Bearing_1",
+       "Rear_Differential_Casing",
+       "Rear_Differential_Cover",
+       "Rear_Differential_Cover_Bolt_0",
+       "Rear_Differential_Cover_Bolt_1",
+       "Rear_Differential_Cover_Bolt_2",
+       "Rear_Differential_Cover_Bolt_3",
+       "Rear_Differential_Ring_Gear",
+       "Rear_Front_Prop_CV_Coupler",
+       "Rear_Muffler_-1",
+       "Rear_Muffler_1",
+       "Rear_Propeller_Shaft",
+       "Rear_Rear_Prop_CV_Coupler",
+       "Tailpipe_-1",
+       "Tailpipe_1",
+       "Tank_Rollover_Valve_L",
+       "Tank_Rollover_Valve_R",
+       "Tank_Vent_Branch_L",
+       "Tank_Vent_Branch_R",
+       "Transfer_Control_Module",
+       "Transfer_Control_Module_Connector_-1",
+       "Transfer_Control_Module_Connector_1",
+       "Transmission_Cooler_Core",
+       "Transmission_Cooler_Line_-1",
+       "Transmission_Cooler_Line_1",
+       "Transmission_Crossmember",
+       "Transmission_ECU",
+       "Transmission_ECU_Connector_-1",
+       "Transmission_ECU_Connector_1",
+       "Transmission_Elastomer_Mount",
+       "Transmission_Harness",
+       "Transmission_Harness_Clip_0",
+       "Transmission_Harness_Clip_1",
+       "ELECTRIC_Engine_Ground_Strap"
+      ],
+      "spec": [
+       "E-Quad four-motor electric: 680 kW, 1,250 Nm",
+       "Battery 118 kWh usable, 800 V; 10 to 80% in 18 min at 350 kW",
+       "22.5 kWh/100 km; 560 km range (concept)",
+       "0–100 km/h 3.2 s; 250 km/h; 2,920 kg"
+      ]
+     }
+    ]
+   },
+   "panels": [
+    {
+     "id": "b08-poster",
+     "title": "Thirty systems",
+     "kind": "persp",
+     "view": "iso-fl",
+     "include": [
+      "VEHICLE_ROOT",
+      "HYBRID_PHEV",
+      "HYBRID_EV",
+      "HYBRID_COMMON",
+      "ELECTRIC_ADDED",
+      "ENGINE_V12"
+     ],
+     "hide": [
+      "HYBRID_MHEV",
+      "Hood",
+      "Door_FL",
+      "Door_RL",
+      "Front_fender_L",
+      "Fender_upper_shoulder_L",
+      "Rear_quarter_L",
+      "Quarter_glass_L",
+      "Windshield",
+      "Underbody_Outboard_Aero_Panel_L",
+      "Underbody_Outboard_Aero_Panel_R"
+     ],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Engine",
+       "sub": "6.0 V12 biturbo plug-in hybrid, turbos outboard of each bank",
+       "nodes": [
+        "ENGINE_V12_block",
+        "ENGINE_V12_heads",
+        "ENGINE_V12_cams",
+        "ENGINE_V12_covers",
+        "ENGINE_V12_coils",
+        "ENGINE_V12_crank",
+        "ENGINE_V12_rods",
+        "ENGINE_V12_pistons",
+        "ENGINE_V12_sump",
+        "ENGINE_V12_front",
+        "ENGINE_V12_turbos",
+        "ENGINE_V12_exhaust",
+        "ENGINE_V12_intercoolers",
+        "ENGINE_V12_plenum",
+        "ENGINE_V12_injectors",
+        "ENGINE_V12_belt",
+        "ENGINE_V12_waterPump",
+        "ENGINE_V12_oilFilter",
+        "ENGINE_V12_mounts"
+       ],
+       "spec": "V12, 60°, 6.0 L, 588 kW, 1,000 Nm",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "ENGINE_V12_block",
+         "ENGINE_V12_heads",
+         "ENGINE_V12_cams",
+         "ENGINE_V12_covers",
+         "ENGINE_V12_coils",
+         "ENGINE_V12_crank",
+         "ENGINE_V12_rods",
+         "ENGINE_V12_pistons",
+         "ENGINE_V12_sump",
+         "ENGINE_V12_front",
+         "ENGINE_V12_turbos",
+         "ENGINE_V12_exhaust",
+         "ENGINE_V12_intercoolers",
+         "ENGINE_V12_plenum",
+         "ENGINE_V12_injectors",
+         "ENGINE_V12_belt",
+         "ENGINE_V12_waterPump",
+         "ENGINE_V12_oilFilter",
+         "ENGINE_V12_mounts"
+        ],
+        "EV": []
+       },
+       "only": "PHEV",
+       "n": 1
+      },
+      {
+       "label": "Hybrid transmission",
+       "sub": "Eight-speed automatic with the motor in the bell housing",
+       "nodes": [
+        "POWER_Automatic_And_Transfer_Case",
+        "HYBRID_PHEV_P2_Motor_Module"
+       ],
+       "spec": "8 ratios, final drive 3.0",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "POWER_Automatic_And_Transfer_Case",
+         "HYBRID_PHEV_P2_Motor_Module"
+        ],
+        "EV": []
+       },
+       "only": "PHEV",
+       "n": 2
+      },
+      {
+       "label": "Electric motors",
+       "sub": "P2 motor (PHEV); four motors, two per axle (EV)",
+       "nodes": [
+        "HYBRID_PHEV_P2_Motor_Module",
+        "HYBRID_PHEV_P2_HV_Terminal_Box",
+        "HYBRID_EV_Front_Motor_L",
+        "HYBRID_EV_Front_Motor_R",
+        "HYBRID_EV_Rear_Motor_L",
+        "HYBRID_EV_Rear_Motor_R"
+       ],
+       "spec": "PHEV 150 kW; EV four motors, one per wheel, 680 kW, 1,250 Nm",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_P2_Motor_Module",
+         "HYBRID_PHEV_P2_HV_Terminal_Box"
+        ],
+        "EV": [
+         "HYBRID_EV_Front_Motor_L",
+         "HYBRID_EV_Front_Motor_R",
+         "HYBRID_EV_Rear_Motor_L",
+         "HYBRID_EV_Rear_Motor_R"
+        ]
+       },
+       "n": 3
+      },
+      {
+       "label": "Inverters",
+       "sub": "Motor drives",
+       "nodes": [
+        "HYBRID_PHEV_Traction_Inverter",
+        "HYBRID_EV_Front_Inverter",
+        "HYBRID_EV_Rear_Inverter"
+       ],
+       "spec": "EV: 800 V, silicon-carbide inverters",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Traction_Inverter"
+        ],
+        "EV": [
+         "HYBRID_EV_Front_Inverter",
+         "HYBRID_EV_Rear_Inverter"
+        ]
+       },
+       "n": 4
+      },
+      {
+       "label": "High-voltage battery",
+       "sub": "T-pack in the tunnel and under the rear seat (PHEV); floor pack (EV)",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Enclosure",
+        "HYBRID_PHEV_Battery_Lid",
+        "HYBRID_PHEV_Battery_Cooling_Plate",
+        "HYBRID_PHEV_Battery_Module_01",
+        "HYBRID_PHEV_Battery_Module_02",
+        "HYBRID_PHEV_Battery_Module_03",
+        "HYBRID_PHEV_Battery_Module_04",
+        "HYBRID_PHEV_Battery_Module_05",
+        "HYBRID_PHEV_Battery_Module_06",
+        "HYBRID_PHEV_Battery_Module_07",
+        "HYBRID_PHEV_Battery_Module_08",
+        "HYBRID_PHEV_Battery_Module_09",
+        "HYBRID_PHEV_Battery_Module_10",
+        "HYBRID_PHEV_Module_Busbars",
+        "HYBRID_PHEV_Battery_Management_System",
+        "HYBRID_PHEV_Service_Disconnect",
+        "HYBRID_PHEV_Pack_HV_Connector",
+        "HYBRID_PHEV_Pack_Coolant_Ports",
+        "HYBRID_PHEV_Pack_Charge_Connector",
+        "HYBRID_PHEV_Battery_Heat_Shields",
+        "HYBRID_EV_Battery_Tray",
+        "HYBRID_EV_Battery_Lid",
+        "HYBRID_EV_Battery_Module_01",
+        "HYBRID_EV_Battery_Module_02",
+        "HYBRID_EV_Battery_Module_03",
+        "HYBRID_EV_Battery_Module_04",
+        "HYBRID_EV_Battery_Module_05",
+        "HYBRID_EV_Battery_Module_06",
+        "HYBRID_EV_Battery_Module_07",
+        "HYBRID_EV_Battery_Module_08",
+        "HYBRID_EV_Battery_Module_09",
+        "HYBRID_EV_Battery_Module_10",
+        "HYBRID_EV_Battery_Module_11",
+        "HYBRID_EV_Battery_Module_12",
+        "HYBRID_EV_Battery_Cooling_Plate",
+        "HYBRID_EV_Battery_Disconnect_Unit",
+        "HYBRID_EV_Pack_Front_HV_Connector",
+        "HYBRID_EV_Pack_Rear_HV_Connector",
+        "HYBRID_EV_Pack_Coolant_Ports"
+       ],
+       "spec": "PHEV 25.9 kWh lithium-ion, 400 V; EV 118 kWh usable, 800 V; 10 to 80% in 18 min at 350 kW",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Enclosure",
+         "HYBRID_PHEV_Battery_Lid",
+         "HYBRID_PHEV_Battery_Cooling_Plate",
+         "HYBRID_PHEV_Battery_Module_01",
+         "HYBRID_PHEV_Battery_Module_02",
+         "HYBRID_PHEV_Battery_Module_03",
+         "HYBRID_PHEV_Battery_Module_04",
+         "HYBRID_PHEV_Battery_Module_05",
+         "HYBRID_PHEV_Battery_Module_06",
+         "HYBRID_PHEV_Battery_Module_07",
+         "HYBRID_PHEV_Battery_Module_08",
+         "HYBRID_PHEV_Battery_Module_09",
+         "HYBRID_PHEV_Battery_Module_10",
+         "HYBRID_PHEV_Module_Busbars",
+         "HYBRID_PHEV_Battery_Management_System",
+         "HYBRID_PHEV_Service_Disconnect",
+         "HYBRID_PHEV_Pack_HV_Connector",
+         "HYBRID_PHEV_Pack_Coolant_Ports",
+         "HYBRID_PHEV_Pack_Charge_Connector",
+         "HYBRID_PHEV_Battery_Heat_Shields"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Tray",
+         "HYBRID_EV_Battery_Lid",
+         "HYBRID_EV_Battery_Module_01",
+         "HYBRID_EV_Battery_Module_02",
+         "HYBRID_EV_Battery_Module_03",
+         "HYBRID_EV_Battery_Module_04",
+         "HYBRID_EV_Battery_Module_05",
+         "HYBRID_EV_Battery_Module_06",
+         "HYBRID_EV_Battery_Module_07",
+         "HYBRID_EV_Battery_Module_08",
+         "HYBRID_EV_Battery_Module_09",
+         "HYBRID_EV_Battery_Module_10",
+         "HYBRID_EV_Battery_Module_11",
+         "HYBRID_EV_Battery_Module_12",
+         "HYBRID_EV_Battery_Cooling_Plate",
+         "HYBRID_EV_Battery_Disconnect_Unit",
+         "HYBRID_EV_Pack_Front_HV_Connector",
+         "HYBRID_EV_Pack_Rear_HV_Connector",
+         "HYBRID_EV_Pack_Coolant_Ports"
+        ]
+       },
+       "n": 5
+      },
+      {
+       "label": "Battery management",
+       "sub": "Cell monitoring, contactors and service disconnect",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Management_System",
+        "HYBRID_PHEV_Service_Disconnect",
+        "HYBRID_EV_Battery_Disconnect_Unit"
+       ],
+       "spec": "BMS and disconnect unit on the pack",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Management_System",
+         "HYBRID_PHEV_Service_Disconnect"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Disconnect_Unit"
+        ]
+       },
+       "n": 6
+      },
+      {
+       "label": "Onboard charger",
+       "sub": "AC charging",
+       "nodes": [
+        "HYBRID_COMMON_Onboard_Charger"
+       ],
+       "spec": "11 kW AC (build target)",
+       "src": "build",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_COMMON_Onboard_Charger"
+        ],
+        "EV": [
+         "HYBRID_COMMON_Onboard_Charger"
+        ]
+       },
+       "n": 7
+      },
+      {
+       "label": "DC/DC converter",
+       "sub": "High voltage to 12 V",
+       "nodes": [
+        "HYBRID_PHEV_DCDC_Converter",
+        "HYBRID_EV_DCDC_Converter"
+       ],
+       "spec": "400 V (PHEV) or 800 V (EV) to 12 V",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_DCDC_Converter"
+        ],
+        "EV": [
+         "HYBRID_EV_DCDC_Converter"
+        ]
+       },
+       "n": 8
+      },
+      {
+       "label": "Charge port",
+       "sub": "Right rear quarter, opposite the fuel filler",
+       "nodes": [
+        "HYBRID_COMMON_Charge_Port_Door",
+        "HYBRID_COMMON_Charge_Socket",
+        "HYBRID_COMMON_Charge_Port_Actuator"
+       ],
+       "spec": "AC and DC socket behind a powered door",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_COMMON_Charge_Port_Door",
+         "HYBRID_COMMON_Charge_Socket",
+         "HYBRID_COMMON_Charge_Port_Actuator"
+        ],
+        "EV": [
+         "HYBRID_COMMON_Charge_Port_Door",
+         "HYBRID_COMMON_Charge_Socket",
+         "HYBRID_COMMON_Charge_Port_Actuator"
+        ]
+       },
+       "n": 9
+      },
+      {
+       "label": "High-voltage junction box and cabling",
+       "sub": "Orange cables with clips along the underbody",
+       "nodes": [
+        "HYBRID_PHEV_HV_Junction_Box",
+        "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+        "HYBRID_PHEV_HV_Cable_Junction_To_Inverter",
+        "HYBRID_PHEV_P2_Phase_Cables",
+        "HYBRID_PHEV_OBC_HV_Cable",
+        "HYBRID_COMMON_AC_Charge_Cable",
+        "HYBRID_EV_HV_Junction_Box",
+        "HYBRID_EV_HV_Cable_Pack_To_Front",
+        "HYBRID_EV_HV_Cable_Pack_To_Rear",
+        "HYBRID_EV_OBC_HV_Cable",
+        "HYBRID_EV_DC_Charge_Cable"
+       ],
+       "spec": "Junction box, pack, motor and charger leads",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_HV_Junction_Box",
+         "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+         "HYBRID_PHEV_HV_Cable_Junction_To_Inverter",
+         "HYBRID_PHEV_P2_Phase_Cables",
+         "HYBRID_PHEV_OBC_HV_Cable",
+         "HYBRID_COMMON_AC_Charge_Cable"
+        ],
+        "EV": [
+         "HYBRID_EV_HV_Junction_Box",
+         "HYBRID_EV_HV_Cable_Pack_To_Front",
+         "HYBRID_EV_HV_Cable_Pack_To_Rear",
+         "HYBRID_EV_OBC_HV_Cable",
+         "HYBRID_EV_DC_Charge_Cable",
+         "HYBRID_COMMON_AC_Charge_Cable"
+        ]
+       },
+       "n": 10
+      },
+      {
+       "label": "Battery thermal management",
+       "sub": "Chiller, electric coolant pump and pack cooling plates",
+       "nodes": [
+        "HYBRID_COMMON_Battery_Chiller",
+        "HYBRID_COMMON_Electric_Coolant_Pump",
+        "HYBRID_PHEV_Battery_Cooling_Plate",
+        "HYBRID_PHEV_Battery_Coolant_Hoses",
+        "HYBRID_PHEV_P2_Coolant_Lines",
+        "HYBRID_EV_Battery_Cooling_Plate",
+        "HYBRID_EV_Battery_Coolant_Hoses"
+       ],
+       "spec": "Liquid-cooled pack",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_COMMON_Battery_Chiller",
+         "HYBRID_COMMON_Electric_Coolant_Pump",
+         "HYBRID_PHEV_Battery_Cooling_Plate",
+         "HYBRID_PHEV_Battery_Coolant_Hoses",
+         "HYBRID_PHEV_P2_Coolant_Lines"
+        ],
+        "EV": [
+         "HYBRID_COMMON_Battery_Chiller",
+         "HYBRID_COMMON_Electric_Coolant_Pump",
+         "HYBRID_EV_Battery_Cooling_Plate",
+         "HYBRID_EV_Battery_Coolant_Hoses"
+        ]
+       },
+       "n": 11
+      },
+      {
+       "label": "Intake and exhaust",
+       "sub": "Air intake, turbos, catalysts and mufflers",
+       "nodes": [
+        "Airbox_Filter_Element",
+        "Airbox_Lid",
+        "Airbox_Lid_Rib_0",
+        "Airbox_Lid_Rib_1",
+        "Airbox_Lid_Rib_2",
+        "Airbox_Lid_Rib_3",
+        "Airbox_Lid_Rib_4",
+        "Airbox_Lid_Rib_5",
+        "Airbox_Lid_Rib_6",
+        "Airbox_Lower",
+        "ENGINE_V12_turbos",
+        "ENGINE_V12_intercoolers",
+        "ENGINE_V12_plenum",
+        "ENGINE_V12_exhaust",
+        "Exhaust_tip_L",
+        "Exhaust_tip_R",
+        "Exhaust_tip_inner_L",
+        "Exhaust_tip_inner_R",
+        "Rear_Muffler_-1",
+        "Rear_Muffler_1",
+        "Tailpipe_-1",
+        "Tailpipe_1"
+       ],
+       "spec": "Twin turbo",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Airbox_Filter_Element",
+         "Airbox_Lid",
+         "Airbox_Lid_Rib_0",
+         "Airbox_Lid_Rib_1",
+         "Airbox_Lid_Rib_2",
+         "Airbox_Lid_Rib_3",
+         "Airbox_Lid_Rib_4",
+         "Airbox_Lid_Rib_5",
+         "Airbox_Lid_Rib_6",
+         "Airbox_Lower",
+         "ENGINE_V12_turbos",
+         "ENGINE_V12_intercoolers",
+         "ENGINE_V12_plenum",
+         "ENGINE_V12_exhaust",
+         "Exhaust_tip_L",
+         "Exhaust_tip_R",
+         "Exhaust_tip_inner_L",
+         "Exhaust_tip_inner_R",
+         "Rear_Muffler_-1",
+         "Rear_Muffler_1",
+         "Tailpipe_-1",
+         "Tailpipe_1"
+        ],
+        "EV": []
+       },
+       "only": "PHEV",
+       "n": 12
+      },
+      {
+       "label": "Engine cooling",
+       "sub": "Radiator, fans, pumps and hoses",
+       "nodes": [
+        "Cooling_Fan_Blade_-1_0",
+        "Cooling_Fan_Blade_-1_1",
+        "Cooling_Fan_Blade_-1_2",
+        "Cooling_Fan_Blade_-1_3",
+        "Cooling_Fan_Blade_-1_4",
+        "Cooling_Fan_Blade_-1_5",
+        "Cooling_Fan_Blade_-1_6",
+        "Cooling_Fan_Blade_1_0",
+        "Cooling_Fan_Blade_1_1",
+        "Cooling_Fan_Blade_1_2",
+        "Cooling_Fan_Blade_1_3",
+        "Cooling_Fan_Blade_1_4",
+        "Cooling_Fan_Blade_1_5",
+        "Cooling_Fan_Blade_1_6",
+        "Cooling_Fan_Motor_-1",
+        "Cooling_Fan_Motor_1",
+        "Cooling_Fan_Shroud_-1",
+        "Cooling_Fan_Shroud_1",
+        "Engine_Radiator_Core",
+        "Radiator_End_Tank_-1",
+        "Radiator_End_Tank_1",
+        "Radiator_Fin_Row_0",
+        "Radiator_Fin_Row_1",
+        "Radiator_Fin_Row_10",
+        "Radiator_Fin_Row_11",
+        "Radiator_Fin_Row_12",
+        "Radiator_Fin_Row_2",
+        "Radiator_Fin_Row_3",
+        "Radiator_Fin_Row_4",
+        "Radiator_Fin_Row_5",
+        "Radiator_Fin_Row_6",
+        "Radiator_Fin_Row_7",
+        "Radiator_Fin_Row_8",
+        "Radiator_Fin_Row_9",
+        "ENGINE_V12_waterPump",
+        "Radiator_Lower_Hose",
+        "Radiator_Upper_Hose"
+       ],
+       "spec": "Front cooling pack (kept on the EV for the drive units)",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "Cooling_Fan_Blade_-1_0",
+         "Cooling_Fan_Blade_-1_1",
+         "Cooling_Fan_Blade_-1_2",
+         "Cooling_Fan_Blade_-1_3",
+         "Cooling_Fan_Blade_-1_4",
+         "Cooling_Fan_Blade_-1_5",
+         "Cooling_Fan_Blade_-1_6",
+         "Cooling_Fan_Blade_1_0",
+         "Cooling_Fan_Blade_1_1",
+         "Cooling_Fan_Blade_1_2",
+         "Cooling_Fan_Blade_1_3",
+         "Cooling_Fan_Blade_1_4",
+         "Cooling_Fan_Blade_1_5",
+         "Cooling_Fan_Blade_1_6",
+         "Cooling_Fan_Motor_-1",
+         "Cooling_Fan_Motor_1",
+         "Cooling_Fan_Shroud_-1",
+         "Cooling_Fan_Shroud_1",
+         "Engine_Radiator_Core",
+         "Radiator_End_Tank_-1",
+         "Radiator_End_Tank_1",
+         "Radiator_Fin_Row_0",
+         "Radiator_Fin_Row_1",
+         "Radiator_Fin_Row_10",
+         "Radiator_Fin_Row_11",
+         "Radiator_Fin_Row_12",
+         "Radiator_Fin_Row_2",
+         "Radiator_Fin_Row_3",
+         "Radiator_Fin_Row_4",
+         "Radiator_Fin_Row_5",
+         "Radiator_Fin_Row_6",
+         "Radiator_Fin_Row_7",
+         "Radiator_Fin_Row_8",
+         "Radiator_Fin_Row_9",
+         "ENGINE_V12_waterPump"
+        ],
+        "EV": [
+         "Cooling_Fan_Blade_-1_0",
+         "Cooling_Fan_Blade_-1_1",
+         "Cooling_Fan_Blade_-1_2",
+         "Cooling_Fan_Blade_-1_3",
+         "Cooling_Fan_Blade_-1_4",
+         "Cooling_Fan_Blade_-1_5",
+         "Cooling_Fan_Blade_-1_6",
+         "Cooling_Fan_Blade_1_0",
+         "Cooling_Fan_Blade_1_1",
+         "Cooling_Fan_Blade_1_2",
+         "Cooling_Fan_Blade_1_3",
+         "Cooling_Fan_Blade_1_4",
+         "Cooling_Fan_Blade_1_5",
+         "Cooling_Fan_Blade_1_6",
+         "Cooling_Fan_Motor_-1",
+         "Cooling_Fan_Motor_1",
+         "Cooling_Fan_Shroud_-1",
+         "Cooling_Fan_Shroud_1",
+         "Engine_Radiator_Core",
+         "Radiator_End_Tank_-1",
+         "Radiator_End_Tank_1",
+         "Radiator_Fin_Row_0",
+         "Radiator_Fin_Row_1",
+         "Radiator_Fin_Row_10",
+         "Radiator_Fin_Row_11",
+         "Radiator_Fin_Row_12",
+         "Radiator_Fin_Row_2",
+         "Radiator_Fin_Row_3",
+         "Radiator_Fin_Row_4",
+         "Radiator_Fin_Row_5",
+         "Radiator_Fin_Row_6",
+         "Radiator_Fin_Row_7",
+         "Radiator_Fin_Row_8",
+         "Radiator_Fin_Row_9",
+         "Radiator_Lower_Hose",
+         "Radiator_Upper_Hose"
+        ]
+       },
+       "n": 13
+      },
+      {
+       "label": "Fuel",
+       "sub": "Reduced saddle tank beside the pack",
+       "nodes": [
+        "HYBRID_PHEV_Fuel_Tank_70L",
+        "HYBRID_PHEV_Fuel_Tank_Straps",
+        "HYBRID_PHEV_Fuel_Tank_Crossover",
+        "HYBRID_PHEV_Fuel_Filler_Coupling",
+        "HYBRID_PHEV_Fuel_Filler_Hose"
+       ],
+       "spec": "70 L tank; 3.1 L/100 km weighted, 62 km electric (concept)",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Fuel_Tank_70L",
+         "HYBRID_PHEV_Fuel_Tank_Straps",
+         "HYBRID_PHEV_Fuel_Tank_Crossover",
+         "HYBRID_PHEV_Fuel_Filler_Coupling",
+         "HYBRID_PHEV_Fuel_Filler_Hose"
+        ],
+        "EV": []
+       },
+       "only": "PHEV",
+       "n": 14
+      },
+      {
+       "label": "Front suspension",
+       "sub": "Double wishbone",
+       "nodes": [
+        "CHASSIS_Front_Independent_Suspension"
+       ],
+       "spec": "Double wishbone, two-chamber air springs, adaptive dampers",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "CHASSIS_Front_Independent_Suspension"
+        ],
+        "EV": [
+         "CHASSIS_Front_Independent_Suspension"
+        ]
+       },
+       "n": 15
+      },
+      {
+       "label": "Brakes",
+       "sub": "Discs and calipers, regenerative blending",
+       "nodes": [
+        "Front_Left_Brake_Caliper",
+        "Front_Left_Brake_Disc",
+        "Front_Left_Disc_Hat",
+        "Front_Left_Rotor_Outer_Vent",
+        "Front_Right_Brake_Caliper",
+        "Front_Right_Brake_Disc",
+        "Front_Right_Disc_Hat",
+        "Front_Right_Rotor_Outer_Vent",
+        "Rear_Left_Brake_Caliper",
+        "Rear_Left_Brake_Disc",
+        "Rear_Left_Disc_Hat",
+        "Rear_Left_Rotor_Outer_Vent",
+        "Rear_Right_Brake_Caliper",
+        "Rear_Right_Brake_Disc",
+        "Rear_Right_Disc_Hat",
+        "Rear_Right_Rotor_Outer_Vent",
+        "ABS_Hydraulic_Block",
+        "ABS_Pump_Motor"
+       ],
+       "spec": "Front 420 mm, rear 380 mm discs; carbon-ceramic 440 / 410 mm",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Front_Left_Brake_Caliper",
+         "Front_Left_Brake_Disc",
+         "Front_Left_Disc_Hat",
+         "Front_Left_Rotor_Outer_Vent",
+         "Front_Right_Brake_Caliper",
+         "Front_Right_Brake_Disc",
+         "Front_Right_Disc_Hat",
+         "Front_Right_Rotor_Outer_Vent",
+         "Rear_Left_Brake_Caliper",
+         "Rear_Left_Brake_Disc",
+         "Rear_Left_Disc_Hat",
+         "Rear_Left_Rotor_Outer_Vent",
+         "Rear_Right_Brake_Caliper",
+         "Rear_Right_Brake_Disc",
+         "Rear_Right_Disc_Hat",
+         "Rear_Right_Rotor_Outer_Vent",
+         "ABS_Hydraulic_Block",
+         "ABS_Pump_Motor"
+        ],
+        "EV": [
+         "Front_Left_Brake_Caliper",
+         "Front_Left_Brake_Disc",
+         "Front_Left_Disc_Hat",
+         "Front_Left_Rotor_Outer_Vent",
+         "Front_Right_Brake_Caliper",
+         "Front_Right_Brake_Disc",
+         "Front_Right_Disc_Hat",
+         "Front_Right_Rotor_Outer_Vent",
+         "Rear_Left_Brake_Caliper",
+         "Rear_Left_Brake_Disc",
+         "Rear_Left_Disc_Hat",
+         "Rear_Left_Rotor_Outer_Vent",
+         "Rear_Right_Brake_Caliper",
+         "Rear_Right_Brake_Disc",
+         "Rear_Right_Disc_Hat",
+         "Rear_Right_Rotor_Outer_Vent",
+         "ABS_Hydraulic_Block",
+         "ABS_Pump_Motor"
+        ]
+       },
+       "n": 16
+      },
+      {
+       "label": "Rear suspension",
+       "sub": "Five-link",
+       "nodes": [
+        "CHASSIS_Rear_Independent_Suspension"
+       ],
+       "spec": "Five-link, two-chamber air springs, adaptive dampers",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "CHASSIS_Rear_Independent_Suspension"
+        ],
+        "EV": [
+         "CHASSIS_Rear_Independent_Suspension"
+        ]
+       },
+       "n": 17
+      },
+      {
+       "label": "All-wheel drive",
+       "sub": "Transfer case (PHEV); drive units front and rear (EV)",
+       "nodes": [
+        "Transfer_Chain_Housing_Extension",
+        "Transfer_Coupling_Clutch_Plate_0",
+        "Transfer_Coupling_Clutch_Plate_1",
+        "Transfer_Coupling_Clutch_Plate_2",
+        "Transfer_Coupling_Clutch_Plate_3",
+        "Transfer_Coupling_Clutch_Plate_4",
+        "Transfer_Coupling_Clutch_Plate_5",
+        "Transfer_Coupling_Drum",
+        "TwoSpeed_Transfer_Case",
+        "HYBRID_EV_Front_Drive_Unit",
+        "HYBRID_EV_Rear_Drive_Unit"
+       ],
+       "spec": "All-wheel drive with electronic centre and rear differentials (ICE); torque vectoring by motor (EV)",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Transfer_Chain_Housing_Extension",
+         "Transfer_Coupling_Clutch_Plate_0",
+         "Transfer_Coupling_Clutch_Plate_1",
+         "Transfer_Coupling_Clutch_Plate_2",
+         "Transfer_Coupling_Clutch_Plate_3",
+         "Transfer_Coupling_Clutch_Plate_4",
+         "Transfer_Coupling_Clutch_Plate_5",
+         "Transfer_Coupling_Drum",
+         "TwoSpeed_Transfer_Case"
+        ],
+        "EV": [
+         "HYBRID_EV_Front_Drive_Unit",
+         "HYBRID_EV_Rear_Drive_Unit"
+        ]
+       },
+       "n": 18
+      },
+      {
+       "label": "Driveshafts and axles",
+       "sub": "Propeller shafts and half-shafts",
+       "nodes": [
+        "Front_Returning_Propeller_Shaft",
+        "Rear_Propeller_Shaft",
+        "Front_HalfShaft_-1",
+        "Front_HalfShaft_1",
+        "Rear_HalfShaft_-1",
+        "Rear_HalfShaft_1"
+       ],
+       "spec": "Four half-shafts",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "Front_Returning_Propeller_Shaft",
+         "Rear_Propeller_Shaft",
+         "Front_HalfShaft_-1",
+         "Front_HalfShaft_1",
+         "Rear_HalfShaft_-1",
+         "Rear_HalfShaft_1"
+        ],
+        "EV": [
+         "Front_HalfShaft_-1",
+         "Front_HalfShaft_1",
+         "Rear_HalfShaft_-1",
+         "Rear_HalfShaft_1"
+        ]
+       },
+       "n": 19
+      },
+      {
+       "label": "Body structure",
+       "sub": "Unitized body",
+       "nodes": [
+        "A_pillar_L",
+        "A_pillar_R",
+        "B_pillar_L",
+        "B_pillar_R",
+        "Rocker_structure_L",
+        "Rocker_structure_R",
+        "Roof_side_structure_L",
+        "Roof_side_structure_R",
+        "Unitized_floorpan"
+       ],
+       "spec": "Aluminium-intensive unitized body with steel A and B pillars",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "A_pillar_L",
+         "A_pillar_R",
+         "B_pillar_L",
+         "B_pillar_R",
+         "Rocker_structure_L",
+         "Rocker_structure_R",
+         "Roof_side_structure_L",
+         "Roof_side_structure_R",
+         "Unitized_floorpan"
+        ],
+        "EV": [
+         "A_pillar_L",
+         "A_pillar_R",
+         "B_pillar_L",
+         "B_pillar_R",
+         "Rocker_structure_L",
+         "Rocker_structure_R",
+         "Roof_side_structure_L",
+         "Roof_side_structure_R",
+         "Unitized_floorpan"
+        ]
+       },
+       "n": 20
+      },
+      {
+       "label": "Glass",
+       "sub": "Windscreen, side glass and sunroof",
+       "nodes": [
+        "Front_glass_R",
+        "Rear_glass_R",
+        "Quarter_glass_R",
+        "Single_panel_sunroof",
+        "Liftgate_upper_glass"
+       ],
+       "spec": "Windscreen, door and quarter glass, sunroof, liftgate glass",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "Front_glass_R",
+         "Rear_glass_R",
+         "Quarter_glass_R",
+         "Single_panel_sunroof",
+         "Liftgate_upper_glass"
+        ],
+        "EV": [
+         "Front_glass_R",
+         "Rear_glass_R",
+         "Quarter_glass_R",
+         "Single_panel_sunroof",
+         "Liftgate_upper_glass"
+        ]
+       },
+       "n": 21
+      },
+      {
+       "label": "Seats and trim",
+       "sub": "Front seats and split rear bench",
+       "nodes": [
+        "Seat_Driver",
+        "Seat_Passenger",
+        "Rear_Seat_60_Split",
+        "Rear_Seat_40_Split"
+       ],
+       "spec": "5, or 4 with rear lounge",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Seat_Driver",
+         "Seat_Passenger",
+         "Rear_Seat_60_Split",
+         "Rear_Seat_40_Split"
+        ],
+        "EV": [
+         "Seat_Driver",
+         "Seat_Passenger",
+         "Rear_Seat_60_Split",
+         "Rear_Seat_40_Split"
+        ]
+       },
+       "n": 22
+      },
+      {
+       "label": "Infotainment",
+       "sub": "Cluster, centre screen, audio",
+       "nodes": [
+        "Analog_Gauge_Face_0",
+        "Analog_Gauge_Face_1",
+        "Analog_Gauge_Ticks_0",
+        "Analog_Gauge_Ticks_1",
+        "Audio_Amplifier_Cooling_Rib_0",
+        "Audio_Amplifier_Cooling_Rib_1",
+        "Audio_Amplifier_Cooling_Rib_2",
+        "Audio_Amplifier_Cooling_Rib_3",
+        "Audio_Amplifier_Cooling_Rib_4",
+        "Audio_Amplifier_Cooling_Rib_5",
+        "Audio_Amplifier_Cooling_Rib_6",
+        "Cluster_Centre_Display",
+        "Cluster_Status_Bar_0",
+        "Cluster_Status_Bar_1",
+        "Cluster_Status_Bar_2",
+        "Cluster_Status_Bar_3",
+        "Gauge_Needle_0",
+        "Gauge_Needle_1",
+        "Infotainment_App_Tile_-1_-1",
+        "Infotainment_App_Tile_-1_1",
+        "Infotainment_App_Tile_1_-1",
+        "Infotainment_App_Tile_1_1",
+        "Infotainment_Black_Screen",
+        "Infotainment_Status_Line",
+        "Instrument_Gauge_Recess",
+        "Optional_Audio_Amplifier",
+        "Optional_Audio_Amplifier_Connector",
+        "Optional_Audio_Amplifier_Mounting_Tab"
+       ],
+       "spec": "12.3 in cluster, 14.5 in centre, 2 × 11.6 in rear",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Analog_Gauge_Face_0",
+         "Analog_Gauge_Face_1",
+         "Analog_Gauge_Ticks_0",
+         "Analog_Gauge_Ticks_1",
+         "Audio_Amplifier_Cooling_Rib_0",
+         "Audio_Amplifier_Cooling_Rib_1",
+         "Audio_Amplifier_Cooling_Rib_2",
+         "Audio_Amplifier_Cooling_Rib_3",
+         "Audio_Amplifier_Cooling_Rib_4",
+         "Audio_Amplifier_Cooling_Rib_5",
+         "Audio_Amplifier_Cooling_Rib_6",
+         "Cluster_Centre_Display",
+         "Cluster_Status_Bar_0",
+         "Cluster_Status_Bar_1",
+         "Cluster_Status_Bar_2",
+         "Cluster_Status_Bar_3",
+         "Gauge_Needle_0",
+         "Gauge_Needle_1",
+         "Infotainment_App_Tile_-1_-1",
+         "Infotainment_App_Tile_-1_1",
+         "Infotainment_App_Tile_1_-1",
+         "Infotainment_App_Tile_1_1",
+         "Infotainment_Black_Screen",
+         "Infotainment_Status_Line",
+         "Instrument_Gauge_Recess",
+         "Optional_Audio_Amplifier",
+         "Optional_Audio_Amplifier_Connector",
+         "Optional_Audio_Amplifier_Mounting_Tab"
+        ],
+        "EV": [
+         "Analog_Gauge_Face_0",
+         "Analog_Gauge_Face_1",
+         "Analog_Gauge_Ticks_0",
+         "Analog_Gauge_Ticks_1",
+         "Audio_Amplifier_Cooling_Rib_0",
+         "Audio_Amplifier_Cooling_Rib_1",
+         "Audio_Amplifier_Cooling_Rib_2",
+         "Audio_Amplifier_Cooling_Rib_3",
+         "Audio_Amplifier_Cooling_Rib_4",
+         "Audio_Amplifier_Cooling_Rib_5",
+         "Audio_Amplifier_Cooling_Rib_6",
+         "Cluster_Centre_Display",
+         "Cluster_Status_Bar_0",
+         "Cluster_Status_Bar_1",
+         "Cluster_Status_Bar_2",
+         "Cluster_Status_Bar_3",
+         "Gauge_Needle_0",
+         "Gauge_Needle_1",
+         "Infotainment_App_Tile_-1_-1",
+         "Infotainment_App_Tile_-1_1",
+         "Infotainment_App_Tile_1_-1",
+         "Infotainment_App_Tile_1_1",
+         "Infotainment_Black_Screen",
+         "Infotainment_Status_Line",
+         "Instrument_Gauge_Recess",
+         "Optional_Audio_Amplifier",
+         "Optional_Audio_Amplifier_Connector",
+         "Optional_Audio_Amplifier_Mounting_Tab"
+        ]
+       },
+       "n": 23
+      },
+      {
+       "label": "Driver-assistance sensors",
+       "sub": "Radar, cameras",
+       "nodes": [
+        "Forward_radar_face",
+        "Rear_Blind_Spot_Radar_L",
+        "Rear_Blind_Spot_Radar_L_Connector",
+        "Rear_Blind_Spot_Radar_L_Mounting_Tab",
+        "Rear_Blind_Spot_Radar_R",
+        "Rear_Blind_Spot_Radar_R_Connector",
+        "Rear_Blind_Spot_Radar_R_Mounting_Tab",
+        "Reverse_camera",
+        "Windscreen_camera_pod"
+       ],
+       "spec": "Long-range radar, 11 cameras, lidar, highway hands-off assist where permitted",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Forward_radar_face",
+         "Rear_Blind_Spot_Radar_L",
+         "Rear_Blind_Spot_Radar_L_Connector",
+         "Rear_Blind_Spot_Radar_L_Mounting_Tab",
+         "Rear_Blind_Spot_Radar_R",
+         "Rear_Blind_Spot_Radar_R_Connector",
+         "Rear_Blind_Spot_Radar_R_Mounting_Tab",
+         "Reverse_camera",
+         "Windscreen_camera_pod"
+        ],
+        "EV": [
+         "Forward_radar_face",
+         "Rear_Blind_Spot_Radar_L",
+         "Rear_Blind_Spot_Radar_L_Connector",
+         "Rear_Blind_Spot_Radar_L_Mounting_Tab",
+         "Rear_Blind_Spot_Radar_R",
+         "Rear_Blind_Spot_Radar_R_Connector",
+         "Rear_Blind_Spot_Radar_R_Mounting_Tab",
+         "Reverse_camera",
+         "Windscreen_camera_pod"
+        ]
+       },
+       "n": 24
+      },
+      {
+       "label": "Vehicle software",
+       "sub": "Runs on the control modules; updates through the telematics unit",
+       "nodes": [
+        "CAN_Splice_Block_0",
+        "CAN_Splice_Block_1",
+        "CAN_Termination_Module",
+        "CAN_Twisted_Pair_Branch_0",
+        "CAN_Twisted_Pair_Branch_1",
+        "Optional_Telematics_Module",
+        "Optional_Telematics_Module_Connector",
+        "Optional_Telematics_Module_Mounting_Tab",
+        "Telematics_Antenna_Coax",
+        "Telematics_Cellular_Antenna_Element"
+       ],
+       "spec": "Network gateway and CAN backbone",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "CAN_Splice_Block_0",
+         "CAN_Splice_Block_1",
+         "CAN_Termination_Module",
+         "CAN_Twisted_Pair_Branch_0",
+         "CAN_Twisted_Pair_Branch_1",
+         "Optional_Telematics_Module",
+         "Optional_Telematics_Module_Connector",
+         "Optional_Telematics_Module_Mounting_Tab",
+         "Telematics_Antenna_Coax",
+         "Telematics_Cellular_Antenna_Element"
+        ],
+        "EV": [
+         "CAN_Splice_Block_0",
+         "CAN_Splice_Block_1",
+         "CAN_Termination_Module",
+         "CAN_Twisted_Pair_Branch_0",
+         "CAN_Twisted_Pair_Branch_1",
+         "Optional_Telematics_Module",
+         "Optional_Telematics_Module_Connector",
+         "Optional_Telematics_Module_Mounting_Tab",
+         "Telematics_Antenna_Coax",
+         "Telematics_Cellular_Antenna_Element"
+        ]
+       },
+       "n": 25
+      },
+      {
+       "label": "Wiring harnesses",
+       "sub": "12 V harnesses (high-voltage cabling is item 10)",
+       "nodes": [
+        "Dash_Harness",
+        "Engine_Harness",
+        "Left_Floor_Harness",
+        "Right_Floor_Harness"
+       ],
+       "spec": "12 V network; high voltage 400 V (PHEV) or 800 V (EV)",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Dash_Harness",
+         "Engine_Harness",
+         "Left_Floor_Harness",
+         "Right_Floor_Harness"
+        ],
+        "EV": [
+         "Dash_Harness",
+         "Left_Floor_Harness",
+         "Right_Floor_Harness"
+        ]
+       },
+       "n": 26
+      },
+      {
+       "label": "Lighting",
+       "sub": "Headlamps and rear lamps",
+       "nodes": [
+        "Headlamp_housing_L",
+        "Headlamp_housing_R",
+        "Headlamp_lens_L",
+        "Headlamp_lens_R",
+        "Projector_bezel_L_0.659",
+        "Projector_bezel_L_0.792",
+        "Projector_bezel_R_-0.659",
+        "Projector_bezel_R_-0.792",
+        "Projector_lens_L_0.659",
+        "Projector_lens_L_0.792",
+        "Projector_lens_R_-0.659",
+        "Projector_lens_R_-0.792",
+        "Rear_LED_signature_L",
+        "Rear_LED_signature_R",
+        "Rear_lamp_housing_L",
+        "Rear_lamp_housing_R",
+        "Rear_lamp_lens_L",
+        "Rear_lamp_lens_R"
+       ],
+       "spec": "Matrix LED headlamps, 1.3 million pixel projection; full-width rear lamp",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Headlamp_housing_L",
+         "Headlamp_housing_R",
+         "Headlamp_lens_L",
+         "Headlamp_lens_R",
+         "Projector_bezel_L_0.659",
+         "Projector_bezel_L_0.792",
+         "Projector_bezel_R_-0.659",
+         "Projector_bezel_R_-0.792",
+         "Projector_lens_L_0.659",
+         "Projector_lens_L_0.792",
+         "Projector_lens_R_-0.659",
+         "Projector_lens_R_-0.792",
+         "Rear_LED_signature_L",
+         "Rear_LED_signature_R",
+         "Rear_lamp_housing_L",
+         "Rear_lamp_housing_R",
+         "Rear_lamp_lens_L",
+         "Rear_lamp_lens_R"
+        ],
+        "EV": [
+         "Headlamp_housing_L",
+         "Headlamp_housing_R",
+         "Headlamp_lens_L",
+         "Headlamp_lens_R",
+         "Projector_bezel_L_0.659",
+         "Projector_bezel_L_0.792",
+         "Projector_bezel_R_-0.659",
+         "Projector_bezel_R_-0.792",
+         "Projector_lens_L_0.659",
+         "Projector_lens_L_0.792",
+         "Projector_lens_R_-0.659",
+         "Projector_lens_R_-0.792",
+         "Rear_LED_signature_L",
+         "Rear_LED_signature_R",
+         "Rear_lamp_housing_L",
+         "Rear_lamp_housing_R",
+         "Rear_lamp_lens_L",
+         "Rear_lamp_lens_R"
+        ]
+       },
+       "n": 27
+      },
+      {
+       "label": "Steering",
+       "sub": "Electric rack",
+       "nodes": [
+        "Electric_Steering_Rack",
+        "Steering_Assist_Motor",
+        "Steering_Wheel_And_Column"
+       ],
+       "spec": "Electric rack, variable ratio; optional rear-axle steering ±5°",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "Electric_Steering_Rack",
+         "Steering_Assist_Motor",
+         "Steering_Wheel_And_Column"
+        ],
+        "EV": [
+         "Electric_Steering_Rack",
+         "Steering_Assist_Motor",
+         "Steering_Wheel_And_Column"
+        ]
+       },
+       "n": 28
+      },
+      {
+       "label": "Electronic controllers",
+       "sub": "Engine, gearbox, body, stability and restraint modules",
+       "nodes": [
+        "Body_Control_Module",
+        "Powertrain_ECU",
+        "Restraint_Controller",
+        "Transmission_ECU",
+        "ELECTRIC_ABS_ESC_Control_Unit"
+       ],
+       "spec": "Plus the pack BMS",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "Body_Control_Module",
+         "Powertrain_ECU",
+         "Restraint_Controller",
+         "Transmission_ECU",
+         "ELECTRIC_ABS_ESC_Control_Unit"
+        ],
+        "EV": [
+         "Body_Control_Module",
+         "Restraint_Controller",
+         "ELECTRIC_ABS_ESC_Control_Unit"
+        ]
+       },
+       "n": 29
+      },
+      {
+       "label": "Power semiconductors",
+       "sub": "Switching modules in the inverters, charger and DC/DC",
+       "nodes": [
+        "HYBRID_PHEV_Traction_Inverter",
+        "HYBRID_PHEV_DCDC_Converter",
+        "HYBRID_COMMON_Onboard_Charger",
+        "HYBRID_EV_Front_Inverter",
+        "HYBRID_EV_Rear_Inverter",
+        "HYBRID_EV_DCDC_Converter"
+       ],
+       "spec": "EV: 800 V, silicon-carbide inverters",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Traction_Inverter",
+         "HYBRID_PHEV_DCDC_Converter",
+         "HYBRID_COMMON_Onboard_Charger"
+        ],
+        "EV": [
+         "HYBRID_EV_Front_Inverter",
+         "HYBRID_EV_Rear_Inverter",
+         "HYBRID_EV_DCDC_Converter",
+         "HYBRID_COMMON_Onboard_Charger"
+        ]
+       },
+       "n": 30
+      }
+     ],
+     "numbered": true
+    },
+    {
+     "id": "b08-underbody",
+     "title": "High-voltage layout from below",
+     "kind": "plan",
+     "view": "bottom",
+     "include": [
+      "VEHICLE_ROOT",
+      "HYBRID_PHEV",
+      "HYBRID_EV",
+      "HYBRID_COMMON",
+      "ENGINE_V12"
+     ],
+     "hide": [
+      "HYBRID_MHEV",
+      "Body_Assembly",
+      "Seat_Driver",
+      "Seat_Passenger",
+      "Rear_Seat_40_Split",
+      "Rear_Seat_60_Split",
+      "Dashboard_Assembly",
+      "Centre_Console_Assembly"
+     ],
+     "explode": null,
+     "callouts": [
+      {
+       "label": "Battery pack",
+       "sub": "T-pack (PHEV); floor pack (EV)",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Enclosure",
+        "HYBRID_PHEV_Battery_Lid",
+        "HYBRID_PHEV_Battery_Cooling_Plate",
+        "HYBRID_PHEV_Battery_Module_01",
+        "HYBRID_PHEV_Battery_Module_02",
+        "HYBRID_PHEV_Battery_Module_03",
+        "HYBRID_PHEV_Battery_Module_04",
+        "HYBRID_PHEV_Battery_Module_05",
+        "HYBRID_PHEV_Battery_Module_06",
+        "HYBRID_PHEV_Battery_Module_07",
+        "HYBRID_PHEV_Battery_Module_08",
+        "HYBRID_PHEV_Battery_Module_09",
+        "HYBRID_PHEV_Battery_Module_10",
+        "HYBRID_PHEV_Module_Busbars",
+        "HYBRID_PHEV_Battery_Management_System",
+        "HYBRID_PHEV_Service_Disconnect",
+        "HYBRID_PHEV_Pack_HV_Connector",
+        "HYBRID_PHEV_Pack_Coolant_Ports",
+        "HYBRID_PHEV_Pack_Charge_Connector",
+        "HYBRID_PHEV_Battery_Heat_Shields",
+        "HYBRID_EV_Battery_Tray",
+        "HYBRID_EV_Battery_Lid",
+        "HYBRID_EV_Battery_Module_01",
+        "HYBRID_EV_Battery_Module_02",
+        "HYBRID_EV_Battery_Module_03",
+        "HYBRID_EV_Battery_Module_04",
+        "HYBRID_EV_Battery_Module_05",
+        "HYBRID_EV_Battery_Module_06",
+        "HYBRID_EV_Battery_Module_07",
+        "HYBRID_EV_Battery_Module_08",
+        "HYBRID_EV_Battery_Module_09",
+        "HYBRID_EV_Battery_Module_10",
+        "HYBRID_EV_Battery_Module_11",
+        "HYBRID_EV_Battery_Module_12",
+        "HYBRID_EV_Battery_Cooling_Plate",
+        "HYBRID_EV_Battery_Disconnect_Unit",
+        "HYBRID_EV_Pack_Front_HV_Connector",
+        "HYBRID_EV_Pack_Rear_HV_Connector",
+        "HYBRID_EV_Pack_Coolant_Ports"
+       ],
+       "spec": "PHEV 1,314 × 1,154 × 244 mm (L × W × H, model); EV 2,074 × 1,684 × 249 mm (L × W × H, model)",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Enclosure",
+         "HYBRID_PHEV_Battery_Lid",
+         "HYBRID_PHEV_Battery_Cooling_Plate",
+         "HYBRID_PHEV_Battery_Module_01",
+         "HYBRID_PHEV_Battery_Module_02",
+         "HYBRID_PHEV_Battery_Module_03",
+         "HYBRID_PHEV_Battery_Module_04",
+         "HYBRID_PHEV_Battery_Module_05",
+         "HYBRID_PHEV_Battery_Module_06",
+         "HYBRID_PHEV_Battery_Module_07",
+         "HYBRID_PHEV_Battery_Module_08",
+         "HYBRID_PHEV_Battery_Module_09",
+         "HYBRID_PHEV_Battery_Module_10",
+         "HYBRID_PHEV_Module_Busbars",
+         "HYBRID_PHEV_Battery_Management_System",
+         "HYBRID_PHEV_Service_Disconnect",
+         "HYBRID_PHEV_Pack_HV_Connector",
+         "HYBRID_PHEV_Pack_Coolant_Ports",
+         "HYBRID_PHEV_Pack_Charge_Connector",
+         "HYBRID_PHEV_Battery_Heat_Shields"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Tray",
+         "HYBRID_EV_Battery_Lid",
+         "HYBRID_EV_Battery_Module_01",
+         "HYBRID_EV_Battery_Module_02",
+         "HYBRID_EV_Battery_Module_03",
+         "HYBRID_EV_Battery_Module_04",
+         "HYBRID_EV_Battery_Module_05",
+         "HYBRID_EV_Battery_Module_06",
+         "HYBRID_EV_Battery_Module_07",
+         "HYBRID_EV_Battery_Module_08",
+         "HYBRID_EV_Battery_Module_09",
+         "HYBRID_EV_Battery_Module_10",
+         "HYBRID_EV_Battery_Module_11",
+         "HYBRID_EV_Battery_Module_12",
+         "HYBRID_EV_Battery_Cooling_Plate",
+         "HYBRID_EV_Battery_Disconnect_Unit",
+         "HYBRID_EV_Pack_Front_HV_Connector",
+         "HYBRID_EV_Pack_Rear_HV_Connector",
+         "HYBRID_EV_Pack_Coolant_Ports"
+        ]
+       }
+      },
+      {
+       "label": "Power electronics",
+       "sub": "Inverter, junction box and DC/DC",
+       "nodes": [
+        "HYBRID_PHEV_Power_Electronics_Tray",
+        "HYBRID_PHEV_Traction_Inverter",
+        "HYBRID_PHEV_HV_Junction_Box",
+        "HYBRID_PHEV_DCDC_Converter",
+        "HYBRID_EV_Front_Inverter",
+        "HYBRID_EV_HV_Junction_Box",
+        "HYBRID_EV_DCDC_Converter",
+        "HYBRID_EV_Rear_Inverter"
+       ],
+       "spec": "On a tray under the gearbox (PHEV); on the drive units (EV)",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Power_Electronics_Tray",
+         "HYBRID_PHEV_Traction_Inverter",
+         "HYBRID_PHEV_HV_Junction_Box",
+         "HYBRID_PHEV_DCDC_Converter"
+        ],
+        "EV": [
+         "HYBRID_EV_Front_Inverter",
+         "HYBRID_EV_HV_Junction_Box",
+         "HYBRID_EV_DCDC_Converter",
+         "HYBRID_EV_Rear_Inverter"
+        ]
+       }
+      },
+      {
+       "label": "High-voltage cables",
+       "sub": "Orange, clipped to the floor",
+       "nodes": [
+        "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+        "HYBRID_PHEV_OBC_HV_Cable",
+        "HYBRID_EV_HV_Cable_Pack_To_Front",
+        "HYBRID_EV_HV_Cable_Pack_To_Rear",
+        "HYBRID_EV_OBC_HV_Cable"
+       ],
+       "spec": "Twin-core runs",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+         "HYBRID_PHEV_OBC_HV_Cable"
+        ],
+        "EV": [
+         "HYBRID_EV_HV_Cable_Pack_To_Front",
+         "HYBRID_EV_HV_Cable_Pack_To_Rear",
+         "HYBRID_EV_OBC_HV_Cable"
+        ]
+       }
+      },
+      {
+       "label": "Onboard charger",
+       "sub": "Behind the rear cradle",
+       "nodes": [
+        "HYBRID_COMMON_Onboard_Charger"
+       ],
+       "spec": "11 kW AC (build target)",
+       "src": "build",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_COMMON_Onboard_Charger"
+        ],
+        "EV": [
+         "HYBRID_COMMON_Onboard_Charger"
+        ]
+       }
+      },
+      {
+       "label": "70 L fuel tank",
+       "sub": "Two lobes beside the pack",
+       "nodes": [
+        "HYBRID_PHEV_Fuel_Tank_70L",
+        "HYBRID_PHEV_Fuel_Tank_Straps",
+        "HYBRID_PHEV_Fuel_Tank_Crossover",
+        "HYBRID_PHEV_Fuel_Filler_Coupling",
+        "HYBRID_PHEV_Fuel_Filler_Hose"
+       ],
+       "spec": "70 L (V12 PHEV); 90 L saddle tank on V6 and V8",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Fuel_Tank_70L",
+         "HYBRID_PHEV_Fuel_Tank_Straps",
+         "HYBRID_PHEV_Fuel_Tank_Crossover",
+         "HYBRID_PHEV_Fuel_Filler_Coupling",
+         "HYBRID_PHEV_Fuel_Filler_Hose"
+        ],
+        "EV": []
+       },
+       "only": "PHEV"
+      },
+      {
+       "label": "Drive units",
+       "sub": "Two motors each",
+       "nodes": [
+        "HYBRID_EV_Front_Drive_Unit",
+        "HYBRID_EV_Rear_Drive_Unit"
+       ],
+       "spec": "680 kW, 1,250 Nm",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [],
+        "EV": [
+         "HYBRID_EV_Front_Drive_Unit",
+         "HYBRID_EV_Rear_Drive_Unit"
+        ]
+       },
+       "only": "EV"
+      }
+     ]
+    },
+    {
+     "id": "b08-pack",
+     "title": "Battery pack, exploded",
+     "kind": "exploded",
+     "view": "iso-fl",
+     "include": [
+      "HYBRID_PHEV",
+      "HYBRID_EV"
+     ],
+     "hide": [
+      "HYBRID_PHEV_Fuel_Tank_70L",
+      "HYBRID_PHEV_Fuel_Tank_Straps",
+      "HYBRID_PHEV_Fuel_Filler_Coupling",
+      "HYBRID_PHEV_Fuel_Filler_Hose",
+      "HYBRID_PHEV_Fuel_Tank_Crossover",
+      "HYBRID_PHEV_P2_Motor_Module",
+      "HYBRID_PHEV_P2_HV_Terminal_Box",
+      "HYBRID_PHEV_P2_Coolant_Lines",
+      "HYBRID_PHEV_Power_Electronics_Tray",
+      "HYBRID_PHEV_Traction_Inverter",
+      "HYBRID_PHEV_HV_Junction_Box",
+      "HYBRID_PHEV_DCDC_Converter",
+      "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+      "HYBRID_PHEV_HV_Cable_Junction_To_Inverter",
+      "HYBRID_PHEV_P2_Phase_Cables",
+      "HYBRID_PHEV_OBC_HV_Cable",
+      "HYBRID_PHEV_Battery_Coolant_Hoses",
+      "HYBRID_EV_Front_Drive_Unit",
+      "HYBRID_EV_Front_Motor_L",
+      "HYBRID_EV_Front_Motor_R",
+      "HYBRID_EV_Front_Inverter",
+      "HYBRID_EV_HV_Junction_Box",
+      "HYBRID_EV_DCDC_Converter",
+      "HYBRID_EV_Rear_Drive_Unit",
+      "HYBRID_EV_Rear_Motor_L",
+      "HYBRID_EV_Rear_Motor_R",
+      "HYBRID_EV_Rear_Inverter",
+      "HYBRID_EV_HV_Cable_Pack_To_Front",
+      "HYBRID_EV_HV_Cable_Pack_To_Rear",
+      "HYBRID_EV_OBC_HV_Cable",
+      "HYBRID_EV_DC_Charge_Cable",
+      "HYBRID_EV_Battery_Coolant_Hoses"
+     ],
+     "explode": {
+      "mode": "axis",
+      "axis": [
+       0,
+       1,
+       0
+      ],
+      "amount": 0.25
+     },
+     "callouts": [
+      {
+       "label": "Enclosure",
+       "sub": "Cast and pressed aluminium",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Enclosure",
+        "HYBRID_EV_Battery_Tray"
+       ],
+       "spec": "Sealed, bolted lid",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Enclosure"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Tray"
+        ]
+       }
+      },
+      {
+       "label": "Lid and bolts",
+       "sub": "Underside cover",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Lid",
+        "HYBRID_EV_Battery_Lid"
+       ],
+       "spec": "Perimeter flange bolts",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Lid"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Lid"
+        ]
+       }
+      },
+      {
+       "label": "Modules",
+       "sub": "PHEV 10 modules; EV 12 modules",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Module_01",
+        "HYBRID_PHEV_Battery_Module_02",
+        "HYBRID_PHEV_Battery_Module_03",
+        "HYBRID_PHEV_Battery_Module_04",
+        "HYBRID_PHEV_Battery_Module_05",
+        "HYBRID_PHEV_Battery_Module_06",
+        "HYBRID_PHEV_Battery_Module_07",
+        "HYBRID_PHEV_Battery_Module_08",
+        "HYBRID_PHEV_Battery_Module_09",
+        "HYBRID_PHEV_Battery_Module_10",
+        "HYBRID_EV_Battery_Module_01",
+        "HYBRID_EV_Battery_Module_02",
+        "HYBRID_EV_Battery_Module_03",
+        "HYBRID_EV_Battery_Module_04",
+        "HYBRID_EV_Battery_Module_05",
+        "HYBRID_EV_Battery_Module_06",
+        "HYBRID_EV_Battery_Module_07",
+        "HYBRID_EV_Battery_Module_08",
+        "HYBRID_EV_Battery_Module_09",
+        "HYBRID_EV_Battery_Module_10",
+        "HYBRID_EV_Battery_Module_11",
+        "HYBRID_EV_Battery_Module_12"
+       ],
+       "spec": "PHEV 25.9 kWh lithium-ion, 400 V; EV 118 kWh usable, 800 V; 10 to 80% in 18 min at 350 kW",
+       "src": "brand.js",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Module_01",
+         "HYBRID_PHEV_Battery_Module_02",
+         "HYBRID_PHEV_Battery_Module_03",
+         "HYBRID_PHEV_Battery_Module_04",
+         "HYBRID_PHEV_Battery_Module_05",
+         "HYBRID_PHEV_Battery_Module_06",
+         "HYBRID_PHEV_Battery_Module_07",
+         "HYBRID_PHEV_Battery_Module_08",
+         "HYBRID_PHEV_Battery_Module_09",
+         "HYBRID_PHEV_Battery_Module_10"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Module_01",
+         "HYBRID_EV_Battery_Module_02",
+         "HYBRID_EV_Battery_Module_03",
+         "HYBRID_EV_Battery_Module_04",
+         "HYBRID_EV_Battery_Module_05",
+         "HYBRID_EV_Battery_Module_06",
+         "HYBRID_EV_Battery_Module_07",
+         "HYBRID_EV_Battery_Module_08",
+         "HYBRID_EV_Battery_Module_09",
+         "HYBRID_EV_Battery_Module_10",
+         "HYBRID_EV_Battery_Module_11",
+         "HYBRID_EV_Battery_Module_12"
+        ]
+       }
+      },
+      {
+       "label": "Cooling plate",
+       "sub": "Liquid cooled",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Cooling_Plate",
+        "HYBRID_EV_Battery_Cooling_Plate"
+       ],
+       "spec": "Under the modules",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Cooling_Plate"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Cooling_Plate"
+        ]
+       }
+      },
+      {
+       "label": "Busbars",
+       "sub": "Copper",
+       "nodes": [
+        "HYBRID_PHEV_Module_Busbars"
+       ],
+       "spec": "Module series links",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Module_Busbars"
+        ],
+        "EV": []
+       },
+       "only": "PHEV",
+       "offNote": "The electric pack has busbars too, but they are not drawn in the model"
+      },
+      {
+       "label": "Battery management and disconnect",
+       "sub": "BMS, contactors, service plug",
+       "nodes": [
+        "HYBRID_PHEV_Battery_Management_System",
+        "HYBRID_PHEV_Service_Disconnect",
+        "HYBRID_EV_Battery_Disconnect_Unit"
+       ],
+       "spec": "Service disconnect on top",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Battery_Management_System",
+         "HYBRID_PHEV_Service_Disconnect"
+        ],
+        "EV": [
+         "HYBRID_EV_Battery_Disconnect_Unit"
+        ]
+       }
+      },
+      {
+       "label": "High-voltage and coolant connectors",
+       "sub": "Front face",
+       "nodes": [
+        "HYBRID_PHEV_Pack_HV_Connector",
+        "HYBRID_PHEV_Pack_Coolant_Ports",
+        "HYBRID_PHEV_Pack_Charge_Connector",
+        "HYBRID_EV_Pack_Front_HV_Connector",
+        "HYBRID_EV_Pack_Rear_HV_Connector",
+        "HYBRID_EV_Pack_Coolant_Ports"
+       ],
+       "spec": "Orange collars",
+       "src": "model",
+       "byVariant": {
+        "PHEV": [
+         "HYBRID_PHEV_Pack_HV_Connector",
+         "HYBRID_PHEV_Pack_Coolant_Ports",
+         "HYBRID_PHEV_Pack_Charge_Connector"
+        ],
+        "EV": [
+         "HYBRID_EV_Pack_Front_HV_Connector",
+         "HYBRID_EV_Pack_Rear_HV_Connector",
+         "HYBRID_EV_Pack_Coolant_Ports"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

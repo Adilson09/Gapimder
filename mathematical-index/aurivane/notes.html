@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebGPU Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   work: an engineering note for the people who will extend this, conclusion first
+   IDEA    a drawing-office decision sheet: one schematic, then the reasoning in ruled sections
+   PICTURE the render path: one TSL source compiled to WGSL for WebGPU or GLSL for WebGL 2
+   COLOUR  white ground, ink, Laurentian red for the chosen path, ice for the fallback path
+   TYPE    Archivo expanded for headings and figures, Archivo for text
+   LAYOUT  title and verdict over the full-width schematic; sections in one 68ch column with tables beside the text on wide screens */
+.lead { font-size: 19px; line-height: 1.5; max-width: 62ch; }
+.verdict { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); margin: 22px 0 6px; padding: 0; list-style: none; }
+.verdict li { border-top: 3px solid var(--red); padding-top: 10px; }
+.verdict b { display: block; font-family: var(--display); font-stretch: 125%; font-size: 17px; margin-bottom: 4px; }
+.fig { position: relative; min-height: 360px; margin-top: 10px; }
+.fig > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fig svg text { font: 14px var(--text); fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.fig svg .t-head { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 15px; }
+.fig svg .t-sub { fill: var(--muted); font-size: 13px; }
+.secnav { display: flex; gap: 6px; overflow-x: auto; padding: 0 0 4px; margin: 0; list-style: none; }
+.secnav li { flex: none; }
+.secnav a { flex: none; white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); text-decoration: none; font-size: 14px; }
+.secnav a:hover { border-color: var(--ink); }
+@media (min-width: 900px) { .secbar { position: sticky; top: var(--nav-h); z-index: 10; background: var(--bg); padding-block: 10px; } }
+.doc { display: grid; gap: 0 48px; grid-template-columns: minmax(0, 68ch) minmax(0, 1fr); align-items: start; }
+.doc > * { grid-column: 1; }
+.doc > .side { grid-column: 2; }
+@media (max-width: 1000px) { .doc { grid-template-columns: minmax(0, 1fr); } .doc > .side { grid-column: 1; } }
+section { border-top: 1px solid var(--line); padding-top: 22px; margin-top: 30px; }
+section h2 { font-size: clamp(22px, 2.6vw, 28px); }
+ul.plain { padding-left: 1.1em; max-width: 68ch; }
+ul.plain li { margin-bottom: 6px; }
+.tag { display: inline-block; font-size: 13px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.tag.on { border-color: var(--good); color: var(--good); }
+.tag.part { border-color: var(--warn); color: var(--warn); }
+.tag.off { border-color: var(--muted); color: var(--muted); }
+code { font-size: 14px; background: var(--panel); border-radius: 4px; padding: 1px 5px; overflow-wrap: anywhere; }
+.src { font-size: 14px; }
+@media (max-width: 600px) { .stack td::before { flex: none; width: 7em; } .stack td .cell { text-align: right; } }
+.src li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html" aria-current="page">WebGPU notes</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+
+<main>
+<div class="band"><div class="wrap">
+  <h1>WebGPU runs the whole campus, with WebGL 2 as the safety net</h1>
+  <p class="lead">Every 3D page in this project uses one renderer: three.js 0.181 <code>WebGPURenderer</code>. Shaders and GPU compute are written once in TSL, three.js's shading language. It compiles them to WGSL when the browser has WebGPU and to GLSL on WebGL 2 when it does not, so no visitor gets a blank page.</p>
+  <ul class="verdict">
+    <li><b>Use WebGPU first</b>Compute shaders move thousands of workers, vehicles, sparks and snowflakes on the GPU, and lower per-draw CPU cost keeps the 999-mesh car smooth.</li>
+    <li><b>Keep WebGL 2 working</b>three.js runs the same compute through WebGL 2 transform feedback. Each kernel writes only its own element, so it ports unchanged.</li>
+    <li><b>Scale by tier</b>High, medium and low budgets set pixel ratio, shadows, particle and agent counts. A page steps down by itself if it stays under 24 fps for 4 seconds.</li>
+  </ul>
+  <div class="fig" id="fig" role="img" aria-label="Render path: page modules write TSL node graphs; three.js compiles them to WGSL for the WebGPU backend or to GLSL for the WebGL 2 backend, which runs compute through transform feedback."><svg id="figsvg"></svg></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="secbar"><ul class="secnav" aria-label="On this page">
+    <li><a href="#gains">What WebGPU adds</a></li><li><a href="#support">Browser support</a></li><li><a href="#fallback">The fallback</a></li><li><a href="#tiers">Quality tiers</a></li><li><a href="#viewer">Viewer limits</a></li><li><a href="#testing">How it was tested</a></li><li><a href="#refs">Reference showcases</a></li><li><a href="#next">Risks and next steps</a></li><li><a href="#sources">Sources</a></li>
+  </ul></div>
+
+  <div class="doc">
+  <section id="gains">
+    <h2>WebGPU adds GPU compute and cheaper draws</h2>
+    <p>The factory has far more moving parts than a CPU can update each frame without stutter. These are the WebGPU features the pages use:</p>
+    <ul class="plain">
+      <li><b>Compute shaders.</b> Workers, automated guided vehicles, welding sparks, paint mist and snowfall live in GPU storage buffers (<code>instancedArray</code>). Small TSL kernels update them every frame, and the draw reads the same buffer, so nothing is copied back to the CPU.</li>
+      <li><b>Node materials.</b> Car paint with clearcoat and metallic flake, fjord water, the dot globe and the delivery arcs are TSL node graphs. The same graph serves both backends.</li>
+      <li><b>Lower draw overhead.</b> The Saguenay model has 999 meshes. WebGPU's pipeline and bind-group model costs less CPU per draw than WebGL, which matters most in the configurator's X-ray and exploded views.</li>
+      <li><b>One renderer contract.</b> <code>js/core/gfx.js</code> starts the renderer, picks a tier, sizes the canvas, runs the frame loop and shows a small chip naming the backend. Visitors can switch to compatibility mode or change quality from that chip.</li>
+    </ul>
+  </section>
+
+  <section id="support">
+    <h2>Most current desktop and mobile browsers have WebGPU, with gaps on Linux and Android</h2>
+    <p>Status as of December 2026, from the GPU for the Web implementation-status wiki and current summaries. Version numbers vary between secondary sources, so the wiki is the reference.</p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Browser</th><th>WebGPU on by default</th><th>Gaps</th></tr></thead>
+      <tbody>
+        <tr><td>Chrome, Edge</td><td><span class="tag on">Yes</span> Windows, macOS, ChromeOS since 113; Android 12+ since 121</td><td>Linux partial: Intel Gen12+ and NVIDIA on Wayland; other GPUs behind a flag</td></tr>
+        <tr><td>Safari</td><td><span class="tag on">Yes</span> Safari 26 on macOS, iOS, iPadOS, visionOS</td><td>Devices that cannot run the 26 releases. Every iPhone and iPad browser uses WebKit, so Chrome and Firefox on iOS follow Safari.</td></tr>
+        <tr><td>Firefox</td><td><span class="tag part">Partly</span> Windows since 141; Apple Silicon Macs in later releases</td><td>Linux and Android still in pre-release builds</td></tr>
+        <tr><td>Anything else</td><td><span class="tag off">No</span></td><td>Falls back to WebGL 2 automatically</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="fallback">
+    <h2>The fallback keeps every feature, at lower counts</h2>
+    <p>When <code>navigator.gpu</code> is missing or no adapter is found, <code>WebGPURenderer</code> starts its WebGL 2 backend instead. In r181 that backend runs compute by drawing points with transform feedback and capturing the results into buffers (<code>src/renderers/webgl-fallback/WebGLBackend.js</code>, <code>compute()</code>). That sets three rules for kernels that must run on both backends:</p>
+    <ul class="plain">
+      <li>Each invocation writes only its own element of a buffer. There are no atomics and no workgroup shared memory.</li>
+      <li>No storage textures in compute. Particles and agents use buffers only.</li>
+      <li>Expect it to be slower, so WebGL 2 visitors start at medium (desktop) or low (phones) and get fewer particles and agents.</li>
+    </ul>
+    <p>Every page was started on both backends in testing. The WebGL 2 run in the harness removes <code>navigator.gpu</code> entirely, which is what a browser without WebGPU looks like.</p>
+  </section>
+
+  <section id="tiers">
+    <h2>Three budgets, chosen by device and backend</h2>
+    <p>WebGPU on a desktop starts at high, and WebGPU on a phone or a device with 4 GB or less starts at medium. WebGL 2 starts at medium on desktop and low on phones. The renderer chip can override this, and the choice is kept for that visitor only.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Tier</th><th class="r">Max pixel ratio</th><th>Shadows</th><th class="r">Particles</th><th class="r">Agents</th><th class="r">Instance share</th></tr></thead>
+      <tbody id="tiers-body"></tbody>
+    </table></div>
+  </section>
+
+  <section id="viewer">
+    <h2>The artifact viewer sets hard limits, and the design follows them</h2>
+    <ul class="plain">
+      <li><b>Scripts only from approved CDNs.</b> three.js 0.181.0 loads from jsDelivr through an import map. No other network calls are made, and the pages fetch only their own files.</li>
+      <li><b>No WebAssembly.</b> That rules out the Draco, Meshopt and KTX2 decoders, so the car ships as a plain 6 MB GLB. The pages show real download progress, and the text appears before any 3D loads.</li>
+      <li><b>Sandboxed frame.</b> Engine sound starts only after a click on Start engine. Copying a configuration code works only from a button. There are no pop-ups or downloads.</li>
+      <li><b>No query strings.</b> A Saguenay configuration is stored as a plain hash code such as <code>#cfg-…</code>, which survives in the viewer's address bar.</li>
+    </ul>
+  </section>
+
+  <section id="testing">
+    <h2>Tested headless on both backends, with one blind spot</h2>
+    <p>A Playwright harness serves the project, applies a content security policy like the viewer's and maps the CDN to a local copy of three.js. It then reports console errors, blocked URLs, page width overflow and frame counts. Chromium ran WebGPU on SwiftShader's Vulkan driver and WebGL 2 on SwiftShader's GL driver, both CPU renderers, so frame rates here are far below a real GPU and only comparable with each other.</p>
+    <p>Screenshots of a WebGPU canvas came out blank under SwiftShader, even with a render-target read-back. Visual checks therefore used the WebGL 2 path. The WebGPU path was checked through the active backend, advancing frame counts and a clean console. Each page was checked at 1280, 720 and phone widths, in light and dark themes. The simulation, vehicle physics, game engine and tax maths have their own node tests.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Check (SwiftShader, this container)</th><th>WebGPU backend</th><th>WebGL 2 backend</th></tr></thead>
+      <tbody id="bench-body">
+        <tr><td>Bootstrap: 20,000 compute sprites plus the 999-mesh car, early prototype</td><td class="r">about 56 fps</td><td class="r">about 4 fps</td></tr>
+      </tbody>
+    </table></div>
+    <p class="note">Software rendering only. The gap shows the direction (the WebGPU path does far less work per frame on the CPU), not what a real graphics card does.</p>
+  </section>
+
+  <section id="refs">
+    <h2>The two reference showcases could not be opened from here</h2>
+    <p>The Morgan Motors car configurator and the Bersus scroll-driven portfolio on webgpu.com sit behind a bot checkpoint that refused automated requests (HTTP 429). Searches did not surface their write-ups either. The pages here follow the brief those references stand for, not their code: a studio-lit configurator with smooth camera moves, and a story told by scrolling a live 3D scene.</p>
+  </section>
+
+  <section id="next">
+    <h2>Profile on real hardware before going wide</h2>
+    <ul class="plain">
+      <li>Profile on an integrated Intel or AMD laptop, an Apple M-series Mac, a recent iPhone and a mid-range Android phone, then adjust the tier thresholds to match.</li>
+      <li>Compressing the GLB would cut it to roughly a third, but needs a WASM decoder the viewer does not allow. If the pages move to a normal web host, switch to Meshopt and KTX2.</li>
+      <li><code>WebGPURenderer</code> still changes between releases. Keep three.js pinned at 0.181.0 and upgrade deliberately, re-running both backends.</li>
+      <li>Firefox on Linux and Android will take the WebGL 2 path for now. Recheck when Mozilla ships there.</li>
+    </ul>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <ul class="src">
+      <li><a href="https://github.com/gpuweb/gpuweb/wiki/Implementation-Status">GPU for the Web, Implementation Status wiki</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/WebGPU">WebGPU, Wikipedia</a></li>
+      <li><a href="https://threejsresources.com/webgpu/browser-support">WebGPU browser support, November 2026 (threejsresources.com)</a></li>
+      <li><a href="https://threejs.org/manual/en/webgpurenderer.html">three.js manual: WebGPURenderer</a></li>
+      <li><a href="https://www.github.com/mrdoob/three.js/releases">three.js releases</a> and the r181 source, <code>src/renderers/webgl-fallback/WebGLBackend.js</code></li>
+      <li><a href="https://discourse.threejs.org/t/tsl-and-webgl2-vs-webgpu/87974">three.js forum: TSL and WebGL 2 vs WebGPU</a></li>
+      <li><a href="https://webgpu.com/showcase/morgan-motors-car-configurator/">webgpu.com: Morgan Motors car configurator</a> and <a href="https://webgpu.com/showcase/bersus-scroll-driven-threejs-portfolio/">Bersus scroll-driven portfolio</a> (not readable from this environment)</li>
+    </ul>
+  </section>
+  </div>
+</div></div>
+</main>
+
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="index.html">Back to the Fjord Campus</a></span></div></footer>
+
+<script type="module">
+{
+  const TIERS = {
+    high: { dpr: 2, shadows: true, particles: 65536, agents: 4096, instances: 1 },
+    medium: { dpr: 1.5, shadows: true, particles: 16384, agents: 1024, instances: 0.6 },
+    low: { dpr: 1, shadows: false, particles: 4096, agents: 256, instances: 0.3 },
+  };
+  for (const c of document.querySelectorAll('.stack td')) { let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; const w = document.createElement('span'); w.className = 'cell'; w.append(...c.childNodes); c.append(w); }
+  const nf = new Intl.NumberFormat('en-CA');
+  const tb = document.getElementById('tiers-body');
+  tb.innerHTML = Object.entries(TIERS).map(([k, t]) => `<tr><td>${k[0].toUpperCase() + k.slice(1)}</td><td class="r">${t.dpr}</td><td>${t.shadows ? 'Yes' : 'No'}</td><td class="r">${nf.format(t.particles)}</td><td class="r">${nf.format(t.agents)}</td><td class="r">${Math.round(t.instances * 100)}%</td></tr>`).join('');
+
+  const s = document.getElementById('figsvg');
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const box = (x, y, w, h, stroke, head, sub, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${fill || 'var(--panel)'}" stroke="${stroke}" stroke-width="${stroke === 'var(--line)' ? 1 : 2}"/>` +
+    `<text class="t-head" x="${x + 14}" y="${y + 26}">${head}</text>` + sub.map((t, i) => `<text class="t-sub" x="${x + 14}" y="${y + 48 + i * 19}">${t}</text>`).join('');
+  const arrow = (x1, y1, x2, y2, c) => `<path d="M${x1} ${y1} C ${(x1 + x2) / 2} ${y1}, ${(x1 + x2) / 2} ${y2}, ${x2 - 8} ${y2}" fill="none" stroke="${c}" stroke-width="2.5"/><path d="M${x2 - 10} ${y2 - 6} L${x2} ${y2} L${x2 - 10} ${y2 + 6}z" fill="${c}"/>`;
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    if (W < 620) {
+      // Vertical layout for narrow screens.
+      const bw = W - 8, x = 4, h = 78, gap = 20;
+      const ys = [0, h + gap, 2 * (h + gap), 3 * (h + gap)];
+      s.setAttribute('viewBox', `0 0 ${W} ${4 * h + 3 * gap + 4}`);
+      s.parentElement.style.minHeight = (4 * h + 3 * gap + 8) + 'px';
+      s.innerHTML =
+        box(x, ys[0], bw, h, 'var(--line)', 'Page modules', ['factory, configurator, drive, game']) +
+        box(x, ys[1], bw, h, 'var(--ink)', 'TSL node graphs', ['materials and compute, written once']) +
+        box(x, ys[2], bw, h, 'var(--red)', 'WebGPU backend', ['WGSL, compute shaders, storage buffers']) +
+        box(x, ys[3], bw, h, 'var(--ice)', 'WebGL 2 fallback', ['GLSL, compute by transform feedback']);
+      return;
+    }
+    s.parentElement.style.minHeight = '';
+    s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    const m = 4, colW = Math.min(250, (W - 2 * m - 140) / 3), gapX = (W - 2 * m - 3 * colW) / 2;
+    const x0 = m, x1 = m + colW + gapX, x2 = m + 2 * (colW + gapX);
+    const bh = 112, yMid = H / 2 - bh / 2, yTop = H * 0.22 - bh / 2, yBot = H * 0.78 - bh / 2;
+    s.innerHTML =
+      box(x0, yMid, colW, bh, 'var(--line)', 'Page modules', ['Factory, configurator,', 'drive, business game', 'one renderer contract']) +
+      box(x1, yMid, colW, bh, 'var(--ink)', 'TSL node graphs', ['Materials and compute', 'kernels, written once', 'in JavaScript']) +
+      box(x2, yTop, colW, bh, 'var(--red)', 'WebGPU backend', ['Compiled to WGSL', 'Compute shaders,', 'storage buffers']) +
+      box(x2, yBot, colW, bh, 'var(--ice)', 'WebGL 2 fallback', ['Compiled to GLSL', 'Compute by transform', 'feedback, own element only']) +
+      arrow(x0 + colW, H / 2, x1, H / 2, 'var(--muted)') +
+      arrow(x1 + colW, H / 2 - 16, x2, yTop + bh / 2, 'var(--red)') +
+      arrow(x1 + colW, H / 2 + 16, x2, yBot + bh / 2, 'var(--ice)') + (gapX < 175 ? '' :
+      `<text class="t-sub" x="${x1 + colW + 14}" y="${yTop + bh / 2 - 12}">navigator.gpu present</text>` +
+      `<text class="t-sub" x="${x1 + colW + 14}" y="${yBot + bh / 2 + 26}">no WebGPU adapter</text>`);
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+}
+</script>
+</body>
+</html>

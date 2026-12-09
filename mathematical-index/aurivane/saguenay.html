@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saguenay Configurator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   a coachbuilder's order desk: exact, quiet, every figure accounted for in Canadian dollars
+   IDEA    the build sheet beside the car: each choice lands on the model and on an itemised sheet at once
+   PICTURE the Saguenay on a dark studio turntable, soft overhead light, paint that shows its flake and clearcoat
+   COLOUR  fjord-night stage, white or night panel, one red total and primary action, ice for live selections
+   TYPE    Archivo expanded bold for the name, prices and figures; normal width for option text and tables
+   LAYOUT  desktop: stage 64% left, one scrolling build panel right; phones: title, stage, sticky price bar, panel */
+html { scroll-padding-top: calc(var(--nav-h) + 56px); }
+.cfg { display: grid; grid-template-columns: minmax(0, 1fr) clamp(380px, 36vw, 500px); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "stage head" "stage bar" "stage panel"; height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); }
+.cfg-stage { grid-area: stage; position: relative; min-height: 320px; }
+.cfg-stage .stage { position: absolute; inset: 0; }
+.cfg-head { grid-area: head; padding: 18px 22px 6px; border-left: 1px solid var(--line); }
+.cfg-head h1 { margin: 0; }
+.cfg-head .lede { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.cfg-bar { grid-area: bar; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 22px 12px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); z-index: 20; }
+.cfg-bar .tot { display: grid; line-height: 1.1; margin-right: auto; }
+.cfg-bar .tot small { font-size: 12px; }
+.cfg-bar .tot .big { font-size: clamp(24px, 2.4vw, 32px); color: var(--ink); }
+.cfg-bar .btn { min-height: 44px; padding: 6px 16px; font-size: 14px; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 14px; padding: 0 12px; gap: 6px; }
+.icon-btn:hover { background: var(--panel-2); }
+.icon-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.icon-btn svg { width: 18px; height: 18px; }
+.cfg-panel { grid-area: panel; overflow-y: auto; overscroll-behavior: contain; border-left: 1px solid var(--line); background: var(--bg); }
+.tabs { position: sticky; top: 0; z-index: 10; display: flex; gap: 4px; padding: 8px 22px 0; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs button { min-height: 44px; padding: 8px 12px; white-space: nowrap; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--muted); font-weight: 600; font-size: 15px; cursor: pointer; margin-bottom: -1px; }
+.tabs button[aria-selected=true] { color: var(--ink); border-bottom-color: var(--red); }
+.tabpanel { padding: 16px 22px 40px; }
+.steps { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: thin; padding: 2px 2px 10px; margin: 0 -2px 6px; }
+.steps button { flex: none; min-height: 44px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 14px; cursor: pointer; }
+.steps button[aria-current=step] { color: var(--ink); border-color: var(--ink); font-weight: 600; }
+.step h2 { font-size: 24px; margin: 6px 0 4px; }
+.step .sub { color: var(--muted); font-size: 14px; margin: 0 0 14px; }
+.opt-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 18px 0 8px; font-weight: 600; font-size: 15px; }
+.opt-h span { font-weight: 400; color: var(--muted); font-size: 14px; text-align: right; }
+.cards { display: grid; gap: 8px; }
+.card { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; width: 100%; text-align: left; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; min-height: 44px; font-size: 15px; }
+.card:hover { border-color: var(--muted); }
+.card[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.card b { font-weight: 650; }
+.card .p { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); font-size: 14px; }
+.card .d { grid-column: 1 / -1; color: var(--muted); font-size: 13.5px; }
+.card[aria-pressed=true] .p { color: var(--ink); }
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatch { position: relative; }
+.swatch.sq { border-radius: 10px; }
+.swatch.none { background: repeating-linear-gradient(135deg, var(--bg) 0 6px, var(--panel-2) 6px 12px); }
+.chosen { margin-top: 8px; font-size: 14px; color: var(--muted); }
+.chosen b { color: var(--ink); font-weight: 600; }
+.seg button { color: var(--ink); }
+.seg .p { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.step-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.curve { margin-top: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 4px; background: var(--panel); }
+.curve svg { display: block; width: 100%; height: auto; }
+.curve .leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12.5px; color: var(--muted); padding: 4px 6px; }
+.curve .leg i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin-top: 10px; }
+.fig { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.fig .v { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 20px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.fig .k { font-size: 12.5px; color: var(--muted); }
+.lines { width: 100%; }
+.lines td.r { width: 1%; }
+.lines tr.g td { padding-top: 14px; font-weight: 600; color: var(--muted); font-size: 13px; border-bottom: 0; }
+.lines tr.t td { font-weight: 700; border-top: 2px solid var(--ink); border-bottom: 0; }
+.lines .inc { color: var(--muted); font-size: 13px; }
+.taxrow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 6px; }
+.taxrow select { flex: 1 1 200px; }
+.codebox { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 14px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; }
+.codebox code { font-size: 14px; word-break: break-all; flex: 1 1 180px; }
+.status { font-size: 13px; color: var(--ice); min-height: 1.2em; }
+.hw-table td.r { width: 1%; }
+.card .wicon { grid-row: span 2; width: 40px; height: 40px; color: var(--muted); align-self: center; }
+.card:has(.wicon) { grid-template-columns: auto 1fr auto; }
+.card:has(.wicon) .d { grid-column: 2 / -1; }
+.card[aria-pressed=true] .wicon { color: var(--ink); }
+.fid { font-size: 11.5px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.curve { margin: 0; }
+.curve .axis text { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+.curve .axis .ax { font-size: 10px; }
+.curve .gl { stroke: var(--line); stroke-width: 1; }
+.curve .tq { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linejoin: round; }
+.curve .pw { fill: none; stroke: var(--red); stroke-width: 2.4; stroke-linejoin: round; }
+.curve .other { fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: 0.5; stroke-dasharray: 3 3; }
+.curve .pk { fill: var(--red); }
+.curve .leg i.tq { background: var(--ink); }
+.curve .leg i.pw { background: var(--red); }
+.curve .leg i.other { background: var(--muted); opacity: 0.5; }
+.mini { margin-top: 10px; font-size: 14px; }
+.mini td:first-child { color: var(--muted); width: 38%; }
+.lines .lbl { display: block; font-size: 12.5px; color: var(--muted); }
+.lines.taxes { margin-top: 4px; }
+.bespoke { margin: 18px 0 0; }
+.cmp tr.on td { background: var(--panel); font-weight: 600; }
+.cmp tr.on .small { font-weight: 400; }
+#tab-parts .sub { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+.xp-row input[type=range] { flex: 1 1 160px; min-height: 44px; }
+.xp-row output { min-width: 3.2em; text-align: right; }
+.results { list-style: none; padding: 0; margin: 12px 0 0; }
+.tree .empty { padding: 6px; }
+.tree .tag { margin-left: 4px; }
+/* Stage overlays */
+.views { position: absolute; left: 12px; right: 150px; bottom: 12px; z-index: 4; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.views::-webkit-scrollbar { display: none; }
+.cfg-stage .gfx-chip { min-height: 44px; padding-inline: 14px; }
+.views button { flex: none; min-height: 44px; padding: 6px 14px; border-radius: 999px; border: 1px solid #ffffff30; background: #0b0e10b3; color: #dfe5e8; font-size: 13.5px; cursor: pointer; backdrop-filter: blur(6px); }
+.views button[aria-pressed=true] { background: #eef1f2; color: #0b0e10; border-color: #eef1f2; }
+.stage-cap { position: absolute; left: 16px; top: 14px; z-index: 4; margin: 0; color: #dfe5e8; font-size: 14px; text-shadow: 0 1px 2px #0008; max-width: calc(100% - 32px); }
+.stage-cap b { font-family: var(--display); font-stretch: 125%; font-size: 16px; display: block; color: #fff; }
+.pick-tip { position: absolute; z-index: 6; pointer-events: none; background: #0b0e10e6; color: #eef1f2; border: 1px solid #ffffff26; border-radius: 8px; padding: 6px 10px; font-size: 13px; max-width: 260px; }
+.loading { text-align: center; }
+.loading .bytes { font-size: 13px; color: #a3acb2; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.stage canvas { opacity: 0; transition: opacity 0.8s ease; }
+.stage.ready canvas { opacity: 1; }
+/* Parts explorer */
+.xp-tools { display: grid; gap: 10px; }
+.xp-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.xp-row > label { font-size: 14px; color: var(--muted); }
+.xp-row select, .xp-row input[type=search] { flex: 1 1 160px; }
+.closures { display: flex; flex-wrap: wrap; gap: 6px; }
+.closures button { min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 14px; }
+.closures button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); font-weight: 600; }
+.tree { margin-top: 12px; font-size: 14px; }
+.tree details { border-top: 1px solid var(--line); }
+.tree details details { border-top: 0; margin-left: 12px; }
+.tree summary { display: flex; gap: 8px; align-items: baseline; padding: 9px 2px; cursor: pointer; list-style: none; min-height: 44px; }
+.tree summary::-webkit-details-marker { display: none; }
+.tree summary::before { content: ''; flex: none; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(-45deg); margin-right: 4px; position: relative; top: -1px; transition: transform 0.15s; }
+.tree details[open] > summary::before { transform: rotate(45deg); }
+.tree summary .nm { flex: 1 1 auto; }
+.tree summary .ct { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tree .sys > summary .nm { font-weight: 700; }
+.tree ul { list-style: none; margin: 0 0 6px 26px; padding: 0; }
+.tree li button { display: flex; width: 100%; gap: 8px; align-items: baseline; text-align: left; border: 0; background: none; color: var(--ink); padding: 6px 6px; border-radius: 6px; cursor: pointer; min-height: 44px; font-size: 13.5px; }
+.tree li button:hover { background: var(--panel); }
+.tree li button[aria-pressed=true] { background: var(--panel-2); box-shadow: inset 3px 0 0 var(--ice); }
+.tree li button .ct { margin-left: auto; color: var(--muted); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; font-size: 11.5px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tag.c { border-color: var(--warn); color: var(--warn); }
+.sel-card { margin-top: 12px; }
+.sel-card h3 { margin: 0 0 4px; }
+.sel-card p { margin: 0 0 6px; font-size: 14px; }
+.results li button { flex-wrap: wrap; }
+.results .path { flex-basis: 100%; color: var(--muted); font-size: 12px; }
+/* Specs */
+.spec h3 { margin-top: 20px; }
+.spec table { margin-bottom: 8px; }
+.spec td:first-child { color: var(--muted); width: 40%; }
+.builder-card { margin-top: 22px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.builder-card h3 { margin: 0 0 8px; }
+.builder-card ul { margin: 0 0 10px; padding-left: 18px; font-size: 14.5px; }
+.builder-card li { margin-bottom: 4px; }
+@media (max-width: 959px) {
+  .cfg { display: block; height: auto; }
+  .cfg-head { border-left: 0; padding: 18px var(--gutter) 12px; }
+  .cfg-stage { height: min(60vh, 560px); height: min(60svh, 560px); }
+  .cfg-bar { position: sticky; top: var(--nav-h); border-left: 0; padding: 8px var(--gutter); box-shadow: 0 1px 0 var(--line); }
+  .cfg-bar .tot .big { font-size: 22px; }
+  .cfg-panel { border-left: 0; overflow: visible; max-width: 760px; margin: 0 auto; }
+  .tabs { position: sticky; top: calc(var(--nav-h) + 61px); padding-inline: var(--gutter); }
+  .tabpanel { padding-inline: var(--gutter); }
+  .views { right: 12px; bottom: 64px; }
+}
+@media (max-width: 600px) {
+  .cfg-stage { height: 56svh; min-height: 300px; }
+  .cfg-bar .btn.sum { padding: 6px 12px; }
+  .cfg-bar .lbl { display: none; }
+  .stage-cap { font-size: 13px; }
+  .stage-cap b { font-size: 15px; }
+  .views button { min-height: 44px; font-size: 13px; padding: 5px 12px; }
+  .card { padding: 10px 12px; }
+  .tabs { gap: 0; }
+  .tabs button { padding: 8px 9px; font-size: 14.5px; }
+  .cmp td:first-child { font-weight: 600; }
+  .stack td[data-l=""] { justify-content: flex-start; align-items: baseline; gap: 8px; font-weight: 600; width: auto; justify-self: stretch; }
+  .stack td[data-l=""]::before { content: none; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html" aria-current="page">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<main class="cfg" id="cfg">
+  <div class="cfg-head">
+    <h1>Saguenay</h1>
+    <p class="lede">Ultra-luxury four-door SUV, built to order. Configure it from the powertrain down to the coating on its fasteners.</p>
+  </div>
+  <section class="cfg-stage" aria-label="3D studio">
+    <div class="stage" id="stage">
+      <canvas id="c" aria-label="The configured Saguenay in a studio; drag to orbit, scroll or pinch to zoom"></canvas>
+      <div class="loading" id="loading" role="status"><div><div>Loading the Saguenay model</div><div class="bar"><i id="loadbar"></i></div><div class="bytes" id="loadbytes">0.0 of 6.0 MB</div></div></div>
+      <p class="stage-cap" id="stageCap"><b id="capName">Saguenay Souverain</b><span id="capLine">4.4 V8 biturbo · Rouge Laurentien</span></p>
+      <div class="views" id="views" role="toolbar" aria-label="Camera views"></div>
+    </div>
+  </section>
+  <div class="cfg-bar" id="bar">
+    <div class="tot"><small><span class="lbl">Your Saguenay, </span>before tax</small><span class="big num" id="total">$314,200</span></div>
+    <button type="button" class="icon-btn" id="undo" aria-label="Undo last change" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5 3 9l4 4M3.5 9H12a5 5 0 0 1 0 10h-2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button type="button" class="icon-btn" id="reset" aria-label="Reset to the opening build"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-2-4.5M16 3v4h-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    <button type="button" class="btn primary sum" id="toSummary">Summary</button>
+  </div>
+  <div class="cfg-panel" id="panel">
+    <div class="tabs" role="tablist" aria-label="Configurator">
+      <button type="button" role="tab" id="t-config" aria-controls="tab-config" aria-selected="true">Configure</button>
+      <button type="button" role="tab" id="t-parts" aria-controls="tab-parts" aria-selected="false" tabindex="-1">Parts and BOM</button>
+      <button type="button" role="tab" id="t-specs" aria-controls="tab-specs" aria-selected="false" tabindex="-1">Specifications</button>
+    </div>
+    <section class="tabpanel" id="tab-config" role="tabpanel" aria-labelledby="t-config">
+      <nav class="steps" id="steps" aria-label="Configuration steps"></nav>
+      <div id="step"><p class="note">Options load in a moment.</p></div>
+    </section>
+    <section class="tabpanel" id="tab-parts" role="tabpanel" aria-labelledby="t-parts" hidden></section>
+    <section class="tabpanel" id="tab-specs" role="tabpanel" aria-labelledby="t-specs" hidden></section>
+  </div>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
+<script type="module" src="js/config/main.js"></script>
+</body>
+</html>

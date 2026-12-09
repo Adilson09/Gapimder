@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Steelworks Crater Maker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>.back-links{margin:10px 0 0}.back-links a{color:inherit;text-decoration:underline;text-underline-offset:3px}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Three-dimensional view of the automated steelworks. Drag to orbit, scroll to zoom."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<div id="markers"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<div id="hud" hidden>
+  <header id="brand">
+    <p class="tag">Foundry sector · Objective 22</p>
+    <h1>Interrupt factory output</h1>
+    <div class="output">
+      <span class="tag">Steel output</span>
+      <strong id="out">31,400</strong><span class="unit">t/h</span>
+      <span class="meter"><i id="outbar"></i></span>
+    </div>
+  </header>
+
+  <section id="conditions" class="panel" aria-labelledby="cond-h">
+    <button class="panel-h" id="cond-h" aria-expanded="true" aria-controls="cond-list"><span>Anterior conditions</span><b id="cond-n">0 / 5</b></button>
+    <ol id="cond-list"></ol>
+  </section>
+
+  <section id="vitals" class="panel" aria-labelledby="vit-h">
+    <button class="panel-h" id="vit-h" aria-expanded="true" aria-controls="vit-body"><span>Plant vital signs</span><b id="uplink">Uplink live</b></button>
+    <div id="vit-body">
+      <dl id="gauges"></dl>
+      <figure id="scale">
+        <figcaption class="tag">Everything to one scale</figcaption>
+        <div class="bars" id="scalebars"></div>
+      </figure>
+    </div>
+  </section>
+
+  <div id="count" role="status" aria-live="off" hidden><span class="tag">Detonation in</span><strong id="count-t">20.0</strong></div>
+  <p id="hint" role="status" aria-live="polite"></p>
+  <ol id="log" aria-live="polite" aria-label="Event log"></ol>
+
+  <nav id="tools" aria-label="Controls">
+    <div class="seg" role="group" aria-label="Pointer mode">
+      <button data-tool="inspect" aria-pressed="true">Inspect</button>
+      <button data-tool="strike" aria-pressed="false">Strike</button>
+    </div>
+    <div class="seg" id="ord" role="group" aria-label="Ordnance" hidden></div>
+    <div class="seg" role="group" aria-label="Time">
+      <button id="pause" aria-pressed="false">Pause</button>
+      <button data-speed="0.5" aria-pressed="false">½×</button>
+      <button data-speed="1" aria-pressed="true">1×</button>
+      <button data-speed="2" aria-pressed="false">2×</button>
+    </div>
+    <div class="seg" role="group" aria-label="Camera">
+      <button data-view="overview">Overview</button>
+      <button data-view="lane">Strider lane</button>
+      <button data-view="truck">Truck’s eye</button>
+      <button data-view="crucible">Crucible</button>
+      <button data-view="above">Above</button>
+    </div>
+    <div class="seg" role="group" aria-label="Options">
+      <button id="t-labels" aria-pressed="true">Labels</button>
+      <button id="t-sound" aria-pressed="true">Sound</button>
+      <button id="t-director" aria-pressed="true">Director</button>
+      <button id="t-vitals" class="only-small">Vitals</button>
+    </div>
+    <div class="seg" role="group" aria-label="Sequence">
+      <button id="run" class="primary">Run it all</button>
+      <button id="rebuild">Rebuild</button>
+    </div>
+  </nav>
+</div>
+
+<div id="intro" class="sheet" role="dialog" aria-modal="true" aria-labelledby="intro-h">
+  <div class="card">
+    <p class="tag">Foundry sector · Objective 22 · Prototype 01</p>
+    <h2 id="intro-h">The steelworks that builds the war</h2>
+    <p>Four blast furnaces 640 metres tall feed a single crucible. No crew: walking ladle striders, arm bots and autonomous haul trucks run all of it. The bucket-wheel excavators in the pit are the largest land machines ever built. Find them.</p>
+    <p>Set five conditions and the plant destroys itself. Or take it apart by hand with orbital strikes.</p>
+    <p id="from-sw" class="tag" style="display:none">Steel Works · the ending · the works was mismanaged and no buyer came</p>
+    <p id="boot" class="tag" role="status">Assembling 4,500 pieces…</p>
+    <div class="row">
+      <button id="go-manual" class="primary" disabled>Take control</button>
+      <button id="go-auto" disabled>Run the whole sequence</button>
+    </div>
+    <p class="keys tag">Drag: orbit · Wheel or pinch: zoom · Right-drag or two fingers: pan · 1–5: conditions · S: strike · Space: pause</p>
+    <p class="tag back-links"><a href="../steelworks.html">Back to Steel Works</a> · <a href="../index.html#foundry">Mathematical Index</a></p>
+  </div>
+</div>
+
+<div id="victory" class="sheet" role="dialog" aria-modal="false" aria-labelledby="vic-h" hidden>
+  <div class="card">
+    <p class="tag">Objective 22 complete · War-winning event</p>
+    <h2 id="vic-h">Factory output: zero</h2>
+    <p id="vic-p"></p>
+    <dl id="vic-stats"></dl>
+    <div class="row">
+      <button id="vic-close" class="primary">Walk the crater</button>
+      <button id="vic-again">Watch it again</button>
+      <button id="vic-rebuild">Rebuild plant</button>
+    </div>
+    <p class="tag back-links"><a href="../steelworks.html">Back to Steel Works</a> · <a href="../index.html#foundry">Mathematical Index</a></p>
+  </div>
+</div>
+
+<noscript><p style="padding:16px;font:16px Georgia,serif">This prototype needs JavaScript and WebGL 2.</p></noscript>
+<script>if (location.hash === '#ending') { const e = document.getElementById('from-sw'); if (e) e.style.display = ''; }</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

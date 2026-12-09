@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f8ff">
+<meta name="description" content="StareDecisisArts, the measured plan: ten offices of 3.0 by 3.6 metres on one corridor, with every desk, door and walking distance drawn from the same numbers as the 3D model.">
+<title>Measured plan · StareDecisisArts · Mathematical Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../type.css">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="index.html" aria-label="StareDecisisArts, the game">
+    <span><b>StareDecisisArts</b><small>FILM AND GAME STUDIO SIMULATOR</small></span>
+  </a>
+  <nav aria-label="Pages">
+    <a href="index.html#studio">Studio</a><a href="plan.html" aria-current="page">Plan</a><a href="progress.html">Progress</a><a href="index.html#sources">Sources</a><a href="../index.html">Mathematical Index ↗</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<section class="shell" id="plan" aria-labelledby="plan-h">
+  <div class="sec-head" style="padding-top:44px">
+    <p class="eyebrow">Measured plan</p>
+    <h2 id="plan-h">One hundred and sixty-seven square metres under roof.</h2>
+    <p class="deck" id="plan-deck">Ten offices of 3.0 by 3.6 metres face each other across one corridor. Every number here is computed from the same layout file the 3D model and the game use.</p>
+  </div>
+  <dl class="facts" id="facts"></dl>
+  <div class="plan-wrap" style="margin-top:26px"><svg id="plan-svg" viewBox="0 0 1050 630" role="group" aria-labelledby="plan-h plan-svg-desc"><desc id="plan-svg-desc">Plan of the studio seen from above, back wall at the top and the cut-away front at the bottom. Select a room to read about it.</desc></svg></div>
+  <p class="plan-note"><span><i></i>Wall</span><span><i style="border-top:3px double var(--ink)"></i>Window in the back wall</span><span><i style="border-top:1.5px dashed var(--muted)"></i>Corridor spine</span><span><i style="border-top:2px solid var(--accent)"></i>How work travels: ideas east along the back, made work west along the front</span><span><i style="border-top:2px dashed var(--heat)"></i>Writer's chair to QA</span></p>
+  <p id="plan-sel" class="muted" aria-live="polite" style="margin-top:10px"></p>
+  <table id="facts-all" style="margin-top:22px"></table>
+</section>
+
+<section class="shell" id="offices" aria-labelledby="off-h">
+  <div class="sec-head">
+    <p class="eyebrow">Index of figures</p>
+    <h2 id="off-h">All ten offices, and the three shared rooms.</h2>
+    <p class="deck">Who sits where, what they work on in each phase of a film and of a game, and how far they walk to the kitchen, the screening room and the servers.</p>
+  </div>
+  <div class="offices" id="office-list"></div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="shell">
+  <div><b class="w">StareDecisisArts</b><p>A film and game studio simulator in the Mathematical Index.</p><p style="margin-top:14px">First build, 7 December 2026.</p></div>
+  <div><h4>Elsewhere in the Index</h4><ul>
+    <li><a href="../index.html#staredecisisarts">The studio on the home page</a></li>
+    <li><a href="../index.html#t-film-production-story-boarding-and-cinematography">Film production: story boarding and cinematography</a></li>
+    <li><a href="../watchmaking/index.html">Swiss Watch Manufacturing</a></li>
+    <li><a href="index.html">Run the studio</a></li>
+    <li><a href="progress.html">The production record</a></li>
+  </ul></div>
+  <div><h4>About this exhibit</h4><p>A design study. The studio and its people are invented. Wages, fees, sales shapes and the hard parts of production follow the sources listed on the game page; everything else is a game value and is marked as one.</p></div>
+</div></footer>
+<noscript><p class="shell" style="padding:20px 0">The plan is drawn with JavaScript. The <a href="progress.html">production record</a> reads without it.</p></noscript>
+<script type="module" src="js/plan.js"></script>
+</body>
+</html>

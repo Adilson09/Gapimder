@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Game Studio</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="type.css">
+<style>
+/* A trade game in the manner of the Atelier: studios/plate.js draws the room and the craftsman, studios/bench.js runs the game. */
+html,body{margin:0;background:#fff;color:#151a24;font:15px/1.55 var(--sans)}
+#room{display:block;width:100%;height:48vh;min-height:280px;touch-action:none;background:linear-gradient(#f7f8fb,#fff)}
+header{position:absolute;inset:0 0 auto 0;display:flex;gap:10px;align-items:flex-start;padding:10px 14px;pointer-events:none}
+header>*{pointer-events:auto}h1{font:600 28px/1.05 var(--serif);margin:0 auto 0 0}h1 small{display:block;font:500 12px/1.5 var(--mono);color:#1f3a8a;letter-spacing:.06em}
+header a{font:500 13px/1.2 var(--sans);color:#151a24;background:rgba(255,255,255,.9);border:1px solid #1f3a8a;border-radius:3px;padding:6px 10px;text-decoration:none;white-space:nowrap}
+@media (max-width:640px){h1{font-size:23px}}
+</style>
+</head>
+<body>
+<canvas id="room" role="img" aria-label="A game designer’s studio drawn in the manner of the Atelier: the designer at his desk facing the window, live game screens, and equipment that appears as you buy it."></canvas>
+<header><h1>Game Studio<small>Game designer · a production game</small></h1><a href="index.html#t-digital-conductor">Mathematical Index</a></header>
+<main id="bench"><p style="padding:14px">Opening the shop…</p></main>
+<script type="module">
+import { mountPlate } from './studios/plate.js';
+import { play } from './studios/bench.js';
+const D = (t, ok, why, o = {}) => ({ t, ok, why, ...o });
+const TRADE = {
+  unit: 'Month', close: 'End the month', skip: 'Take no new project this month', takeLabel: 'Sign the project', offersLabel: 'Projects on offer this month', toolsLabel: 'The studio',
+  timeUnit: 'weeks', hoursPerTurn: 12, overhead: 14000, credit: 30000, start: { cash: 20000, rep: 20, skill: 20 },
+  intro: 'Publishers, clients and your own ideas bring projects to the studio. Sign one, read what the players and the data tell you, and make the calls that decide whether it ships well. Some evidence shows only once the studio has the tools to gather it. A wrong call at the start costs you later.',
+  missed: 'The project shipped on a wrong reading of what players wanted. Expect it back as a costly rework.', praise: 'It ships to strong reviews, on time.', fair: 'It ships, but reviewers note what it could have been.',
+  bust: 'The studio could not make payroll, and the lease and equipment were sold.', bustTitle: 'The studio closes',
+  footnote: 'A game. Every client and publisher is invented; the design and production lessons follow common practice in the games industry.',
+  clients: ['Harbourlight Games', 'Northwind Publishing', 'Your own studio', 'Kestrel Interactive', 'Lumen Play', 'Atlas Arcade'],
+  tools: [['A laptop and a free engine', 0, 'Enough to prototype.'], ['Two monitors, a tower and an engine licence', 3000, 'Profiling: see where frames and memory go.'], ['A playtest corner', 6000, 'Watch real players: what they enjoy and where they quit.'], ['Motion capture and a VR kit', 12000, 'Measure timing, motion and comfort in VR.'], ['Build servers and analytics', 20000, 'Nightly builds, and data on how players behave.']],
+  jobs: [
+    { title: 'A cosy farming game', item: 'mobile', price: [24000, 42000], brief: 'A mobile publisher wants a relaxing farming game for adults who play on the train.', stages: [
+      { diagnose: true, q: 'What will make it work?', clues: [[0, 'The publisher’s players play in sessions of about five minutes.'], [3, 'In playtests, people loved decorating their farm and skipped the combat.'], [5, 'Analytics from a similar game: players return far more often when there is a short daily task.']],
+        options: [D('Short daily tasks and lots of decorating', 1, 'It fits five-minute sessions, and it is what testers enjoyed.'), D('A deep combat system', 0, 'Testers skipped combat; it fights the brief.'), D('A long story campaign', .3, 'Long chapters do not suit five-minute sessions.')] },
+      { q: 'The build runs at 18 frames a second on older phones. What do you do?', clues: [[2, 'Profiling shows thousands of plants drawn one at a time.']],
+        options: [D('Draw the plants in batches, with instancing', 1, 'One draw call for a thousand plants: the frame rate recovers and the art stays.', { hours: 2 }), D('Cut the art down to flat colours', .6, 'Faster, but the game loses its charm.', { hours: 1 }), D('Ship it and patch later', .2, 'Reviews on older phones will be poor from day one.')] },
+      { q: 'How will you launch?', options: [D('Soft launch in one country first', 1, 'You tune the economy and fix the worst problems before the big spend.', { hours: 4 }), D('Launch everywhere at once', .5, 'Any flaw is seen by everyone at the same time.', { hours: 1 }), D('Pay for a celebrity campaign', .4, 'Expensive attention for a game that is not yet tuned.', { cost: 15000, hours: 1 })] }] },
+    { title: 'A roguelike of your own', item: 'PC', price: [12000, 60000], brief: 'Your own idea: a dungeon run that is different every time.', stages: [
+      { diagnose: true, q: 'What keeps players coming back?', clues: [[0, 'Early testers quit after their third death.'], [3, 'Testers keep playing when each run unlocks something, even after a loss.']],
+        options: [D('Permanent unlocks between runs', 1, 'Every loss still moves the player forward, so they try again.'), D('Make the game easier', .4, 'It helps for a while, then players get bored.'), D('Add a story mode', .3, 'A different game; it does not fix why players quit.')] },
+      { q: 'Two months before launch, the game is too big to finish. What do you do?', options: [D('Cut features to protect the core', 1, 'A smaller game that works beats a larger one that does not.', { hours: 2 }), D('Crunch the team for two months', .4, 'Crunch burns people out, and tired people write bugs.', { hours: 8 }), D('Delay by six months', .6, 'It can work, but it costs half a year of salaries.', { cost: 12000, hours: 24 })] },
+      { q: 'How will you release it?', options: [D('Early access, building with the players', 1, 'Players shape the game and spread the word, and you earn while you finish it.', { hours: 2 }), D('A surprise launch, finished', .6, 'Clean, but you get only one chance at a first impression.', { hours: 1 }), D('Sign a timed exclusive with a store', .5, 'Money up front, fewer players at the start.', { hours: 1 })] }] },
+    { title: 'A training simulator for an airline', item: 'contract', price: [45000, 70000], minTools: 2, brief: 'An airline wants a simulator that helps pilots train for emergencies.', stages: [
+      { diagnose: true, q: 'What does the airline actually need?', clues: [[0, 'The brief asks for "realistic graphics".'], [0, 'Instructors say trainees fail the same three emergency drills.'], [5, 'Training records show the failures come from steps done in the wrong order, not from what the trainees saw.']],
+        options: [D('Exact procedures for the three drills, with plain graphics', 1, 'Training value is in the procedure; the instructors told you where trainees fail.'), D('A photo-real cockpit first', .4, 'It looks impressive and teaches nothing new.'), D('A full flight model of the whole aircraft', .5, 'Correct, but years of work the airline did not ask for.')] },
+      { q: 'The airline changes the cockpit layout halfway through. What do you do?', options: [D('Charge a change fee under the contract and rebuild from data', 1, 'Change requests are what contracts are for; and cockpits built from data are cheap to change.', { hours: 3 }), D('Rebuild by hand at your own cost', .5, 'The airline is happy, and your margin is gone.', { cost: 15000, hours: 6 }), D('Refuse the change', .2, 'You keep the old layout, and the airline will not renew.')] },
+      { q: 'How will it be accepted?', options: [D('Test with the instructors every month', 1, 'Problems surface early, while they are cheap to fix.', { hours: 2 }), D('One big test at the end', .4, 'Every problem arrives at once, at the worst time.', { hours: 1 }), D('Let the airline test it alone', .3, 'You learn of problems only when they reject it.')] }] },
+    { title: 'A game for a cereal brand', item: 'advergame', price: [12000, 22000], brief: 'A cereal brand wants a game its customers will remember.', stages: [
+      { diagnose: true, q: 'What should the game be?', clues: [[0, 'The brand wants children to remember its mascot.'], [0, 'Rules in many countries limit advertising aimed at children.']],
+        options: [D('A short game for parents and children together, clearly labelled', 1, 'It meets the brief and the rules, and parents trust it.'), D('Put the cereal in every level', .2, 'Heavy advertising aimed at children breaks the rules in many places.'), D('Loot boxes of collectible mascots', 0, 'Gambling-style mechanics aimed at children are banned or restricted in several countries.')] },
+      { q: 'The brand wants it in three weeks instead of eight. What do you do?', options: [D('Agree a smaller scope for the new date', 1, 'A short game done well is better than a long game done badly.', { hours: 3 }), D('Crunch the team', .4, 'It ships, buggy and late at night.', { hours: 6 }), D('Refuse the new date', .5, 'Honest, but the brand may go elsewhere.', { hours: 1 })] }] },
+    { title: 'A puzzle game for a science museum', item: 'installation', price: [18000, 30000], brief: 'A science museum wants a touchscreen puzzle that teaches how light bends.', stages: [
+      { diagnose: true, q: 'How should the puzzles teach?', clues: [[0, 'Visitors stay about ninety seconds at each screen.'], [3, 'In tests, children solved puzzles faster when the idea was shown in motion rather than in text.']],
+        options: [D('One idea per puzzle, shown in motion', 1, 'Ninety seconds is enough for one idea, and motion teaches faster than words.'), D('A long tutorial first', .2, 'Most visitors leave before it ends.'), D('A quiz with scores', .5, 'It tests what visitors know rather than showing them something new.')] },
+      { q: 'The museum’s touchscreens are slower than your computer. What do you do?', clues: [[2, 'Profiling shows the lighting effect costs twice as much on their hardware.']],
+        options: [D('Test on their hardware every week', 1, 'You find problems where the game will actually run.', { hours: 2 }), D('Ship with your own settings', .2, 'It stutters on opening day.'), D('Ask them to buy new screens', .6, 'It works, if they have the budget.', { hours: 1 })] }] },
+    { title: 'A rhythm game in virtual reality', item: 'VR', price: [30000, 80000], minTools: 4, brief: 'Your own idea: hit notes in time to music, in a headset.', stages: [
+      { diagnose: true, q: 'What matters most in VR?', clues: [[0, 'Some testers feel sick after a few minutes.'], [4, 'Motion capture shows players’ hits land 40 milliseconds late against the music.']],
+        options: [D('A steady frame rate and no forced camera movement', 1, 'Motion sickness comes from dropped frames and from moving the view without the player.'), D('More visual effects', .2, 'Effects cost frames, which makes the sickness worse.'), D('Longer songs', .3, 'Longer sessions make discomfort worse, not better.')] },
+      { q: 'Hits feel late. What do you do?', options: [D('Calibrate audio and input delay for each headset', 1, 'Each headset has its own delay; measured and corrected, hits land on the beat.', { hours: 2, need: 4 }), D('Widen the timing window', .5, 'It hides the problem, and players feel the game is sloppy.', { hours: 1 }), D('Leave it', 0, 'Rhythm games live or die on timing.')] }] }],
+  events: [
+    { t: 'A big studio poaches your lead programmer', d: 'They offered twice the salary.', o: [['Hire a replacement', '$6,000 in recruiting and a slow first month.', S => { S.cash -= 6000; }], ['Counter-offer', '$3,000 more a year; they may stay.', S => { S.cash -= 3000; if (Math.random() < .4) S.skill -= 2; }], ['Let them go and promote from within', 'Cheaper; the team learns.', S => { S.skill -= 2; S.rep += 1; }]] },
+    { t: 'A platform holder offers a timed exclusive', d: 'Money now, if your next game appears only on their store for a year.', o: [['Take the money', '$20,000; some players feel left out.', S => { S.cash += 20000; S.rep -= 2; }], ['Ask for marketing support instead', 'Less money, more visibility.', S => { S.cash += 5000; S.rep += 2; }], ['Decline', 'Your games stay everywhere.', () => {}]] },
+    { t: 'The team is exhausted', d: 'People are tired, bugs are rising and two artists are talking about leaving.', o: [['Give everyone a week off', '$4,000 of quiet; they come back sharper.', S => { S.cash -= 4000; S.skill += 2; S.rep += 1; }], ['Push on', 'The bugs keep rising.', S => { S.rep -= 3; }], ['Hire contractors to take the load', '$8,000.', S => { S.cash -= 8000; }]] },
+    { t: 'Your game engine changes its fees', d: 'A new charge per install, starting next year.', o: [['Pay it', '$3,000 a year.', S => { S.cash -= 3000; }], ['Switch engines', 'Months of relearning; you own your tools again.', S => { S.cash -= 2000; S.skill -= 2; S.rep += 1; }], ['Join other studios in protest', 'Even odds the fee is withdrawn.', S => { if (Math.random() < .5) S.rep += 2; else S.cash -= 3000; }]] },
+    { t: 'A famous streamer plays your old game', d: 'Thousands of new players are looking at it this week.', o: [['Put it on sale', '$5,000 in a weekend.', S => { S.cash += 5000; }], ['Patch the old bugs first', '$1,000 of work; reviews improve.', S => { S.cash -= 1000; S.rep += 3; }], ['Do nothing', 'The moment passes.', () => {}]] },
+    { t: 'A publisher is late paying a milestone', d: 'The money you budgeted for this month has not arrived.', o: [['Chase it politely', 'It arrives next month.', S => { S.cash -= 2000; }], ['Stop work until they pay', 'Paid at once; the relationship cools.', S => { S.rep -= 2; }], ['Take a bridging loan', '$1,000 in interest.', S => { S.cash -= 1000; }]] }],
+  titles: [['Indie developer', S => S.done >= 2], ['Studio of note', S => S.rep >= 50], ['Hit maker', S => S.rep >= 80 && S.done >= 6 && S.right / S.done >= .8], ['A fully equipped studio', S => S.tools >= 5]]
+};
+
+let plate = null; try { plate = mountPlate(document.getElementById('room'), 'studio'); } catch (e) { console.error(e); document.getElementById('room').style.display = 'none'; }
+play(document.getElementById('bench'), TRADE, plate);
+document.addEventListener('visibilitychange', () => plate && plate.visible(!document.hidden));
+</script>
+</body>
+</html>

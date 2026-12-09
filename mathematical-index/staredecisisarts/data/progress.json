@@ -1,0 +1,2307 @@
+{
+ "date": "2026-12-07",
+ "files": [
+  {
+   "path": "site/staredecisisarts/css/studio.css",
+   "part": "Pages (build-pages)",
+   "bytes": 23053,
+   "lines": 313
+  },
+  {
+   "path": "site/staredecisisarts/data/sources.json",
+   "part": "Pages (build-pages)",
+   "bytes": 33789,
+   "lines": 701
+  },
+  {
+   "path": "site/staredecisisarts/index.html",
+   "part": "Pages (build-pages)",
+   "bytes": 14205,
+   "lines": 218
+  },
+  {
+   "path": "site/staredecisisarts/js/app.js",
+   "part": "Pages (build-pages)",
+   "bytes": 65729,
+   "lines": 744
+  },
+  {
+   "path": "site/staredecisisarts/js/home.js",
+   "part": "Studio model (build-scene)",
+   "bytes": 4212,
+   "lines": 70
+  },
+  {
+   "path": "site/staredecisisarts/js/layout.js",
+   "part": "Studio model (build-scene)",
+   "bytes": 15166,
+   "lines": 161
+  },
+  {
+   "path": "site/staredecisisarts/js/opportunities.js",
+   "part": "Engine (build-engine)",
+   "bytes": 11665,
+   "lines": 116
+  },
+  {
+   "path": "site/staredecisisarts/js/params.js",
+   "part": "Engine (build-engine)",
+   "bytes": 44095,
+   "lines": 338
+  },
+  {
+   "path": "site/staredecisisarts/js/people.js",
+   "part": "Studio model (build-scene)",
+   "bytes": 19734,
+   "lines": 270
+  },
+  {
+   "path": "site/staredecisisarts/js/plan.js",
+   "part": "Pages (build-pages)",
+   "bytes": 15601,
+   "lines": 157
+  },
+  {
+   "path": "site/staredecisisarts/js/screens.js",
+   "part": "Studio model (build-scene)",
+   "bytes": 38297,
+   "lines": 413
+  },
+  {
+   "path": "site/staredecisisarts/js/sim.js",
+   "part": "Engine (build-engine)",
+   "bytes": 64203,
+   "lines": 1179
+  },
+  {
+   "path": "site/staredecisisarts/js/studio.js",
+   "part": "Studio model (build-scene)",
+   "bytes": 37678,
+   "lines": 475
+  },
+  {
+   "path": "site/staredecisisarts/plan.html",
+   "part": "Pages (build-pages)",
+   "bytes": 4441,
+   "lines": 63
+  },
+  {
+   "path": "index-patch/apply_index.py",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 16679,
+   "lines": 393
+  },
+  {
+   "path": "index-patch/book-chapters.json",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 3,
+   "lines": 1
+  },
+  {
+   "path": "index-patch/explain.json",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 2269,
+   "lines": 20
+  },
+  {
+   "path": "index-patch/fig-frustum.js",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 1577,
+   "lines": 8
+  },
+  {
+   "path": "index-patch/index-patch.test.mjs",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 11301,
+   "lines": 140
+  },
+  {
+   "path": "index-patch/mkroot.py",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 1259,
+   "lines": 36
+  },
+  {
+   "path": "index-patch/nav.json",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 1055,
+   "lines": 17
+  },
+  {
+   "path": "index-patch/section.html",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 5432,
+   "lines": 39
+  },
+  {
+   "path": "index-patch/topic.json",
+   "part": "Topic and Index patch (build-topic)",
+   "bytes": 18207,
+   "lines": 388
+  },
+  {
+   "path": "tests/calib.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 4551,
+   "lines": 36
+  },
+  {
+   "path": "tests/lib.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 2681,
+   "lines": 28
+  },
+  {
+   "path": "tests/pages.check.mjs",
+   "part": "Pages (build-pages)",
+   "bytes": 15761,
+   "lines": 136
+  },
+  {
+   "path": "tests/params.test.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 4567,
+   "lines": 78
+  },
+  {
+   "path": "tests/progress-data.mjs",
+   "part": "Pages (build-pages)",
+   "bytes": 43699,
+   "lines": 346
+  },
+  {
+   "path": "tests/ship.check.mjs",
+   "part": "Ship check (first build)",
+   "bytes": 19392,
+   "lines": 160
+  },
+  {
+   "path": "tests/sim-balance.test.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 9722,
+   "lines": 129
+  },
+  {
+   "path": "tests/sim-core.test.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 6440,
+   "lines": 130
+  },
+  {
+   "path": "tests/sim-fixtures.test.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 1598,
+   "lines": 28
+  },
+  {
+   "path": "tests/sim-opportunity.test.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 9593,
+   "lines": 169
+  },
+  {
+   "path": "tests/sim-perf.test.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 2571,
+   "lines": 45
+  },
+  {
+   "path": "tests/sim-truth.test.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 18289,
+   "lines": 299
+  },
+  {
+   "path": "tests/strategies.mjs",
+   "part": "Engine tests (build-engine)",
+   "bytes": 5578,
+   "lines": 57
+  },
+  {
+   "path": "dev/scene-layout.test.mjs",
+   "part": "Studio model (build-scene)",
+   "bytes": 5399,
+   "lines": 89
+  },
+  {
+   "path": "dev/scene-check.mjs",
+   "part": "Studio model (build-scene)",
+   "bytes": 2516,
+   "lines": 29
+  },
+  {
+   "path": "dev/scene-glcount.js",
+   "part": "Studio model (build-scene)",
+   "bytes": 1373,
+   "lines": 23
+  }
+ ],
+ "truth": {
+  "T1": {
+   "src": "gp-effort-overrun",
+   "gameMean": 1.3628,
+   "bands": {
+    "gameMean": [
+     1.2,
+     1.45
+    ],
+    "gameShareOver": [
+     0.6,
+     0.85
+    ],
+    "filmMean": [
+     1.2,
+     1.45
+    ],
+    "filmShareOver": [
+     0.6,
+     0.85
+    ]
+   },
+   "pass": true,
+   "gameShareOver": 0.81,
+   "filmMean": 1.3938,
+   "filmShareOver": 0.786
+  },
+  "T2": {
+   "src": "gp-defect-cost-100x",
+   "gameRework": 0.2677,
+   "bands": {
+    "gameRework": [
+     0.25,
+     0.5
+    ],
+    "gameLateOverSame": [
+     1.0001,
+     6
+    ],
+    "filmRework": [
+     0.25,
+     0.5
+    ],
+    "filmLateOverSame": [
+     1.0001,
+     6
+    ]
+   },
+   "pass": true,
+   "gameLateOverSame": 2.3496,
+   "filmRework": 0.2672,
+   "filmLateOverSame": 1.7844
+  },
+  "T3": {
+   "eff40": 40,
+   "pass": true,
+   "eff49": 49,
+   "eff56": 52.5,
+   "eff70": 53.2,
+   "src": "gp-hours-output-curve"
+  },
+  "T4": {
+   "paths10": 45,
+   "pass": true,
+   "helpGain2Weeks": -0.0292,
+   "helpGain10Weeks": 3.0108,
+   "outByTeam_10_8_6_4_2": [
+    0.8943,
+    0.9183,
+    0.9424,
+    0.9664,
+    0.9905
+   ],
+   "src": "gp-brooks-law"
+  },
+  "T5": {
+   "storeFeeOn12M": 3500000,
+   "pass": true,
+   "royaltyAt1M": 0,
+   "royaltyAt2M": 50000,
+   "altFeeBelow1M": 0,
+   "listingFeeBackAfter1000": 469
+  },
+  "T6": {
+   "src": "gs-refund-rate",
+   "value": 0.0765,
+   "bands": {
+    "value": [
+     0.06,
+     0.14
+    ]
+   },
+   "pass": true
+  },
+  "T7": {
+   "src": "gs-steam-skew-measured",
+   "meanOverMedian": 3.225,
+   "bands": {
+    "meanOverMedian": [
+     2.5,
+     null
+    ],
+    "top10Share": [
+     0.4,
+     1
+    ],
+    "logSd": [
+     0.9,
+     2.33
+    ]
+   },
+   "pass": true,
+   "top10Share": 0.618,
+   "logSd": 1.3992,
+   "zeroCopyRuns": 69
+  },
+  "T8": {
+   "released": 469,
+   "of": 500,
+   "src": "gs-review-score-measured",
+   "value": 0.468,
+   "bands": {
+    "value": [
+     0.25,
+     0.6
+    ]
+   },
+   "pass": true
+  },
+  "T9": {
+   "src": "gs-wishlist-conversion",
+   "runs": 469,
+   "value": 0.1289,
+   "bands": {
+    "value": [
+     0.08,
+     0.2
+    ]
+   },
+   "pass": true
+  },
+  "T10": {
+   "films": 60,
+   "firstSixWeeksShare": 0.95,
+   "bands": {
+    "firstSixWeeksShare": [
+     0.93,
+     0.97
+    ],
+    "producerShareOfGross": [
+     0.33,
+     0.39
+    ],
+    "ratioLogSd": [
+     1.202,
+     1.302
+    ]
+   },
+   "pass": true,
+   "producerShareOfGross": 0.3752,
+   "ratioLogSd": 1.2335,
+   "src": [
+    "fp-box-office-decay",
+    "fp-rental-split",
+    "fp-recoup-measured"
+   ]
+  },
+  "T11": {
+   "src": "fp-sundance-odds",
+   "pAt75": 0.021,
+   "bands": {
+    "pAt75": [
+     0.015,
+     0.03
+    ],
+    "pAt90": [
+     0,
+     0.15
+    ]
+   },
+   "pass": true,
+   "pAt90": 0.084
+  },
+  "T12": {
+   "src": "gp-steam-delays",
+   "game": 0.688,
+   "bands": {
+    "game": [
+     0.4,
+     0.85
+    ],
+    "film": [
+     0.4,
+     0.85
+    ]
+   },
+   "pass": true,
+   "film": 0.766
+  },
+  "T13": {
+   "src": "gp-planning-fallacy",
+   "game": 0.456,
+   "bands": {
+    "game": [
+     0.3,
+     0.6
+    ],
+    "film": [
+     0.3,
+     0.6
+    ]
+   },
+   "pass": true,
+   "film": 0.406
+  },
+  "T14": {
+   "src": "gp-store-review-apple",
+   "value": 0.3877,
+   "bands": {
+    "value": [
+     0.15,
+     0.45
+    ]
+   },
+   "pass": true
+  },
+  "T15": {
+   "src": "gp-urgent-updates",
+   "value": 0.7996,
+   "bands": {
+    "value": [
+     0.6,
+     0.95
+    ]
+   },
+   "pass": true
+  },
+  "T16": {
+   "crunch60x4WeeklyOutputAboveBase": [
+    1.252,
+    1.213,
+    1.167,
+    1.116
+   ],
+   "pass": true,
+   "after6WeekCrunchOutputVsBase": 0.808,
+   "defectsPerUnitCrunchVsBase": 1.163,
+   "moraleEndOfCrunchVsBase": -14.96,
+   "crunch70x12NetDeliveredVsBase": 0.82,
+   "crunch70x12ReviewVsBase": -4.93,
+   "src": [
+    "gp-hours-output-curve",
+    "gp-crunch-outcomes",
+    "gp-late-night-defects"
+   ],
+   "runs": 40
+  },
+  "T17": {
+   "gameReworkFalls": [
+    0.382,
+    0.3498,
+    0.3137,
+    0.2659,
+    0.2447,
+    0.2377
+   ],
+   "pass": true,
+   "gameInteriorBest": 1.4,
+   "filmReworkFalls": [
+    0.407,
+    0.3651,
+    0.3228,
+    0.2653,
+    0.2387,
+    0.2288
+   ],
+   "filmInteriorBest": 1.4,
+   "scales": [
+    0,
+    0.3,
+    0.6,
+    1,
+    1.4,
+    1.8
+   ],
+   "detail": {
+    "game": {
+     "rework": [
+      0.382,
+      0.3498,
+      0.3137,
+      0.2659,
+      0.2447,
+      0.2377
+     ],
+     "standing": [
+      19047,
+      22250,
+      23768,
+      28699,
+      29902,
+      29901
+     ],
+     "copies": [
+      27585,
+      31062,
+      32071,
+      36741,
+      38627,
+      38327
+     ],
+     "topTwoPairedT": 0,
+     "judgedBy": "copies (standing flat at the top)",
+     "bestScale": 1.4
+    },
+    "film": {
+     "rework": [
+      0.407,
+      0.3651,
+      0.3228,
+      0.2653,
+      0.2387,
+      0.2288
+     ],
+     "standing": [
+      23706,
+      34163,
+      42427,
+      58585,
+      59142,
+      60586
+     ],
+     "copies": [
+      44212,
+      60958,
+      65606,
+      80295,
+      81246,
+      79475
+     ],
+     "topTwoPairedT": 0.56,
+     "judgedBy": "copies (standing flat at the top)",
+     "bestScale": 1.4
+    }
+   },
+   "note": "Only the direction (more previs, fewer surprises in production) is sourced; the size is a game value.",
+   "src": "fp-previs-storyboards"
+  },
+  "T18": {
+   "gameMoraleLower": [
+    67.32,
+    64.09
+   ],
+   "pass": true,
+   "gameMoreQuits": [
+    0.205,
+    0.27
+   ],
+   "gameReviewLower": [
+    73.49,
+    70.65
+   ],
+   "filmMoraleLower": [
+    67.37,
+    64.07
+   ],
+   "filmMoreQuits": [
+    0.215,
+    0.295
+   ],
+   "filmReviewLower": [
+    68.47,
+    65.42
+   ],
+   "order": "[voluntary, required]",
+   "src": "gp-crunch-outcomes"
+  },
+  "T19": {
+   "src": "fp-schedule-phases",
+   "value": 0.9876,
+   "bands": {
+    "value": [
+     0.9,
+     1
+    ]
+   },
+   "pass": true
+  }
+ },
+ "perf": {
+  "cpus": 4,
+  "node": "v22.23.5",
+  "loadAtStart": 4.3,
+  "figures": {
+   "gameRunMedianMs": 1.833,
+   "gameRunLoad": 4.3,
+   "filmRunMedianMs": 1.675,
+   "filmRunLoad": 4.3,
+   "forecast64Ms": 129.3,
+   "opportunityCost64Ms": 469.6,
+   "opportunityCostOptions": 5,
+   "forecastLoad": 4.35,
+   "balanceSeconds": 56.9,
+   "balanceQuick": false
+  },
+  "targets": {
+   "runMs": 2,
+   "forecastMs": 300,
+   "opportunityCostMs": 800,
+   "balanceS": 120
+  },
+  "loadAtEnd": 4.35
+ },
+ "balance": {
+  "game": {
+   "rows": [
+    {
+     "id": "default",
+     "label": "Default plan",
+     "seeds": 200,
+     "medianCopies": 13883.5,
+     "meanCopies": 39137,
+     "p10Copies": 1283,
+     "p90Copies": 96459,
+     "medianProfit": -1178885,
+     "pCost": 0.815,
+     "pQuality": 0.66,
+     "pTeam": 0.825,
+     "meanStanding": 29465,
+     "reworkShare": 0.2659,
+     "medianReleaseWeek": 64,
+     "bankrupt": 14,
+     "msPerRun": 1.7
+    },
+    {
+     "id": "crunchLate",
+     "label": "60 h in the last 8 weeks before the planned date",
+     "seeds": 200,
+     "medianCopies": 12802.5,
+     "meanCopies": 36210,
+     "p10Copies": 947,
+     "p90Copies": 91870,
+     "medianProfit": -1229914,
+     "pCost": 0.79,
+     "pQuality": 0.605,
+     "pTeam": 0.815,
+     "meanStanding": 26086,
+     "reworkShare": 0.2779,
+     "medianReleaseWeek": 66,
+     "bankrupt": 16,
+     "msPerRun": 1.5
+    },
+    {
+     "id": "crunchAlways",
+     "label": "60 h every week",
+     "seeds": 200,
+     "medianCopies": 2625,
+     "meanCopies": 14618,
+     "p10Copies": 0,
+     "p90Copies": 40410,
+     "medianProfit": -2133479,
+     "pCost": 0.265,
+     "pQuality": 0.17,
+     "pTeam": 0,
+     "meanStanding": 3457,
+     "reworkShare": 0.3997,
+     "medianReleaseWeek": 100,
+     "bankrupt": 81,
+     "msPerRun": 1.9
+    },
+    {
+     "id": "previsSkip",
+     "label": "No storyboards or previs",
+     "seeds": 200,
+     "medianCopies": 11108.5,
+     "meanCopies": 28663,
+     "p10Copies": 0,
+     "p90Copies": 71682,
+     "medianProfit": -1413444,
+     "pCost": 0.72,
+     "pQuality": 0.44,
+     "pTeam": 0.815,
+     "meanStanding": 19041,
+     "reworkShare": 0.3828,
+     "medianReleaseWeek": 70,
+     "bankrupt": 22,
+     "msPerRun": 1.5
+    },
+    {
+     "id": "previsPlus",
+     "label": "Extended storyboards and previs",
+     "seeds": 200,
+     "medianCopies": 15317.5,
+     "meanCopies": 41041,
+     "p10Copies": 1823,
+     "p90Copies": 103027,
+     "medianProfit": -1171243,
+     "pCost": 0.815,
+     "pQuality": 0.675,
+     "pTeam": 0.825,
+     "meanStanding": 30529,
+     "reworkShare": 0.245,
+     "medianReleaseWeek": 66,
+     "bankrupt": 12,
+     "msPerRun": 1.1
+    },
+    {
+     "id": "qaSkip",
+     "label": "Ship at the start of QA",
+     "seeds": 200,
+     "medianCopies": 11345.5,
+     "meanCopies": 27648,
+     "p10Copies": 1462,
+     "p90Copies": 70647,
+     "medianProfit": -1111257,
+     "pCost": 0.87,
+     "pQuality": 0.535,
+     "pTeam": 0.835,
+     "meanStanding": 19187,
+     "reworkShare": 0.272,
+     "medianReleaseWeek": 57,
+     "bankrupt": 5,
+     "msPerRun": 1.1
+    },
+    {
+     "id": "qaPlus",
+     "label": "QA phase × 1.5",
+     "seeds": 200,
+     "medianCopies": 17293.5,
+     "meanCopies": 47860,
+     "p10Copies": 1288,
+     "p90Copies": 117449,
+     "medianProfit": -1200062,
+     "pCost": 0.79,
+     "pQuality": 0.715,
+     "pTeam": 0.82,
+     "meanStanding": 36424,
+     "reworkShare": 0.2541,
+     "medianReleaseWeek": 68,
+     "bankrupt": 16,
+     "msPerRun": 1.3
+    },
+    {
+     "id": "opportunist",
+     "label": "Take every opportunity",
+     "seeds": 200,
+     "medianCopies": 25395.5,
+     "meanCopies": 72637,
+     "p10Copies": 0,
+     "p90Copies": 192722,
+     "medianProfit": -1359313,
+     "pCost": 0.445,
+     "pQuality": 0.73,
+     "pTeam": 0.8,
+     "meanStanding": 46542,
+     "reworkShare": 0.2751,
+     "medianReleaseWeek": 86,
+     "bankrupt": 36,
+     "msPerRun": 1.5
+    },
+    {
+     "id": "evChooser",
+     "label": "Take an opportunity when its computed opportunity cost says so",
+     "seeds": 40,
+     "medianCopies": 35435.5,
+     "meanCopies": 68867,
+     "p10Copies": 4616,
+     "p90Copies": 238614,
+     "medianProfit": -1095767,
+     "pCost": 0.65,
+     "pQuality": 0.825,
+     "pTeam": 0.775,
+     "meanStanding": 49392,
+     "reworkShare": 0.246,
+     "medianReleaseWeek": 80.5,
+     "bankrupt": 3,
+     "msPerRun": 405.5
+    },
+    {
+     "id": "marketingHeavy",
+     "label": "Marketing × 3",
+     "seeds": 200,
+     "medianCopies": 20930,
+     "meanCopies": 60908,
+     "p10Copies": 0,
+     "p90Copies": 156469,
+     "medianProfit": -1348650,
+     "pCost": 0.555,
+     "pQuality": 0.58,
+     "pTeam": 0.83,
+     "meanStanding": 42399,
+     "reworkShare": 0.2597,
+     "medianReleaseWeek": 64,
+     "bankrupt": 33,
+     "msPerRun": 2.4
+    },
+    {
+     "id": "marketingLight",
+     "label": "Marketing × 0.3",
+     "seeds": 200,
+     "medianCopies": 8550,
+     "meanCopies": 20560,
+     "p10Copies": 1017,
+     "p90Copies": 50106,
+     "medianProfit": -1188495,
+     "pCost": 0.865,
+     "pQuality": 0.69,
+     "pTeam": 0.825,
+     "meanStanding": 15409,
+     "reworkShare": 0.2675,
+     "medianReleaseWeek": 64,
+     "bankrupt": 6,
+     "msPerRun": 2.2
+    },
+    {
+     "id": "holdDate",
+     "label": "Hold the announced date",
+     "seeds": 200,
+     "medianCopies": 5804,
+     "meanCopies": 19464,
+     "p10Copies": 654,
+     "p90Copies": 50729,
+     "medianProfit": -1186932,
+     "pCost": 1,
+     "pQuality": 0.315,
+     "pTeam": 0.855,
+     "meanStanding": 15111,
+     "reworkShare": 0.2871,
+     "medianReleaseWeek": 53,
+     "bankrupt": 0,
+     "msPerRun": 1.8
+    },
+    {
+     "id": "polishLate",
+     "label": "Slip 8 weeks to polish",
+     "seeds": 200,
+     "medianCopies": 17977.5,
+     "meanCopies": 46715,
+     "p10Copies": 1060,
+     "p90Copies": 118358,
+     "medianProfit": -1300847,
+     "pCost": 0.735,
+     "pQuality": 0.72,
+     "pTeam": 0.815,
+     "meanStanding": 36577,
+     "reworkShare": 0.2645,
+     "medianReleaseWeek": 72,
+     "bankrupt": 20,
+     "msPerRun": 2.6
+    },
+    {
+     "id": "restRotation",
+     "label": "40 h and a rest week every 10 weeks",
+     "seeds": 200,
+     "medianCopies": 15217,
+     "meanCopies": 40451,
+     "p10Copies": 881,
+     "p90Copies": 97427,
+     "medianProfit": -1288004,
+     "pCost": 0.745,
+     "pQuality": 0.67,
+     "pTeam": 0.815,
+     "meanStanding": 29863,
+     "reworkShare": 0.2644,
+     "medianReleaseWeek": 71,
+     "bankrupt": 21,
+     "msPerRun": 2.2
+    }
+   ],
+   "checks": {
+    "B1": {
+     "pass": true,
+     "note": "most wins: opportunist 0.395 of 200 seeds (13 fixed strategies)",
+     "wins": {
+      "default": 2,
+      "crunchLate": 0,
+      "crunchAlways": 0,
+      "previsSkip": 1,
+      "previsPlus": 11,
+      "qaSkip": 5,
+      "qaPlus": 27,
+      "opportunist": 79,
+      "marketingHeavy": 54,
+      "marketingLight": 2,
+      "holdDate": 5,
+      "polishLate": 12,
+      "restRotation": 2
+     }
+    },
+    "B2": {
+     "pass": true,
+     "note": "Pareto front over (median copies, median profit, P(quality), P(team)): previsPlus, qaSkip, qaPlus, opportunist, marketingHeavy, marketingLight, holdDate, polishLate",
+     "front": [
+      "previsPlus",
+      "qaSkip",
+      "qaPlus",
+      "opportunist",
+      "marketingHeavy",
+      "marketingLight",
+      "holdDate",
+      "polishLate"
+     ]
+    },
+    "B3": {
+     "pass": true,
+     "note": "P(team) rank 1 (0); on front: false; median copies 2625 vs highest 25395.5"
+    },
+    "B4": {
+     "pass": false,
+     "note": "qaSkip P(quality) 0.535 vs default 0.66 (needs ≤ 0.330)"
+    },
+    "B5": {
+     "pass": true,
+     "note": "mean standing on 40 paired seeds: evChooser 49392, default 17140, opportunist 39590"
+    },
+    "B6": {
+     "pass": true,
+     "note": "rework default 0.2659, previsSkip 0.3828, previsPlus 0.245; standing default 29465, previsSkip 19041, previsPlus 30529 (3.6%)"
+    },
+    "B7": {
+     "pass": true,
+     "note": "crunchLate rework 0.2779 vs 0.2659; P(team) 0.815 vs 0.825"
+    },
+    "B8": {
+     "pass": false,
+     "note": "options below 10%: C2.required 0.035"
+    }
+   },
+   "seeds": 200
+  },
+  "film": {
+   "rows": [
+    {
+     "id": "default",
+     "label": "Default plan",
+     "seeds": 200,
+     "medianCopies": 24331.5,
+     "meanCopies": 68422,
+     "p10Copies": 3369,
+     "p90Copies": 221086,
+     "medianProfit": -2090054,
+     "pCost": 0.86,
+     "pQuality": 0.46,
+     "pTeam": 0.815,
+     "meanStanding": 49115,
+     "reworkShare": 0.2644,
+     "medianReleaseWeek": 71,
+     "bankrupt": 6,
+     "msPerRun": 2.5
+    },
+    {
+     "id": "crunchLate",
+     "label": "60 h in the last 8 weeks before the planned date",
+     "seeds": 200,
+     "medianCopies": 22456.5,
+     "meanCopies": 61972,
+     "p10Copies": 3035,
+     "p90Copies": 176745,
+     "medianProfit": -2154324,
+     "pCost": 0.815,
+     "pQuality": 0.405,
+     "pTeam": 0.805,
+     "meanStanding": 43196,
+     "reworkShare": 0.2733,
+     "medianReleaseWeek": 74,
+     "bankrupt": 8,
+     "msPerRun": 2.1
+    },
+    {
+     "id": "crunchAlways",
+     "label": "60 h every week",
+     "seeds": 200,
+     "medianCopies": 2482,
+     "meanCopies": 18518,
+     "p10Copies": 0,
+     "p90Copies": 44574,
+     "medianProfit": -3273555,
+     "pCost": 0.275,
+     "pQuality": 0.065,
+     "pTeam": 0,
+     "meanStanding": 5406,
+     "reworkShare": 0.4351,
+     "medianReleaseWeek": 126,
+     "bankrupt": 90,
+     "msPerRun": 2.7
+    },
+    {
+     "id": "previsSkip",
+     "label": "No storyboards or previs",
+     "seeds": 200,
+     "medianCopies": 10228,
+     "meanCopies": 39060,
+     "p10Copies": 0,
+     "p90Copies": 113770,
+     "medianProfit": -2721470,
+     "pCost": 0.52,
+     "pQuality": 0.215,
+     "pTeam": 0.795,
+     "meanStanding": 22240,
+     "reworkShare": 0.4082,
+     "medianReleaseWeek": 86,
+     "bankrupt": 36,
+     "msPerRun": 2
+    },
+    {
+     "id": "previsPlus",
+     "label": "Extended storyboards and previs",
+     "seeds": 200,
+     "medianCopies": 23421,
+     "meanCopies": 64351,
+     "p10Copies": 4007,
+     "p90Copies": 190161,
+     "medianProfit": -2015369,
+     "pCost": 0.885,
+     "pQuality": 0.5,
+     "pTeam": 0.82,
+     "meanStanding": 46188,
+     "reworkShare": 0.2369,
+     "medianReleaseWeek": 70,
+     "bankrupt": 5,
+     "msPerRun": 1.9
+    },
+    {
+     "id": "qaSkip",
+     "label": "Ship at the start of QA",
+     "seeds": 200,
+     "medianCopies": 16520,
+     "meanCopies": 54690,
+     "p10Copies": 3164,
+     "p90Copies": 138783,
+     "medianProfit": -1987843,
+     "pCost": 0.92,
+     "pQuality": 0.33,
+     "pTeam": 0.835,
+     "meanStanding": 37744,
+     "reworkShare": 0.2561,
+     "medianReleaseWeek": 63,
+     "bankrupt": 3,
+     "msPerRun": 1.8
+    },
+    {
+     "id": "qaPlus",
+     "label": "QA phase × 1.5",
+     "seeds": 200,
+     "medianCopies": 26846.5,
+     "meanCopies": 73661,
+     "p10Copies": 3912,
+     "p90Copies": 229803,
+     "medianProfit": -2081652,
+     "pCost": 0.845,
+     "pQuality": 0.485,
+     "pTeam": 0.815,
+     "meanStanding": 53736,
+     "reworkShare": 0.2639,
+     "medianReleaseWeek": 72,
+     "bankrupt": 6,
+     "msPerRun": 2.3
+    },
+    {
+     "id": "opportunist",
+     "label": "Take every opportunity",
+     "seeds": 200,
+     "medianCopies": 34523,
+     "meanCopies": 97382,
+     "p10Copies": 3548,
+     "p90Copies": 301875,
+     "medianProfit": -2161931,
+     "pCost": 0.785,
+     "pQuality": 0.6,
+     "pTeam": 0.82,
+     "meanStanding": 72439,
+     "reworkShare": 0.2597,
+     "medianReleaseWeek": 76,
+     "bankrupt": 11,
+     "msPerRun": 2.4
+    },
+    {
+     "id": "evChooser",
+     "label": "Take an opportunity when its computed opportunity cost says so",
+     "seeds": 40,
+     "medianCopies": 28699.5,
+     "meanCopies": 92553,
+     "p10Copies": 4994,
+     "p90Copies": 306529,
+     "medianProfit": -2190988,
+     "pCost": 0.775,
+     "pQuality": 0.65,
+     "pTeam": 0.8,
+     "meanStanding": 72881,
+     "reworkShare": 0.2677,
+     "medianReleaseWeek": 77,
+     "bankrupt": 1,
+     "msPerRun": 376.1
+    },
+    {
+     "id": "marketingHeavy",
+     "label": "Marketing × 3",
+     "seeds": 200,
+     "medianCopies": 33114.5,
+     "meanCopies": 84913,
+     "p10Copies": 4804,
+     "p90Copies": 268802,
+     "medianProfit": -2205525,
+     "pCost": 0.78,
+     "pQuality": 0.44,
+     "pTeam": 0.815,
+     "meanStanding": 58485,
+     "reworkShare": 0.2639,
+     "medianReleaseWeek": 71,
+     "bankrupt": 10,
+     "msPerRun": 1.9
+    },
+    {
+     "id": "marketingLight",
+     "label": "Marketing × 0.3",
+     "seeds": 200,
+     "medianCopies": 18078,
+     "meanCopies": 55892,
+     "p10Copies": 2509,
+     "p90Copies": 176925,
+     "medianProfit": -2052400,
+     "pCost": 0.885,
+     "pQuality": 0.46,
+     "pTeam": 0.815,
+     "meanStanding": 40926,
+     "reworkShare": 0.2646,
+     "medianReleaseWeek": 71,
+     "bankrupt": 5,
+     "msPerRun": 1.9
+    },
+    {
+     "id": "holdDate",
+     "label": "Hold the announced date",
+     "seeds": 200,
+     "medianCopies": 7035.5,
+     "meanCopies": 28518,
+     "p10Copies": 1116,
+     "p90Copies": 81869,
+     "medianProfit": -1926584,
+     "pCost": 0.995,
+     "pQuality": 0.22,
+     "pTeam": 0.84,
+     "meanStanding": 20932,
+     "reworkShare": 0.2358,
+     "medianReleaseWeek": 57,
+     "bankrupt": 0,
+     "msPerRun": 1.9
+    },
+    {
+     "id": "polishLate",
+     "label": "Slip 8 weeks to polish",
+     "seeds": 200,
+     "medianCopies": 29773.5,
+     "meanCopies": 85747,
+     "p10Copies": 4229,
+     "p90Copies": 257840,
+     "medianProfit": -2221926,
+     "pCost": 0.805,
+     "pQuality": 0.515,
+     "pTeam": 0.805,
+     "meanStanding": 63368,
+     "reworkShare": 0.2644,
+     "medianReleaseWeek": 79,
+     "bankrupt": 8,
+     "msPerRun": 2.2
+    },
+    {
+     "id": "restRotation",
+     "label": "40 h and a rest week every 10 weeks",
+     "seeds": 200,
+     "medianCopies": 22162,
+     "meanCopies": 65397,
+     "p10Copies": 3147,
+     "p90Copies": 210355,
+     "medianProfit": -2215513,
+     "pCost": 0.805,
+     "pQuality": 0.475,
+     "pTeam": 0.81,
+     "meanStanding": 46213,
+     "reworkShare": 0.2619,
+     "medianReleaseWeek": 76.5,
+     "bankrupt": 9,
+     "msPerRun": 2.2
+    }
+   ],
+   "checks": {
+    "B1": {
+     "pass": true,
+     "note": "most wins: opportunist 0.390 of 200 seeds (13 fixed strategies)",
+     "wins": {
+      "default": 3,
+      "crunchLate": 2,
+      "crunchAlways": 0,
+      "previsSkip": 10,
+      "previsPlus": 10,
+      "qaSkip": 6,
+      "qaPlus": 9,
+      "opportunist": 78,
+      "marketingHeavy": 55,
+      "marketingLight": 1,
+      "holdDate": 4,
+      "polishLate": 14,
+      "restRotation": 8
+     }
+    },
+    "B2": {
+     "pass": true,
+     "note": "Pareto front over (median copies, median profit, P(quality), P(team)): previsPlus, qaSkip, qaPlus, opportunist, holdDate",
+     "front": [
+      "previsPlus",
+      "qaSkip",
+      "qaPlus",
+      "opportunist",
+      "holdDate"
+     ]
+    },
+    "B3": {
+     "pass": true,
+     "note": "P(team) rank 1 (0); on front: false; median copies 2482 vs highest 34523"
+    },
+    "B4": {
+     "pass": false,
+     "note": "qaSkip P(quality) 0.33 vs default 0.46 (needs ≤ 0.230)"
+    },
+    "B5": {
+     "pass": true,
+     "note": "mean standing on 40 paired seeds: evChooser 72881, default 33301, opportunist 56041"
+    },
+    "B6": {
+     "pass": true,
+     "note": "rework default 0.2644, previsSkip 0.4082, previsPlus 0.2369; standing default 49115, previsSkip 22240, previsPlus 46188 (-6.0%)"
+    },
+    "B7": {
+     "pass": true,
+     "note": "crunchLate rework 0.2733 vs 0.2644; P(team) 0.805 vs 0.815"
+    },
+    "B8": {
+     "pass": false,
+     "note": "options below 10%: C2.required 0.04; C7.hold 0.075 (not applicable in film: C3)"
+    }
+   },
+   "seeds": 200
+  }
+ },
+ "opportunity": {
+  "sizes": {
+   "OC5": {
+    "forecastN": 6,
+    "statesPerOpportunity": 30,
+    "spec": {
+     "forecastN": 64,
+     "states": 200
+    },
+    "why": "reduced to keep the file under a few minutes; the share is a proportion over states, the forecast only orders take against the best alternative"
+   }
+  },
+  "results": {
+   "OC1": {
+    "n": 12,
+    "rows": [
+     {
+      "id": "newMechanic",
+      "mode": "game",
+      "seed": 3,
+      "week": 8,
+      "best": "test",
+      "cost": 53537,
+      "take": 56356
+     },
+     {
+      "id": "demoFest",
+      "mode": "game",
+      "seed": 5,
+      "week": 21,
+      "best": "test",
+      "cost": 36805,
+      "take": 33106
+     },
+     {
+      "id": "longTake",
+      "mode": "film",
+      "seed": 4,
+      "week": 8,
+      "best": "marketing",
+      "cost": 59917,
+      "take": 49693
+     },
+     {
+      "id": "gradeMix",
+      "mode": "film",
+      "seed": 6,
+      "week": 31,
+      "best": "marketing",
+      "cost": 85650,
+      "take": 73274
+     }
+    ],
+    "pass": true
+   },
+   "OC2": {
+    "options": [
+     "take",
+     "decline",
+     "polish",
+     "test",
+     "rest"
+    ],
+    "seedsPerOption": 10,
+    "identical": true,
+    "pass": true
+   },
+   "OC4": {
+    "n": 16,
+    "statesEach": 5,
+    "bestAlternativeCounts": {
+     "nearReleaseManyMajors": {
+      "test": 5
+     },
+     "tiredTeam": {
+      "decline": 1,
+      "test": 4
+     },
+     "earlyNoDefects": {
+      "decline": 4,
+      "test": 1
+     }
+    },
+    "pass": false
+   },
+   "OC5": {
+    "perOpportunity": {
+     "longTake": {
+      "states": 30,
+      "shareNetPositive": 0.3,
+      "p": 0.5,
+      "realisedP": 0.5095,
+      "medianWeeksToEffect": 53,
+      "meanPTakeBetter": 0.478,
+      "bestAlternatives": {
+       "marketing": 15,
+       "rest": 7,
+       "test": 4,
+       "polish": 4
+      }
+     },
+     "originalScore": {
+      "states": 30,
+      "shareNetPositive": 0.6,
+      "p": 0.85,
+      "realisedP": 0.8545,
+      "medianWeeksToEffect": 50.5,
+      "meanPTakeBetter": 0.678,
+      "bestAlternatives": {
+       "marketing": 5,
+       "decline": 8,
+       "test": 8,
+       "rest": 5,
+       "polish": 4
+      }
+     },
+     "festivalCut": {
+      "states": 30,
+      "shareNetPositive": 0.567,
+      "p": 1,
+      "realisedP": 1,
+      "medianWeeksToEffect": 45,
+      "meanPTakeBetter": 0.517,
+      "bestAlternatives": {
+       "test": 14,
+       "polish": 9,
+       "marketing": 6,
+       "decline": 1
+      }
+     },
+     "testScreening": {
+      "states": 30,
+      "shareNetPositive": 0.367,
+      "p": 0.7,
+      "realisedP": 0.695,
+      "medianWeeksToEffect": 45,
+      "meanPTakeBetter": 0.578,
+      "bestAlternatives": {
+       "test": 16,
+       "marketing": 6,
+       "polish": 5,
+       "rest": 3
+      }
+     },
+     "actionPrevis": {
+      "states": 30,
+      "shareNetPositive": 0.4,
+      "p": 1,
+      "realisedP": 1,
+      "medianWeeksToEffect": 50.5,
+      "meanPTakeBetter": 0.511,
+      "bestAlternatives": {
+       "test": 13,
+       "polish": 5,
+       "rest": 6,
+       "decline": 6
+      }
+     },
+     "gradeMix": {
+      "states": 30,
+      "shareNetPositive": 0.367,
+      "p": 0.9,
+      "realisedP": 0.9035,
+      "medianWeeksToEffect": 40,
+      "meanPTakeBetter": 0.528,
+      "bestAlternatives": {
+       "marketing": 5,
+       "test": 19,
+       "polish": 6
+      }
+     },
+     "newMechanic": {
+      "states": 30,
+      "shareNetPositive": 0.733,
+      "p": 0.3,
+      "realisedP": 0.3055,
+      "medianWeeksToEffect": 61,
+      "meanPTakeBetter": 0.572,
+      "bestAlternatives": {
+       "test": 7,
+       "rest": 10,
+       "decline": 9,
+       "polish": 4
+      }
+     },
+     "engineFeature": {
+      "states": 30,
+      "shareNetPositive": 0.467,
+      "p": 0.5,
+      "realisedP": 0.4895,
+      "medianWeeksToEffect": 54,
+      "meanPTakeBetter": 0.589,
+      "bestAlternatives": {
+       "test": 8,
+       "polish": 11,
+       "rest": 4,
+       "decline": 7
+      }
+     },
+     "demoFest": {
+      "states": 30,
+      "shareNetPositive": 0.1,
+      "p": 0.8,
+      "realisedP": 0.8115,
+      "medianWeeksToEffect": 48,
+      "meanPTakeBetter": 0.322,
+      "bestAlternatives": {
+       "marketing": 9,
+       "polish": 8,
+       "test": 12,
+       "decline": 1
+      }
+     },
+     "polishMonth": {
+      "states": 30,
+      "shareNetPositive": 0.467,
+      "p": 1,
+      "realisedP": 1,
+      "medianWeeksToEffect": 24,
+      "meanPTakeBetter": 0.428,
+      "bestAlternatives": {
+       "decline": 2,
+       "test": 28
+      }
+     },
+     "localise": {
+      "states": 30,
+      "shareNetPositive": 0.167,
+      "p": 1,
+      "realisedP": 1,
+      "medianWeeksToEffect": 25,
+      "meanPTakeBetter": 0.328,
+      "bestAlternatives": {
+       "marketing": 11,
+       "test": 18,
+       "decline": 1
+      }
+     },
+     "trailerRecut": {
+      "states": 30,
+      "shareNetPositive": 0.2,
+      "p": 0.7,
+      "realisedP": 0.6985,
+      "medianWeeksToEffect": 26,
+      "meanPTakeBetter": 0.456,
+      "bestAlternatives": {
+       "test": 19,
+       "polish": 5,
+       "marketing": 5,
+       "decline": 1
+      }
+     },
+     "accessibility": {
+      "states": 30,
+      "shareNetPositive": 0.5,
+      "p": 1,
+      "realisedP": 1,
+      "medianWeeksToEffect": 34,
+      "meanPTakeBetter": 0.606,
+      "bestAlternatives": {
+       "test": 14,
+       "marketing": 5,
+       "polish": 6,
+       "decline": 5
+      }
+     }
+    },
+    "newMechanicLater": true,
+    "newMechanicLessSure": true,
+    "fails": [],
+    "pass": true
+   },
+   "OC3": {
+    "n": 64,
+    "states": 48,
+    "takeWorse": 48,
+    "share": 1,
+    "pass": true
+   }
+  }
+ },
+ "tests": {
+  "date": "2026-12-07",
+  "command": "node --test <file> (from R, one file at a time)",
+  "runs": [
+   {
+    "file": "tests/params.test.mjs",
+    "exit": 0,
+    "seconds": 1,
+    "load": 2.7,
+    "tests": 4,
+    "pass": 4,
+    "fail": 0,
+    "failed": []
+   },
+   {
+    "file": "tests/sim-core.test.mjs",
+    "exit": 0,
+    "seconds": 5,
+    "load": 2.73,
+    "tests": 6,
+    "pass": 6,
+    "fail": 0,
+    "failed": []
+   },
+   {
+    "file": "tests/sim-truth.test.mjs",
+    "exit": 0,
+    "seconds": 26,
+    "load": 2.88,
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "failed": []
+   },
+   {
+    "file": "tests/sim-opportunity.test.mjs",
+    "exit": 1,
+    "seconds": 56,
+    "load": 3.16,
+    "tests": 5,
+    "pass": 4,
+    "fail": 1,
+    "failed": [
+     "OC4 the best alternative depends on the state"
+    ]
+   },
+   {
+    "file": "tests/sim-balance.test.mjs",
+    "exit": 1,
+    "seconds": 55,
+    "load": 2.9,
+    "tests": 2,
+    "pass": 0,
+    "fail": 2,
+    "failed": [
+     "balance game: B1–B8",
+     "balance film: B1–B8"
+    ]
+   },
+   {
+    "file": "tests/sim-perf.test.mjs",
+    "exit": 0,
+    "seconds": 2,
+    "load": 3.07,
+    "tests": 3,
+    "pass": 3,
+    "fail": 0,
+    "failed": []
+   },
+   {
+    "file": "tests/sim-fixtures.test.mjs",
+    "exit": 0,
+    "seconds": 0,
+    "load": 3.07,
+    "tests": 1,
+    "pass": 1,
+    "fail": 0,
+    "failed": []
+   },
+   {
+    "file": "dev/scene-layout.test.mjs",
+    "exit": 0,
+    "seconds": 0,
+    "load": 3.07,
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "failed": []
+   },
+   {
+    "file": "index-patch/index-patch.test.mjs",
+    "exit": 0,
+    "seconds": 1,
+    "load": 3.07,
+    "tests": 8,
+    "pass": 8,
+    "fail": 0,
+    "failed": []
+   }
+  ]
+ },
+ "harness": {
+  "date": "2026-12-07",
+  "harness": "node ../harness/shoot.mjs --root tree --gpu webgl --wait 8000",
+  "runs": [
+   {
+    "name": "game-1280",
+    "page": "staredecisisarts/index.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "13 pins and 13 tags after mount; team, sources, parameters, difficulties and charts filled",
+    "probe": {
+     "pins": 13,
+     "tags": 13,
+     "stageNoteHidden": true,
+     "teamRows": 10,
+     "sources": 49,
+     "params": 210,
+     "difficulties": 21,
+     "charts": 5,
+     "turn": "CONCEPT | Week 0 | Civil Wars | CASH | CAD 2.00M | Budget CAD 2.00M · spent CAD 0 | NET COPIES | 0 | Not released | REVIEW ESTIMATE | 71 | Band 61–81 · bar 70 | PRODUCER'S PLAN | Week 51 | Worst case week 59 | FORECAST RELEASE | wk 63 (wk 37–wk 91) | 64 futures, median (10–90%) | FORECAST COPIES | 15,390 (1,713–68,405) | Profit −CAD 1.09M (median) | CHANCE OF EACH STANDARD | 86% · 69% · 89% | Cost",
+     "sourcesHosts": [
+      "fonts.googleapis.com"
+     ]
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 10,
+    "load": 3.52,
+    "shot": "shots/build-pages/game-1280.png"
+   },
+   {
+    "name": "game-390",
+    "page": "staredecisisarts/index.html",
+    "width": 390,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "the same at 390 px; no sideways scroll",
+    "probe": {
+     "pins": 13,
+     "tags": 13,
+     "stageNoteHidden": true,
+     "teamRows": 10,
+     "sources": 49,
+     "params": 210,
+     "difficulties": 21,
+     "charts": 5,
+     "turn": "CONCEPT | Week 0 | Civil Wars | CASH | CAD 2.00M | Budget CAD 2.00M · spent CAD 0 | NET COPIES | 0 | Not released | REVIEW ESTIMATE | 71 | Band 61–81 · bar 70 | PRODUCER'S PLAN | Week 51 | Worst case week 59 | FORECAST RELEASE | wk 57 (wk 40–wk 86) | 32 futures, median (10–90%) | FORECAST COPIES | 9,115 (1,840–76,723) | Profit −CAD 1.06M (median) | CHANCE OF EACH STANDARD | 91% · 59% · 78% | Cost ",
+     "sourcesHosts": [
+      "fonts.googleapis.com"
+     ]
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 10,
+    "load": 3.47,
+    "shot": "shots/build-pages/game-390.png"
+   },
+   {
+    "name": "game-1280-10weeks",
+    "page": "staredecisisarts/index.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "start a game from the form, play 10 weeks; ledger, inbox and charts update; the run is saved",
+    "probe": {
+     "week": "10",
+     "ledgerRows": 10,
+     "ledger": "Totals by category | CATEGORY\tCAD | Payroll\t−CAD 162,038 | Rent and operating costs\t−CAD 12,166 | Seats (software, hardware)\t−CAD 15,000 | NET SO FAR\t−CAD 189,204 | SPENT OF THE BUDGET\tCAD 189,204 of CAD 2,000,000 | CASH\tCAD 1,810,796",
+     "inbox": "Nothing needs an answer this week. Creative chances arrive at random while their phase is open (game value: 12% of eligible weeks). Cases arrive when their trigger happens.",
+     "msg": "Played 1 week. A quiet week: everyone kept to their work.",
+     "charts": 5,
+     "saved": true
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 16,
+    "load": 3.36,
+    "shot": "shots/build-pages/game-1280-10weeks.png"
+   },
+   {
+    "name": "game-fig-o4",
+    "page": "staredecisisarts/index.html#fig-o4",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "the card shows Fig. 4 and Kenji Laval; pin 4 is on",
+    "probe": {
+     "card": "‹ | › | × |  | FIG. 4 · OFFICE 4 · BOARDS |  | Kenji Laval |  | Concept and storyboard artist |  | THIS WEEK | Concept art of the ring and the haulers | HOURS | 40 h last week · load 1.00 | MORALE | 75 | FATIGUE | 0 | STATUS | Focused |  | Morale, fatigue and load are game values. |  | WHY THIS OFFI",
+     "pinOn": [
+      "4"
+     ]
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 13,
+    "load": 3.31,
+    "shot": "shots/build-pages/game-fig-o4.png"
+   },
+   {
+    "name": "game-drawcalls",
+    "page": "staredecisisarts/index.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "draw calls and triangles per frame, whole studio",
+    "probe": {
+     "first": {
+      "ms": 1215,
+      "calls": 399,
+      "tris": 136118
+     },
+     "max": {
+      "calls": 400,
+      "tris": 136406
+     },
+     "last": {
+      "calls": 221,
+      "tris": 69008
+     },
+     "frames": 134
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 15,
+    "load": 3.38,
+    "shot": "shots/build-pages/game-drawcalls.png"
+   },
+   {
+    "name": "plan-1280",
+    "page": "staredecisisarts/plan.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "13 room footprints, facts row, ten office cards",
+    "probe": {
+     "rooms": 13,
+     "on": [],
+     "facts": "167.4m² | under roof, 18.6 × 9.0 m (1,801.9 sq ft, the area the rent is paid on) | 10offices | of 10.8 m² each, 108.0 m² in all | 11.8m | from the writer’s chair to QA, through two doors | 45 | paths between ten people, n(n − 1)/2",
+     "offices": 13,
+     "sel": "Select a room on the plan, or an office below."
+    },
+    "errors": [],
+    "noise": 0,
+    "seconds": 9,
+    "load": 3.16,
+    "shot": "shots/build-pages/plan-1280.png"
+   },
+   {
+    "name": "plan-390",
+    "page": "staredecisisarts/plan.html",
+    "width": 390,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "the same at 390 px; the plan scrolls inside its frame",
+    "probe": {
+     "rooms": 13,
+     "on": [],
+     "facts": "167.4m² | under roof, 18.6 × 9.0 m (1,801.9 sq ft, the area the rent is paid on) | 10offices | of 10.8 m² each, 108.0 m² in all | 11.8m | from the writer’s chair to QA, through two doors | 45 | paths between ten people, n(n − 1)/2",
+     "offices": 13,
+     "sel": "Select a room on the plan, or an office below."
+    },
+    "errors": [],
+    "noise": 0,
+    "seconds": 8,
+    "load": 2.98,
+    "shot": "shots/build-pages/plan-390.png"
+   },
+   {
+    "name": "plan-fig-o7",
+    "page": "staredecisisarts/plan.html#fig-o7",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "office 7 selected on load",
+    "probe": {
+     "rooms": 13,
+     "on": [
+      "Office 7, Samir Bouchard, pipeline technical director on a film, programmer on a game"
+     ],
+     "facts": "167.4m² | under roof, 18.6 × 9.0 m (1,801.9 sq ft, the area the rent is paid on) | 10offices | of 10.8 m² each, 108.0 m² in all | 11.8m | from the writer’s chair to QA, through two doors | 45 | paths between ten people, n(n − 1)/2",
+     "offices": 13,
+     "sel": "Office 7 · Samir Bouchard, pipeline technical director on a film. Between animation and the edit: builds, tools and the render queue. Read the office card · open it in the game"
+    },
+    "errors": [],
+    "noise": 0,
+    "seconds": 9,
+    "load": 2.99,
+    "shot": "shots/build-pages/plan-fig-o7.png"
+   },
+   {
+    "name": "plan-fig-o7-390",
+    "page": "staredecisisarts/plan.html#fig-o7",
+    "width": 390,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "office 7 selected on load at 390 px",
+    "probe": {
+     "rooms": 13,
+     "on": [
+      "Office 7, Samir Bouchard, pipeline technical director on a film, programmer on a game"
+     ],
+     "facts": "167.4m² | under roof, 18.6 × 9.0 m (1,801.9 sq ft, the area the rent is paid on) | 10offices | of 10.8 m² each, 108.0 m² in all | 11.8m | from the writer’s chair to QA, through two doors | 45 | paths between ten people, n(n − 1)/2",
+     "offices": 13,
+     "sel": "Office 7 · Samir Bouchard, pipeline technical director on a film. Between animation and the edit: builds, tools and the render queue. Read the office card · open it in the game"
+    },
+    "errors": [],
+    "noise": 0,
+    "seconds": 8,
+    "load": 2.99,
+    "shot": "shots/build-pages/plan-fig-o7-390.png"
+   },
+   {
+    "name": "progress-1280",
+    "page": "staredecisisarts/progress.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "renders; tables filled; none of the excluded names",
+    "probe": {
+     "tables": 10,
+     "rows": 146,
+     "banned": false,
+     "sections": [
+      "Built, tested, open.",
+      "38 files.",
+      "Nineteen truth checks, two balance tables, five opportunity-cost checks.",
+      "What went wrong, and what was done.",
+      "The backlog, ranked.",
+      "Elsewhere in the Index."
+     ]
+    },
+    "errors": [],
+    "noise": 0,
+    "seconds": 9,
+    "load": 3,
+    "shot": "shots/build-pages/progress-1280.png"
+   },
+   {
+    "name": "progress-390",
+    "page": "staredecisisarts/progress.html",
+    "width": 390,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "the same at 390 px",
+    "probe": {
+     "tables": 10,
+     "rows": 146,
+     "banned": false,
+     "sections": [
+      "Built, tested, open.",
+      "38 files.",
+      "Nineteen truth checks, two balance tables, five opportunity-cost checks.",
+      "What went wrong, and what was done.",
+      "The backlog, ranked.",
+      "Elsewhere in the Index."
+     ]
+    },
+    "errors": [],
+    "noise": 0,
+    "seconds": 9,
+    "load": 3.16,
+    "shot": "shots/build-pages/progress-390.png"
+   },
+   {
+    "name": "home-1280",
+    "page": "index.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "Index home section: starts on view, start button hidden, note, score, pins, HUD",
+    "probe": "{\"note\":\"Drag to turn the model. Select an office or a person.\",\"startHidden\":true,\"score\":\"167 m² | under roof, 18.6 × 9.0 m | 10 offices | of 10.8 m² each | 11.8 m | from the writer’s chair to QA | 45 | paths between ten people\",\"fig\":\"Select a person in the model to see their role and their week. The full page lets you run the studio.\",\"pins\":13,\"tags\":13,\"hud\":[[\"Whole studio\",\"true\",\"rgb(31, 58, 138)\"],[\"One office\",\"false\",\"rgb(255, 255, 255)\"],[\"From above\",\"false\",\"rgb(255, 255, 255)\"],[\"Figure numbers\",\"false\",\"rgb(255, 255, 255)\"]],\"gl\":{\"first\":{\"ms\":1885,\"calls\":399,\"tris\":136118},\"max\":{\"calls\":400,\"tris\":136406},\"last\":{\"calls\":221,\"tris\":69008}}}",
+    "errors": [],
+    "noise": 4,
+    "seconds": 16,
+    "load": 3.42,
+    "shot": "shots/build-pages/home-1280.png"
+   },
+   {
+    "name": "home-390",
+    "page": "index.html",
+    "width": 390,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "the same at 390 px",
+    "probe": "{\"note\":\"Drag to turn the model. Select an office or a person.\",\"startHidden\":true,\"score\":\"167 m² | under roof, 18.6 × 9.0 m | 10 offices | of 10.8 m² each | 11.8 m | from the writer’s chair to QA | 45 | paths between ten people\",\"fig\":\"Select a person in the model to see their role and their week. The full page lets you run the studio.\",\"pins\":13,\"tags\":13,\"hud\":[[\"Whole studio\",\"true\",\"rgb(31, 58, 138)\"],[\"One office\",\"false\",\"rgb(255, 255, 255)\"],[\"From above\",\"false\",\"rgb(255, 255, 255)\"],[\"Figure numbers\",\"false\",\"rgb(255, 255, 255)\"]],\"gl\":{}}",
+    "errors": [],
+    "noise": 4,
+    "seconds": 14,
+    "load": 3.58,
+    "shot": "shots/build-pages/home-390.png"
+   },
+   {
+    "name": "topic-1280",
+    "page": "index.html#t-film-production-story-boarding-and-cinematography",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "the topic opens as Index 16 of 16",
+    "probe": {
+     "text": "INDEX 16 OF 16",
+     "katz": true,
+     "h": [],
+     "frustum": false
+    },
+    "errors": [],
+    "noise": 0,
+    "seconds": 9,
+    "load": 3.8,
+    "shot": "shots/build-pages/topic-1280.png"
+   },
+   {
+    "name": "game-opportunity",
+    "page": "staredecisisarts/index.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "play to the first creative chance; its price and the computed opportunity cost of every option, side by side",
+    "probe": {
+     "found": true,
+     "week": "17",
+     "title": "Prototype a new mechanic",
+     "price": "Price: code 4, the director 2, animation 1 person-weeks | CAD 0 | Chance it works 30%",
+     "ocRows": 5,
+     "verdict": "Opportunity cost: the same weeks on polish, worth 31,714 standing (34,606 copies, −CAD 842k profit on average). The best alternative is worth more than taking it by 1,534 standing on average; take wins in 44% of the 64 paired futures. Computed by the engine on 64 forecasts with the same luck for eve",
+     "options": [
+      "Take it",
+      "Decline and keep to the plan",
+      "The same weeks on polish",
+      "The same weeks on testing and fixes",
+      "Rest weeks instead"
+     ]
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 14,
+    "load": 4.07,
+    "shot": "shots/build-pages/game-opportunity.png"
+   },
+   {
+    "name": "play-game-1280",
+    "page": "staredecisisarts/index.html",
+    "width": 1280,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "a whole game played through the page: answer every inbox item, play to the end, read the result",
+    "probe": {
+     "ended": true,
+     "clicks": 18,
+     "answers": 10,
+     "picked": {
+      "unpaid": 1,
+      "keyScenes": 1,
+      "buildFirst": 1,
+      "hold": 1,
+      "rest": 2,
+      "open": 1,
+      "decline": 2,
+      "date": 1
+     },
+     "seconds": 5,
+     "deck": "Civil Wars, seed 2026. A year of sales after release.",
+     "big": [
+      "899 NET COPIES",
+      "−CAD 1.11M PROFIT",
+      "29 REVIEW",
+      "450 STANDING"
+     ],
+     "standards": [
+      "MISSED · QUALITY",
+      "MET · TEAM",
+      "MET · COST"
+     ],
+     "log": 28,
+     "precedents": 8,
+     "ledgerRows": 12,
+     "week": "88"
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 12,
+    "load": 4.06,
+    "shot": "shots/build-pages/play-game-1280.png"
+   },
+   {
+    "name": "play-film-390",
+    "page": "staredecisisarts/index.html",
+    "width": 390,
+    "console": 0,
+    "pageErrors": 0,
+    "blocked": 0,
+    "hscroll": false,
+    "pass": true,
+    "checked": "a whole film played through the page at 390 px",
+    "probe": {
+     "ended": true,
+     "clicks": 12,
+     "answers": 7,
+     "picked": {
+      "unpaid": 1,
+      "fixFirst": 1,
+      "extended": 1,
+      "test": 1,
+      "rest": 1,
+      "hold": 1,
+      "take": 1
+     },
+     "seconds": 4,
+     "deck": "Long Patience, seed 7. A year of sales after release.",
+     "big": [
+      "665 ADMISSIONS AND RENTALS",
+      "−CAD 2.35M PROFIT",
+      "56 REVIEW",
+      "333 STANDING"
+     ],
+     "standards": [
+      "MISSED · QUALITY",
+      "MET · TEAM",
+      "MET · COST"
+     ],
+     "log": 19,
+     "precedents": 8,
+     "ledgerRows": 12,
+     "week": "126"
+    },
+    "errors": [],
+    "noise": 4,
+    "seconds": 9,
+    "load": 4.06,
+    "shot": "shots/build-pages/play-film-390.png"
+   }
+  ],
+  "draw": {
+   "calls": 400,
+   "triangles": 136406,
+   "first": {
+    "ms": 1215,
+    "calls": 399,
+    "tris": 136118
+   }
+  },
+  "play": {
+   "mode": "game",
+   "week": "88",
+   "result": "899 NET COPIES, −CAD 1.11M PROFIT, 29 REVIEW, 450 STANDING; MISSED · QUALITY, MET · TEAM, MET · COST."
+  }
+ },
+ "met": [
+  {
+   "what": "Only Wikipedia and GitHub data could be opened for research. 29 of the 59 difficulty figures came from search-result text, so the engine uses them only as game values, labelled “reported; primary not opened”.",
+   "evidence": "Count by access in research/difficulties.json: 3 measured, 27 opened, 29 search only.",
+   "command": "node tests/progress-data.mjs (counts items by access)"
+  },
+  {
+   "what": "The ISBN first recorded for Mascelli’s The Five C’s of Cinematography, 1879505414, fails the ISBN-10 checksum. The valid form is 1-879505-41-X; the topic cites the ISBN-13 978-1-879505-41-4.",
+   "evidence": "Checksum of 1879505414: invalid; computed check digit for 187950541: X.",
+   "command": "node tests/progress-data.mjs (recomputes the checksum)"
+  },
+  {
+   "what": "Wikipedia’s Projective geometry article gives Filippo Brunelleschi the dates 1404–1472. Those are Leon Battista Alberti’s dates; Wikipedia’s own Brunelleschi article gives 1377–1446. The topic trail does not use the wrong dates.",
+   "evidence": "Read in the cached wikitext and in the live articles on 7 December 2026.",
+   "command": "grep -o \"Filippo Brunelleschi]] ([^)]*)\" tree-test/wiki-cache/Projective_geometry.wiki"
+  },
+  {
+   "what": "The page ranges of the book’s chapters on analytic geometry and on curves and surfaces could not be checked, so the new topic cites only chapters already in the Index’s key (XVI and II).",
+   "evidence": "index-patch/book-chapters.json is {}.",
+   "command": "cat index-patch/book-chapters.json"
+  },
+  {
+   "what": "The design spec put the doors of offices 5 and 6 inside the server closet. The model moved them to x 16.85 m, which shortened the longest desk-to-desk walk from 17.82 to 16.62 m and the work route from 58.77 to 55.94 m.",
+   "evidence": "layout.facts(): longest 16.62 m (o1 to o5), route 55.94 m.",
+   "command": "node -e \"import('./site/staredecisisarts/js/layout.js').then(m=>console.log(m.facts()))\""
+  },
+  {
+   "what": "Of the 38 dated steps on the topic’s trail, 34 matched the opened Wikipedia article on first check. Nine steps were rewritten to say only what the article says, and two were dropped because no Wikipedia article gives them (Arijon, 1976; Pudovkin in English, 1929). Both books stay in further reading.",
+   "evidence": "reports/build-topic.md; the dropped steps are listed in index-patch.",
+   "command": "grep -n \"Dropped steps\" reports/build-topic.md"
+  },
+  {
+   "what": "Three engine checks still fail: skipping QA is not punished enough because the store’s own review catches most defects (B4); required crunch is better in under 10% of runs (B8); and near release, testing beats every other use of time, even for a tired team (OC4).",
+   "evidence": "55 of 58 tests pass; failing: OC4 the best alternative depends on the state; balance game: B1–B8; balance film: B1–B8.",
+   "command": "node --test tests/sim-balance.test.mjs; node --test tests/sim-opportunity.test.mjs"
+  },
+  {
+   "what": "Balance needed tuning rounds. The engine builder re-fitted the hidden plan error, the urgent-patch rate, the previs saving and the cost of required crunch, and tried and reverted three changes that broke other checks (slower fatigue recovery, a QA bug bash, a morale floor).",
+   "evidence": "reports/build-engine.md, “What changed” and the backlog.",
+   "command": "grep -n \"reverted\" reports/build-engine.md"
+  },
+  {
+   "what": "The film’s screens were drawn for a different working title and world. On this build their text was brought in line with the engine’s names (Long Patience, the Floe Charter); the film’s concept-art drawing is still a frozen canal.",
+   "evidence": "js/screens.js and js/layout.js, six strings changed.",
+   "command": "grep -n \"Floe Charter\\|Long Patience\" site/staredecisisarts/js/screens.js site/staredecisisarts/js/layout.js"
+  }
+ ],
+ "open": [
+  [
+   "Engine",
+   "B4: skipping QA costs too little, because the store’s review does most of QA’s work.",
+   "js/sim.js, js/params.js"
+  ],
+  [
+   "Engine",
+   "OC4: near release, testing is always the best alternative, even for a tired team.",
+   "js/sim.js, js/params.js"
+  ],
+  [
+   "Engine",
+   "B8: required crunch is better in under 10% of runs; holding the film’s date in 7.5%.",
+   "js/sim.js, js/opportunities.js"
+  ],
+  [
+   "Engine",
+   "19 parameters rest on figures whose primary sources were not opened.",
+   "research/difficulties.json, js/params.js"
+  ],
+  [
+   "Engine",
+   "About 7% of default games go bankrupt before release, and there is no scope-cut decision to rescue them.",
+   "js/sim.js, js/opportunities.js"
+  ],
+  [
+   "Game page",
+   "Working out an opportunity’s cost takes about half a second and blocks the page while it runs.",
+   "js/app.js, js/sim.js"
+  ],
+  [
+   "Game page",
+   "A click in the model selects a person without moving the camera; the pins and tags fly to the office.",
+   "js/studio.js"
+  ],
+  [
+   "Game page",
+   "So far the page has been played to the end only by a script (one game, one film) that answers every inbox item in turn; nobody has played it by hand.",
+   "js/app.js"
+  ],
+  [
+   "Game page",
+   "On a phone the team table scrolls sideways inside its frame to reach the hours, load, morale and status columns.",
+   "js/app.js, css/studio.css"
+  ],
+  [
+   "Studio model",
+   "The film’s concept-art and storyboard drawings still show a frozen canal, not the ice tanker.",
+   "js/screens.js"
+  ],
+  [
+   "Topic",
+   "The page range of the book’s chapter III is not verified, so no new chapter is added.",
+   "index-patch/book-chapters.json"
+  ]
+ ],
+ "wider": {
+  "pages": 16,
+  "aurivane": 7,
+  "links": [
+   "steelworks.html",
+   "crater/index.html",
+   "rigs.html",
+   "dealmaker.html",
+   "music.html",
+   "repair.html",
+   "gamestudio.html",
+   "watchmaking/index.html",
+   "agp.html",
+   "aurivane/index.html",
+   "aurivane/saguenay.html",
+   "aurivane/drive.html",
+   "aurivane/bespoke.html",
+   "aurivane/blueprint.html",
+   "aurivane/reconstruct.html",
+   "aurivane/notes.html"
+  ],
+  "agpBytes": 24780,
+  "agpLines": 244
+ },
+ "counts": {
+  "research": {
+   "opened-wikipedia": 27,
+   "search-result-only": 29,
+   "measured": 3
+  },
+  "used": {
+   "opened-wikipedia": 20,
+   "search-result-only": 26,
+   "measured": 3
+  },
+  "params": {
+   "game": 178,
+   "reported": 19,
+   "measured": 2,
+   "quoted": 11
+  },
+  "nParams": 210
+ }
+}

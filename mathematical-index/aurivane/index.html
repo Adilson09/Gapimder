@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurivane Fjord Campus</title>
+<meta name="description" content="Aurivane's Fjord Campus on the Saguenay fjord: a live, scroll-driven WebGPU simulation of the factory that builds every Aurivane business jet.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>/* VOICE   a factory tour given by the people who run it: exact, calm, numbers from the floor, never a pitch
+   IDEA    one airframe's path down a single apron, west to east, with the whole campus live underneath
+   PICTURE a winter dusk on the Saguenay: snow roofs, warm open hangar doors, runway lights, jets in every bay
+   COLOUR  fjord night with snow white; Laurentian red only in liveries and the cheat line; ice for live figures
+   TYPE    Archivo expanded bold for titles and figures, normal width for reading text, tabular numbers
+   LAYOUT  the scene holds the full viewport; chapter text floats left on desktop and rises as sheets on phones */
+/* the stage's negative margin keeps it pinned to the end of the story, so it would hang a viewport past it and paint
+   over the footer: clip it at the story's edge (clip, not hidden, so the sticky stage and sheets still stick) */
+.story { position: relative; color-scheme: dark; color: #eef1f2; background: var(--scene); overflow: clip; }
+.story + .site-foot { position: relative; z-index: 1; background: var(--bg); }
+.story > .stage { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); margin-bottom: calc(var(--nav-h) - 100svh); z-index: 0; pointer-events: none; }
+.story > .stage > canvas { touch-action: auto; pointer-events: none; }
+.stage .gfx-badge, .stage .gfx-fail { pointer-events: auto; }
+.stage .gfx-badge { bottom: 14px; right: 14px; }
+.veil { position: absolute; inset: 0; background: #070a0d; opacity: 0; pointer-events: none; z-index: 2; }
+.scrim { position: absolute; inset: 0; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.8s; background: radial-gradient(110% 80% at 0% 100%, rgb(4 7 9 / 0.86), rgb(4 7 9 / 0.35) 45%, transparent 70%); }
+.scrim.on { opacity: 1; }
+.tags { position: absolute; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+.tags b { position: absolute; left: 0; top: 0; transform: translate(-50%, -100%); font: 600 13px/1.2 var(--text); color: #eef1f2; background: rgb(11 14 16 / 0.76); padding: 4px 8px; border-radius: 6px; border: 1px solid rgb(255 255 255 / 0.12); white-space: nowrap; transition: opacity 0.3s; }
+.tags b::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 10px; background: rgb(255 255 255 / 0.4); }
+.tags b.hi { border-color: var(--ice); color: #ffffff; background: rgb(11 14 16 / 0.92); }
+.tags b[hidden] { display: none; }
+.stage .loading { z-index: 4; }
+.stage .loading > div { text-align: center; }
+.chapters { position: sticky; top: var(--nav-h); z-index: 30; display: flex; gap: 4px; padding: 8px var(--gutter) 14px; background: linear-gradient(rgb(11 14 16 / 0.99) 0, rgb(11 14 16 / 0.98) calc(100% - 14px), rgb(11 14 16 / 0)); scrollbar-width: none; }
+.chapters::-webkit-scrollbar { display: none; }
+.chapters a { flex: none; min-height: 36px; padding: 6px 12px; border-radius: 999px; color: #c2cad0; text-decoration: none; font-size: 14px; font-weight: 500; display: inline-flex; align-items: center; border: 1px solid transparent; }
+.chapters a:hover { color: #ffffff; background: rgb(255 255 255 / 0.08); }
+.chapters a[aria-current=true] { color: #ffffff; border-color: rgb(255 255 255 / 0.35); background: rgb(11 14 16 / 0.6); }
+.ch { position: relative; z-index: 2; min-height: 175svh; padding: 4svh var(--gutter) 60svh; display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.card { position: sticky; top: calc(var(--nav-h) + 64px); width: min(460px, 100%); padding: 24px 26px 22px; border-radius: 14px; background: rgb(9 12 14 / 0.84); border: 1px solid rgb(255 255 255 / 0.09); backdrop-filter: blur(14px) saturate(1.15); -webkit-backdrop-filter: blur(14px) saturate(1.15); }
+.card.long { position: relative; top: auto; }
+.ch h2 { font-size: clamp(32px, 3.4vw, 44px); margin-bottom: 0.45em; }
+.card p { color: #c9d1d6; font-size: 16px; }
+.card .lede { font-size: 18px; color: #e3e8eb; }
+.hero { min-height: 150svh; padding-top: 0; padding-bottom: 50svh; }
+.hero-inner { min-height: calc(100svh - var(--nav-h) - 60px); display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 6svh; width: min(720px, 100%); }
+.hero .card { position: relative; top: auto; width: 100%; padding: 26px 30px 22px; background: rgb(9 12 14 / 0.74); }
+.hero h1 { text-shadow: 0 1px 3px rgb(0 0 0 / 0.45); }
+.hero h1 { font-size: clamp(36px, 5vw, 56px); max-width: 14ch; }
+.hero .lede { font-size: clamp(17px, 1.5vw, 19px); color: #e6ebee; max-width: 52ch; text-shadow: 0 1px 2px rgb(0 0 0 / 0.6); }
+.figs { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 20px 0 16px; padding: 0; }
+.figs div { display: grid; gap: 2px; }
+.figs dt { order: 2; font-size: 14px; color: #c2cad0; max-width: 18ch; }
+.figs dd { order: 1; margin: 0; color: var(--ice); }
+.hero .note { color: #b8c1c7; border-left-color: rgb(255 255 255 / 0.3); }
+dl.live { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px 14px; margin: 18px 0 4px; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+dl.live div { display: grid; gap: 2px; }
+dl.live dt { font-size: 13px; color: #a3acb2; }
+dl.live dd { margin: 0; font-weight: 600; color: var(--ice); font-variant-numeric: tabular-nums; }
+dl.live .wide { grid-column: 1 / -1; }
+dl.live .wide dd { font-weight: 500; color: #e3e8eb; font-size: 15px; }
+.card .live-h { font-size: 15px; font-weight: 600; color: #eef1f2; margin: 18px 0 0; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.12); }
+.live-h + dl.live { margin-top: 8px; padding-top: 0; border-top: 0; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.story .btn { border-color: rgb(255 255 255 / 0.5); color: #eef1f2; }
+.story .btn:hover { background: rgb(255 255 255 / 0.08); }
+.story .btn.primary { border-color: var(--red); color: #ffffff; }
+/* lineup */
+.specs { position: sticky; bottom: 18px; margin-top: auto; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(168px, 1fr); gap: 10px; width: 100%; padding: 4px 2px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.spec { scroll-snap-align: start; padding: 14px 14px 12px; border-radius: 12px; background: rgb(9 12 14 / 0.86); border: 1px solid rgb(255 255 255 / 0.1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.spec:hover, .spec:focus-visible, .spec.hi { border-color: var(--ice); }
+.spec h3 { font-family: var(--display); font-stretch: 125%; font-size: 17px; margin-bottom: 2px; }
+.spec p { font-size: 13px; color: #a3acb2; margin-bottom: 8px; min-height: 2.6em; }
+.spec dl { margin: 0; display: grid; gap: 3px; }
+.spec dl div { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.spec dt { color: #a3acb2; }
+.spec dd { margin: 0; font-weight: 600; color: #eef1f2; }
+.concept { font-size: 13px; color: #a3acb2; margin-top: 10px; }
+/* customers */
+.cust-card h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 6px; font-size: 15px; font-stretch: 100%; color: #eef1f2; }
+.cust-card h3 .num { font-weight: 500; color: #a3acb2; font-size: 13px; }
+ul.cust { list-style: none; margin: 0; padding: 0; }
+ul.cust button { display: grid; grid-template-columns: 1fr auto; grid-template-areas: 'n o' 'c o'; align-items: center; gap: 0 12px; width: 100%; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 8px; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+ul.cust button:hover, ul.cust button:focus-visible { background: rgb(143 211 234 / 0.12); }
+.cn { grid-area: n; font-weight: 600; font-size: 15px; }
+.cc { grid-area: c; font-size: 13px; color: #a3acb2; }
+.co { grid-area: o; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 18px; color: var(--ice); }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.story .builder-note { background: rgb(255 255 255 / 0.05); border-color: rgb(255 255 255 / 0.14); border-left-color: var(--red); color: #c9d1d6; margin-top: 14px; }
+.story .builder-note strong { color: #ffffff; }
+/* control room */
+.control { min-height: auto; padding-bottom: 12svh; }
+.cr { display: grid; gap: 12px; width: min(560px, 100%); }
+.pd { padding: 18px 18px 16px; border-radius: 12px; background: rgb(9 12 14 / 0.88); border: 1px solid rgb(255 255 255 / 0.09); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.pd h3 { font-size: 16px; font-stretch: 100%; margin-bottom: 10px; color: #eef1f2; }
+.cr-view { display: none; }
+.cr-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin: 6px 0 12px; }
+.cr-top .big { color: var(--ice); font-size: clamp(26px, 3vw, 34px); }
+.cr .seg button { background: rgb(255 255 255 / 0.03); border-color: rgb(255 255 255 / 0.18); color: #eef1f2; }
+.cr .seg button[aria-pressed=true] { border-color: #ffffff; box-shadow: inset 0 0 0 1px #ffffff; background: rgb(255 255 255 / 0.1); }
+.ctl { display: grid; gap: 8px; margin-top: 14px; }
+.ctl > span { font-size: 13px; color: #a3acb2; }
+.show .seg button { font-size: 14px; padding: 8px 11px; }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; margin: 0; }
+.kpis div { display: grid; gap: 1px; align-content: start; }
+.kpis dt { font-size: 13px; color: #a3acb2; }
+.kpis dd { margin: 0; }
+.kpis .v { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.kpis .d { display: block; font-size: 13px; color: #a3acb2; }
+.kpis .d[data-tone=good] { color: var(--good); }
+.kpis .d[data-tone=bad] { color: var(--bad); }
+.bn { padding: 10px 12px; border-radius: 8px; border: 1px solid rgb(255 255 255 / 0.14); border-left: 3px solid var(--warn); font-size: 14px; color: #e3e8eb; margin: 0 0 12px; }
+#cr-bn-box.over .bn { border-left-color: var(--bad); }
+#cr-stations { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.st { display: grid; grid-template-columns: 92px 1fr 44px 58px; gap: 10px; align-items: center; font-size: 14px; }
+.st-n { color: #d6dde1; }
+.st-bar { position: relative; height: 10px; border-radius: 5px; background: rgb(255 255 255 / 0.08); overflow: visible; }
+.st-bar .u { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: var(--ice); transition: width 0.4s; }
+.st-bar .l { position: absolute; top: -3px; width: 2px; height: 16px; margin-left: -1px; background: #ffffff; transition: left 0.4s; }
+.st.bn .st-n { color: #ffffff; font-weight: 700; }
+.st.over .st-bar .u { background: var(--bad); }
+.st-u, .st-w { text-align: right; color: #c9d1d6; }
+.legend { font-size: 13px; color: #a3acb2; margin: 10px 0 0; }
+.rates { display: grid; gap: 4px 16px; grid-template-columns: 1fr 1fr; }
+.rate { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 8px; font-size: 14px; }
+.rate input { grid-column: 1 / -1; }
+.rate output { color: var(--ice); font-variant-numeric: tabular-nums; font-size: 13px; }
+#cr-log { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 420px; overflow-y: auto; }
+#cr-log li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 14px; line-height: 1.4; padding-left: 12px; position: relative; }
+#cr-log li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 6px; height: 6px; border-radius: 50%; background: #6c7a84; }
+#cr-log li[data-type=delivery]::before { background: var(--good); }
+#cr-log li[data-type=supplier]::before, #cr-log li[data-type=quality]::before { background: var(--warn); }
+#cr-log li[data-type=weather]::before { background: var(--ice); }
+#cr-log li[data-type=plan]::before { background: #ffffff; }
+#cr-log time { color: #a3acb2; font-variant-numeric: tabular-nums; font-size: 13px; }
+@media (max-width: 899px) {
+  .ch { min-height: 165svh; padding: 0 0 46svh; justify-content: flex-end; align-items: stretch; }
+  .card { position: sticky; top: auto; bottom: 0; width: 100%; max-height: var(--sheet-max); overflow-y: auto; overscroll-behavior-y: auto; scrollbar-width: thin; border: 0; border-radius: 0; padding: 40px max(18px, var(--gutter)) 24px; background: rgb(9 12 14 / 0.95); -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 34px); mask-image: linear-gradient(to bottom, transparent 0, #000 34px); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card:focus-visible { outline-offset: -3px; }
+  .card.long { position: sticky; bottom: 0; }
+  .ch h2 { font-size: clamp(28px, 7vw, 36px); }
+  .card p, .card .lede { font-size: 16px; }
+  .hero { padding: 0 0 40svh; }
+  .hero-inner { padding: 64px max(18px, var(--gutter)) 5svh; width: 100%; background: linear-gradient(to top, rgb(9 12 14 / 0.92) 0, rgb(9 12 14 / 0.7) 60%, rgb(9 12 14 / 0)); }
+  .hero .card { max-height: none; overflow: visible; padding: 0; background: none; -webkit-mask-image: none; mask-image: none; }
+  .specs { position: relative; bottom: auto; margin-top: 0; padding: 0 max(18px, var(--gutter)) 12px; grid-auto-columns: minmax(176px, 72vw); background: rgb(9 12 14 / 0.97); }
+  .lineup .card { padding-bottom: 14px; max-height: none; overflow: visible; }
+  .control { padding: 0 0 8svh; }
+  .cr { width: 100%; gap: 0; }
+  .cr .pd { border-radius: 0; border-width: 1px 0 0; background: rgb(9 12 14 / 0.97); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .cr .pd.cr-head { border-radius: 18px 18px 0 0; border: 0; padding-top: 28px; }
+  .cr-view { display: block; height: 58svh; }
+  .chapters { padding-bottom: 10px; }
+  .story { --sheet-max: 50svh; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .control .cr { width: 100%; grid-template-columns: 1fr 1fr; align-items: start; }
+  .control .cr-head { grid-column: 1 / -1; }
+  .control .cr-view { display: block; grid-column: 1 / -1; height: 56svh; }
+}
+@media (max-width: 600px) {
+  .rates { grid-template-columns: 1fr; }
+  dl.live { gap: 8px 10px; }
+  dl.live dt { font-size: 12px; }
+  .st { grid-template-columns: 80px 1fr 40px 52px; gap: 8px; font-size: 13px; }
+  #cr-log li { grid-template-columns: 1fr; gap: 0; }
+  .figs { gap: 14px 26px; }
+  .figs .big { font-size: 30px; }
+  .kpis .v { font-size: 21px; }
+}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html" aria-current="page">Factory</a>
+    <a href="saguenay.html">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<main id="main" class="story">
+  <nav class="chapters scroll" aria-label="Chapters">
+    <a href="#campus" aria-current="true">Campus</a>
+    <a href="#fabrication">Fabrication</a>
+    <a href="#wings-fuselage">Wings and fuselage</a>
+    <a href="#final-line">Final line</a>
+    <a href="#interiors">Interiors</a>
+    <a href="#paint">Paint</a>
+    <a href="#flight-test">Flight test</a>
+    <a href="#lineup">Lineup</a>
+    <a href="#customers">Customers</a>
+    <a href="#saguenay">Saguenay</a>
+    <a href="#control-room">Control room</a>
+  </nav>
+  <div class="stage" id="stage">
+    <canvas id="c" role="img" aria-label="Aurivane Fjord Campus at dusk: production halls along an apron on the shore of the Saguenay fjord, with a runway, snow-covered hills and forest"></canvas>
+    <div class="scrim on" id="scrim" aria-hidden="true"></div>
+    <div class="tags" id="tags" aria-hidden="true"></div>
+    <div class="veil" id="veil" aria-hidden="true"></div>
+    <div class="loading" id="loading" role="status"><div><span id="loading-text">Building the campus</span><div class="bar"><i id="loading-bar"></i></div></div></div>
+  </div>
+
+  <section class="ch hero" id="campus" aria-labelledby="h-campus">
+    <div class="hero-inner">
+      <div class="card">
+        <h1 id="h-campus">Aurivane Fjord Campus</h1>
+        <p class="lede">Every Aurivane aircraft is built here, on the north shore of the Saguenay fjord in Québec: nine stations in process order along one apron, west to east, and a 3,000 m runway between the halls and the water.</p>
+        <dl class="figs">
+          <div><dt>aircraft in work</dt><dd class="big" data-fig="wip">48</dd></div>
+          <div><dt>delivered in <span data-fig="year">2026</span></dt><dd class="big" data-fig="ytd">109</dd></div>
+          <div><dt>customers in 29 countries and territories</dt><dd class="big">36</dd></div>
+        </dl>
+        <p class="note">Live from the campus simulation: <span data-fig="date">7 Dec 2026</span>, <span data-fig="shifts">three shifts</span>. Scroll to follow an airframe from its first frames to its delivery flight.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch" id="fabrication" aria-labelledby="h-fab">
+    <div class="card">
+      <h2 id="h-fab">Fabrication</h2>
+      <p>The composite and machining hall makes the parts everything else hangs on: wing skins and spars machined from aluminum-lithium plate, titanium fittings, ring frames, and the composite tail and fairings. Each new airframe begins here as frames and stringers on a jig.</p>
+      <p>Eight bays work in parallel. A Nordet spends about three weeks here, a Suroît about two.</p>
+      <dl class="live" data-station="fab">
+        <div><dt>In bays</dt><dd data-k="busy">8 of 8</dd></div>
+        <div><dt>Queue</dt><dd data-k="queue">none waiting</dd></div>
+        <div><dt>Utilization, 60 days</dt><dd data-k="util">56%</dd></div>
+        <div class="wide"><dt>Next out</dt><dd data-k="next">N10-0091, Nordet 10 for Nordkapp Executive, Oslo, 89% done</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ch" id="wings-fuselage" aria-labelledby="h-wings">
+    <div class="card">
+      <h2 id="h-wings">Wings and fuselage</h2>
+      <p>In the wing hall the wing box is closed, sealed as a fuel tank and fitted with flaps, slats and spoilers. Next door, the fuselage hall joins the barrel sections, lays the floor grid and closes the nose and the tail cone.</p>
+      <p>The wing hall sets the pace of the whole campus. Airframes waiting for it park on the apron in front of its doors.</p>
+      <p class="live-h">Wing hall</p>
+      <dl class="live" data-station="wing">
+        <div><dt>In bays</dt><dd data-k="busy">6 of 6</dd></div>
+        <div><dt>Queue</dt><dd data-k="queue">8 waiting</dd></div>
+        <div><dt>Utilization, 60 days</dt><dd data-k="util">100%</dd></div>
+        <div class="wide"><dt>Next out</dt><dd data-k="next">N14-0072, Nordet 14 for Alpine Flight Services, Geneva, 97% done</dd></div>
+      </dl>
+      <p class="live-h">Fuselage hall</p>
+      <dl class="live" data-station="fuse">
+        <div><dt>In bays</dt><dd data-k="busy">3 of 6</dd></div>
+        <div><dt>Queue</dt><dd data-k="queue">none waiting</dd></div>
+        <div><dt>Utilization, 60 days</dt><dd data-k="util">88%</dd></div>
+        <div class="wide"><dt>Next out</dt><dd data-k="next">S7-0144, Suroît 7 for Hudson Fractional, New York, 48% done</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ch" id="final-line" aria-labelledby="h-line">
+    <div class="card">
+      <h2 id="h-line">The final line</h2>
+      <p>Seven positions on a moving line. At the first, the wings meet the fuselage; along the line come the tail, the engines, the landing gear and the flight controls. When the airframe at the head of the line leaves for systems and power-on, every aircraft behind it moves up one position.</p>
+      <dl class="live" data-station="fal">
+        <div><dt>Positions in use</dt><dd data-k="busy">7 of 7</dd></div>
+        <div><dt>Queue</dt><dd data-k="queue">1 waiting</dd></div>
+        <div><dt>Utilization, 60 days</dt><dd data-k="util">74%</dd></div>
+        <div class="wide"><dt>Head of the line</dt><dd data-k="next">S6-0134, Suroît 6 for Great Lakes Executive Air, Toronto, 83% done</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ch" id="interiors" aria-labelledby="h-int">
+    <div class="card">
+      <h2 id="h-int">Interior completion</h2>
+      <p>Nine bays and a full-size cabin mock-up, shown here cut open, where each customer signs off the layout before it is built. This Nordet 15 has four zones in 16.6 m: a galley forward, a club suite of four seats, a dining zone and lounge with a three-seat divan, and an aft stateroom with a double bed and its own shower room.</p>
+      <dl class="live" data-station="int">
+        <div><dt>Cabins in work</dt><dd data-k="busy">9 of 9</dd></div>
+        <div><dt>Queue</dt><dd data-k="queue">none waiting</dd></div>
+        <div><dt>Utilization, 60 days</dt><dd data-k="util">92%</dd></div>
+        <div class="wide"><dt>Next out</dt><dd data-k="next">N15-0106, Nordet 15 for Thames Executive, London, 79% done</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ch" id="paint" aria-labelledby="h-paint">
+    <div class="card">
+      <h2 id="h-paint">Paint</h2>
+      <p>The paint hangar is the tallest building on the campus, with room for gantries above a T-tail. Each airframe gets primer, a white base coat, the Laurentian red cheat line, tail band and winglets, and a clearcoat. Overspray is drawn down through grates in the floor.</p>
+      <dl class="live" data-station="pnt">
+        <div><dt>In bays</dt><dd data-k="busy">2 of 3</dd></div>
+        <div><dt>Queue</dt><dd data-k="queue">none waiting</dd></div>
+        <div><dt>Utilization, 60 days</dt><dd data-k="util">52%</dd></div>
+        <div class="wide"><dt>Next out</dt><dd data-k="next">N14-0067, Nordet 14 for Bosphorus Executive, Istanbul, 60% done</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ch" id="flight-test" aria-labelledby="h-flt">
+    <div class="card">
+      <h2 id="h-flt">Flight test</h2>
+      <p>Every aircraft flies from the campus runway before delivery: production flights by Aurivane crews, then an acceptance flight with the customer's pilots. In winter, freezing fog and snow squalls off the fjord stop flight test for days at a time; the simulation pauses this station when they roll in.</p>
+      <dl class="live" data-station="flt">
+        <div><dt>On the apron</dt><dd data-k="busy">3 of 5</dd></div>
+        <div><dt>Queue</dt><dd data-k="queue">none waiting</dd></div>
+        <div><dt>Utilization, 60 days</dt><dd data-k="util">73%</dd></div>
+        <div class="wide"><dt>Last weather hold</dt><dd data-fig="weather">14 Oct 2026: thunderstorms. Flight test paused 1 day.</dd></div>
+      </dl>
+      <div class="btn-row"><button type="button" class="btn" id="btn-takeoff">Watch a take-off</button></div>
+    </div>
+  </section>
+
+  <section class="ch lineup" id="lineup" aria-labelledby="h-lineup">
+    <div class="card">
+      <h2 id="h-lineup">The lineup</h2>
+      <p>Seven aircraft in two families and one mission platform, all from the same line. The Nordet family flies long range at up to Mach 0.94; the Suroît family covers super-midsize missions; the Nordet 12 SM carries maritime patrol, medevac and survey systems.</p>
+      <p class="concept">Figures are concept values for these fictional aircraft.</p>
+    </div>
+    <div class="specs scroll" role="list" aria-label="Specifications">
+      <article class="spec" data-jet="n15" tabindex="0" role="listitem">
+        <h3>Nordet 15</h3>
+        <p>Ultra-long-range flagship</p>
+        <dl>
+          <div><dt>Range</dt><dd class="num">15,000 km</dd></div>
+          <div><dt>Mmo</dt><dd class="num">Mach 0.94</dd></div>
+          <div><dt>Passengers</dt><dd class="num">up to 19</dd></div>
+          <div><dt>Cabin length</dt><dd class="num">16.6 m</dd></div>
+          <div><dt>Price</dt><dd class="num">US$82M</dd></div>
+        </dl>
+      </article>
+      <article class="spec" data-jet="n14" tabindex="0" role="listitem">
+        <h3>Nordet 14</h3>
+        <p>Ultra-long-range</p>
+        <dl>
+          <div><dt>Range</dt><dd class="num">14,000 km</dd></div>
+          <div><dt>Mmo</dt><dd class="num">Mach 0.925</dd></div>
+          <div><dt>Passengers</dt><dd class="num">up to 17</dd></div>
+          <div><dt>Cabin length</dt><dd class="num">15.0 m</dd></div>
+          <div><dt>Price</dt><dd class="num">US$76M</dd></div>
+        </dl>
+      </article>
+      <article class="spec" data-jet="n12" tabindex="0" role="listitem">
+        <h3>Nordet 12</h3>
+        <p>Long-range</p>
+        <dl>
+          <div><dt>Range</dt><dd class="num">12,200 km</dd></div>
+          <div><dt>Mmo</dt><dd class="num">Mach 0.90</dd></div>
+          <div><dt>Passengers</dt><dd class="num">up to 16</dd></div>
+          <div><dt>Cabin length</dt><dd class="num">12.9 m</dd></div>
+          <div><dt>Price</dt><dd class="num">US$58M</dd></div>
+        </dl>
+      </article>
+      <article class="spec" data-jet="n10" tabindex="0" role="listitem">
+        <h3>Nordet 10</h3>
+        <p>Long-range, short-field</p>
+        <dl>
+          <div><dt>Range</dt><dd class="num">10,900 km</dd></div>
+          <div><dt>Mmo</dt><dd class="num">Mach 0.90</dd></div>
+          <div><dt>Passengers</dt><dd class="num">up to 16</dd></div>
+          <div><dt>Cabin length</dt><dd class="num">12.0 m</dd></div>
+          <div><dt>Price</dt><dd class="num">US$47M</dd></div>
+        </dl>
+      </article>
+      <article class="spec" data-jet="s7" tabindex="0" role="listitem">
+        <h3>Suroît 7</h3>
+        <p>Super-midsize</p>
+        <dl>
+          <div><dt>Range</dt><dd class="num">7,400 km</dd></div>
+          <div><dt>Mmo</dt><dd class="num">Mach 0.85</dd></div>
+          <div><dt>Passengers</dt><dd class="num">up to 10</dd></div>
+          <div><dt>Cabin length</dt><dd class="num">7.9 m</dd></div>
+          <div><dt>Price</dt><dd class="num">US$33M</dd></div>
+        </dl>
+      </article>
+      <article class="spec" data-jet="s6" tabindex="0" role="listitem">
+        <h3>Suroît 6</h3>
+        <p>Super-midsize, value</p>
+        <dl>
+          <div><dt>Range</dt><dd class="num">6,300 km</dd></div>
+          <div><dt>Mmo</dt><dd class="num">Mach 0.83</dd></div>
+          <div><dt>Passengers</dt><dd class="num">up to 10</dd></div>
+          <div><dt>Cabin length</dt><dd class="num">7.6 m</dd></div>
+          <div><dt>Price</dt><dd class="num">US$27M</dd></div>
+        </dl>
+      </article>
+      <article class="spec" data-jet="n12sm" tabindex="0" role="listitem">
+        <h3>Nordet 12 SM</h3>
+        <p>Maritime patrol, medevac and survey platform</p>
+        <dl>
+          <div><dt>Range</dt><dd class="num">11,000 km</dd></div>
+          <div><dt>Mmo</dt><dd class="num">Mach 0.90</dd></div>
+          <div><dt>Passengers</dt><dd class="num">up to 8</dd></div>
+          <div><dt>Cabin length</dt><dd class="num">12.9 m</dd></div>
+          <div><dt>Price</dt><dd class="num">US$95M</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="ch" id="customers" aria-labelledby="h-cust">
+    <div class="card long cust-card">
+      <h2 id="h-cust">Customers worldwide</h2>
+      <p>36 operators in 29 countries and territories fly or have ordered Aurivane aircraft: charter companies, fractional owners, corporate flight departments and special mission operators. Arcs on the globe trace deliveries from the campus. Pick a customer to find it.</p>
+      <h3>Canada and the United States <span class="num">53 aircraft ordered</span></h3>
+      <ul class="cust">
+        <li><button type="button" data-client="0" aria-label="Polaris Charter, Montréal, Canada: 7 aircraft ordered, 5 delivered"><span class="cn">Polaris Charter</span><span class="cc">Montréal, Canada · Nordet 15 ×3, Suroît 7 ×4</span><span class="co num">7</span></button></li>
+        <li><button type="button" data-client="1" aria-label="Great Lakes Executive Air, Toronto, Canada: 5 aircraft ordered, 4 delivered"><span class="cn">Great Lakes Executive Air</span><span class="cc">Toronto, Canada · Nordet 12 ×2, Suroît 6 ×3</span><span class="co num">5</span></button></li>
+        <li><button type="button" data-client="2" aria-label="Pacific Rim Jet, Vancouver, Canada: 4 aircraft ordered, 2 delivered"><span class="cn">Pacific Rim Jet</span><span class="cc">Vancouver, Canada · Nordet 14 ×2, Suroît 7 ×2</span><span class="co num">4</span></button></li>
+        <li><button type="button" data-client="3" aria-label="Boreal Coast Watch, Halifax, Canada: 3 aircraft ordered, 1 delivered"><span class="cn">Boreal Coast Watch</span><span class="cc">Halifax, Canada · Nordet 12 SM ×3</span><span class="co num">3</span></button></li>
+        <li><button type="button" data-client="4" aria-label="Hudson Fractional, New York, United States: 20 aircraft ordered, 11 delivered"><span class="cn">Hudson Fractional</span><span class="cc">New York, United States · Nordet 10 ×8, Suroît 7 ×12</span><span class="co num">20</span></button></li>
+        <li><button type="button" data-client="5" aria-label="Lone Star Flight Services, Dallas, United States: 4 aircraft ordered, 2 delivered"><span class="cn">Lone Star Flight Services</span><span class="cc">Dallas, United States · Nordet 15 ×2, Nordet 12 ×2</span><span class="co num">4</span></button></li>
+        <li><button type="button" data-client="6" aria-label="Sierra Aviation Partners, Los Angeles, United States: 7 aircraft ordered, 3 delivered"><span class="cn">Sierra Aviation Partners</span><span class="cc">Los Angeles, United States · Nordet 14 ×3, Suroît 6 ×4</span><span class="co num">7</span></button></li>
+        <li><button type="button" data-client="7" aria-label="Gulf Coast Energy Aviation, Houston, United States: 3 aircraft ordered, 2 delivered"><span class="cn">Gulf Coast Energy Aviation</span><span class="cc">Houston, United States · Nordet 10 ×3</span><span class="co num">3</span></button></li>
+      </ul>
+      <h3>Latin America <span class="num">10 aircraft ordered</span></h3>
+      <ul class="cust">
+        <li><button type="button" data-client="8" aria-label="Azteca Corporativo, Mexico City, Mexico: 3 aircraft ordered, 1 delivered"><span class="cn">Azteca Corporativo</span><span class="cc">Mexico City, Mexico · Suroît 7 ×3</span><span class="co num">3</span></button></li>
+        <li><button type="button" data-client="9" aria-label="Cerrado Táxi Aéreo, São Paulo, Brazil: 5 aircraft ordered, 3 delivered"><span class="cn">Cerrado Táxi Aéreo</span><span class="cc">São Paulo, Brazil · Suroît 6 ×4, Nordet 12 ×1</span><span class="co num">5</span></button></li>
+        <li><button type="button" data-client="10" aria-label="Andes Ejecutiva, Santiago, Chile: 2 aircraft ordered, 1 delivered"><span class="cn">Andes Ejecutiva</span><span class="cc">Santiago, Chile · Suroît 7 ×2</span><span class="co num">2</span></button></li>
+      </ul>
+      <h3>Europe <span class="num">24 aircraft ordered</span></h3>
+      <ul class="cust">
+        <li><button type="button" data-client="11" aria-label="Thames Executive, London, United Kingdom: 6 aircraft ordered, 3 delivered"><span class="cn">Thames Executive</span><span class="cc">London, United Kingdom · Nordet 15 ×4, Nordet 14 ×2</span><span class="co num">6</span></button></li>
+        <li><button type="button" data-client="12" aria-label="Alpine Flight Services, Geneva, Switzerland: 5 aircraft ordered, 2 delivered"><span class="cn">Alpine Flight Services</span><span class="cc">Geneva, Switzerland · Nordet 14 ×2, Suroît 7 ×3</span><span class="co num">5</span></button></li>
+        <li><button type="button" data-client="13" aria-label="Rhein-Main Business Aviation, Frankfurt, Germany: 2 aircraft ordered, 1 delivered"><span class="cn">Rhein-Main Business Aviation</span><span class="cc">Frankfurt, Germany · Nordet 12 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="14" aria-label="Côte d&#39;Azur Jet, Nice, France: 3 aircraft ordered, 2 delivered"><span class="cn">Côte d&#39;Azur Jet</span><span class="cc">Nice, France · Suroît 6 ×3</span><span class="co num">3</span></button></li>
+        <li><button type="button" data-client="15" aria-label="Meseta Jet, Madrid, Spain: 2 aircraft ordered, 1 delivered"><span class="cn">Meseta Jet</span><span class="cc">Madrid, Spain · Suroît 7 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="16" aria-label="Nordkapp Executive, Oslo, Norway: 2 aircraft ordered, 1 delivered"><span class="cn">Nordkapp Executive</span><span class="cc">Oslo, Norway · Nordet 10 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="17" aria-label="Baltic Survey Air, Tallinn, Estonia: 2 aircraft ordered, 0 delivered"><span class="cn">Baltic Survey Air</span><span class="cc">Tallinn, Estonia · Nordet 12 SM ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="18" aria-label="Bosphorus Executive, Istanbul, Türkiye: 2 aircraft ordered, 1 delivered"><span class="cn">Bosphorus Executive</span><span class="cc">Istanbul, Türkiye · Nordet 14 ×2</span><span class="co num">2</span></button></li>
+      </ul>
+      <h3>Middle East and Africa <span class="num">21 aircraft ordered</span></h3>
+      <ul class="cust">
+        <li><button type="button" data-client="19" aria-label="Arabian Sands Jet, Dubai, United Arab Emirates: 5 aircraft ordered, 2 delivered"><span class="cn">Arabian Sands Jet</span><span class="cc">Dubai, United Arab Emirates · Nordet 15 ×5</span><span class="co num">5</span></button></li>
+        <li><button type="button" data-client="20" aria-label="Najd Executive, Riyadh, Saudi Arabia: 5 aircraft ordered, 2 delivered"><span class="cn">Najd Executive</span><span class="cc">Riyadh, Saudi Arabia · Nordet 15 ×3, Nordet 12 ×2</span><span class="co num">5</span></button></li>
+        <li><button type="button" data-client="21" aria-label="Doha Pearl Aviation, Doha, Qatar: 2 aircraft ordered, 1 delivered"><span class="cn">Doha Pearl Aviation</span><span class="cc">Doha, Qatar · Nordet 14 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="22" aria-label="Atlas Ejecutivo, Casablanca, Morocco: 2 aircraft ordered, 1 delivered"><span class="cn">Atlas Ejecutivo</span><span class="cc">Casablanca, Morocco · Suroît 6 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="23" aria-label="Sahel Medevac Alliance, Dakar, Senegal: 1 aircraft ordered, 0 delivered"><span class="cn">Sahel Medevac Alliance</span><span class="cc">Dakar, Senegal · Nordet 12 SM ×1</span><span class="co num">1</span></button></li>
+        <li><button type="button" data-client="24" aria-label="Niger Delta Aviation, Lagos, Nigeria: 2 aircraft ordered, 1 delivered"><span class="cn">Niger Delta Aviation</span><span class="cc">Lagos, Nigeria · Nordet 12 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="25" aria-label="Savannah Air Charter, Nairobi, Kenya: 2 aircraft ordered, 1 delivered"><span class="cn">Savannah Air Charter</span><span class="cc">Nairobi, Kenya · Suroît 7 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="26" aria-label="Cape Executive, Johannesburg, South Africa: 2 aircraft ordered, 1 delivered"><span class="cn">Cape Executive</span><span class="cc">Johannesburg, South Africa · Nordet 10 ×2</span><span class="co num">2</span></button></li>
+      </ul>
+      <h3>Asia-Pacific <span class="num">28 aircraft ordered</span></h3>
+      <ul class="cust">
+        <li><button type="button" data-client="27" aria-label="Indus Executive, Mumbai, India: 4 aircraft ordered, 2 delivered"><span class="cn">Indus Executive</span><span class="cc">Mumbai, India · Nordet 15 ×2, Suroît 7 ×2</span><span class="co num">4</span></button></li>
+        <li><button type="button" data-client="28" aria-label="Lion City Jet, Singapore: 3 aircraft ordered, 1 delivered"><span class="cn">Lion City Jet</span><span class="cc">Singapore · Nordet 14 ×3</span><span class="co num">3</span></button></li>
+        <li><button type="button" data-client="29" aria-label="Pearl River Business Aviation, Hong Kong: 4 aircraft ordered, 2 delivered"><span class="cn">Pearl River Business Aviation</span><span class="cc">Hong Kong · Nordet 15 ×2, Nordet 12 ×2</span><span class="co num">4</span></button></li>
+        <li><button type="button" data-client="30" aria-label="Bund Executive, Shanghai, China: 3 aircraft ordered, 1 delivered"><span class="cn">Bund Executive</span><span class="cc">Shanghai, China · Nordet 12 ×3</span><span class="co num">3</span></button></li>
+        <li><button type="button" data-client="31" aria-label="Han River Jet, Seoul, South Korea: 2 aircraft ordered, 1 delivered"><span class="cn">Han River Jet</span><span class="cc">Seoul, South Korea · Suroît 7 ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="32" aria-label="Fuji Corporate Air, Tokyo, Japan: 4 aircraft ordered, 2 delivered"><span class="cn">Fuji Corporate Air</span><span class="cc">Tokyo, Japan · Nordet 14 ×2, Suroît 6 ×2</span><span class="co num">4</span></button></li>
+        <li><button type="button" data-client="33" aria-label="Coral Sea Medevac, Cairns, Australia: 2 aircraft ordered, 1 delivered"><span class="cn">Coral Sea Medevac</span><span class="cc">Cairns, Australia · Nordet 12 SM ×2</span><span class="co num">2</span></button></li>
+        <li><button type="button" data-client="34" aria-label="Southern Cross Executive, Sydney, Australia: 4 aircraft ordered, 2 delivered"><span class="cn">Southern Cross Executive</span><span class="cc">Sydney, Australia · Nordet 12 ×2, Suroît 7 ×2</span><span class="co num">4</span></button></li>
+        <li><button type="button" data-client="35" aria-label="Tasman Air Charter, Auckland, New Zealand: 2 aircraft ordered, 1 delivered"><span class="cn">Tasman Air Charter</span><span class="cc">Auckland, New Zealand · Suroît 6 ×2</span><span class="co num">2</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ch" id="saguenay" aria-labelledby="h-sag">
+    <div class="card">
+      <h2 id="h-sag">The Saguenay</h2>
+      <p>The fjord also gives its name to Aurivane's first automobile, an ultra-luxury four-door SUV. Aurivane designs it. Laurentide Vehicle Works, an invented Canadian contract manufacturer, engineers and builds it at its complete-vehicle plant in Linz, Austria, owns the finished inventory and sells it through Aurivane retailers at its own risk.</p>
+      <p class="builder-note" id="builder-note"><strong>Invented builder.</strong> Laurentide Vehicle Works is an invented company, and so are its plant in Linz and its role here (building the Saguenay and owning and selling its inventory at its own risk). Aurivane, the Saguenay and this business model are fictional too.</p>
+      <div class="links">
+        <a class="btn primary" href="saguenay.html">Configure the Saguenay</a>
+        <a class="btn" href="drive.html">Drive it on the track</a>
+        <a class="btn" href="bespoke.html">Run Bespoke Cars Canada</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch control" id="control-room" aria-labelledby="h-cr">
+    <div class="cr">
+      <div class="pd cr-head">
+        <h2 id="h-cr">Live control room</h2>
+        <p>The campus runs on a discrete-event simulation. Change the plan here and watch the halls respond: queues form on the apron, the moving line speeds up or stalls, and fewer people work the floor on fewer shifts.</p>
+        <div class="cr-top"><span class="big" id="cr-date">7 Dec 2026</span><span class="small" id="cr-speed-note">1 day a second</span></div>
+        <div class="ctl"><span id="lab-speed">Simulation speed</span>
+          <div class="seg" role="group" aria-labelledby="lab-speed"><button type="button" data-speed="0" aria-pressed="false">Pause</button><button type="button" data-speed="1" aria-pressed="true">1 day/s</button><button type="button" data-speed="10" aria-pressed="false">10 days/s</button><button type="button" data-speed="60" aria-pressed="false">60 days/s</button></div>
+        </div>
+        <div class="btn-row"><button type="button" class="btn" id="cr-step">Step one week</button><button type="button" class="btn" id="cr-reset">Reset</button></div>
+        <div class="ctl show"><span id="lab-show">Show me</span>
+          <div class="seg" role="group" aria-labelledby="lab-show"><button type="button" data-show="fab" aria-pressed="false">Fabrication</button><button type="button" data-show="wing" aria-pressed="false">Wings</button><button type="button" data-show="fuse" aria-pressed="false">Fuselage</button><button type="button" data-show="fal" aria-pressed="false">Final line</button><button type="button" data-show="sys" aria-pressed="false">Systems</button><button type="button" data-show="int" aria-pressed="false">Interiors</button><button type="button" data-show="pnt" aria-pressed="false">Paint</button><button type="button" data-show="flt" aria-pressed="false">Flight test</button><button type="button" data-show="dlv" aria-pressed="false">Delivery</button></div>
+        </div>
+      </div>
+      <div class="cr-view" id="cr-view" aria-hidden="true"></div>
+      <div class="pd">
+        <h3>Key figures, change over 30 days</h3>
+        <dl class="kpis">
+          <div data-kpi="wip"><dt>In work</dt><dd><span class="v">48</span><span class="d">no change yet</span></dd></div>
+          <div data-kpi="orderBook"><dt>Order book, not started</dt><dd><span class="v">0</span><span class="d">no change yet</span></dd></div>
+          <div data-kpi="ytd"><dt>Delivered in <span data-year>2026</span></dt><dd><span class="v">109</span><span class="d">no change yet</span></dd></div>
+          <div data-kpi="last30"><dt>Delivered, last 30 days</dt><dd><span class="v">12</span><span class="d">no change yet</span></dd></div>
+          <div data-kpi="cycle"><dt>Order start to delivery</dt><dd><span class="v">131 days</span><span class="d">no change yet</span></dd></div>
+          <div data-kpi="ontime"><dt>On time, last 12 months</dt><dd><span class="v">100%</span><span class="d">no change yet</span></dd></div>
+          <div data-kpi="revenue"><dt>Revenue in <span data-year>2026</span></dt><dd><span class="v">US$5.81B</span><span class="d">no change yet</span></dd></div>
+          <div data-kpi="overtime"><dt>Overtime cost in <span data-year>2026</span></dt><dd><span class="v">US$0.0M</span><span class="d">no change yet</span></dd></div>
+        </dl>
+      </div>
+      <div class="pd" id="cr-bn-box">
+        <h3>Stations</h3>
+        <p class="bn"><strong>Bottleneck.</strong> <span id="cr-bn">Wing hall: 8 airframes waiting, 100% of bays busy over 60 days, planned load 93%.</span></p>
+        <ol id="cr-stations" aria-label="Utilization by station"></ol>
+        <p class="legend">Bar: bays busy over the last 60 days. Tick: planned load at the current order rates and shifts. Right: bays in use of bays available, plus airframes waiting.</p>
+      </div>
+      <div class="pd">
+        <h3>Plan</h3>
+        <div class="ctl"><span id="lab-shifts">Shifts</span>
+          <div class="seg" role="group" aria-labelledby="lab-shifts"><button type="button" data-shifts="1" aria-pressed="false">1 shift</button><button type="button" data-shifts="2" aria-pressed="false">2 shifts</button><button type="button" data-shifts="3" aria-pressed="true">3 shifts</button><button type="button" id="cr-ot" aria-pressed="true">Overtime on</button></div>
+        </div>
+        <div class="ctl"><span>Order rate by model</span>
+        <div class="rates">
+          <div class="rate"><label for="rate-n15">Nordet 15</label><output id="out-n15" for="rate-n15">22 a year</output><input type="range" id="rate-n15" data-rate="n15" min="0" max="48" step="1" value="22" aria-describedby="out-n15"></div>
+          <div class="rate"><label for="rate-n14">Nordet 14</label><output id="out-n14" for="rate-n14">14 a year</output><input type="range" id="rate-n14" data-rate="n14" min="0" max="48" step="1" value="14" aria-describedby="out-n14"></div>
+          <div class="rate"><label for="rate-n12">Nordet 12</label><output id="out-n12" for="rate-n12">18 a year</output><input type="range" id="rate-n12" data-rate="n12" min="0" max="48" step="1" value="18" aria-describedby="out-n12"></div>
+          <div class="rate"><label for="rate-n10">Nordet 10</label><output id="out-n10" for="rate-n10">16 a year</output><input type="range" id="rate-n10" data-rate="n10" min="0" max="48" step="1" value="16" aria-describedby="out-n10"></div>
+          <div class="rate"><label for="rate-s7">Suroît 7</label><output id="out-s7" for="rate-s7">30 a year</output><input type="range" id="rate-s7" data-rate="s7" min="0" max="48" step="1" value="30" aria-describedby="out-s7"></div>
+          <div class="rate"><label for="rate-s6">Suroît 6</label><output id="out-s6" for="rate-s6">24 a year</output><input type="range" id="rate-s6" data-rate="s6" min="0" max="48" step="1" value="24" aria-describedby="out-s6"></div>
+          <div class="rate"><label for="rate-n12sm">Nordet 12 SM</label><output id="out-n12sm" for="rate-n12sm">6 a year</output><input type="range" id="rate-n12sm" data-rate="n12sm" min="0" max="48" step="1" value="6" aria-describedby="out-n12sm"></div>
+        </div>
+        </div>
+      </div>
+      <div class="pd">
+        <h3>Event log</h3>
+        <ol id="cr-log" aria-live="off"></ol>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. Aircraft, customers and the Saguenay are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
+<script type="module" src="js/factory/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+{
+  "title": "Measurement of time",
+  "aliases": [
+    "time",
+    "horology",
+    "clocks",
+    "mathematics of time",
+    "mechanical watches",
+    "perpetual"
+  ],
+  "steps": [
+    {
+      "date": "2026",
+      "who": "Optical frequency standards",
+      "claim": "The General Conference on Weights and Measures requested a proposal for a future definition of the second. The choice of optical standard was still open at this meeting.",
+      "url": "https://www.bipm.org/en/cgpm-2026/resolution-4"
+    },
+    {
+      "date": "2018–2019",
+      "who": "The SI expresses the unit through a fixed constant",
+      "claim": "The revised SI fixes the unperturbed ground-state hyperfine transition frequency of caesium-133 at exactly 9,192,631,770 Hz. This wording preserves the duration of the atomic second.",
+      "url": "https://www.bipm.org/en/history-si/second"
+    },
+    {
+      "date": "1967",
+      "who": "An atomic definition of the second",
+      "claim": "The General Conference chose a caesium-133 transition as the reference for the second. Specifying a fixed number of periods made the definition reproducible in the laboratory.",
+      "url": "https://www.bipm.org/en/committees/cg/cgpm/13-1967/resolution-1"
+    },
+    {
+      "date": "1960",
+      "who": "The ephemeris second",
+      "claim": "The General Conference adopted an astronomical definition based on a specified fraction of the tropical year for 1900. Variations in Earth’s rotation had limited the mean solar day as a reference.",
+      "url": "https://www.bipm.org/en/history-si/second"
+    },
+    {
+      "date": "1958",
+      "who": "Comparing atomic and astronomical time",
+      "claim": "William Markowitz, R. G. Hall, Louis Essen and J. V. L. Parry reported a measured frequency in terms of the ephemeris second. Their result helped preserve continuity when the second later received an atomic definition.",
+      "url": "https://doi.org/10.1103/PhysRevLett.1.105"
+    },
+    {
+      "date": "1955",
+      "who": "A practical caesium clock",
+      "claim": "At the UK National Physical Laboratory, Louis Essen and J. V. L. Parry built a caesium-beam clock. Its atomic resonance supplied a frequency reference that other laboratories could reproduce.",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co855/caesium-atomic-clock-1955"
+    },
+    {
+      "date": "1949",
+      "who": "An ammonia clock",
+      "claim": "Harold Lyons’s team at the U.S. National Bureau of Standards demonstrated an ammonia-based clock. It showed that molecular resonance could regulate a timepiece even while quartz clocks still rivalled its performance.",
+      "url": "https://www.nist.gov/atomic-clocks/brief-history-atomic-time"
+    },
+    {
+      "date": "1927",
+      "who": "Quartz timekeeping at Bell Laboratories",
+      "claim": "Engineers used a quartz crystal’s steady vibration to keep time and monitor frequency. The crystal acted as the mechanical resonator in an electronic circuit.",
+      "url": "https://americanhistory.si.edu/collections/object/nmah_850827"
+    },
+    {
+      "date": "1675",
+      "who": "The balance spring in a portable watch",
+      "claim": "A spring gives a rotating balance a restoring torque. Robert Hooke and Christiaan Huygens developed balance-spring ideas independently. Huygens patented his design in 1675.",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co8557653/pre-balance-spring-era-watch-movement-by-thomas-tompion-c-1671-verge-watch-movement"
+    },
+    {
+      "date": "1656–1657",
+      "who": "Pendulum regulation",
+      "claim": "Christiaan Huygens developed a pendulum clock in 1656. A surviving clock made by Salomon Coster around 1657 provides material evidence of its early construction.",
+      "url": "https://collection.sciencemuseumgroup.org.uk/objects/co1031/early-pendulum-clock-by-salomon-coster-c-1657-spring-driven-pendulum-clocks-verge-escapements"
+    },
+    {
+      "date": "Medieval Europe",
+      "who": "Regulating a falling weight",
+      "claim": "In a weight-driven clock, an escapement releases the gear train in steps. The verge and foliot provided an early means of regulation centuries before pendulum clocks.",
+      "url": "https://resources.metmuseum.org/resources/metpublications/pdf/European_Clocks_and_Watches_in_the_Metropolitan_Museum_of_Art.pdf#page=21"
+    },
+    {
+      "date": "13th century BCE",
+      "who": "A marked stone in the Valley of the Kings",
+      "claim": "A limestone sundial divided a semicircle into twelve sections. It is a surviving witness to the use of a shadow to mark daytime intervals in Egypt.",
+      "url": "https://archaeology.org/news/2013/03/15/130315-egypt-valley-kings-workers-sundial/"
+    }
+  ],
+  "coverage": "This trail follows two questions. Which recurring event can a clock count, and which physical quantity defines the second? A sundial measures the progress of daylight; an atomic clock can realize an agreed unit in the absence of sunlight. Dates below identify instruments, measurements and formal decisions.",
+  "readings": [
+    {
+      "label": "BIPM · current definition of the SI second",
+      "url": "https://www.bipm.org/en/si-base-units/second"
+    },
+    {
+      "label": "The Princeton Companion to Applied Mathematics · §IV.2, ordinary differential equations (p. 181), and §IV.19, classical mechanics (p. 374)",
+      "url": "https://assets.press.princeton.edu/chapters/c10592.pdf"
+    }
+  ]
+}

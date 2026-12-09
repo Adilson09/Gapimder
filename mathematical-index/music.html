@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Music Entrepreneur Simulator</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/","vue":"https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.runtime.esm-browser.prod.js"}}</script>
+<link rel="stylesheet" href="type.css">
+<style>
+/* A music business run from a basement studio. three.js draws the house (music3d.js); Vue's reactive state drives the panels.
+   Money is in dollars; one week is one turn. */
+:root{--ink:#151a24;--soft:#56606e;--blue:#1f3a8a;--line:rgba(31,58,138,.25);--red:#a3263b;--green:#1f6b3a;color-scheme:light}
+*{box-sizing:border-box}html,body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 var(--sans)}
+#house{display:block;width:100%;height:46vh;min-height:270px;touch-action:none;background:linear-gradient(#f7f8fb,#fff)}
+header{position:absolute;inset:0 0 auto 0;display:flex;gap:10px;align-items:flex-start;padding:10px 14px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,0))}
+h1{font:600 28px/1.05 var(--serif);margin:0 auto 0 0}h1 small{display:block;font:500 12px/1.5 var(--mono);color:var(--blue);letter-spacing:.06em}
+header nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+main{max-width:880px;margin:0 auto;padding:12px 14px 60px}
+h2{font:600 22px/1.2 var(--serif);margin:18px 0 6px}h3{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin:16px 0 6px}
+button,a.btn{font:600 14px/1.25 var(--sans);color:var(--ink);background:#fff;border:1px solid var(--blue);border-radius:3px;padding:9px 12px;cursor:pointer;text-align:left;text-decoration:none}
+button.go{background:var(--blue);color:#fff;text-align:center}button:disabled{opacity:.42;cursor:not-allowed}
+button small,a.btn small{display:block;font:400 12.5px/1.4 var(--sans);color:var(--soft)}button.go small{color:#dfe6f7}
+button:focus-visible,a:focus-visible{outline:2px solid #86bbd8;outline-offset:2px}
+header button,header a.btn{padding:6px 10px;font-size:13px;background:rgba(255,255,255,.9)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:6px;margin:6px 0 10px}
+.stats div{border:1px solid var(--line);border-radius:3px;padding:6px 9px;font:11.5px/1.35 var(--mono);color:var(--soft)}.stats b{display:block;font:600 18px/1.2 var(--serif);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}.stats b.low{color:var(--red)}
+.tabs{display:flex;border:1px solid var(--line);border-radius:3px;overflow:hidden;margin:14px 0 4px}.tabs button{flex:1;border:0;border-left:1px solid var(--line);border-radius:0;text-align:center;font-weight:500;padding:9px 6px}.tabs button:first-child{border-left:0}.tabs button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.grid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin:8px 0}
+.card{border:1px solid var(--line);border-radius:4px;padding:11px 13px;background:#fff}.card.alert{border-left:4px solid var(--red)}.card.good{border-left:4px solid var(--green)}
+.card p{margin:0 0 8px}.card .kick{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--blue);margin:0 0 2px}.card h4{font:600 18px/1.25 var(--serif);margin:0 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.row button{flex:1 1 150px}
+.bar{height:6px;background:rgba(31,58,138,.12);border-radius:3px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;background:var(--blue)}
+.s{color:var(--soft);font-size:13px}.badges{display:flex;flex-wrap:wrap;gap:6px}.badges span{font:500 12px/1 var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--soft)}.badges span.on{border-color:var(--green);color:var(--green)}
+.log{margin:0;padding-left:18px;font:12.5px/1.55 var(--mono);color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}td,th{text-align:left;padding:5px 6px;border-bottom:1px solid rgba(31,58,138,.12)}th{font:500 11.5px/1.4 var(--mono);color:var(--blue)}
+@media (max-width:640px){header{flex-wrap:wrap}h1{font-size:24px}}
+</style>
+</head>
+<body>
+<canvas id="house" role="img" aria-label="A two-storey house cut open, with a music studio in the basement. The studio grows as gear is bought, and its lights follow the week's work."></canvas>
+<header><h1>Music Entrepreneur Simulator<small>Digital Conductor · a studio in the basement</small></h1><nav><button id="beat" type="button" aria-pressed="false">Play the beat</button><a class="btn" href="index.html#t-digital-conductor">Mathematical Index</a></nav></header>
+<main id="panel"><p class="s">Setting up the studio…</p></main>
+<script type="module">
+import { reactive, watchEffect } from 'vue';
+import { studio } from './music3d.js';
+const g = studio(document.getElementById('house')), panel = document.getElementById('panel'), R = Math.random, pick = a => a[Math.floor(R() * a.length)];
+const usd = k => (k < 0 ? '−' : '') + '$' + Math.round(Math.abs(k) * 1000).toLocaleString('en-US'), num = n => Math.round(n).toLocaleString('en-US'), pct = v => Math.round(v * 100) + '%';
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---------- the market for commissioned music: requests for proposals ----------
+const BRIEFS = {
+  ad: [['Thirty-second spot for a car insurer', 'Northgate Insurance'], ['Jingle and sound logo for a coffee chain', 'Bellwood Coffee'], ['Social ad pack for a sneaker launch', 'Kestrel Athletics'], ['Radio campaign for a regional bank', 'Harbourline Bank']],
+  film: [['Score for an independent thriller', 'Lantern Pictures'], ['Title music for a documentary series', 'Meridian Documentaries'], ['Trailer cue for a studio drama', 'Halvorsen Studios'], ['Underscore for a short film', 'Greywater Films']],
+  event: [['Walk-on music and stings for a bank’s annual gala', 'Calloway Group'], ['Keynote soundtrack for a technology conference', 'Atlas Tech Summit'], ['Awards-night music package for an industry body', 'Verity Awards'], ['Show music for a carmaker’s product launch', 'Brightline Motors']] };
+const TYPE = { ad: 'Advertisement', film: 'Film and television', event: 'Corporate event' };
+const SPEC = { ad: [3, 9, 14, 26, 2, 3, 30], film: [9, 26, 40, 76, 4, 7, 52], event: [4, 12, 20, 36, 2, 4, 38] };   // budget $k range, hours range, weeks range, quality needed
+const GEAR = [null, ['Laptop and headphones', 0], ['Audio interface and studio monitors', 2], ['Acoustic treatment, condenser microphone and a drum kit', 4], ['Vocal booth and analogue synthesizers', 8], ['A grand piano and a mixing console', 16]];
+const INSTR = ['piano', 'guitar', 'voice', 'music production', 'drums'], NAMES = ['Amara', 'Ben', 'Chloé', 'Dev', 'Elena', 'Farid', 'Grace', 'Hiro', 'Ines', 'Jonah', 'Kemi', 'Liam', 'Maya', 'Noor', 'Oskar', 'Priya', 'Quinn', 'Rosa', 'Sami', 'Tess'];
+let uid = 0;
+function rfp() { const t = pick(['ad', 'ad', 'event', 'event', 'film']), [title, client] = pick(BRIEFS[t]), s = SPEC[t], r = (a, b) => a + R() * (b - a);
+  return { id: ++uid, t, title, client, budget: Math.round(r(s[0], s[1]) * 2) / 2, hours: Math.round(r(s[2], s[3])), weeks: Math.round(r(s[4], s[5])), need: s[6] + Math.round(R() * 10), rivals: 1 + Math.floor(R() * 4), bid: null }; }
+const fresh = () => ({ week: 1, cash: 8, rep: 10, clout: 1200, brand: 10, skill: 30, energy: 100, gear: 1, hours: 50, tab: 'contracts', rfps: [rfp(), rfp(), rfp()], jobs: [], students: [], inquiries: 1, prob: null, log: ['Week 1: the studio opens in the basement with a laptop and a pair of headphones.'],
+  label: false, manager: false, assist: 0, backup: false, overhead: .45, later: [], nextHours: 0, off: false, qPenalty: 0, deal: 0, lastPaid: 0, paidWeek: 0, did: {}, over: false });
+const S = reactive(fresh());
+const quality = () => clamp(S.skill * .6 + S.gear * 8 + S.energy * .12 - S.qPenalty * 8, 0, 100);
+const teaching = () => S.students.length * 1.5;
+const chance = (r, f) => clamp(.15 + (quality() - r.need) / 60 + S.rep / 200 - (f - 1) * 1.6 - r.rivals * .04, .05, .9);
+const starIncome = () => S.clout * .00004 * (S.label ? .4 : 1) * (S.manager ? .8 : 1);
+const say = t => { S.log.unshift('Week ' + S.week + ': ' + t); S.log.length = Math.min(S.log.length, 12); };
+const spend = (h, k = 0) => { if (S.hours < h || S.cash - k < -10) return false; S.hours -= h; S.cash -= k; return true; };
+const did = k => { S.did[k] = (S.did[k] || 0) + 1; const m = { ad: 'ad', film: 'film', event: 'event', star: 'star', lessons: 'lessons' }[k]; if (m) g.mode(m); };
+
+// ---------- actions ----------
+function bid(id, f) { const r = S.rfps.find(r => r.id === id); if (!r || r.bid || !spend(3)) return; r.bid = f; say(`proposal sent to ${r.client} at ${usd(r.budget * f)}.`); did(r.t); }
+function work(id) { const j = S.jobs.find(j => j.id === id); if (!j || !spend(10)) return; j.left = Math.max(0, j.left - 10 * (.6 + S.skill / 100)); did(j.t); }
+const STAR = {
+  single: ['Write and release a single', 14, 1.2, () => { const v = R() < .08 + S.brand / 400; S.clout += (500 + S.clout * .06) * (1 + S.brand / 50) * (v ? 5 : 1); say(v ? 'the single goes viral.' : 'a new single is out.'); }],
+  looks: ['Look-maxing: stylist, photo shoot and training', 6, .8, () => { S.brand = clamp(S.brand + 5 * (1 - S.brand / 120), 0, 100); S.energy -= 3; }],
+  content: ['Post short videos every day', 10, 0, () => { S.clout += 150 + S.clout * .025 * (1 + S.brand / 60); S.energy -= 6; }],
+  collab: ['Collaborate with an influencer', 4, 2.5, () => { S.clout += S.brand >= 25 ? 3000 + S.clout * .12 : 800; }],
+  gig: ['Play a showcase', 8, 0, () => { S.rep += 1; S.clout += 300 + S.brand * 10; S.cash += .4; }],
+  sponsor: ['Sign a brand partnership', 2, 0, () => { S.cash += S.clout / 4000; S.brand -= 3; S.deal = S.week + 4; say('a brand partnership pays ' + usd(S.clout / 4000) + '.'); }] };
+function star(k) { const a = STAR[k]; if (k === 'sponsor' && (S.clout < 20000 || S.deal > S.week)) return; if (!spend(a[1], a[2])) return; a[3](); did('star'); }
+const STUDIO = {
+  practise: ['Practise and study', 8, 0, () => { S.skill = clamp(S.skill + 3 * (1 - S.skill / 110), 0, 100); }],
+  rest: ['Rest for a day', 8, 0, () => { S.energy = clamp(S.energy + 15, 0, 100); }],
+  advert: ['Advertise lessons', 2, .3, () => { S.inquiries += 1 + Math.floor(R() * 3); did('lessons'); }],
+  backup: ['Set up an offsite backup', 1, .4, () => { S.backup = true; }],
+  assist: ['Hire an assistant engineer for four weeks', 0, 1.6, () => { S.assist = 4; S.hours += 12; }] };
+function act(k) { const a = STUDIO[k]; if ((k === 'backup' && S.backup) || (k === 'assist' && S.assist)) return; if (!spend(a[1], a[2])) return; a[3](); }
+function upgrade() { const n = GEAR[S.gear + 1]; if (!n || !spend(0, n[1])) return; S.gear++; g.gear(S.gear); say('studio upgraded: ' + n[0].toLowerCase() + '.'); }
+
+// ---------- the week ends ----------
+function endWeek() {
+  if (S.prob || S.over) return;
+  for (const r of S.rfps) if (r.bid) { if (R() < chance(r, r.bid)) { const fee = r.budget * r.bid; S.jobs.push({ id: r.id, t: r.t, title: r.title, client: r.client, fee, left: r.hours, total: r.hours, due: S.week + r.weeks, need: r.need }); S.cash += fee * .3; say(`won the ${TYPE[r.t].toLowerCase()} contract from ${r.client}; a 30% deposit of ${usd(fee * .3)} is paid.`); } else say(`${r.client} chose another composer.`); }
+  for (const j of [...S.jobs]) {
+    if (j.left <= 0) { if (quality() >= j.need - 6) { const rest = j.fee * (S.week > j.due ? .5 : .7); S.cash += rest; S.lastPaid = rest; S.paidWeek = S.week; S.rep = clamp(S.rep + (j.t === 'film' ? 5 : 3), 0, 100); S.jobs.splice(S.jobs.indexOf(j), 1); say(`delivered “${j.title}” to ${j.client}; ${usd(rest)} paid.`); }
+      else { j.left = 8; say(`${j.client} sent the music back for revisions: it needs more polish (quality ${Math.round(quality())} of ${j.need}).`); } }
+    else if (S.week >= j.due && !j.late) { j.late = true; S.rep = clamp(S.rep - 4, 0, 100); say(`“${j.title}” is late; ${j.client} will hold back part of the fee.`); } }
+  // lessons: income, a little skill, churn, referrals, new students
+  const n = S.students.length; S.cash += n * .07; S.skill = clamp(S.skill + n * .15 * (1 - S.skill / 110), 0, 100);
+  for (const st of [...S.students]) { st.n++; if (st.n % 8 === 0) { st.lvl++; if (R() < .5) S.inquiries++; } if (R() < .03 + (S.energy < 35 ? .1 : 0)) { S.students.splice(S.students.indexOf(st), 1); say(`${st.name} stopped taking ${st.inst} lessons.`); } }
+  for (let i = 0; i < S.inquiries; i++) if (R() < .5 + S.rep / 200 + S.brand / 300) { const free = NAMES.filter(x => !S.students.some(y => y.name === x)), st = { name: free.length ? pick(free) : pick(NAMES) + ' ' + (S.students.length + 1), inst: pick(INSTR), n: 0, lvl: 1 }; S.students.push(st); say(`${st.name} signs up for ${st.inst} lessons.`); }
+  S.inquiries = 0;
+  // stardom income, money owed, overheads, energy
+  S.cash += starIncome(); for (const l of [...S.later]) if (l.w <= S.week) { S.cash += l.v; S.later.splice(S.later.indexOf(l), 1); say('a late payment of ' + usd(l.v) + ' arrives.'); }
+  S.cash -= S.overhead; const used = 50 + (S.assist ? 12 : 0) - S.hours; S.energy = clamp(S.energy + 20 - Math.max(0, used - 38) * 1.4 - (S.did.star || 0) * 2, 0, 100);
+  if (S.qPenalty) S.qPenalty--; if (S.assist) S.assist--;
+  // the next week
+  S.week++; S.did = {}; S.rfps = [rfp(), rfp(), rfp()]; g.mode('idle');
+  S.hours = S.off ? 0 : 50 + (S.assist ? 12 : 0) - teaching() + S.nextHours; S.nextHours = 0; if (S.off) { S.energy = 100; S.off = false; say('a week off: energy is back to full.'); }
+  if (S.cash < -10) { S.over = true; say('the bank closes the overdraft. The studio gear is sold.'); return; }
+  const pool = PROBS.filter(p => p.when()); S.prob = pick(pool); if (S.prob.pre) S.prob.pre();
+}
+
+// ---------- a problem every week ----------
+const job = t => S.jobs.find(j => j.t === t);
+const PROBS = [
+  { when: () => !!job('ad'), t: 'The agency wants a full rewrite, two days before air', d: 'The brand manager changed her mind about the mood of the spot.', o: () => [['Rewrite it overnight', 'Costs energy; earns trust.', () => { S.energy -= 20; S.rep += 3; }], ['Quote a paid revision under the contract', 'Paid, but the agency is annoyed.', () => { S.cash += 1.2; S.rep -= 1; }], ['Hold to the revision clause', 'Saves your week; even odds the agency stops calling.', () => { if (R() < .5) S.rep -= 4; }]] },
+  { when: () => !!job('film'), t: 'A sample in your film cue has not been cleared', d: 'The producer’s lawyer has spotted a two-second loop from an old record.', o: () => [['Pay for the clearance', usd(1.5) + ', and the cue is clean.', () => { S.cash -= 1.5; }], ['Replace it with your own recording', 'Ten hours next week.', () => { S.nextHours -= 10; S.skill += 1; }], ['Leave it in and hope', 'Two in five chance of a claim costing ' + usd(6) + ' and your reputation.', () => { if (R() < .4) { S.cash -= 6; S.rep -= 6; } }]] },
+  { when: () => S.lastPaid >= 2 && S.week - S.paidWeek <= 1, t: 'A client will pay sixty days late', d: 'The final payment you were counting on has not arrived.', pre: () => { S.cash -= S.lastPaid; }, o: () => [['Chase it politely', 'Paid in full in four weeks.', () => { S.later.push({ w: S.week + 4, v: S.lastPaid }); }], ['Charge the late interest in your contract', 'Paid in two weeks with interest; the client remembers.', () => { S.later.push({ w: S.week + 2, v: S.lastPaid * 1.05 }); S.rep -= 2; }], ['Sell the invoice to a factoring firm', 'Cash now, less ten per cent.', () => { S.cash += S.lastPaid * .9; }]] },
+  { when: () => S.gear >= 2, t: 'A neighbour complains about the bass from your basement', d: 'The city has sent a noise notice.', o: () => [['Add bass traps and isolation', usd(1.2) + '; the room sounds better too.', () => { S.cash -= 1.2; S.skill += 1; }], ['Work only in the daytime', 'Eight fewer hours next week.', () => { S.nextHours -= 8; }], ['Ignore it', 'One in three chance of a ' + usd(2) + ' fine.', () => { if (R() < .33) S.cash -= 2; }]] },
+  { when: () => S.clout >= 3000, t: 'A clip of yours draws an online backlash', d: 'A joke landed badly and the comments are turning.', o: () => [['Apologise sincerely', 'Your brand dips a little; it blows over.', () => { S.brand -= 2; }], ['Lean into the controversy', 'Followers jump; your brand pays for it.', () => { S.clout *= 1.15; S.brand -= 8; }], ['Go quiet for a week', 'You lose some followers.', () => { S.clout *= .95; }]] },
+  { when: () => S.clout >= 2000, t: 'One of your videos is trending', d: 'Views are climbing by the hour. The moment will not last.', o: () => [['Release a single now', usd(1) + '; followers grow by a third.', () => { S.cash -= 1; S.clout *= 1.33; }], ['Book a short tour', 'Reputation and some cash, but tiring.', () => { S.rep += 3; S.cash += 2; S.energy -= 15; }], ['Sign with a manager', 'Your brand grows faster; the manager takes 20% of your star income.', () => { S.manager = true; S.brand += 8; }]] },
+  { when: () => S.jobs.length > 0, t: 'Your laptop dies the night before a delivery', d: 'The project files were on its internal drive.', o: () => S.backup ? [['Restore from the offsite backup', 'You lose an evening, nothing more.', () => { S.energy -= 5; }]] : [['Buy a new laptop and rebuild', usd(2) + ' and a long night.', () => { S.cash -= 2; S.energy -= 10; }], ['Rebuild from the stems you bounced', 'Ten more hours on every open job.', () => { for (const j of S.jobs) j.left += 10; }], ['Ask for an extension', 'Clients give you a week; your reputation slips.', () => { for (const j of S.jobs) j.due += 1; S.rep -= 2; }]] },
+  { when: () => S.students.length > 0, t: 'A student’s parent asks for a refund', d: 'They say progress has been slow.', o: () => [['Refund the month', usd(.28) + ' back; goodwill kept.', () => { S.cash -= .28; }], ['Offer free make-up lessons', 'Three hours of your time next week.', () => { S.nextHours -= 3; }], ['Hold to your policy', 'Even odds the student leaves and tells friends.', () => { if (R() < .5) { S.students.pop(); } }]] },
+  { when: () => S.energy < 35, t: 'You are close to burning out', d: 'Sleep is short, your ears are tired, and the mixes are getting worse.', o: () => [['Take this week off', 'No work this week; energy recovers fully.', () => { S.hours = 0; S.energy = 100; }], ['Push through', 'One in four chance of collapsing completely.', () => { if (R() < .25) S.energy = 0; }], ['Hire an assistant engineer for a month', usd(1.6) + '; twelve more hours a week.', () => { S.cash -= 1.6; S.assist = 4; S.nextHours += 12; }]] },
+  { when: () => S.clout >= 20000 && !S.label, t: 'A record label offers you a 360 deal', d: 'An advance now, in exchange for a share of everything you earn as an artist.', o: () => [['Sign it', usd(25) + ' advance; the label takes 60% of your star income.', () => { S.cash += 25; S.label = true; S.brand += 5; }], ['Counter with a distribution-only deal', usd(6) + ', and you keep your rights.', () => { S.cash += 6; }], ['Stay independent', 'Nothing now; everything stays yours.', () => { S.rep += 1; }]] },
+  { when: () => S.gear >= 2, t: 'A studio monitor blows a tweeter', d: 'The top end is gone from the left speaker.', o: () => [['Repair it properly', usd(.6) + '.', () => { S.cash -= .6; }], ['Mix on headphones for now', 'Free; quality drops for two weeks.', () => { S.qPenalty = 2; }], ['Replace both monitors with better ones', usd(2) + '; your mixes improve.', () => { S.cash -= 2; S.skill += 2; }]] },
+  { when: () => S.clout >= 1500, t: 'A stranger files a copyright claim on your single', d: 'Streaming income is frozen until it is resolved.', o: () => [['Dispute it with your session files', usd(.5) + ' in fees, and the claim is withdrawn.', () => { S.cash -= .5; }], ['Settle quietly', usd(1.5) + '.', () => { S.cash -= 1.5; }], ['Take the single down', 'Free, but you lose followers.', () => { S.clout *= .92; }]] },
+  { when: () => !!job('event'), t: 'The corporate client moves the event a week earlier', d: 'Your delivery date is now one week sooner.', o: () => [['Agree and work weekends', 'Energy drains; the client is delighted.', () => { S.energy -= 15; S.rep += 2; }], ['Agree and charge a rush fee', 'Twenty per cent more, and the date moves up.', () => { const j = job('event'); j.fee *= 1.2; j.due -= 1; }], ['Decline the new date', 'The client may not come back.', () => { S.rep -= 3; }]] },
+  { when: () => true, t: 'Your mortgage rate resets higher', d: 'The house that holds your studio now costs more each month.', o: () => [['Absorb it', usd(.15) + ' more every week from now on.', () => { S.overhead += .15; }], ['Rent out the spare room upstairs', usd(.2) + ' a week of income, and less quiet.', () => { S.overhead -= .2; S.energy -= 5; }], ['Refinance, for a fee', usd(2.5) + ' now; your costs stay the same.', () => { S.cash -= 2.5; }]] },
+  { when: () => S.rep < 40, t: 'A video game studio asks for a free trial track', d: 'They promise exposure, and perhaps a contract later.', o: () => [['Do it for free', 'Twelve hours next week; one in three chance of a ' + usd(9) + ' contract.', () => { S.nextHours -= 12; if (R() < .33) { S.cash += 9; S.rep += 4; say('the game studio hires you: ' + usd(9) + '.'); } }], ['Ask for a paid trial', 'Even odds they agree to pay ' + usd(.8) + '.', () => { if (R() < .5) S.cash += .8; }], ['Decline politely', 'Nothing gained, nothing lost.', () => {}]] }];
+function solve(i) { const o = S.prob.o()[i]; o[2](); say(S.prob.t.toLowerCase() + ': ' + o[0].toLowerCase() + '.'); S.prob = null;
+  S.rep = clamp(S.rep, 0, 100); S.brand = clamp(S.brand, 0, 100); S.energy = clamp(S.energy, 0, 100); S.skill = clamp(S.skill, 0, 100); S.hours = Math.max(0, S.hours + S.nextHours); S.nextHours = 0; }
+
+// ---------- the view ----------
+const stat = (k, v, low) => `<div>${k}<b class="${low ? 'low' : ''}">${v}</b></div>`;
+const TITLES = [['Composer for hire', () => S.rep >= 80, 'reputation 80'], ['Superstar', () => S.clout >= 1e6 && S.brand >= 80, 'a million followers and a brand of 80'], ['Maestro teacher', () => S.students.length >= 20, 'twenty students'], ['Music entrepreneur', () => S.rep >= 80 && S.clout >= 1e6 && S.brand >= 80 && S.students.length >= 20, 'all three at once']];
+function view() {
+  const q = quality(), top = `<div class="stats">${stat('Week', S.week)}${stat('Cash', usd(S.cash), S.cash < 0)}${stat('Hours left', Math.round(S.hours), S.hours < 5)}${stat('Energy', Math.round(S.energy), S.energy < 35)}${stat('Reputation', Math.round(S.rep))}${stat('Followers', num(S.clout))}${stat('Brand', Math.round(S.brand))}${stat('Quality', Math.round(q))}${stat('Students', S.students.length)}</div>`;
+  if (S.over) return top + `<div class="card alert"><p class="kick">Insolvent</p><h4>The studio closes</h4><p>The bank has closed the overdraft and the gear is sold. You lasted ${S.week} weeks.</p><div class="row"><button class="go" data-a="restart">Start again</button></div></div>`;
+  if (S.prob) { const p = S.prob; return top + `<div class="card alert"><p class="kick">Problem · week ${S.week}</p><h4>${p.t}</h4><p>${p.d}</p><div class="row">${p.o().map((o, i) => `<button data-a="solve" data-i="${i}">${o[0]}<small>${o[1]}</small></button>`).join('')}</div></div><h3>Diary</h3><ul class="log">${S.log.slice(0, 5).map(l => `<li>${l}</li>`).join('')}</ul>`; }
+  const tab = (k, l) => `<button data-a="tab" data-k="${k}" aria-pressed="${S.tab === k}">${l}</button>`;
+  let body = '';
+  if (S.tab === 'contracts') body = `<p class="s">Agencies, film producers and companies put their music out to tender. A proposal and a demo take three hours. Your chance depends on your quality against what they need, your reputation, your price and how many rivals bid.</p>
+    <h3>Requests for proposals this week</h3><div class="grid">${S.rfps.map(r => `<div class="card"><p class="kick">${TYPE[r.t]} · ${r.client}</p><h4>${r.title}</h4><p class="s">Budget ${usd(r.budget)} · ${r.hours} hours of work · due ${r.weeks} weeks after award · quality needed ${r.need} · ${r.rivals} rival bid${r.rivals > 1 ? 's' : ''}</p>${r.bid ? `<p><b>Proposal sent at ${usd(r.budget * r.bid)}.</b> The client decides at the end of the week.</p>` : `<div class="row">${[[.85, 'Bid 15% under'], [1, 'Bid the budget'], [1.2, 'Bid 20% over']].map(([f, l]) => `<button data-a="bid" data-id="${r.id}" data-f="${f}" ${S.hours < 3 ? 'disabled' : ''}>${l}<small>${usd(r.budget * f)} · chance about ${pct(chance(r, f))}</small></button>`).join('')}</div>`}</div>`).join('')}</div>
+    <h3>Jobs in hand</h3>${S.jobs.length ? `<div class="grid">${S.jobs.map(j => `<div class="card ${j.late ? 'alert' : ''}"><p class="kick">${TYPE[j.t]} · ${j.client}</p><h4>${j.title}</h4><div class="bar"><i style="width:${Math.round((1 - j.left / j.total) * 100)}%"></i></div><p class="s">Fee ${usd(j.fee)} · ${j.left > 0 ? 'about ' + Math.ceil(j.left) + ' hours left' : 'ready to deliver at the end of the week'} · due week ${j.due}${j.late ? ' · late' : ''}</p>${j.left > 0 ? `<button data-a="work" data-id="${j.id}" ${S.hours < 10 ? 'disabled' : ''}>Work ten hours on it</button>` : ''}</div>`).join('')}</div>` : '<p class="s">No jobs yet. Win a proposal to start one.</p>'}`;
+  else if (S.tab === 'star') body = `<p class="s">Your own project: an artist career where every move builds followers and a personal brand. Star income from streams and merchandise is ${usd(starIncome())} a week${S.label ? ', after the label’s share' : ''}${S.manager ? ', after your manager’s share' : ''}.</p>
+    <div class="grid">${Object.entries(STAR).map(([k, a]) => { const off = (k === 'sponsor' && (S.clout < 20000 || S.deal > S.week)) || S.hours < a[1]; return `<button data-a="star" data-k="${k}" ${off ? 'disabled' : ''}>${a[0]}<small>${a[1]} hours${a[2] ? ' · ' + usd(a[2]) : ''}${k === 'sponsor' ? (S.clout < 20000 ? ' · needs 20,000 followers' : S.deal > S.week ? ' · next offer in week ' + S.deal : ' · pays about ' + usd(S.clout / 4000)) : ''}${k === 'collab' && S.brand < 25 ? ' · works far better once your brand reaches 25' : ''}</small></button>`; }).join('')}</div>
+    <h3>Milestones</h3><div class="badges">${[[1e4, 'Ten thousand followers'], [1e5, 'A hundred thousand'], [1e6, 'A million']].map(([v, l]) => `<span class="${S.clout >= v ? 'on' : ''}">${l}</span>`).join('')}<span class="${S.brand >= 80 ? 'on' : ''}">Brand of 80</span></div>`;
+  else if (S.tab === 'lessons') body = `<p class="s">Students come to the basement once a week. Each pays $70 a lesson and takes an hour and a half of your week with preparation; ${teaching()} hours are set aside this week. Teaching sharpens your own playing. Every eighth lesson a student moves up a grade, and may bring a friend.</p>
+    <div class="row"><button data-a="act" data-k="advert" ${S.hours < 2 ? 'disabled' : ''}>${STUDIO.advert[0]}<small>2 hours · ${usd(.3)} · brings one to three inquiries; half or more sign up</small></button></div>
+    ${S.students.length ? `<table><tr><th>Student</th><th>Lessons in</th><th>Taken</th><th>Grade</th></tr>${S.students.map(s => `<tr><td>${s.name}</td><td>${s.inst}</td><td>${s.n}</td><td>${s.lvl}</td></tr>`).join('')}</table>` : '<p class="s">No students yet.</p>'}`;
+  else { const n = GEAR[S.gear + 1]; body = `<p class="s">Everything happens in the basement. Each upgrade appears in the studio and raises the quality of your work.</p>
+    <div class="card"><p class="kick">Studio · level ${S.gear} of 5</p><h4>${GEAR[S.gear][0]}</h4>${n ? `<button data-a="upgrade" ${S.cash - n[1] < -10 ? 'disabled' : ''}>Upgrade: ${n[0]}<small>${usd(n[1])} · quality rises by 8</small></button>` : '<p class="s">The studio is complete.</p>'}</div>
+    <div class="grid">${Object.entries(STUDIO).filter(([k]) => k !== 'advert').map(([k, a]) => { const off = S.hours < a[1] || (k === 'backup' && S.backup) || (k === 'assist' && S.assist); return `<button data-a="act" data-k="${k}" ${off ? 'disabled' : ''}>${a[0]}<small>${a[1] ? a[1] + ' hours' : 'no hours'}${a[2] ? ' · ' + usd(a[2]) : ''}${k === 'backup' && S.backup ? ' · in place' : ''}${k === 'assist' && S.assist ? ' · ' + S.assist + ' weeks left' : ''}</small></button>`; }).join('')}</div>`; }
+  return top + `<div class="tabs" role="group" aria-label="Lines of business">${tab('contracts', 'Commissions')}${tab('star', 'Stardom')}${tab('lessons', 'Lessons')}${tab('studio', 'Studio')}</div>${body}
+    <div class="row" style="margin-top:16px"><button class="go" data-a="end">End week ${S.week}<small>Proposals are decided, work is delivered, students are taught, and a problem arrives.</small></button></div>
+    <h3>Titles</h3><div class="badges">${TITLES.map(t => `<span class="${t[1]() ? 'on' : ''}" title="${t[2]}">${t[0]}</span>`).join('')}</div>
+    <h3>Diary</h3><ul class="log">${S.log.slice(0, 6).map(l => `<li>${l}</li>`).join('')}</ul>
+    <p class="s" style="margin-top:18px">A game. Every client, student and firm in it is invented; fees and odds are notional.</p>`; }
+watchEffect(() => { panel.innerHTML = view(); });
+panel.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || b.disabled) return; const a = b.dataset.a, d = b.dataset;
+  if (a === 'tab') S.tab = d.k; else if (a === 'bid') bid(+d.id, +d.f); else if (a === 'work') work(+d.id); else if (a === 'star') star(d.k); else if (a === 'act') act(d.k); else if (a === 'upgrade') upgrade();
+  else if (a === 'end') endWeek(); else if (a === 'solve') solve(+d.i); else if (a === 'restart') { Object.assign(S, fresh()); g.gear(1); g.mode('idle'); } });
+
+// ---------- the beat: a small synthesizer in the browser, driving the speaker cones ----------
+let ac = null, t0 = 0, timer = null; const BPM = 112, SPB = 60 / BPM;
+function voice(time, step) { const o = ac.destination, k = step % 16, bar = Math.floor(step / 16) % 4, roots = [57, 53, 48, 55], f = m => 440 * Math.pow(2, (m - 69) / 12);
+  if (k % 4 === 0) { const s = ac.createOscillator(), v = ac.createGain(); s.frequency.setValueAtTime(140, time); s.frequency.exponentialRampToValueAtTime(42, time + .14); v.gain.setValueAtTime(.9, time); v.gain.exponentialRampToValueAtTime(.001, time + .3); s.connect(v).connect(o); s.start(time); s.stop(time + .32); }
+  if (k % 8 === 4 || k % 2 === 1) { const len = k % 8 === 4 ? .18 : .04, b = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length); const s = ac.createBufferSource(), hp = ac.createBiquadFilter(), v = ac.createGain(); s.buffer = b; hp.type = 'highpass'; hp.frequency.value = k % 8 === 4 ? 1200 : 7000; v.gain.value = k % 8 === 4 ? .35 : .12; s.connect(hp).connect(v).connect(o); s.start(time); }
+  if (k % 2 === 0) { const s = ac.createOscillator(), lp = ac.createBiquadFilter(), v = ac.createGain(); s.type = 'sawtooth'; s.frequency.value = f(roots[bar] - 24 + (k % 8 === 6 ? 12 : 0)); lp.type = 'lowpass'; lp.frequency.value = 520; v.gain.setValueAtTime(.16, time); v.gain.exponentialRampToValueAtTime(.001, time + SPB * .45); s.connect(lp).connect(v).connect(o); s.start(time); s.stop(time + SPB * .5); }
+  if (k === 0) for (const m of [0, 3, 7]) { const s = ac.createOscillator(), v = ac.createGain(); s.type = 'triangle'; s.frequency.value = f(roots[bar] + m + (bar === 1 || bar === 2 ? (m === 3 ? 1 : 0) : 0)); v.gain.setValueAtTime(.0001, time); v.gain.linearRampToValueAtTime(.05, time + .2); v.gain.linearRampToValueAtTime(.0001, time + SPB * 4); s.connect(v).connect(o); s.start(time); s.stop(time + SPB * 4.1); } }
+document.getElementById('beat').onclick = e => { const b = e.currentTarget;
+  if (timer) { clearInterval(timer); timer = null; ac.suspend(); g.beat(null); b.textContent = 'Play the beat'; b.setAttribute('aria-pressed', 'false'); return; }
+  ac = ac || new AudioContext(); ac.resume(); t0 = ac.currentTime + .1; let step = 0; const ahead = () => { while (t0 + step * SPB / 4 < ac.currentTime + .25) { voice(t0 + step * SPB / 4, step); step++; } }; ahead(); timer = setInterval(ahead, 60);
+  g.beat(() => ((ac.currentTime - t0) / SPB % 1 + 1) % 1); b.textContent = 'Stop the beat'; b.setAttribute('aria-pressed', 'true'); };
+document.addEventListener('visibilitychange', () => g.visible(!document.hidden));
+</script>
+</body>
+</html>

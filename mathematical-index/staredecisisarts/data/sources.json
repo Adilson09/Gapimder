@@ -1,0 +1,701 @@
+{
+ "date": "2026-12-07",
+ "items": {
+  "gp-effort-overrun": {
+   "short": "Review of software effort surveys (2003)",
+   "access": "opened-wikipedia",
+   "url": "https://doi.org/10.1109/ISESE.2003.1237981",
+   "opened": "https://en.wikipedia.org/wiki/Software_development_effort_estimation",
+   "openedTitle": "Software development effort estimation (Wikipedia)",
+   "primary": "Review of software effort surveys (2003)",
+   "host": "doi.org",
+   "claim": "Most software projects overrun effort or schedule; the mean effort overrun is about 30 to 40 percent and has not fallen over time.",
+   "year": 2003
+  },
+  "gp-planning-fallacy": {
+   "short": "Buehler, Griffin and Ross (1994)",
+   "access": "opened-wikipedia",
+   "url": "https://doi.org/10.1037/0022-3514.67.3.366",
+   "opened": "https://en.wikipedia.org/wiki/Planning_fallacy",
+   "openedTitle": "Planning fallacy (Wikipedia)",
+   "primary": "Buehler, Griffin and Ross (1994)",
+   "host": "doi.org",
+   "claim": "People underestimate their own task times even when asked for a worst case.",
+   "year": 1994
+  },
+  "gp-steam-delays": {
+   "short": "An Empirical Study of Delayed Games on Steam (2022)",
+   "access": "search-result-only",
+   "url": "https://arxiv.org/abs/2204.11191",
+   "primary": "An Empirical Study of Delayed Games on Steam (2022)",
+   "host": "arxiv.org",
+   "claim": "About half of recent Steam games delay their announced release; the median delay is short.",
+   "year": 2022
+  },
+  "gp-crunch-igda-2019": {
+   "short": "IGDA 2019 survey, via The Washington Post",
+   "access": "opened-wikipedia",
+   "url": "https://www.washingtonpost.com/video-games/2021/03/24/crunch-laws/",
+   "opened": "https://en.wikipedia.org/wiki/Crunch_(video_games)",
+   "openedTitle": "Crunch (video games) (Wikipedia)",
+   "primary": "IGDA 2019 survey, via The Washington Post",
+   "host": "washingtonpost.com",
+   "claim": "Crunch is common and mostly unpaid.",
+   "year": 2019
+  },
+  "gp-crunch-history": {
+   "short": "IGDA Quality of Life surveys, 2004 and 2014",
+   "access": "opened-wikipedia",
+   "url": "https://www.theguardian.com/technology/2015/feb/18/crunched-games-industry-exploiting-workforce-ea-spouse-software",
+   "opened": "https://en.wikipedia.org/wiki/Crunch_(video_games)",
+   "openedTitle": "Crunch (video games) (Wikipedia)",
+   "primary": "IGDA Quality of Life surveys, 2004 and 2014",
+   "host": "theguardian.com",
+   "claim": "Crunch weeks have historically run 50 to 80 hours.",
+   "year": 2014
+  },
+  "gp-crunch-outcomes": {
+   "short": "The Game Outcomes Project (2015)",
+   "access": "opened-wikipedia",
+   "url": "https://www.gamedeveloper.com/business/the-game-outcomes-project-part-4-crunch-makes-games-worse",
+   "opened": "https://en.wikipedia.org/wiki/Crunch_(video_games)",
+   "openedTitle": "Crunch (video games) (Wikipedia)",
+   "primary": "The Game Outcomes Project (2015)",
+   "host": "gamedeveloper.com",
+   "claim": "Crunch is associated with worse games, not better ones; culture (focus, cohesion, direction) matters more than hours.",
+   "year": 2015
+  },
+  "gp-hours-output-curve": {
+   "short": "Pencavel, The Productivity of Working Hours (2015)",
+   "access": "search-result-only",
+   "url": "https://docs.iza.org/dp8129.pdf",
+   "primary": "Pencavel, The Productivity of Working Hours (2015)",
+   "host": "docs.iza.org",
+   "claim": "Output rises with hours only up to a point; beyond about 49 hours a week it rises slowly and by 56 to 70 hours it barely rises at all. A weekly rest day raises output.",
+   "year": 2015
+  },
+  "gp-late-night-defects": {
+   "short": "Eyolfson, Tan and Lam (2011)",
+   "access": "search-result-only",
+   "url": "https://www.cs.purdue.edu/homes/lintan/publications/commitTime-msr11.pdf",
+   "primary": "Eyolfson, Tan and Lam (2011)",
+   "host": "cs.purdue.edu",
+   "claim": "Code committed late at night is buggier.",
+   "year": 2011
+  },
+  "gp-brooks-law": {
+   "short": "Brooks, The Mythical Man-Month (1975)",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Mythical_Man-Month",
+   "opened": "https://en.wikipedia.org/wiki/The_Mythical_Man-Month",
+   "openedTitle": "The Mythical Man-Month (Wikipedia)",
+   "primary": "Brooks, The Mythical Man-Month (1975)",
+   "host": "en.wikipedia.org",
+   "claim": "Adding people to a late project makes it later: newcomers need ramp-up time and the number of communication paths grows as n(n-1)/2.",
+   "year": 1975
+  },
+  "gp-team-size-productivity": {
+   "short": "Scholtes and others (2016)",
+   "access": "search-result-only",
+   "url": "https://doi.org/10.1007/s10664-015-9406-4",
+   "primary": "Scholtes and others (2016)",
+   "host": "doi.org",
+   "claim": "Per-person output tends to fall as teams grow, though the evidence is contested.",
+   "year": 2016
+  },
+  "gp-defect-cost-100x": {
+   "short": "Boehm and Basili (2001)",
+   "access": "search-result-only",
+   "url": "https://umiacs.umd.edu/node/12156",
+   "primary": "Boehm and Basili (2001)",
+   "host": "umiacs.umd.edu",
+   "claim": "Received wisdom: fixing a defect after release costs about 100 times more than fixing it at requirements; 40-50% of effort goes to avoidable rework.",
+   "year": 2001
+  },
+  "gp-defect-cost-counter": {
+   "short": "Menzies, Nichols, Shull and Layman (2017)",
+   "access": "search-result-only",
+   "url": "https://arxiv.org/abs/1609.04886",
+   "primary": "Menzies, Nichols, Shull and Layman (2017)",
+   "host": "arxiv.org",
+   "claim": "A 171-project study found no consistent 'delayed issue effect': issues fixed in later phases were not reliably much more expensive.",
+   "year": 2017
+  },
+  "gp-ninety-ninety": {
+   "short": "The ninety-ninety rule (Bentley, 1985)",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule",
+   "opened": "https://en.wikipedia.org/wiki/Ninety%E2%80%93ninety_rule",
+   "openedTitle": "Ninety–ninety rule (Wikipedia)",
+   "primary": "The ninety-ninety rule (Bentley, 1985)",
+   "host": "en.wikipedia.org",
+   "claim": "The last 10 percent takes as long as the first 90 percent.",
+   "year": 1985
+  },
+  "gp-store-review-apple": {
+   "short": "Apple App Store Transparency Report 2024",
+   "access": "search-result-only",
+   "url": "https://www.macrumors.com/2025/05/30/app-store-2024-transparency-report/",
+   "primary": "Apple App Store Transparency Report 2024",
+   "host": "macrumors.com",
+   "claim": "About a quarter of app submissions to Apple's App Store are rejected at review.",
+   "year": 2025
+  },
+  "gp-urgent-updates": {
+   "short": "Lin, Bezemer and Hassan (2017)",
+   "access": "search-result-only",
+   "url": "https://doi.org/10.1007/s10664-016-9480-2",
+   "primary": "Lin, Bezemer and Hassan (2017)",
+   "host": "doi.org",
+   "claim": "Most popular games ship urgent fixes after release.",
+   "year": 2017
+  },
+  "gp-postmortem-problems": {
+   "short": "Politowski and others (2021)",
+   "access": "search-result-only",
+   "url": "https://arxiv.org/abs/2009.02440",
+   "primary": "Politowski and others (2021)",
+   "host": "arxiv.org",
+   "claim": "Game postmortems report management and production problems about equally; most root causes are people, not technology.",
+   "year": 2021
+  },
+  "gs-steam-revenue-share": {
+   "short": "Steam revenue share (2018 terms)",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steam_(service)",
+   "opened": "https://en.wikipedia.org/wiki/Steam_(service)",
+   "openedTitle": "Steam (service) (Wikipedia)",
+   "primary": "Steam revenue share (2018 terms)",
+   "host": "en.wikipedia.org",
+   "claim": "Steam takes 30% until a game earns US$10 million, 25% from there to US$50 million, and 20% beyond.",
+   "year": 2018
+  },
+  "gs-steam-direct-fee": {
+   "short": "Steam Direct fee (2017)",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Steam_(service)",
+   "opened": "https://en.wikipedia.org/wiki/Steam_(service)",
+   "openedTitle": "Steam (service) (Wikipedia)",
+   "primary": "Steam Direct fee (2017)",
+   "host": "en.wikipedia.org",
+   "claim": "Listing a game on Steam costs a US$100 fee, returned once the game passes US$1,000 in sales.",
+   "year": 2017
+  },
+  "gs-refund-rate": {
+   "short": "GameDiscoverCo on Steam refunds",
+   "access": "search-result-only",
+   "url": "https://newsletter.gamediscover.co/p/steam-refunds-how-many-should-you",
+   "primary": "GameDiscoverCo on Steam refunds",
+   "host": "newsletter.gamediscover.co",
+   "claim": "A typical Steam game loses about 8 to 12 percent of units to refunds.",
+   "year": 2024
+  },
+  "gs-epic-store-share": {
+   "short": "Epic Games Store terms",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Epic_Games_Store",
+   "opened": "https://en.wikipedia.org/wiki/Epic_Games_Store",
+   "openedTitle": "Epic Games Store (Wikipedia)",
+   "primary": "Epic Games Store terms",
+   "host": "en.wikipedia.org",
+   "claim": "The Epic Games Store takes 12%, and from June 2025 nothing on a game's first US$1 million.",
+   "year": 2025
+  },
+  "gs-steam-skew-measured": {
+   "short": "SteamSpy 2019 snapshot (measured here)",
+   "access": "measured",
+   "url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2019/2019-07-30",
+   "host": "github.com",
+   "dataset": "the TidyTuesday 2019-07-30 SteamSpy file (video_games.csv)",
+   "claim": "Steam sales are extremely skewed: two thirds of games sit in the lowest owner band and the top 1 percent hold about half of all owners.",
+   "year": 2019
+  },
+  "gs-steam-release-volume": {
+   "short": "SteamDB counts, via GamingOnLinux (2025)",
+   "access": "search-result-only",
+   "url": "https://www.gamingonlinux.com/2025/12/over-19000-games-have-released-on-steam-in-2025-with-nearly-half-seeing-fewer-than-10-reviews",
+   "primary": "SteamDB counts, via GamingOnLinux (2025)",
+   "host": "gamingonlinux.com",
+   "claim": "Steam now gets 14,000 to 19,000 new games a year.",
+   "year": 2025
+  },
+  "gs-review-score-measured": {
+   "short": "SteamSpy 2019 Metascores (measured here)",
+   "access": "measured",
+   "url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2019/2019-07-30",
+   "host": "github.com",
+   "dataset": "the TidyTuesday 2019-07-30 SteamSpy file (video_games.csv)",
+   "claim": "Better-reviewed games sell much more, but the link is a correlation, and getting reviewed at all is itself a sign of visibility.",
+   "year": 2019
+  },
+  "gs-online-reviews-effect": {
+   "short": "Zhu and Zhang (2010)",
+   "access": "search-result-only",
+   "url": "https://doi.org/10.1509/jmkg.74.2.133",
+   "primary": "Zhu and Zhang (2010)",
+   "host": "doi.org",
+   "claim": "Online user reviews move sales more for less popular games; negative ratings weigh more than positive ones.",
+   "year": 2010
+  },
+  "gs-wishlist-conversion": {
+   "short": "GameDiscoverCo on wishlist conversion",
+   "access": "search-result-only",
+   "url": "https://newsletter.gamediscover.co/p/the-state-of-steam-wishlist-conversions",
+   "primary": "GameDiscoverCo on wishlist conversion",
+   "host": "newsletter.gamediscover.co",
+   "claim": "First-week Steam sales are typically 0.1 to 0.2 times the wishlists at launch, with a hundredfold spread.",
+   "year": 2025
+  },
+  "gs-release-timing": {
+   "short": "Engelstätter and Ward (2018)",
+   "access": "search-result-only",
+   "url": "https://ideas.repec.org/a/kap/jculte/v42y2018i1d10.1007_s10824-016-9276-7.html",
+   "primary": "Engelstätter and Ward (2018)",
+   "host": "ideas.repec.org",
+   "claim": "Publishers avoid weeks crowded with games in their niche; sales fall quickly after launch; demand peaks when school ends.",
+   "year": 2018
+  },
+  "gs-discount-rules": {
+   "short": "Steamworks discount rules",
+   "access": "search-result-only",
+   "url": "https://partner.steamgames.com/doc/marketing/discounts",
+   "primary": "Steamworks discount rules",
+   "host": "partner.steamgames.com",
+   "claim": "Steam discounts must be between 10% and 95% (90% in 2022 coverage), launch discounts are capped at 40%, and a 30-day cooldown applies outside seasonal sales.",
+   "year": 2026
+  },
+  "gs-discount-lift": {
+   "short": "A developer’s Steam sale report (Game Developer)",
+   "access": "search-result-only",
+   "url": "https://www.gamedeveloper.com/game-platforms/running-a-steam-sales-promotion-real-numbers-data",
+   "primary": "A developer’s Steam sale report (Game Developer)",
+   "host": "gamedeveloper.com",
+   "claim": "Discounts lift unit sales sharply during the sale and for a while after, but no public aggregate number exists.",
+   "year": 2025
+  },
+  "fp-rental-split": {
+   "short": "Theatrical rental split (PBS Frontline)",
+   "access": "opened-wikipedia",
+   "url": "https://www.pbs.org/wgbh/pages/frontline/shows/hollywood/business/windows.html",
+   "opened": "https://en.wikipedia.org/wiki/Film_distribution",
+   "openedTitle": "Film distribution (Wikipedia)",
+   "primary": "Theatrical rental split (PBS Frontline)",
+   "host": "pbs.org",
+   "claim": "Cinemas pass on roughly half of ticket sales to the distributor, more early in the run and less later.",
+   "year": 2001
+  },
+  "fp-distribution-overheads": {
+   "short": "Hollywood accounting",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Hollywood_accounting",
+   "opened": "https://en.wikipedia.org/wiki/Hollywood_accounting",
+   "openedTitle": "Hollywood accounting (Wikipedia)",
+   "primary": "Hollywood accounting",
+   "host": "en.wikipedia.org",
+   "claim": "Distributors take further fees from rentals, so gross box office overstates what reaches the producer.",
+   "year": 2026
+  },
+  "fp-box-office-decay": {
+   "short": "Disney on release windows (2010)",
+   "access": "opened-wikipedia",
+   "url": "https://www.telegraph.co.uk/culture/film/film-news/7271846/DVDs-of-films-to-be-sold-3-months-after-cinema-release.html",
+   "opened": "https://en.wikipedia.org/wiki/Film_distribution",
+   "openedTitle": "Film distribution (Wikipedia)",
+   "primary": "Disney on release windows (2010)",
+   "host": "telegraph.co.uk",
+   "claim": "Almost all of a film's box office comes in its first six weeks.",
+   "year": 2010
+  },
+  "fp-recoup-measured": {
+   "short": "The Numbers film budgets (measured here)",
+   "access": "measured",
+   "url": "https://github.com/rfordatascience/tidytuesday/tree/main/data/2018/2018-10-23",
+   "host": "github.com",
+   "dataset": "the TidyTuesday 2018-10-23 film budget file (movie_profit.csv)",
+   "claim": "In a large sample of released films with public budgets, about two in five grossed 2.5 times their budget worldwide; the median film grossed about twice its budget; the top 10 percent took nearly half of all gross.",
+   "year": 2018
+  },
+  "fp-bfi-7pct": {
+   "short": "BFI study of UK films, 2003–2010",
+   "access": "search-result-only",
+   "url": "https://www.screendaily.com/news/only-7-of-uk-films-make-profit/5064187.article",
+   "primary": "BFI study of UK films, 2003–2010",
+   "host": "screendaily.com",
+   "claim": "An estimate for UK films found about 7 percent profitable, and only 3 percent of the cheapest ones.",
+   "year": 2015
+  },
+  "fp-heavy-tail": {
+   "short": "De Vany and Walls (1999)",
+   "access": "opened-wikipedia",
+   "url": "https://doi.org/10.1023/A:1007608125988",
+   "opened": "https://en.wikipedia.org/wiki/Arthur_De_Vany",
+   "openedTitle": "Arthur De Vany (Wikipedia)",
+   "primary": "De Vany and Walls (1999)",
+   "host": "doi.org",
+   "claim": "Box office follows a heavy-tailed (stable Paretian) distribution: there is no typical film and forecasts are weak.",
+   "year": 1999
+  },
+  "fp-sundance-odds": {
+   "short": "Sundance 2026 selection",
+   "access": "search-result-only",
+   "url": "https://www.sundance.org/blogs/2026-sundance-film-festival-unveils-97-projects-selected-for-the-feature-film-and-episodic-program/",
+   "primary": "Sundance 2026 selection",
+   "host": "sundance.org",
+   "claim": "Sundance selects about 2 percent of feature submissions.",
+   "year": 2026
+  },
+  "fp-cannes-odds": {
+   "short": "Cannes 2025 selection",
+   "access": "opened-wikipedia",
+   "url": "https://www.screendaily.com/news/cannes-unveils-2025-official-selection/5203836.article",
+   "opened": "https://en.wikipedia.org/wiki/2025_Cannes_Film_Festival",
+   "openedTitle": "2025 Cannes Film Festival (Wikipedia)",
+   "primary": "Cannes 2025 selection",
+   "host": "screendaily.com",
+   "claim": "Cannes received a record 2,909 features in 2025 and chose about 20 for Competition; its short-film and school sections take under 1 percent.",
+   "year": 2025
+  },
+  "fp-schedule-phases": {
+   "short": "Stephen Follows on production schedules",
+   "access": "search-result-only",
+   "url": "https://stephenfollows.com/how-long-the-average-hollywood-movie-take-to-make/",
+   "primary": "Stephen Follows on production schedules",
+   "host": "stephenfollows.com",
+   "claim": "On Hollywood studio films, post-production through release takes longer than pre-production and shooting combined.",
+   "year": 2018
+  },
+  "fp-shoot-days-tier": {
+   "short": "Celtx budget benchmark",
+   "access": "search-result-only",
+   "url": "https://blog.celtx.com/average-movie-budget/",
+   "primary": "Celtx budget benchmark",
+   "host": "blog.celtx.com",
+   "claim": "Shoot length scales with budget tier.",
+   "year": 2026
+  },
+  "fp-pages-per-day": {
+   "short": "Practitioner guides on pages per day",
+   "access": "search-result-only",
+   "url": "https://nofilmschool.com/2018/05/shots-takes-and-pages-art-scheduling-film-shoot",
+   "primary": "Practitioner guides on pages per day",
+   "host": "nofilmschool.com",
+   "claim": "Studio units shoot about 1 to 2 script pages a day; well-funded independents 4 to 5; micro-budget 8 or more. One page is roughly one screen minute.",
+   "year": 2018
+  },
+  "fp-reshoots": {
+   "short": "Reshoot reports (Slashfilm)",
+   "access": "search-result-only",
+   "url": "https://www.slashfilm.com/544648/reshoots/",
+   "primary": "Reshoot reports (Slashfilm)",
+   "host": "slashfilm.com",
+   "claim": "Reshoots are common on studio films and can be very expensive, but no systematic share-of-budget figure was found.",
+   "year": 2017
+  },
+  "fp-previs-storyboards": {
+   "short": "Previsualization and Storyboard (Wikipedia)",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Previsualization",
+   "opened": "https://en.wikipedia.org/wiki/Previsualization",
+   "openedTitle": "Previsualization (Wikipedia)",
+   "primary": "Previsualization and Storyboard (Wikipedia)",
+   "host": "en.wikipedia.org",
+   "claim": "Storyboards and previs let a team test staging, lenses and cuts before spending on a set; no controlled study quantifying the savings was found.",
+   "year": 2026
+  },
+  "fp-canada-budgets": {
+   "short": "CMPA Profile 2025",
+   "access": "search-result-only",
+   "url": "https://profile.cmpa.ca/en/canadian-theatrical-feature-film-production/44-budgets",
+   "primary": "CMPA Profile 2025",
+   "host": "profile.cmpa.ca",
+   "claim": "A Canadian fiction feature costs a few million dollars.",
+   "year": 2025
+  },
+  "sc-wages-canada": {
+   "short": "Job Bank wages (Canada)",
+   "access": "search-result-only",
+   "url": "https://www.jobbank.gc.ca/marketreport/wages-occupation/22548/ca",
+   "primary": "Job Bank wages (Canada)",
+   "host": "jobbank.gc.ca",
+   "claim": "Canadian median wages for the ten studio roles run from about $31 to $48 an hour.",
+   "year": 2025
+  },
+  "sc-engine-royalty": {
+   "short": "Unreal Engine licence",
+   "access": "opened-wikipedia",
+   "url": "https://www.unrealengine.com/en-US/license",
+   "opened": "https://en.wikipedia.org/wiki/Unreal_Engine",
+   "openedTitle": "Unreal Engine (Wikipedia)",
+   "primary": "Unreal Engine licence",
+   "host": "unrealengine.com",
+   "claim": "Unreal Engine is free to use until a game earns US$1 million, then takes 5% of revenue above that.",
+   "year": 2026
+  },
+  "sc-office-rent": {
+   "short": "CBRE Montreal office figures",
+   "access": "search-result-only",
+   "url": "https://mktgdocs.cbre.com/2299/6ad511af-4834-42d4-9ae3-2ccc4a8fc3a7-785557575/Montreal_Office_Figures_Q4_202.pdf",
+   "primary": "CBRE Montreal office figures",
+   "host": "mktgdocs.cbre.com",
+   "claim": "Montreal office space rents for about $20 to $26 a square foot a year net.",
+   "year": 2026
+  },
+  "cr-opportunity-cost": {
+   "short": "Buchanan, Cost and Choice (1969)",
+   "access": "opened-wikipedia",
+   "url": "https://www.econlib.org/library/Buchanan/buchCv6.html",
+   "opened": "https://en.wikipedia.org/wiki/Opportunity_cost",
+   "openedTitle": "Opportunity cost (Wikipedia)",
+   "primary": "Buchanan, Cost and Choice (1969)",
+   "host": "econlib.org",
+   "claim": "The cost of a choice is the value of the best alternative given up, and that value exists in the chooser's own evaluation.",
+   "year": 1969
+  },
+  "cr-exploration-exploitation": {
+   "short": "March (1991)",
+   "access": "search-result-only",
+   "url": "https://doi.org/10.1287/orsc.2.1.71",
+   "primary": "March (1991)",
+   "host": "doi.org",
+   "claim": "Organisations that refine what already works faster than they explore win in the short run and decline in the long run.",
+   "year": 1991
+  },
+  "cr-culture-over-hours": {
+   "short": "The Game Outcomes Project on culture (2015)",
+   "access": "opened-wikipedia",
+   "url": "https://www.gamedeveloper.com/business/the-game-outcomes-project-part-4-crunch-makes-games-worse",
+   "opened": "https://en.wikipedia.org/wiki/Crunch_(video_games)",
+   "openedTitle": "Crunch (video games) (Wikipedia)",
+   "primary": "The Game Outcomes Project on culture (2015)",
+   "host": "gamedeveloper.com",
+   "claim": "Clear direction, focus and team cohesion predict a good game better than hours worked.",
+   "year": 2015
+  },
+  "cr-most-games-lose": {
+   "short": "Bethke, Game Development and Production (2003)",
+   "access": "opened-wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Video_game_development",
+   "opened": "https://en.wikipedia.org/wiki/Video_game_development",
+   "openedTitle": "Video game development (Wikipedia)",
+   "primary": "Bethke, Game Development and Production (2003)",
+   "host": "en.wikipedia.org",
+   "claim": "Most commercial games do not make a profit.",
+   "year": 2003
+  }
+ },
+ "used": [
+  "gp-effort-overrun",
+  "gp-planning-fallacy",
+  "gp-steam-delays",
+  "gp-crunch-igda-2019",
+  "gp-crunch-history",
+  "gp-crunch-outcomes",
+  "gp-hours-output-curve",
+  "gp-late-night-defects",
+  "gp-brooks-law",
+  "gp-team-size-productivity",
+  "gp-defect-cost-100x",
+  "gp-defect-cost-counter",
+  "gp-ninety-ninety",
+  "gp-store-review-apple",
+  "gp-urgent-updates",
+  "gp-postmortem-problems",
+  "gs-steam-revenue-share",
+  "gs-steam-direct-fee",
+  "gs-refund-rate",
+  "gs-epic-store-share",
+  "gs-steam-skew-measured",
+  "gs-steam-release-volume",
+  "gs-review-score-measured",
+  "gs-online-reviews-effect",
+  "gs-wishlist-conversion",
+  "gs-release-timing",
+  "gs-discount-rules",
+  "gs-discount-lift",
+  "fp-rental-split",
+  "fp-distribution-overheads",
+  "fp-box-office-decay",
+  "fp-recoup-measured",
+  "fp-bfi-7pct",
+  "fp-heavy-tail",
+  "fp-sundance-odds",
+  "fp-cannes-odds",
+  "fp-schedule-phases",
+  "fp-shoot-days-tier",
+  "fp-pages-per-day",
+  "fp-reshoots",
+  "fp-previs-storyboards",
+  "fp-canada-budgets",
+  "sc-wages-canada",
+  "sc-engine-royalty",
+  "sc-office-rent",
+  "cr-opportunity-cost",
+  "cr-exploration-exploitation",
+  "cr-culture-over-hours",
+  "cr-most-games-lose"
+ ],
+ "calibration": [
+  "<b>Office area</b> = 1,801.9 sq ft. 167.4 m² under roof (18.6 × 9.0 m, layout.js) × 10.7639 sq ft/m² = 1,801.9 sq ft. Basis: <a href=\"#src-sc-office-rent\">CBRE Montreal office figures</a> (set to a reported level; primary not opened).",
+  "<b>Conversion spread</b> = 0.99 log. A 100× ratio between the 1st and 99th percentiles: ln(100) / (2 × 2.326) = 0.99. Basis: <a href=\"#src-gs-wishlist-conversion\">GameDiscoverCo on wishlist conversion</a> (set to a reported level; primary not opened).",
+  "<b>Discount cooldown</b> = 5 weeks. 30-day cooldown rounded up to whole weeks. Basis: <a href=\"#src-gs-discount-rules\">Steamworks discount rules</a> (set to a reported level; primary not opened).",
+  "<b>Film rental share</b> = 0.58, 0.03, 0.4 start, weekly step, floor. Falls from 0.58 by 0.03 a week to 0.40; weighted by admissions it averages 0.536, inside the reported 50–55%. Basis: <a href=\"#src-fp-rental-split\">Theatrical rental split (PBS Frontline)</a> (quoted).",
+  "<b>Box-office retention</b> = 0.607 per week. 0.05^(1/6): 95% of tickets in the first six weeks. Basis: <a href=\"#src-fp-box-office-decay\">Disney on release windows (2010)</a> (quoted).",
+  "<b>Gross ÷ spend, spread</b> = 1.252 log. Lognormal fit to 3,401 films (median 1.95, mean 4.27): P(≥1×) 70.3% vs 68.5% measured; ≥2.5× 42.1% vs 41.0%; top-10% share 48.8% vs 46.4%. Basis: <a href=\"#src-fp-recoup-measured\">The Numbers film budgets (measured here)</a> (measured).",
+  "<b>Festival selection, base</b> = 0.021 probability. 90 features selected of 4,255 submitted = 0.0212 (Sundance 2026; search summary; Cannes Competition under 1%, fp-cannes-odds). Basis: <a href=\"#src-fp-sundance-odds\">Sundance 2026 selection</a> (set to a reported level; primary not opened).",
+  "<b>Storyboards and previs.</b> Case C5 (“How much is boarded and previsualised?”) follows the shot-by-shot method of Steven D. Katz, <i>Film Directing: Shot by Shot</i> (Michael Wiese Productions, 1991). Wikipedia’s <a href=\"https://en.wikipedia.org/wiki/Previsualization\">Previsualization</a> article says the outline for planning film sequences on a personal computer “first appeared” in that book. Only the direction is sourced: boarding more trades pre-production weeks for less rework later. No controlled study measuring the saving was found, so its size is a game value.",
+  "<b>Where storyboards come from.</b> Wikipedia’s <a href=\"https://en.wikipedia.org/wiki/Storyboard\">Storyboard</a> article says the storyboarding process “in its modern form, was developed at Walt Disney Productions during the early 1930s”. The engine’s test T17 measures what boarding does here: rework falls as previs grows, and the best amount is 1.4 times the plan in both modes, an interior value."
+ ],
+ "real": [
+  "The studio, its ten people, the game <i>Civil Wars</i>, the film <i>Long Patience</i> and every name in their world are invented.",
+  "Of the engine’s 210 parameters, 2 are measured in this project from public datasets, 11 are quoted from an opened page (store fees, the listing fee, the other store’s fee, the engine royalty, the cinema rental split, the distribution fee and the run’s decay), 19 are set to a level reported in search-result text whose primary source was not opened, and 178 are game values. The last two kinds are game values and are labelled so.",
+  "The research behind them lists 59 figures: 3 measured, 27 quoted from opened Wikipedia pages and 29 known only from search-result text. Only Wikipedia and GitHub data could be opened from the machine that built this.",
+  "The table below says, for each hard part of making a film or a game, how it happens in the engine and what the engine’s own tests measured over 1,000 games and 500 films played with the default plan (fewer where a check needs released runs only)."
+ ],
+ "difficulties": [
+  {
+   "name": "Plans slip",
+   "mechanic": "Each person’s work takes a hidden multiple of the plan; the forecast learns it as weeks pass.",
+   "evidence": "A review of software surveys, quoted (number).",
+   "measured": "Effort ÷ plan 1.36 (game), 1.39 (film); 81% and 79% of runs over plan. Released after the planned week: 69% and 77%."
+  },
+  {
+   "name": "Your own estimates are optimistic",
+   "mechanic": "The producer’s worst-case date is beaten less often than people expect.",
+   "evidence": "One small study of students, quoted (number).",
+   "measured": "Work done by the worst-case date: 46% (game), 41% (film)."
+  },
+  {
+   "name": "Crunch adds output, then takes it back",
+   "mechanic": "Output per hour falls past 49 hours; fatigue and morale carry the cost into later weeks.",
+   "evidence": "Hours against output: reported (search only). The rest: direction only.",
+   "measured": "Output at 40/49/56/70 h: 40/49/52.5/53.2. Four weeks at 60 h: ×1.252, ×1.213, ×1.167, ×1.116; after six weeks, ×0.808. Twelve weeks at 70 h: ×0.82 net work, review -4.93."
+  },
+  {
+   "name": "Late-night work is buggier",
+   "mechanic": "Tired people make more defects per unit of work.",
+   "evidence": "Direction only (commit studies, search only).",
+   "measured": "Defects per unit of work in a 60 h crunch: ×1.163."
+  },
+  {
+   "name": "Required crunch is worst",
+   "mechanic": "Case C2: crunch can be voluntary or required.",
+   "evidence": "Direction only (The Game Outcomes Project, quoted).",
+   "measured": "Voluntary against required: morale 67.32 vs 64.09, quits 0.205 vs 0.27, review 73.49 vs 70.65 (game)."
+  },
+  {
+   "name": "Adding people makes a late project later",
+   "mechanic": "Every pair of people is a path to coordinate; helpers need ramp-up and a mentor’s time.",
+   "evidence": "Brooks’s law: the path count is exact; the sizes are game values.",
+   "measured": "45 paths among 10 people. Helping code: -0.03 person-weeks after 2 weeks, +3.01 after 10."
+  },
+  {
+   "name": "Rework is large, and late fixes cost more",
+   "mechanic": "Defects found in a later phase cost a multiple of the same fix in place.",
+   "evidence": "Reported (search only), and disputed by a later study of 171 projects.",
+   "measured": "Rework share 0.268 (game), 0.267 (film); a late fix costs ×2.35 and ×1.78."
+  },
+  {
+   "name": "Storyboards and previs save trouble",
+   "mechanic": "More previs means fewer defects in production and post.",
+   "evidence": "Direction only: practitioner consensus, no measured saving.",
+   "measured": "Rework falls from 0.382 to 0.238 as previs grows from 0 to 1.8× the plan; the best amount is 1.4×."
+  },
+  {
+   "name": "Store review bounces builds",
+   "mechanic": "A build with known or hidden critical defects can be rejected and must be resubmitted.",
+   "evidence": "Reported for the App Store, all apps (search only).",
+   "measured": "First submission rejected in 38.8% of games."
+  },
+  {
+   "name": "Escaped defects need urgent patches",
+   "mechanic": "Defects that reach players force a patch after launch.",
+   "evidence": "Reported for 50 popular Steam games (search only).",
+   "measured": "An urgent patch was needed in 80% of released games."
+  },
+  {
+   "name": "Finishing is slow",
+   "mechanic": "Polish has diminishing returns.",
+   "evidence": "The ninety-ninety rule, an aphorism (quoted).",
+   "measured": "Not measured; labelled as an aphorism."
+  },
+  {
+   "name": "Store fees, the listing fee and the royalty",
+   "mechanic": "Fee tiers by lifetime revenue; the listing fee is returned after US$1,000; the engine royalty starts after US$1M.",
+   "evidence": "Quoted from opened Wikipedia pages (policy).",
+   "measured": "Store fee on US$12M: US$3.5M. Royalty at US$2M: US$50,000."
+  },
+  {
+   "name": "Refunds",
+   "mechanic": "A share of buyers ask for their money back.",
+   "evidence": "Reported (search only).",
+   "measured": "Refund rate 7.6%."
+  },
+  {
+   "name": "Sales are heavy-tailed",
+   "mechanic": "Launch conversion varies widely, and each 10 review points doubles sales.",
+   "evidence": "Measured here from the 2019 SteamSpy snapshot.",
+   "measured": "Mean ÷ median copies 3.23; the top 10% of games hold 61.8% of copies; review and copies rank together at 0.468. First-week units ÷ wishlists 0.129."
+  },
+  {
+   "name": "A crowded release week hurts",
+   "mechanic": "The crowd calendar: a week with big releases cuts your launch.",
+   "evidence": "Direction only (reported).",
+   "measured": "Not measured; labelled."
+  },
+  {
+   "name": "Discounts lift units",
+   "mechanic": "A discount lifts sales and pulls some forward; a cooldown follows.",
+   "evidence": "One developer’s report (search only).",
+   "measured": "Not measured; labelled."
+  },
+  {
+   "name": "Cinemas and distributors take their share; the run is front-loaded",
+   "mechanic": "Rental share falls week by week; tickets decay each week.",
+   "evidence": "Quoted from opened Wikipedia pages (number).",
+   "measured": "95% of tickets in the first six weeks; the producer keeps 37.5% of the gross."
+  },
+  {
+   "name": "Festival odds are long",
+   "mechanic": "Selection chance rises with the review.",
+   "evidence": "Reported: Sundance 2026 selected about 2% of submissions (search only).",
+   "measured": "P(selected) 0.021 at review 75, 0.084 at 90."
+  },
+  {
+   "name": "Post is the longest phase of a film",
+   "mechanic": "The film plan gives post-production the most weeks.",
+   "evidence": "Reported (search only).",
+   "measured": "Post is the longest phase in 98.8% of films."
+  },
+  {
+   "name": "Exploring pays later and less surely",
+   "mechanic": "A new mechanic succeeds 3 times in 10 and adds defects either way.",
+   "evidence": "Direction only (theory, search only).",
+   "measured": "New mechanic: success 0.31, median 61 weeks to pay; extra polish month: 1, 24 weeks."
+  },
+  {
+   "name": "Losing money is the default",
+   "mechanic": "Heavy-tailed sales against a fixed budget.",
+   "evidence": "Direction only (quoted).",
+   "measured": "Median profit with the default plan: −CAD 1.18M (game), −CAD 2.09M (film)."
+  }
+ ],
+ "counts": {
+  "research": {
+   "opened-wikipedia": 27,
+   "search-result-only": 29,
+   "measured": 3
+  },
+  "used": {
+   "opened-wikipedia": 20,
+   "search-result-only": 26,
+   "measured": 3
+  },
+  "params": {
+   "game": 178,
+   "reported": 19,
+   "measured": 2,
+   "quoted": 11
+  },
+  "nParams": 210
+ }
+}

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive Geometric Particularization · Mathematical Index</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="type.css">
+<style>
+:root{--ink:#151a24;--muted:#56606e;--blue:#1f3a8a;--line:rgba(31,58,138,.22);--ghost:#f8f8ff}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.65 var(--sans)}
+a{color:var(--blue)}
+.wrap{max-width:74rem;margin:0 auto;padding:clamp(20px,4vw,48px) 20px 80px}
+.kick{font:500 13px/1.5 var(--mono);letter-spacing:.06em;color:var(--blue);margin:0 0 12px}
+h1{font:600 clamp(34px,6.5vw,58px)/1.04 var(--serif);margin:0 0 10px;max-width:16ch}
+h2{font:600 clamp(26px,4.4vw,36px)/1.15 var(--serif);margin:56px 0 8px}
+.lede{font:500 clamp(19px,2.4vw,23px)/1.5 var(--serif);color:var(--muted);max-width:46rem;margin:0 0 30px}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) 19rem;border:1px solid var(--line);border-radius:4px;background:var(--ghost)}
+.view{position:relative;min-height:420px;aspect-ratio:16/10;border-right:1px solid var(--line);background:#fff}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+.read{position:absolute;left:14px;bottom:12px;right:14px;font:500 12.5px/1.5 var(--mono);color:var(--blue);pointer-events:none;text-shadow:0 0 6px #fff,0 0 2px #fff}
+.busy{position:absolute;right:14px;top:12px;font:500 12px/1 var(--mono);color:var(--muted)}
+.fly{position:absolute;left:14px;top:12px;font:500 12px/1 var(--mono);color:var(--blue);pointer-events:none}
+.panel{padding:18px 18px 20px;display:flex;flex-direction:column;gap:16px;font-size:14.5px}
+.panel h3{font:500 12px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin:0 0 6px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.specs button,.toggles button{font:500 13px/1.25 var(--sans);text-align:left;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:3px;padding:8px 9px;cursor:pointer}
+.specs button[aria-pressed="true"],.toggles button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+label.row{display:grid;grid-template-columns:4.4rem 1fr 6.2rem;align-items:center;gap:8px;font-size:13.5px}
+label.row output{font:500 12px/1 var(--mono);color:var(--blue);text-align:right}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.toggles{display:flex;gap:6px;flex-wrap:wrap}
+.what{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0}
+:focus-visible{outline:2px solid #6f8fe0;outline-offset:2px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(19rem,1fr));gap:4px 44px}
+.cols p{margin:0 0 14px}
+pre{font:400 13.5px/1.6 var(--mono);background:var(--ghost);border:1px solid var(--line);border-radius:4px;padding:16px 18px;overflow-x:auto;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12.5px/1.6 var(--mono);color:var(--blue);font-weight:500}
+.uses a{font-weight:500}
+@media (max-width:900px){.plate{grid-template-columns:1fr}.view{border-right:0;border-bottom:1px solid var(--line);aspect-ratio:4/3;min-height:300px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kick"><a href="index.html">Mathematical Index</a> · Geometry</p>
+<h1>Adaptive Geometric Particularization</h1>
+<p class="lede">A coarse model is cut into finer pieces only where the eye needs them, then each new point is set out or in by a fixed rule of where it sits. The finished surface is sampled into particles that fly in under a simulation and settle onto it, raising the model from the ground up; scatter them and they fall, bounce and fly home. The same steps give two cars, two aircraft, a motorcycle, a small house and a carbine in blue, and welded plate, slipformed concrete, a rippled seabed, rock and skin.</p>
+
+<div class="plate">
+  <div class="view">
+    <canvas id="c" tabindex="0" role="img" aria-label="The selected specimen after refinement, assembled from flying particles. Drag to turn it, scroll or pinch to zoom."></canvas>
+    <div class="busy" id="busy" hidden>refining…</div>
+    <div class="fly" id="flyState" aria-live="polite"></div>
+    <div class="read" id="read" aria-live="polite"></div>
+  </div>
+  <div class="panel">
+    <div><h3>Specimen</h3><div class="specs" id="specs"></div></div>
+    <p class="what" id="what"></p>
+    <div>
+      <h3>Refinement</h3>
+      <label class="row">Levels <input type="range" id="depth" min="0" max="10" step="1"><output id="depthO"></output></label>
+      <label class="row">Scale <input type="range" id="edge" min="0" max="100" step="1"><output id="edgeO"></output></label>
+      <label class="row">Relief <input type="range" id="amp" min="0" max="300" step="5"><output id="ampO"></output></label>
+      <label class="row">Budget <input type="range" id="budget" min="2000" max="120000" step="1000"><output id="budgetO"></output></label>
+    </div>
+    <div class="toggles"><button type="button" id="wire" aria-pressed="false">Wireframe</button><button type="button" id="base" aria-pressed="false">Base mesh</button><button type="button" id="reset">Reset</button></div>
+    <div><h3>Particles</h3><div class="toggles"><button type="button" id="flyIn">Fly in</button><button type="button" id="scatter">Scatter</button></div></div>
+  </div>
+</div>
+
+<h2>The method</h2>
+<div class="cols">
+  <p><b>Start coarse.</b> Every model on these pages is built from plain boxes, cylinders and spheres. Long thin faces are first rebuilt as near-square cells, so every later cut stays well shaped, and coincident points are welded so that neighbouring faces share their edges.</p>
+  <p><b>Decide per edge.</b> Each edge gets a score: how sharply the surface bends across it, plus how long it is against the length wanted at this level, all multiplied by an importance that can rise near what matters, such as the platform's foot or the welder's seams. Edges scoring over one are split at their midpoint. Edges shorter than twice the safeguard ε are never split.</p>
+  <p><b>Re-cut the faces.</b> A face with one split edge becomes two triangles, two split edges three, three split edges four. Because the decision belongs to the edge, both faces beside it always agree, and no crack can open between them. On rounded presets the midpoint is lifted onto the curved patch through its two ends, so a sphere stays round.</p>
+  <p><b>Repeat, then stop.</b> The target length halves at each level, or stays fixed for plate and concrete, which must reach one plate size everywhere. Refinement ends at the last level, when no edge scores over one, or at the triangle budget. Plate and concrete stop at the last complete level rather than refining one patch and leaving the rest.</p>
+  <p><b>Displace.</b> Each point moves along its rest normal by a sum of bands, each finer and weaker than the last: <i>D</i> = <i>n</i> · Σ <i>w<sub>i</sub></i> · band<sub><i>i</i></sub>(<i>p</i>). A band is dropped where the local edges are too long to draw it, so coarse areas never alias. Points on sharp edges and rims are pinned, so a deck edge or a tank rim stays straight.</p>
+  <p><b>Shade.</b> Normals are rebuilt from the displaced faces, smooth across angles under the crease limit and hard beyond it. The work runs once, in idle moments after the page has drawn, so the plain model appears first and the detail arrives a moment later.</p>
+  <p><b>Fly in.</b> The refined surface is sampled by area into thousands of particles, each a point mass with a home on the surface. They wait in a swirling cloud, then leave it in order from the ground up. A damped spring pulls each one home while a swirling field, which fades as it closes in, bends its path. The solid model rises behind them and the arrivals fade into it.</p>
+  <p><b>Scatter.</b> Each particle leaves its home along the surface normal, falls under gravity with air drag, bounces off the ground with friction, and after a few seconds flies home again. The simulation runs at 120 steps a second.</p>
+</div>
+<pre>ParticularizeMesh(M, depth)
+  weld coincident points; rebuild boxes and cylinders as near-square cells
+  for level = 0 … depth − 1
+    for each edge e = (a, b)
+      skip e when |ab| &lt; 2ε                                   the scale safeguard
+      m(e) = importance(midpoint) × (κ(e) / κref + |ab| / target(level))
+    split = edges with m(e) &gt; 1, trimmed to the triangle budget
+    stop when split is empty
+    re-cut each face by its number of split edges: 1 → 2, 2 → 3, 3 → 4
+  for each point v
+    D(v) = Σ w_i(h_v) · band_i(p_v)                            h_v: mean length of the edges at v
+    p_v ← p_v + n_v · D(v) · pin(v)                           pin(v) = 0 on sharp edges and rims
+  rebuild normals with a crease angle</pre>
+
+<h2>The presets</h2>
+<table>
+  <tr><th>Preset</th><th>Bands, coarse to fine</th></tr>
+  <tr><td>Welded plate</td><td>Courses of plates laid like brick, each dished in from its seams; a grid of dished plates on decks. Seams follow the axis of a cylinder, so a tank's courses run round it.</td></tr>
+  <tr><td>Slipformed concrete</td><td>A slow bulge of the pour, a soft band and crease at each lift, spalled hollows, fine aggregate.</td></tr>
+  <tr><td>Seabed</td><td>Mounds and scour, cobble patches, sand ripples with their crests across the current, grain.</td></tr>
+  <tr><td>Rock</td><td>Cellular lumps at two sizes, then fractured noise; hard creases where faces meet steeply.</td></tr>
+  <tr><td>Skin and cloth</td><td>Skin: soft undulation and fine pores. Cloth: folds that run round a sleeve or a trouser leg, broken by noise.</td></tr>
+  <tr><td>Blue paint</td><td>Flat refinement that keeps every machined edge true, then one faint orange-peel band; normals hard at creases and smooth across curved panels. Seven shades of blue, one per kind of part.</td></tr>
+  <tr><td>Terrain</td><td>Height read back from the planet's baked map, so mountains rise where the map is high; flattened round ports and markets.</td></tr>
+</table>
+
+<h2>Where it runs</h2>
+<div class="cols uses">
+  <p><a href="rigs.html">Rockefeller Offshore</a>. The gravity bases, legs and towers in concrete; hulls, spars, pontoons, decks and tanks in plate; a particularized skin over the seabed, faded out at the cut face and the shore; five rock models in place of plain stones. The platform is refined first, then the seabed, the rocks, the refinery and the ships.</p>
+  <p><a href="rigs.html">The globe</a> in the same page. Land is refined where it is high and raised from the baked height, so ranges stand out against the limb of the planet.</p>
+  <p><a href="watchmaking/index.html">The Wisemen Atelier</a>. The watchmaker's face and hands in skin, his coat and trousers in cloth, sized in metres so the folds suit a man and not a building.</p>
+  <p>The blue specimens are built from lofted superellipse sections, lathed profiles, extruded outlines, NACA wing sections, wheels and rails in <a href="agp/specimens.js">agp/specimens.js</a> and <a href="agp/kit.js">agp/kit.js</a>, each over ten thousand triangles before refinement. The particles are <a href="agp/swarm.js">agp/swarm.js</a>.</p>
+  <p>Phones and small screens get a smaller budget. The source is one module, <a href="agp/agp.js">agp/agp.js</a>, with no dependency beyond three.js.</p>
+</div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { refine, regular, QUALITY, noise } from './agp/agp.js';
+import { BLUE_SPECS } from './agp/specimens.js';
+import { colour } from './agp/kit.js';
+import { Swarm } from './agp/swarm.js';
+
+const $ = id => document.getElementById(id);
+const canvas = $('c'), view = canvas.parentElement;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffffff);
+const camera = new THREE.PerspectiveCamera(32, 1.6, 0.01, 2000);
+const controls = new OrbitControls(camera, canvas); Object.assign(controls, { enableDamping: true, zoomSpeed: 0.7 });
+scene.add(new THREE.HemisphereLight(0xffffff, 0x9a9282, 1.15));
+const sun = new THREE.DirectionalLight(0xfff3e2, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; scene.add(sun, sun.target);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.ShadowMaterial({ opacity: 0.12 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const std = (color, metalness = 0, roughness = 0.75, o = {}) => new THREE.MeshStandardMaterial({ color, metalness, roughness, ...o });
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x1f3a8a, wireframe: true, transparent: true, opacity: 0.22 });
+
+// Each specimen: a base geometry, the options, a material, a camera and a sentence. 'size' sets the scale of the scene.
+const MATERIALS = {
+  tank: { name: 'Storage tank', what: 'A crude tank, 14 m across: plate in courses, each plate dished in from its welds. The seams turn round the tank’s axis.', size: 16,
+    base: () => regular(new THREE.CylinderGeometry(7, 7, 12, 32)).translate(0, 6, 0), mat: std(0xe8e6e0, 0.25, 0.5),
+    opt: { kind: 'steel', size: 2.2, groove: 0.14, depth: 10, axis: { x: 0, z: 0 } }, edgeKey: 'size', edgeRange: [1, 5], ampKey: 'groove', cam: [24, 16, 34], tgt: [0, 5, 0] },
+  hull: { name: 'Hull plating', what: 'A length of ship’s side, 40 m: strakes of plate between frames, the “hungry horse” look of a working hull.', size: 24,
+    base: () => regular(new THREE.BoxGeometry(40, 9, 14)).translate(0, 4.5, 0), mat: std(0x415a70, 0.3, 0.5),
+    opt: { kind: 'steel', size: 2.6, groove: 0.22, depth: 10 }, edgeKey: 'size', edgeRange: [1.2, 6], ampKey: 'groove', cam: [34, 16, 44], tgt: [0, 4, 0] },
+  concrete: { name: 'Gravity base', what: 'A concrete caisson and shaft: the slow bulge of the pour, a band at each slipform lift, spalled hollows.', size: 26,
+    base: () => { const a = regular(new THREE.CylinderGeometry(12, 13, 10, 40)).translate(0, 5, 0), b = regular(new THREE.CylinderGeometry(4.5, 6, 22, 28)).translate(0, 21, 0); return mergeTwo(a, b); }, mat: std(0xbab4a8, 0, 0.95),
+    opt: { kind: 'concrete', edge: 0.9, minEdge: 0.15, amp: 0.34, freq: 0.16, lift: 2.4, depth: 9 }, edgeKey: 'edge', edgeRange: [0.45, 3], ampKey: 'amp', cam: [46, 26, 54], tgt: [0, 13, 0] },
+  seabed: { name: 'Seabed', what: '80 by 50 m of sand: mounds, cobble patches and ripples. Detail is spent near the centre, where a platform would stand.', size: 46,
+    base: () => { const g = new THREE.PlaneGeometry(80, 50, 40, 25); g.rotateX(-Math.PI / 2); return g; }, mat: std(0xffffff, 0, 1, { vertexColors: true }), colour: 'sand',
+    opt: { kind: 'seabed', depth: 3, edge: 2, minEdge: 0.15, amp: 0.9, freq: 0.07, importance: p => 0.5 + 1.2 * Math.exp(-(p.x * p.x + p.z * p.z) / 260) }, edgeKey: 'edge', edgeRange: [0.6, 6], ampKey: 'amp', cam: [44, 34, 52], tgt: [0, 0, 0] },
+  rock: { name: 'Rock', what: 'A boulder about a metre high, grown from twenty faces: cellular lumps, then fractured detail, hard where faces meet steeply.', size: 2.2,
+    base: () => new THREE.IcosahedronGeometry(1, 1).scale(1.2, 0.75, 1).translate(0, 0.7, 0), mat: std(0x6d6458, 0, 1),
+    opt: { kind: 'rock', depth: 4, edge: 0.42, minEdge: 0.02, amp: 0.24, freq: 1.25 }, edgeKey: 'edge', edgeRange: [0.15, 1], ampKey: 'amp', cam: [3.4, 2.2, 4.3], tgt: [0, 0.55, 0] },
+  skin: { name: 'Head', what: 'The watchmaker’s head, 20 cm tall: a sphere made round by curved midpoints, then soft undulation and pores.', size: 0.2,
+    base: () => new THREE.SphereGeometry(0.1, 24, 16).scale(0.9, 1.1, 1).translate(0, 0.12, 0), mat: std(0x9a6a4b, 0, 0.62),
+    opt: { kind: 'skin', depth: 3, edge: 0.012, minEdge: 0.0015, amp: 0.0008, freq: 28 }, edgeKey: 'edge', edgeRange: [0.004, 0.03], ampKey: 'amp', cam: [0.3, 0.24, 0.4], tgt: [0, 0.12, 0] },
+  cloth: { name: 'Coat sleeve', what: 'A white coat sleeve, 40 cm: folds that run round the arm, broken up by noise.', size: 0.4,
+    base: () => new THREE.CapsuleGeometry(0.055, 0.32, 6, 16), post: g => g.rotateZ(Math.PI / 2.4).translate(0, 0.1, 0), mat: std(0xf4f3ee, 0, 0.85),
+    opt: { kind: 'cloth', depth: 3, edge: 0.01, minEdge: 0.002, amp: 0.0055, freq: 30 }, edgeKey: 'edge', edgeRange: [0.004, 0.03], ampKey: 'amp', cam: [0.16, 0.34, 0.5], tgt: [0, 0.1, 0] },
+};
+// The blue specimens: built once and cached, refined flat with a faint orange-peel band, coloured by part.
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const blueMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, metalness: 0.3, roughness: 0.34, clearcoat: 1, clearcoatRoughness: 0.14, envMap: env, envMapIntensity: 0.6, side: THREE.DoubleSide });
+const built = {};
+const blueOpt = size => ({ kind: 'organic', smooth: false, crease: 38, nyquist: true, bands: 2, lac: 2.3, gain: 0.5, curvRef: 0.35, depth: 2, edge: size * 0.05, minEdge: size * 0.004, amp: size * 0.00025, freq: 14 / size,
+  band: (p, n, i, o, f, a) => a * noise(p.x * f, p.y * f, p.z * f) });
+const SPECS = {};
+for (const [k, b] of Object.entries(BLUE_SPECS)) SPECS[k] = { ...b, blue: true, base: () => (built[k] || (built[k] = b.build())).clone(), mat: blueMat, post: colour, opt: blueOpt(b.size),
+  edgeKey: 'edge', edgeRange: [b.size * 0.012, b.size * 0.2], ampKey: 'amp' };
+Object.assign(SPECS, MATERIALS);
+const swarm = new Swarm(scene, { count: Math.round(24000 * QUALITY) }), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+for (const m of [...new Set(Object.values(SPECS).map(s => s.mat)), wireMat]) { m.clippingPlanes = [swarm.plane]; m.clipShadows = true; }
+let flyNext = false;
+function fly(scatter) { if (!mesh) return; if (swarm.dirty || !swarm.points) { swarm.build(mesh.geometry, SPECS[cur].mat.color); swarm.dirty = false; } if (scatter) swarm.scatter(); else swarm.assemble(true); }
+function mergeTwo(a, b) { const A = a.toNonIndexed(), B = b.toNonIndexed(), g = new THREE.BufferGeometry();
+  for (const k of ['position', 'normal', 'uv']) { const x = A.attributes[k], y = B.attributes[k], arr = new Float32Array(x.array.length + y.array.length); arr.set(x.array); arr.set(y.array, x.array.length); g.setAttribute(k, new THREE.BufferAttribute(arr, x.itemSize)); }
+  return g; }
+
+let cur = 'saloon', state = {}, mesh = null, wire = null, baseGeo = null, showWire = false, showBase = false, pending = 0;
+const specs = $('specs');
+for (const [k, s] of Object.entries(SPECS)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.name; b.dataset.k = k; b.setAttribute('aria-pressed', k === cur); b.onclick = () => select(k); specs.append(b); }
+
+const fmt = n => n.toLocaleString('en-CA');
+const unit = (v, s) => s.size < 1 ? (v * 1000).toFixed(v * 1000 < 10 ? 1 : 0) + ' mm' : v.toFixed(v < 1 ? 2 : 1) + ' m';
+function defaults(k) { const s = SPECS[k]; return { depth: s.opt.depth, edge: s.opt[s.edgeKey], amp: 1, budget: Math.round(Math.min(120000, 60000 * QUALITY) / 1000) * 1000 }; }
+function syncControls() { const s = SPECS[cur], [lo, hi] = s.edgeRange;
+  $('depth').value = state.depth; $('depthO').textContent = state.depth;
+  $('edge').value = Math.round(100 * Math.log(state.edge / lo) / Math.log(hi / lo)); $('edgeO').textContent = (s.edgeKey === 'size' ? 'plate ' : 'edge ') + unit(state.edge, s);
+  $('amp').value = Math.round(state.amp * 100); $('ampO').textContent = state.amp.toFixed(2) + '×';
+  $('budget').value = state.budget; $('budgetO').textContent = (state.budget / 1000).toFixed(0) + 'k';
+  $('what').textContent = s.what; }
+function select(k) { cur = k; state = defaults(k); document.querySelectorAll('#specs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  const s = SPECS[k]; baseGeo && baseGeo.dispose(); baseGeo = s.base(); swarm.stop(); flyNext = !still;
+  if (s.blue) state.budget = Math.min(120000, Math.max(20000, Math.ceil(baseGeo.attributes.position.count / 3 * (QUALITY < 1 ? 1 : 1.3) / 1000) * 1000));
+  camera.position.set(...s.cam); controls.target.set(...s.tgt); camera.near = s.size / 400; camera.far = s.size * 60; camera.updateProjectionMatrix(); controls.update();
+  ground.scale.setScalar(s.size * 2.2); sun.position.set(-s.size * 1.2, s.size * 2.2, s.size * 1.4); sun.target.position.set(0, 0, 0);
+  Object.assign(sun.shadow.camera, { left: -s.size * 1.6, right: s.size * 1.6, top: s.size * 1.6, bottom: -s.size * 1.6, near: s.size * 0.1, far: s.size * 8 }); sun.shadow.camera.updateProjectionMatrix();
+  syncControls(); rebuild(); }
+
+function sandColours(g, amp) { const off = g.attributes.offset, n = g.attributes.position.count, col = new Float32Array(n * 3), c = new THREE.Color();
+  for (let i = 0; i < n; i++) { const k = Math.max(0, Math.min(1, off.getX(i) / (amp * 1.4 || 1))); c.set(0xc2b28d).multiplyScalar(0.82 + 0.28 * k); c.offsetHSL(0, -0.05 * (1 - k), 0); col.set([c.r, c.g, c.b], i * 3); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); }
+
+function rebuild() {
+  const id = ++pending; $('busy').hidden = false;
+  setTimeout(() => { if (id !== pending) return;
+    const s = SPECS[cur], o = { ...s.opt, depth: state.depth, maxTris: state.budget, keepOffset: true };
+    o[s.edgeKey] = state.edge; o[s.ampKey] = s.opt[s.ampKey] * state.amp;
+    const t0 = performance.now(); const src = baseGeo.index ? baseGeo.toNonIndexed() : baseGeo.clone(); src.computeVertexNormals();
+    const g = showBase ? src : refine(src, o), ms = performance.now() - t0; if (s.post) s.post(g);
+    if (s.colour === 'sand') { if (!g.attributes.offset) g.setAttribute('offset', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count), 1)); sandColours(g, o.amp); }
+    if (mesh) { scene.remove(mesh, wire); if (mesh.geometry !== baseGeo) mesh.geometry.dispose(); }
+    mesh = new THREE.Mesh(g, s.mat); mesh.castShadow = mesh.receiveShadow = true; wire = new THREE.Mesh(g, wireMat); wire.visible = showWire; scene.add(mesh, wire);
+    const info = g.userData.agp, from = baseGeo.index ? baseGeo.index.count / 3 : baseGeo.attributes.position.count / 3;
+    $('read').textContent = showBase ? `base mesh · ${fmt(from)} triangles` : `${fmt(info.from)} → ${fmt(info.triangles)} triangles · ${info.passes} level${info.passes === 1 ? '' : 's'} · ${ms.toFixed(0)} ms`;
+    $('busy').hidden = true; if (src !== g) src.dispose(); swarm.dirty = true; if (swarm.busy) fly(false); else if (flyNext) { flyNext = false; fly(false); } }, 30);
+}
+
+const slider = (id, f) => $(id).addEventListener('input', e => { f(+e.target.value); syncControls(); rebuild(); });
+slider('depth', v => state.depth = v);
+slider('edge', v => { const [lo, hi] = SPECS[cur].edgeRange; state.edge = lo * (hi / lo) ** (v / 100); });
+slider('amp', v => state.amp = v / 100);
+slider('budget', v => state.budget = v);
+$('wire').onclick = () => { showWire = !showWire; $('wire').setAttribute('aria-pressed', showWire); if (wire) wire.visible = showWire; };
+$('base').onclick = () => { showBase = !showBase; $('base').setAttribute('aria-pressed', showBase); rebuild(); };
+$('reset').onclick = () => select(cur);
+$('flyIn').onclick = () => fly(false);
+$('scatter').onclick = () => fly(true);
+
+function resize() { const r = view.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); swarm.setViewport(r.height * renderer.getPixelRatio(), camera); }
+new ResizeObserver(resize).observe(view); resize();
+let visible = true; new IntersectionObserver(e => visible = e[0].isIntersecting).observe(view);
+const clock = new THREE.Clock(); let shown = '';
+renderer.setAnimationLoop(() => { const dt = Math.min(0.05, clock.getDelta()); if (!visible) return; controls.update();
+  if (swarm.busy) swarm.step(dt);
+  const msg = swarm.busy ? `${fmt(swarm.count)} particles · ${swarm.phase === 'out' ? 'scattering' : 'flying in'}` : ''; if (msg !== shown) { shown = msg; $('flyState').textContent = msg; }
+  renderer.render(scene, camera); });
+select(cur);
+</script>
+</body>
+</html>

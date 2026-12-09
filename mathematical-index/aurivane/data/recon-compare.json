@@ -1,0 +1,1376 @@
+{
+ "version": 1,
+ "generated": "2026-12-07T12:36:42.363Z",
+ "command": "node tools/recon-compare.mjs",
+ "provenance": {
+  "asset": {
+   "file": "assets/saguenay.glb",
+   "bytes": 6015712,
+   "sha256": "f251031f70c29a9f441fa1a82357a87e82f0fa6a8003da7dd00463ccc2bb95c7"
+  },
+  "pmPlan": {
+   "json": "data/pm/saguenay.pm.json",
+   "jsonSha256": "493da91af4927f22eb95bc297c651be4bc40545955963673a52aea8ffddea1e4",
+   "bin": "data/pm/saguenay.pm.bin",
+   "binSha256": "062ae4c862a50a8681b42c9a91726f756b3dcce72741821b10b0a554710d1da0",
+   "binBytes": 2909156
+  },
+  "node": "v22.23.5",
+  "platform": "linux x64",
+  "cpu": "x64 at 2.30 GHz",
+  "cpus": 4,
+  "three": "0.181.0",
+  "mcTables": "three/examples/jsm/objects/MarchingCubes.js edgeTable, triTable",
+  "code": [
+   "tools/recon-compare.mjs",
+   "js/recon/geometry.js",
+   "js/recon/metrics.js",
+   "js/recon/trigrid.js",
+   "js/pm/bake-core.js"
+  ],
+  "seeds": {
+   "fixed": 9001,
+   "random": 4242,
+   "dense": 777,
+   "poisson": 31337,
+   "surfaceOriginal": 101,
+   "surfaceRecon": 202
+  },
+  "settings": {
+   "sampling": {
+    "sizes": [
+     16384,
+     65536,
+     262144
+    ],
+    "fixedFactor": 4,
+    "coverRadiusH": 0.75,
+    "denseFactor": 16,
+    "voxelFactors": [
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     1,
+     1.1,
+     1.25,
+     1.5,
+     1.75,
+     2
+    ],
+    "bisectMaxPasses": 40,
+    "poisson": {
+     "r0H": 1,
+     "shrink": 0.98,
+     "failLimit": 2000,
+     "metric": "euclidean 3D"
+    },
+    "reps": 3
+   },
+   "surface": {
+    "material": "paint",
+    "targets": [
+     10000,
+     20000,
+     50000,
+     100000
+    ],
+    "isoH": 0.5,
+    "sharpDeg": 30,
+    "samplesEach": 200000,
+    "edgeSamples": 100000,
+    "countTolerance": 0.005,
+    "maxSearch": 12,
+    "matchTolerance": 0.02
+   }
+  },
+  "totalMs": 216539
+ },
+ "car": {
+  "triangles": 366062,
+  "areaM2": 218.416,
+  "primitives": 1938
+ },
+ "notes": [
+  "Timings are wall-clock milliseconds on the machine in provenance (Node, one thread, software only): sampling times are medians of settings.sampling.reps runs (msRuns lists them; the dense random sample behind the voxel filter and the voxel bisection run once), surface build and measurement times are single runs. Point sets and distances are deterministic (fixed seeds) and reproduce exactly.",
+  "Sampling metrics are js/recon/metrics.js measure(): coverageStrict = share of the fixed 4N area-weighted test points (seed 9001, the page's set) with a point within 0.75 h; holeMaxMm = largest test-point-to-nearest-point distance, capped at 3 h; uniformityCv = coefficient of variation of nearest-neighbour distances. h = sqrt(car area / N) for every method, also when the voxel filter returns a different count.",
+  "Voxel-grid filter: one point per occupied voxel of a dense random sample (16 N points); the voxel size sets the count only indirectly, so the table lists the counts at several sizes and the one nearest N is scored. voxelBisect shows how many full passes a bisection on the voxel size needed to approach N.",
+  "Poisson-disk: dart throwing with straight-line 3D distance and a shrinking radius (McCool and Fiume 1992), so the count is exactly N; surfaceDevMm is the distance of every point to the car surface (0 up to float32 rounding for methods that keep surface points).",
+  "Surfaces: painted body panels only (material paint), to keep the run time reasonable. Marching cubes runs on the exact unsigned distance field at iso = h/2 (below h/2 a flat sheet can pass between lattice points and open holes); its surface is an offset shell at h/2 around the panels (one closed shell around both faces of a panel thinner than h), so h/2 of every distance is the method's built-in offset (relativeToOffset reports |d - h/2|). Progressive-mesh levels use the baked plan, splits taken in decreasing world error bound (the runtime's setFraction order).",
+  "Triangle-count cap: the painted panels have 49,352 triangles at full detail, and a progressive mesh ends at the original, so no level has more. Targets above that (50,000 and 100,000) use the full-detail mesh (pm.capped: true). 50,000 is still within 2% of the marching-cubes count (matched: true). 100,000 is not a matched pair (matched: false): marching cubes with 100,384 triangles against the exact original with 49,352. Each row's note says which.",
+  "pm.errBoundMm is the plan's error bound at that level (errAt: the square root of the Garland-Heckbert quadric cost, scaled to world size), the number the runtime shows as its error bound. It is a quadric estimate, not a Hausdorff bound: pm.maxOverErrBound is the measured two-sided maximum divided by it.",
+  "Two-sided distance: samplesEach area-weighted points on the original panels (distance to the reconstruction) and as many on the reconstruction (distance to the original), exact closest point on triangles. Sharp edges: original edges (welded by exact position) whose two face normals differ by more than 30 degrees (the THREE.EdgesGeometry threshold convention: the faces meet at an interior angle below 150 degrees), edgeSamples points at equal spacing along them; border edges (one face) at the same spacing, listed separately (the painted panels are closed shells, so they are few)."
+ ],
+ "sampling": [
+  {
+   "N": 16384,
+   "hMm": 115.46,
+   "fixedSamples": 65536,
+   "coverRadiusMm": 86.5951,
+   "holeCapMm": 346.381,
+   "methods": {
+    "random": {
+     "count": 16384,
+     "coverageStrict": 0.987167,
+     "holeMaxMm": 167.949,
+     "holeCapped": false,
+     "uniformityCv": 0.491783,
+     "nnMeanOverH": 0.325058,
+     "nearDuplicates": 0.0101318,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 9.44065e-8,
+      "p95": 8.00593e-12,
+      "mean": 3.65173e-11
+     },
+     "metricsMs": 536.2,
+     "ms": 10.14,
+     "msRuns": [
+      10.13,
+      10.52,
+      10.14
+     ],
+     "repeatable": true,
+     "seed": 4242,
+     "pageBaselineCheck": {
+      "coverageRandom": 0.987167,
+      "holeMaxRandomMm": 167.949,
+      "uniformityCvRandom": 0.491783
+     }
+    },
+    "voxel_centroid": {
+     "count": 14975,
+     "coverageStrict": 1,
+     "holeMaxMm": 80.8913,
+     "holeCapped": false,
+     "uniformityCv": 0.234628,
+     "nnMeanOverH": 0.491434,
+     "nearDuplicates": 0.000133556,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 39.6347,
+      "p95": 16.0581,
+      "mean": 4.70294
+     },
+     "metricsMs": 454.5,
+     "ms": 33.95,
+     "denseMs": 26.19,
+     "filterMs": 7.76,
+     "msRuns": [
+      15.01,
+      7.76,
+      6.7
+     ],
+     "repeatable": true,
+     "voxelMm": 80.8221,
+     "voxelFactorH": 0.7,
+     "dense": 262144,
+     "seed": 777,
+     "rep": "centroid"
+    },
+    "voxel_nearest": {
+     "count": 14975,
+     "coverageStrict": 1,
+     "holeMaxMm": 80.4858,
+     "holeCapped": false,
+     "uniformityCv": 0.237361,
+     "nnMeanOverH": 0.491053,
+     "nearDuplicates": 0.000133556,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 1.03419e-7,
+      "p95": 1.2439e-11,
+      "mean": 3.99351e-11
+     },
+     "metricsMs": 490.4,
+     "ms": 35.95,
+     "denseMs": 26.19,
+     "filterMs": 9.76,
+     "msRuns": [
+      14.1,
+      9.76,
+      9.65
+     ],
+     "repeatable": true,
+     "voxelMm": 80.8221,
+     "voxelFactorH": 0.7,
+     "dense": 262144,
+     "seed": 777,
+     "rep": "nearest"
+    },
+    "poisson": {
+     "count": 16384,
+     "coverageStrict": 1,
+     "holeMaxMm": 65.7296,
+     "holeCapped": false,
+     "uniformityCv": 0.0812293,
+     "nnMeanOverH": 0.566239,
+     "nearDuplicates": 0,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 5.17275e-8,
+      "p95": 1.19182e-11,
+      "mean": 2.52896e-11
+     },
+     "metricsMs": 531.3,
+     "ms": 1964.15,
+     "msRuns": [
+      1854.49,
+      1964.15,
+      2140.23
+     ],
+     "repeatable": true,
+     "seed": 31337,
+     "darts": 4185754,
+     "shrinks": 35,
+     "rFinalMm": 56.9305,
+     "rFinalOverH": 0.493075
+    }
+   },
+   "voxelSweep": [
+    {
+     "factor": 0.5,
+     "voxelMm": 57.7301,
+     "count": 33186,
+     "countOverN": 2.02551,
+     "passMs": 15.82
+    },
+    {
+     "factor": 0.6,
+     "voxelMm": 69.2761,
+     "count": 21843,
+     "countOverN": 1.33319,
+     "passMs": 8.67
+    },
+    {
+     "factor": 0.7,
+     "voxelMm": 80.8221,
+     "count": 14975,
+     "countOverN": 0.914001,
+     "passMs": 8.92
+    },
+    {
+     "factor": 0.8,
+     "voxelMm": 92.3681,
+     "count": 10751,
+     "countOverN": 0.656189,
+     "passMs": 6.24
+    },
+    {
+     "factor": 0.9,
+     "voxelMm": 103.914,
+     "count": 8161,
+     "countOverN": 0.498108,
+     "passMs": 10.08
+    },
+    {
+     "factor": 1,
+     "voxelMm": 115.46,
+     "count": 6069,
+     "countOverN": 0.370422,
+     "passMs": 5.04
+    },
+    {
+     "factor": 1.1,
+     "voxelMm": 127.006,
+     "count": 4963,
+     "countOverN": 0.302917,
+     "passMs": 5.09
+    },
+    {
+     "factor": 1.25,
+     "voxelMm": 144.325,
+     "count": 3751,
+     "countOverN": 0.228943,
+     "passMs": 4.13
+    },
+    {
+     "factor": 1.5,
+     "voxelMm": 173.19,
+     "count": 2208,
+     "countOverN": 0.134766,
+     "passMs": 4.64
+    },
+    {
+     "factor": 1.75,
+     "voxelMm": 202.055,
+     "count": 1543,
+     "countOverN": 0.0941772,
+     "passMs": 3.7
+    },
+    {
+     "factor": 2,
+     "voxelMm": 230.92,
+     "count": 1066,
+     "countOverN": 0.0650635,
+     "passMs": 4.29
+    }
+   ],
+   "voxelBisect": {
+    "passes": 17,
+    "ms": 106.1,
+    "nearest": {
+     "voxelMm": 77.8339,
+     "count": 16384
+    },
+    "exact": true
+   }
+  },
+  {
+   "N": 65536,
+   "hMm": 57.7301,
+   "fixedSamples": 262144,
+   "coverRadiusMm": 43.2976,
+   "holeCapMm": 173.19,
+   "methods": {
+    "random": {
+     "count": 65536,
+     "coverageStrict": 0.967327,
+     "holeMaxMm": 112.157,
+     "holeCapped": false,
+     "uniformityCv": 0.495261,
+     "nnMeanOverH": 0.369472,
+     "nearDuplicates": 0.00848389,
+     "coverageLegacy": 0.999886,
+     "surfaceDevMm": {
+      "max": 1.60705e-7,
+      "p95": 8.7349e-12,
+      "mean": 3.10726e-11
+     },
+     "metricsMs": 2324.5,
+     "ms": 15.66,
+     "msRuns": [
+      17.87,
+      15.66,
+      15.06
+     ],
+     "repeatable": true,
+     "seed": 4242,
+     "pageBaselineCheck": {
+      "coverageRandom": 0.967327,
+      "holeMaxRandomMm": 112.157,
+      "uniformityCvRandom": 0.495261
+     }
+    },
+    "voxel_centroid": {
+     "count": 59423,
+     "coverageStrict": 0.999985,
+     "holeMaxMm": 47.4497,
+     "holeCapped": false,
+     "uniformityCv": 0.242046,
+     "nnMeanOverH": 0.564879,
+     "nearDuplicates": 0,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 24.9091,
+      "p95": 10.5805,
+      "mean": 2.83706
+     },
+     "metricsMs": 1877,
+     "ms": 175.73,
+     "denseMs": 126.57,
+     "filterMs": 49.16,
+     "msRuns": [
+      52.3,
+      49.16,
+      46.12
+     ],
+     "repeatable": true,
+     "voxelMm": 46.1841,
+     "voxelFactorH": 0.8,
+     "dense": 1048576,
+     "seed": 777,
+     "rep": "centroid"
+    },
+    "voxel_nearest": {
+     "count": 59423,
+     "coverageStrict": 0.999817,
+     "holeMaxMm": 47.7768,
+     "holeCapped": false,
+     "uniformityCv": 0.243308,
+     "nnMeanOverH": 0.555079,
+     "nearDuplicates": 0.000033657,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 1.4699e-7,
+      "p95": 1.07897e-11,
+      "mean": 3.0827e-11
+     },
+     "metricsMs": 1858.2,
+     "ms": 179.1,
+     "denseMs": 126.57,
+     "filterMs": 52.53,
+     "msRuns": [
+      54.05,
+      52.53,
+      50.48
+     ],
+     "repeatable": true,
+     "voxelMm": 46.1841,
+     "voxelFactorH": 0.8,
+     "dense": 1048576,
+     "seed": 777,
+     "rep": "nearest"
+    },
+    "poisson": {
+     "count": 65536,
+     "coverageStrict": 1,
+     "holeMaxMm": 38.5231,
+     "holeCapped": false,
+     "uniformityCv": 0.08291,
+     "nnMeanOverH": 0.636345,
+     "nearDuplicates": 0,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 1.08295e-7,
+      "p95": 9.80145e-12,
+      "mean": 2.95882e-11
+     },
+     "metricsMs": 1955.4,
+     "ms": 6350.36,
+     "msRuns": [
+      6350.36,
+      6386.82,
+      5303.87
+     ],
+     "repeatable": true,
+     "seed": 31337,
+     "darts": 11857381,
+     "shrinks": 29,
+     "rFinalMm": 32.1335,
+     "rFinalOverH": 0.556617
+    }
+   },
+   "voxelSweep": [
+    {
+     "factor": 0.5,
+     "voxelMm": 28.865,
+     "count": 174313,
+     "countOverN": 2.65981,
+     "passMs": 62.13
+    },
+    {
+     "factor": 0.6,
+     "voxelMm": 34.6381,
+     "count": 115933,
+     "countOverN": 1.769,
+     "passMs": 58.6
+    },
+    {
+     "factor": 0.7,
+     "voxelMm": 40.4111,
+     "count": 81844,
+     "countOverN": 1.24884,
+     "passMs": 46.96
+    },
+    {
+     "factor": 0.8,
+     "voxelMm": 46.1841,
+     "count": 59423,
+     "countOverN": 0.906723,
+     "passMs": 51.71
+    },
+    {
+     "factor": 0.9,
+     "voxelMm": 51.9571,
+     "count": 45435,
+     "countOverN": 0.693283,
+     "passMs": 55.6
+    },
+    {
+     "factor": 1,
+     "voxelMm": 57.7301,
+     "count": 34870,
+     "countOverN": 0.532074,
+     "passMs": 43.52
+    },
+    {
+     "factor": 1.1,
+     "voxelMm": 63.5031,
+     "count": 27632,
+     "countOverN": 0.421631,
+     "passMs": 43.29
+    },
+    {
+     "factor": 1.25,
+     "voxelMm": 72.1626,
+     "count": 20516,
+     "countOverN": 0.313049,
+     "passMs": 49.2
+    },
+    {
+     "factor": 1.5,
+     "voxelMm": 86.5951,
+     "count": 12965,
+     "countOverN": 0.19783,
+     "passMs": 39.53
+    },
+    {
+     "factor": 1.75,
+     "voxelMm": 101.028,
+     "count": 8897,
+     "countOverN": 0.135757,
+     "passMs": 32.92
+    },
+    {
+     "factor": 2,
+     "voxelMm": 115.46,
+     "count": 6152,
+     "countOverN": 0.0938721,
+     "passMs": 26.67
+    }
+   ],
+   "voxelBisect": {
+    "passes": 40,
+    "ms": 1873.7,
+    "nearest": {
+     "voxelMm": 44.3726,
+     "count": 65534
+    },
+    "exact": false
+   }
+  },
+  {
+   "N": 262144,
+   "hMm": 28.865,
+   "fixedSamples": 1048576,
+   "coverRadiusMm": 21.6488,
+   "holeCapMm": 86.5951,
+   "methods": {
+    "random": {
+     "count": 262144,
+     "coverageStrict": 0.932956,
+     "holeMaxMm": 69.4558,
+     "holeCapped": false,
+     "uniformityCv": 0.50453,
+     "nnMeanOverH": 0.412589,
+     "nearDuplicates": 0.0078125,
+     "coverageLegacy": 0.999844,
+     "surfaceDevMm": {
+      "max": 1.60705e-7,
+      "p95": 8.25233e-12,
+      "mean": 2.8281e-11
+     },
+     "metricsMs": 8971.7,
+     "ms": 37.44,
+     "msRuns": [
+      35.9,
+      37.44,
+      40.7
+     ],
+     "repeatable": true,
+     "seed": 4242,
+     "pageBaselineCheck": {
+      "coverageRandom": 0.932956,
+      "holeMaxRandomMm": 69.4558,
+      "uniformityCvRandom": 0.50453
+     }
+    },
+    "voxel_centroid": {
+     "count": 235975,
+     "coverageStrict": 0.99969,
+     "holeMaxMm": 23.6734,
+     "holeCapped": false,
+     "uniformityCv": 0.241134,
+     "nnMeanOverH": 0.641098,
+     "nearDuplicates": 0.0000254264,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 17.1916,
+      "p95": 5.80556,
+      "mean": 1.2832
+     },
+     "metricsMs": 8947.1,
+     "ms": 627.82,
+     "denseMs": 342.37,
+     "filterMs": 285.45,
+     "msRuns": [
+      285.45,
+      293.64,
+      279.26
+     ],
+     "repeatable": true,
+     "voxelMm": 25.9785,
+     "voxelFactorH": 0.9,
+     "dense": 4194304,
+     "seed": 777,
+     "rep": "centroid"
+    },
+    "voxel_nearest": {
+     "count": 235975,
+     "coverageStrict": 0.992407,
+     "holeMaxMm": 30.435,
+     "holeCapped": false,
+     "uniformityCv": 0.236643,
+     "nnMeanOverH": 0.639212,
+     "nearDuplicates": 0.0000508528,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 1.66277e-7,
+      "p95": 1.12955e-11,
+      "mean": 4.03982e-11
+     },
+     "metricsMs": 8500,
+     "ms": 805.1,
+     "denseMs": 342.37,
+     "filterMs": 462.73,
+     "msRuns": [
+      462.73,
+      431.45,
+      555.23
+     ],
+     "repeatable": true,
+     "voxelMm": 25.9785,
+     "voxelFactorH": 0.9,
+     "dense": 4194304,
+     "seed": 777,
+     "rep": "nearest"
+    },
+    "poisson": {
+     "count": 262144,
+     "coverageStrict": 0.999998,
+     "holeMaxMm": 22.2401,
+     "holeCapped": false,
+     "uniformityCv": 0.0857503,
+     "nnMeanOverH": 0.713402,
+     "nearDuplicates": 0,
+     "coverageLegacy": 1,
+     "surfaceDevMm": {
+      "max": 1.91184e-7,
+      "p95": 8.00612e-12,
+      "mean": 3.28856e-11
+     },
+     "metricsMs": 8797.9,
+     "ms": 29950.55,
+     "msRuns": [
+      30181.17,
+      29950.55,
+      28552.7
+     ],
+     "repeatable": true,
+     "seed": 31337,
+     "darts": 37491317,
+     "shrinks": 24,
+     "rFinalMm": 17.7745,
+     "rFinalOverH": 0.61578
+    }
+   },
+   "voxelSweep": [
+    {
+     "factor": 0.5,
+     "voxelMm": 14.4325,
+     "count": 854341,
+     "countOverN": 3.25905,
+     "passMs": 362.68
+    },
+    {
+     "factor": 0.6,
+     "voxelMm": 17.319,
+     "count": 582182,
+     "countOverN": 2.22085,
+     "passMs": 363.99
+    },
+    {
+     "factor": 0.7,
+     "voxelMm": 20.2055,
+     "count": 415202,
+     "countOverN": 1.58387,
+     "passMs": 282.17
+    },
+    {
+     "factor": 0.8,
+     "voxelMm": 23.092,
+     "count": 309102,
+     "countOverN": 1.17913,
+     "passMs": 260.92
+    },
+    {
+     "factor": 0.9,
+     "voxelMm": 25.9785,
+     "count": 235975,
+     "countOverN": 0.900173,
+     "passMs": 234.34
+    },
+    {
+     "factor": 1,
+     "voxelMm": 28.865,
+     "count": 183488,
+     "countOverN": 0.699951,
+     "passMs": 277.35
+    },
+    {
+     "factor": 1.1,
+     "voxelMm": 31.7515,
+     "count": 145327,
+     "countOverN": 0.554379,
+     "passMs": 232.57
+    },
+    {
+     "factor": 1.25,
+     "voxelMm": 36.0813,
+     "count": 108695,
+     "countOverN": 0.414639,
+     "passMs": 286.88
+    },
+    {
+     "factor": 1.5,
+     "voxelMm": 43.2976,
+     "count": 70706,
+     "countOverN": 0.269722,
+     "passMs": 216.98
+    },
+    {
+     "factor": 1.75,
+     "voxelMm": 50.5138,
+     "count": 49061,
+     "countOverN": 0.187153,
+     "passMs": 217.09
+    },
+    {
+     "factor": 2,
+     "voxelMm": 57.7301,
+     "count": 35323,
+     "countOverN": 0.134747,
+     "passMs": 215.02
+    }
+   ],
+   "voxelBisect": {
+    "passes": 40,
+    "ms": 11312.6,
+    "nearest": {
+     "voxelMm": 24.5368,
+     "count": 261894
+    },
+    "exact": false
+   }
+  }
+ ],
+ "surface": {
+  "material": "paint",
+  "parts": 33,
+  "triangles": 49352,
+  "areaM2": 30.9018,
+  "pmEntries": 33,
+  "pmTrianglesFull": 49352,
+  "sharpEdges": {
+   "count": 5038,
+   "lengthM": 233.563,
+   "points": 100000,
+   "spacingMm": 2.33563
+  },
+  "borderEdges": {
+   "count": 32,
+   "lengthM": 0.146951,
+   "points": 63,
+   "spacingMm": 2.33255
+  },
+  "rows": [
+   {
+    "target": 10000,
+    "matched": true,
+    "pmOverMcTriangles": 0.998403,
+    "note": "Matched: progressive mesh 10,000 and marching cubes 10,016 triangles (0.2% apart).",
+    "mc": {
+     "triangles": 10016,
+     "areaM2": 34.146,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 94.5656,
+      "p95Mm": 59.5217,
+      "rmsMm": 42.2139,
+      "meanMm": 40.6195
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 95.6836,
+      "p95Mm": 56.3982,
+      "rmsMm": 41.4859,
+      "meanMm": 39.9979
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 95.6836,
+      "p95Mm": 58.2491,
+      "rmsMm": 41.8515,
+      "meanMm": 40.3087
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 89.6755,
+      "p95Mm": 61.7689,
+      "rmsMm": 37.11,
+      "meanMm": 33.1866
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 53.9282,
+      "p95Mm": 52.68,
+      "rmsMm": 40.2652,
+      "meanMm": 39.7205
+     },
+     "relativeToOffset": {
+      "offsetMm": 45.5563,
+      "twoSided": {
+       "n": 400000,
+       "maxMm": 50.1273,
+       "p95Mm": 26.7475,
+       "rmsMm": 12.4215,
+       "meanMm": 8.48114
+      },
+      "sharpEdges": {
+       "n": 100000,
+       "maxMm": 45.556,
+       "p95Mm": 42.5031,
+       "rmsMm": 20.7078,
+       "meanMm": 16.7061
+      },
+      "borderEdges": {
+       "n": 63,
+       "maxMm": 15.8537,
+       "p95Mm": 15.0254,
+       "rmsMm": 8.81052,
+       "meanMm": 7.52375
+      }
+     },
+     "measureMs": 3778.5,
+     "hMm": 91.1125,
+     "isoMm": 45.5563,
+     "grid": [
+      59,
+      20,
+      30
+     ],
+     "verts": 5000,
+     "degenerateDropped": 0,
+     "fieldEvals": 1786987,
+     "fieldMs": 49.8,
+     "buildMs": 50.9,
+     "search": [
+      {
+       "hMm": 50,
+       "triangles": 33200
+      },
+      {
+       "hMm": 91.1043,
+       "triangles": 9948
+      },
+      {
+       "hMm": 90.8682,
+       "triangles": 10108
+      },
+      {
+       "hMm": 91.1125,
+       "triangles": 10016
+      }
+     ]
+    },
+    "pm": {
+     "triangles": 10000,
+     "areaM2": 30.9095,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 4.64204,
+      "p95Mm": 1.89454,
+      "rmsMm": 0.853295,
+      "meanMm": 0.529826
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 4.64342,
+      "p95Mm": 1.90564,
+      "rmsMm": 0.852998,
+      "meanMm": 0.527655
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 4.64342,
+      "p95Mm": 1.89953,
+      "rmsMm": 0.853147,
+      "meanMm": 0.52874
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 2.57419,
+      "p95Mm": 0.471448,
+      "rmsMm": 0.209882,
+      "meanMm": 0.0882136
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 2.22045e-13,
+      "p95Mm": 1.11022e-13,
+      "rmsMm": 6.85245e-14,
+      "meanMm": 3.17207e-14
+     },
+     "measureMs": 3344.1,
+     "capped": false,
+     "cappedAt": null,
+     "splits": 4511,
+     "splitsTotal": 24187,
+     "fullDetail": false,
+     "errBoundMm": 2.09779,
+     "maxOverErrBound": 2.21348,
+     "levelMs": 6.28,
+     "applySplitsMs": 0.47
+    }
+   },
+   {
+    "target": 20000,
+    "matched": true,
+    "pmOverMcTriangles": 1.0009,
+    "note": "Matched: progressive mesh 20,000 and marching cubes 19,982 triangles (0.1% apart).",
+    "mc": {
+     "triangles": 19982,
+     "areaM2": 34.7717,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 71.5183,
+      "p95Mm": 43.2319,
+      "rmsMm": 28.9155,
+      "meanMm": 27.6007
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 68.1567,
+      "p95Mm": 38.3483,
+      "rmsMm": 28.0771,
+      "meanMm": 27.0082
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 71.5183,
+      "p95Mm": 40.8928,
+      "rmsMm": 28.4994,
+      "meanMm": 27.3045
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 66.6432,
+      "p95Mm": 44.6824,
+      "rmsMm": 26.819,
+      "meanMm": 24.3352
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 33.9862,
+      "p95Mm": 32.4878,
+      "rmsMm": 25.9392,
+      "meanMm": 25.5482
+     },
+     "relativeToOffset": {
+      "offsetMm": 32.1104,
+      "twoSided": {
+       "n": 400000,
+       "maxMm": 39.4079,
+       "p95Mm": 20.3453,
+       "rmsMm": 9.47514,
+       "meanMm": 6.93191
+      },
+      "sharpEdges": {
+       "n": 100000,
+       "maxMm": 34.5328,
+       "p95Mm": 26.3257,
+       "rmsMm": 13.6934,
+       "meanMm": 11.4331
+      },
+      "borderEdges": {
+       "n": 63,
+       "maxMm": 14.684,
+       "p95Mm": 13.1928,
+       "rmsMm": 7.94972,
+       "meanMm": 6.73359
+      }
+     },
+     "measureMs": 4198.4,
+     "hMm": 64.2208,
+     "isoMm": 32.1104,
+     "grid": [
+      81,
+      25,
+      40
+     ],
+     "verts": 10044,
+     "degenerateDropped": 162,
+     "fieldEvals": 1999122,
+     "fieldMs": 54.2,
+     "buildMs": 61.1,
+     "search": [
+      {
+       "hMm": 91.1125,
+       "triangles": 10016
+      },
+      {
+       "hMm": 64.4778,
+       "triangles": 19752
+      },
+      {
+       "hMm": 64.0695,
+       "triangles": 20148
+      },
+      {
+       "hMm": 64.2208,
+       "triangles": 19982
+      }
+     ]
+    },
+    "pm": {
+     "triangles": 20000,
+     "areaM2": 30.9022,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 1.10134,
+      "p95Mm": 0.394236,
+      "rmsMm": 0.169321,
+      "meanMm": 0.0973072
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 1.10137,
+      "p95Mm": 0.396366,
+      "rmsMm": 0.169464,
+      "meanMm": 0.0973887
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 1.10137,
+      "p95Mm": 0.395185,
+      "rmsMm": 0.169393,
+      "meanMm": 0.097348
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 0.598899,
+      "p95Mm": 0.0893614,
+      "rmsMm": 0.0420648,
+      "meanMm": 0.0134031
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 2.22045e-13,
+      "p95Mm": 1.11022e-13,
+      "rmsMm": 6.85245e-14,
+      "meanMm": 3.17207e-14
+     },
+     "measureMs": 3770.5,
+     "capped": false,
+     "cappedAt": null,
+     "splits": 9511,
+     "splitsTotal": 24187,
+     "fullDetail": false,
+     "errBoundMm": 0.514622,
+     "maxOverErrBound": 2.14015,
+     "levelMs": 9.37,
+     "applySplitsMs": 0.31
+    }
+   },
+   {
+    "target": 50000,
+    "matched": true,
+    "pmOverMcTriangles": 0.989653,
+    "note": "Target 50,000 is above the 49,352 triangles the painted panels have at full detail: the progressive mesh is capped there (full detail, the original surface). Its count is 1.0% below marching cubes' 49,868, within the 2% tolerance, so the pair is still compared as matched.",
+    "mc": {
+     "triangles": 49868,
+     "areaM2": 35.6067,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 51.0972,
+      "p95Mm": 27.5193,
+      "rmsMm": 18.9633,
+      "meanMm": 17.9662
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 42.568,
+      "p95Mm": 22.8565,
+      "rmsMm": 18.1686,
+      "meanMm": 17.4748
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 51.0972,
+      "p95Mm": 24.5727,
+      "rmsMm": 18.5702,
+      "meanMm": 17.7205
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 46.6297,
+      "p95Mm": 29.4993,
+      "rmsMm": 16.4631,
+      "meanMm": 14.2171
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 25.6259,
+      "p95Mm": 24.8147,
+      "rmsMm": 15.5524,
+      "meanMm": 13.9062
+     },
+     "relativeToOffset": {
+      "offsetMm": 20.3248,
+      "twoSided": {
+       "n": 400000,
+       "maxMm": 30.7725,
+       "p95Mm": 14.7409,
+       "rmsMm": 6.13346,
+       "meanMm": 3.83573
+      },
+      "sharpEdges": {
+       "n": 100000,
+       "maxMm": 26.3049,
+       "p95Mm": 18.7739,
+       "rmsMm": 10.3058,
+       "meanMm": 8.59433
+      },
+      "borderEdges": {
+       "n": 63,
+       "maxMm": 17.8807,
+       "p95Mm": 17.2827,
+       "rmsMm": 9.47054,
+       "meanMm": 7.81865
+      }
+     },
+     "measureMs": 5018.4,
+     "hMm": 40.6496,
+     "isoMm": 20.3248,
+     "grid": [
+      125,
+      37,
+      59
+     ],
+     "verts": 24880,
+     "degenerateDropped": 0,
+     "fieldEvals": 2517462,
+     "fieldMs": 66.2,
+     "buildMs": 71,
+     "search": [
+      {
+       "hMm": 64.2208,
+       "triangles": 19982
+      },
+      {
+       "hMm": 40.5985,
+       "triangles": 50752
+      },
+      {
+       "hMm": 40.8978,
+       "triangles": 48900
+      },
+      {
+       "hMm": 40.671,
+       "triangles": 49624
+      },
+      {
+       "hMm": 40.555,
+       "triangles": 50468
+      },
+      {
+       "hMm": 40.6496,
+       "triangles": 49868
+      }
+     ]
+    },
+    "pm": {
+     "triangles": 49352,
+     "areaM2": 30.9018,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 1.2641e-8,
+      "p95Mm": 2.22322e-12,
+      "rmsMm": 1.03886e-10,
+      "meanMm": 4.25881e-12
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 1.0004e-8,
+      "p95Mm": 2.15566e-12,
+      "rmsMm": 1.00953e-10,
+      "meanMm": 4.18686e-12
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 1.2641e-8,
+      "p95Mm": 2.1897e-12,
+      "rmsMm": 1.0243e-10,
+      "meanMm": 4.22283e-12
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 4.24796e-12,
+      "p95Mm": 3.46945e-15,
+      "rmsMm": 7.01457e-14,
+      "meanMm": 8.47836e-15
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 2.22045e-13,
+      "p95Mm": 1.11022e-13,
+      "rmsMm": 6.85245e-14,
+      "meanMm": 3.17207e-14
+     },
+     "measureMs": 4162.3,
+     "capped": true,
+     "cappedAt": 49352,
+     "splits": 24187,
+     "splitsTotal": 24187,
+     "fullDetail": true,
+     "errBoundMm": 0,
+     "maxOverErrBound": null,
+     "levelMs": 8.89,
+     "applySplitsMs": 0.6
+    }
+   },
+   {
+    "target": 100000,
+    "matched": false,
+    "pmOverMcTriangles": 0.491632,
+    "note": "Target 100,000 is above the 49,352 triangles the painted panels have at full detail: the progressive mesh is capped there (full detail, the original surface). It has 49.2% of marching cubes' 100,384 triangles: not a matched pair. Read it as: marching cubes with 2.0x the triangles still has the error shown, the progressive mesh has none beyond float rounding.",
+    "mc": {
+     "triangles": 100384,
+     "areaM2": 36.7583,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 43.5198,
+      "p95Mm": 19.3653,
+      "rmsMm": 13.0776,
+      "meanMm": 12.1679
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 30.8911,
+      "p95Mm": 16.204,
+      "rmsMm": 12.6177,
+      "meanMm": 12.0283
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 43.5198,
+      "p95Mm": 17.1032,
+      "rmsMm": 12.8497,
+      "meanMm": 12.0981
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 41.7521,
+      "p95Mm": 21.7098,
+      "rmsMm": 12.161,
+      "meanMm": 10.9
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 16.5731,
+      "p95Mm": 15.3374,
+      "rmsMm": 9.52398,
+      "meanMm": 8.54327
+     },
+     "relativeToOffset": {
+      "offsetMm": 14.4846,
+      "twoSided": {
+       "n": 400000,
+       "maxMm": 29.0353,
+       "p95Mm": 10.6898,
+       "rmsMm": 4.94433,
+       "meanMm": 3.27391
+      },
+      "sharpEdges": {
+       "n": 100000,
+       "maxMm": 27.2676,
+       "p95Mm": 12.9878,
+       "rmsMm": 6.47523,
+       "meanMm": 5.42238
+      },
+      "borderEdges": {
+       "n": 63,
+       "maxMm": 13.3397,
+       "p95Mm": 13.0343,
+       "rmsMm": 7.28131,
+       "meanMm": 6.13501
+      }
+     },
+     "measureMs": 6284.5,
+     "hMm": 28.9691,
+     "isoMm": 14.4846,
+     "grid": [
+      173,
+      49,
+      81
+     ],
+     "verts": 50184,
+     "degenerateDropped": 236,
+     "fieldEvals": 3194662,
+     "fieldMs": 90.1,
+     "buildMs": 102.9,
+     "search": [
+      {
+       "hMm": 40.6496,
+       "triangles": 49868
+      },
+      {
+       "hMm": 28.7056,
+       "triangles": 102696
+      },
+      {
+       "hMm": 29.0757,
+       "triangles": 98936
+      },
+      {
+       "hMm": 28.9691,
+       "triangles": 100384
+      }
+     ]
+    },
+    "pm": {
+     "triangles": 49352,
+     "areaM2": 30.9018,
+     "originalToRecon": {
+      "n": 200000,
+      "maxMm": 1.2641e-8,
+      "p95Mm": 2.22322e-12,
+      "rmsMm": 1.03886e-10,
+      "meanMm": 4.25881e-12
+     },
+     "reconToOriginal": {
+      "n": 200000,
+      "maxMm": 1.0004e-8,
+      "p95Mm": 2.15566e-12,
+      "rmsMm": 1.00953e-10,
+      "meanMm": 4.18686e-12
+     },
+     "twoSided": {
+      "n": 400000,
+      "maxMm": 1.2641e-8,
+      "p95Mm": 2.1897e-12,
+      "rmsMm": 1.0243e-10,
+      "meanMm": 4.22283e-12
+     },
+     "sharpEdges": {
+      "n": 100000,
+      "maxMm": 4.24796e-12,
+      "p95Mm": 3.46945e-15,
+      "rmsMm": 7.01457e-14,
+      "meanMm": 8.47836e-15
+     },
+     "borderEdges": {
+      "n": 63,
+      "maxMm": 2.22045e-13,
+      "p95Mm": 1.11022e-13,
+      "rmsMm": 6.85245e-14,
+      "meanMm": 3.17207e-14
+     },
+     "measureMs": 4208.9,
+     "capped": true,
+     "cappedAt": 49352,
+     "splits": 24187,
+     "splitsTotal": 24187,
+     "fullDetail": true,
+     "errBoundMm": 0,
+     "maxOverErrBound": null,
+     "levelMs": 8.25,
+     "applySplitsMs": 0.54
+    }
+   }
+  ],
+  "capNote": "The painted panels have 49,352 triangles at full detail, so the progressive mesh cannot reach a larger target: for such targets the pm column is the full-detail mesh (the original panels, zero error up to float rounding). Where its count is more than 2% below the marching-cubes count, the row is not a matched pair, and its note says so."
+ }
+}

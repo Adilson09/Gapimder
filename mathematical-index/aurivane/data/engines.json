@@ -1,0 +1,8158 @@
+{
+ "glb": "assets/saguenay-engines.glb",
+ "axes": "bounds b in GLB axes (x front, y up, z right), metres",
+ "note": "parts[].node names the sub-group ENGINE_<tag>_<node> (userData.explode); node null = a car line re-routed around the engine (listed in routed), a direct child of the root that stays put when exploded",
+ "engines": {
+  "v8": {
+   "root": "ENGINE_V8",
+   "specs": {
+    "cylinders": 8,
+    "vee_deg": 90,
+    "bore_mm": 89.0,
+    "stroke_mm": 88.3,
+    "displacement_l": 4.395,
+    "bore_pitch_mm": 98.0,
+    "bank_stagger_mm": 22.0,
+    "rod_mm": 150.0,
+    "crank_axis_z": 0.6497,
+    "rear_face_x": 0.88,
+    "block_front_x": 1.323,
+    "firing_throws_deg": [
+     0,
+     90,
+     270,
+     180
+    ]
+   },
+   "nodes": {
+    "block": {
+     "name": "ENGINE_V8_block",
+     "explode": [
+      0,
+      0,
+      0
+     ]
+    },
+    "heads": {
+     "name": "ENGINE_V8_heads",
+     "explode": [
+      0.0,
+      0.32,
+      0.0
+     ]
+    },
+    "cams": {
+     "name": "ENGINE_V8_cams",
+     "explode": [
+      0.0,
+      0.46,
+      0.0
+     ]
+    },
+    "covers": {
+     "name": "ENGINE_V8_covers",
+     "explode": [
+      0.0,
+      0.62,
+      0.0
+     ]
+    },
+    "coils": {
+     "name": "ENGINE_V8_coils",
+     "explode": [
+      0.0,
+      0.74,
+      0.0
+     ]
+    },
+    "crank": {
+     "name": "ENGINE_V8_crank",
+     "explode": [
+      0.0,
+      -0.18,
+      0.0
+     ]
+    },
+    "rods": {
+     "name": "ENGINE_V8_rods",
+     "explode": [
+      0.0,
+      0.04,
+      0.0
+     ]
+    },
+    "pistons": {
+     "name": "ENGINE_V8_pistons",
+     "explode": [
+      0.0,
+      0.16,
+      0.0
+     ]
+    },
+    "sump": {
+     "name": "ENGINE_V8_sump",
+     "explode": [
+      0.0,
+      -0.32,
+      0.0
+     ]
+    },
+    "front": {
+     "name": "ENGINE_V8_front",
+     "explode": [
+      0.32,
+      0.0,
+      0.0
+     ]
+    },
+    "turbos": {
+     "name": "ENGINE_V8_turbos",
+     "explode": [
+      0.0,
+      0.78,
+      0.0
+     ]
+    },
+    "exhaust": {
+     "name": "ENGINE_V8_exhaust",
+     "explode": [
+      0.0,
+      0.6,
+      0.0
+     ]
+    },
+    "intercoolers": {
+     "name": "ENGINE_V8_intercoolers",
+     "explode": [
+      0.0,
+      0.5,
+      0.0
+     ]
+    },
+    "plenum": {
+     "name": "ENGINE_V8_plenum",
+     "explode": [
+      0.0,
+      0.9,
+      0.0
+     ]
+    },
+    "injectors": {
+     "name": "ENGINE_V8_injectors",
+     "explode": [
+      0.0,
+      0.4,
+      0.0
+     ]
+    },
+    "belt": {
+     "name": "ENGINE_V8_belt",
+     "explode": [
+      0.48,
+      0.0,
+      0.0
+     ]
+    },
+    "waterPump": {
+     "name": "ENGINE_V8_waterPump",
+     "explode": [
+      0.38,
+      0.12,
+      0.0
+     ]
+    },
+    "isg": {
+     "name": "ENGINE_V8_isg",
+     "explode": [
+      0.2,
+      0.0,
+      -0.32
+     ]
+    },
+    "oilFilter": {
+     "name": "ENGINE_V8_oilFilter",
+     "explode": [
+      0.0,
+      -0.1,
+      -0.3
+     ]
+    },
+    "mounts": {
+     "name": "ENGINE_V8_mounts",
+     "explode": [
+      0.0,
+      -0.1,
+      0.0
+     ]
+    }
+   },
+   "parts": [
+    {
+     "n": "ENGINE_V8_Cylinder_Block",
+     "node": "block",
+     "b": [
+      0.8805,
+      0.5647,
+      -0.226,
+      1.323,
+      0.8757,
+      0.226
+     ],
+     "t": 812,
+     "k": 1,
+     "bom": "Cylinder block, cast aluminium",
+     "d": "90\u00b0 V8 aluminium block, closed deck, 89 mm bores at 98 mm pitch; rear face on the bell-housing face at x 0.88"
+    },
+    {
+     "n": "ENGINE_V8_Bedplate",
+     "node": "block",
+     "b": [
+      0.894,
+      0.5647,
+      -0.125,
+      1.323,
+      0.6497,
+      0.125
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Bedplate and main-bearing support",
+     "d": "one-piece bedplate, bottom at z 0.5647"
+    },
+    {
+     "n": "ENGINE_V8_Cylinder_Bores",
+     "node": "block",
+     "b": [
+      0.9005,
+      0.701,
+      -0.1906,
+      1.3085,
+      0.8403,
+      0.1906
+     ],
+     "t": 768,
+     "k": 8,
+     "i": true,
+     "bom": "Cylinder bores, thermal-spray coated",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Core_Plugs",
+     "node": "block",
+     "b": [
+      0.89,
+      0.7055,
+      -0.1737,
+      1.327,
+      0.7907,
+      0.1737
+     ],
+     "t": 576,
+     "k": 12,
+     "i": true,
+     "bom": "Core and gallery plugs",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Cylinder_Head_L",
+     "node": "heads",
+     "b": [
+      0.886,
+      0.7587,
+      -0.2984,
+      1.32,
+      0.9481,
+      -0.1058
+     ],
+     "t": 288,
+     "k": 1,
+     "bom": "Cylinder heads with integrated exhaust manifolds",
+     "d": "left bank head, 4 valves per cylinder, exhaust manifold cast in (vee side)"
+    },
+    {
+     "n": "ENGINE_V8_Head_Gasket_L",
+     "node": "heads",
+     "b": [
+      0.89,
+      0.7618,
+      -0.2065,
+      1.316,
+      0.8562,
+      -0.1121
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Head gaskets, multi-layer steel",
+     "d": "MLS head gasket"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Carrier_L",
+     "node": "cams",
+     "b": [
+      0.894,
+      0.8357,
+      -0.3154,
+      1.312,
+      0.9651,
+      -0.186
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Camshaft carriers",
+     "d": "ladder-frame cam carrier"
+    },
+    {
+     "n": "ENGINE_V8_Camshaft_Cover_L",
+     "node": "covers",
+     "b": [
+      0.89,
+      0.8509,
+      -0.3376,
+      1.316,
+      0.9873,
+      -0.2012
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Camshaft covers",
+     "d": "cam cover with coil wells and baffled breather"
+    },
+    {
+     "n": "ENGINE_V8_Cylinder_Head_R",
+     "node": "heads",
+     "b": [
+      0.886,
+      0.7587,
+      0.1058,
+      1.32,
+      0.9481,
+      0.2984
+     ],
+     "t": 288,
+     "k": 1,
+     "bom": "Cylinder heads with integrated exhaust manifolds",
+     "d": "right bank head, 4 valves per cylinder, exhaust manifold cast in (vee side)"
+    },
+    {
+     "n": "ENGINE_V8_Head_Gasket_R",
+     "node": "heads",
+     "b": [
+      0.89,
+      0.7618,
+      0.1121,
+      1.316,
+      0.8562,
+      0.2065
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Head gaskets, multi-layer steel",
+     "d": "MLS head gasket"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Carrier_R",
+     "node": "cams",
+     "b": [
+      0.894,
+      0.8357,
+      0.186,
+      1.312,
+      0.9651,
+      0.3154
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Camshaft carriers",
+     "d": "ladder-frame cam carrier"
+    },
+    {
+     "n": "ENGINE_V8_Camshaft_Cover_R",
+     "node": "covers",
+     "b": [
+      0.89,
+      0.8509,
+      0.2012,
+      1.316,
+      0.9873,
+      0.3376
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Camshaft covers",
+     "d": "cam cover with coil wells and baffled breather"
+    },
+    {
+     "n": "ENGINE_V8_Camshaft_LE",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.9039,
+      -0.2415,
+      1.332,
+      0.9379,
+      -0.2075
+     ],
+     "t": 384,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V8_Camshaft_LI",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.8572,
+      -0.2882,
+      1.332,
+      0.8912,
+      -0.2542
+     ],
+     "t": 384,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V8_Camshaft_RE",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.9039,
+      0.2075,
+      1.332,
+      0.9379,
+      0.2415
+     ],
+     "t": 384,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V8_Camshaft_RI",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.8572,
+      0.2542,
+      1.332,
+      0.8912,
+      0.2882
+     ],
+     "t": 384,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V8_Valves",
+     "node": "heads",
+     "b": [
+      0.9156,
+      0.7859,
+      -0.2538,
+      1.2934,
+      0.9035,
+      0.2538
+     ],
+     "t": 1920,
+     "k": 32,
+     "i": true,
+     "bom": "Valves (sodium-filled exhaust)",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Valve_Guides",
+     "node": "heads",
+     "b": [
+      0.923,
+      0.8113,
+      -0.2381,
+      1.286,
+      0.8878,
+      0.2381
+     ],
+     "t": 2304,
+     "k": 32,
+     "i": true,
+     "bom": "Valve guides and stem seals",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Valve_Springs",
+     "node": "heads",
+     "b": [
+      0.9174,
+      0.8293,
+      -0.2656,
+      1.2916,
+      0.9153,
+      0.2656
+     ],
+     "t": 3456,
+     "k": 32,
+     "i": true,
+     "bom": "Valve springs, retainers and keepers",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Roller_Finger_Followers",
+     "node": "heads",
+     "b": [
+      0.9115,
+      0.8621,
+      -0.2692,
+      1.2975,
+      0.9189,
+      0.2692
+     ],
+     "t": 2176,
+     "k": 32,
+     "i": true,
+     "bom": "Roller finger followers",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Lash_Adjusters",
+     "node": "heads",
+     "b": [
+      0.9241,
+      0.8261,
+      -0.2726,
+      1.2849,
+      0.9223,
+      0.2726
+     ],
+     "t": 1536,
+     "k": 32,
+     "i": true,
+     "bom": "Hydraulic lash adjusters",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Spark_Plugs",
+     "node": "heads",
+     "b": [
+      0.9391,
+      0.8056,
+      -0.2242,
+      1.2699,
+      0.8739,
+      0.2242
+     ],
+     "t": 704,
+     "k": 8,
+     "i": true,
+     "bom": "Spark plugs, iridium",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Ignition_Coils",
+     "node": "coils",
+     "b": [
+      0.9295,
+      0.8876,
+      -0.3178,
+      1.2795,
+      0.9789,
+      0.3292
+     ],
+     "t": 960,
+     "k": 8,
+     "i": true,
+     "bom": "Coil-on-plug ignition coils",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Head_Bolts",
+     "node": "heads",
+     "b": [
+      0.8863,
+      0.7132,
+      -0.2782,
+      1.3227,
+      0.9279,
+      0.2782
+     ],
+     "t": 1440,
+     "k": 20,
+     "i": true,
+     "bom": "Cylinder-head bolts, M11 torque-to-yield",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Crankshaft",
+     "node": "crank",
+     "b": [
+      0.858,
+      0.572,
+      -0.0777,
+      1.353,
+      0.7274,
+      0.0777
+     ],
+     "t": 784,
+     "k": 1,
+     "bom": "Crankshaft, forged steel",
+     "d": "4-throw forged crankshaft, 88.3 mm stroke, 5 main journals"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_0U",
+     "node": "crank",
+     "b": [
+      0.899,
+      0.6497,
+      -0.0352,
+      0.918,
+      0.6849,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_0L",
+     "node": "crank",
+     "b": [
+      0.899,
+      0.6145,
+      -0.0352,
+      0.918,
+      0.6497,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_1U",
+     "node": "crank",
+     "b": [
+      0.997,
+      0.6497,
+      -0.0352,
+      1.016,
+      0.6849,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_1L",
+     "node": "crank",
+     "b": [
+      0.997,
+      0.6145,
+      -0.0352,
+      1.016,
+      0.6497,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_2U",
+     "node": "crank",
+     "b": [
+      1.095,
+      0.6497,
+      -0.0352,
+      1.114,
+      0.6849,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_2L",
+     "node": "crank",
+     "b": [
+      1.095,
+      0.6145,
+      -0.0352,
+      1.114,
+      0.6497,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_3U",
+     "node": "crank",
+     "b": [
+      1.193,
+      0.6497,
+      -0.0352,
+      1.212,
+      0.6849,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_3L",
+     "node": "crank",
+     "b": [
+      1.193,
+      0.6145,
+      -0.0352,
+      1.212,
+      0.6497,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_4U",
+     "node": "crank",
+     "b": [
+      1.291,
+      0.6497,
+      -0.0352,
+      1.31,
+      0.6849,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Main_Shell_4L",
+     "node": "crank",
+     "b": [
+      1.291,
+      0.6145,
+      -0.0352,
+      1.31,
+      0.6497,
+      0.0352
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V8_Thrust_Washer_R",
+     "node": "crank",
+     "b": [
+      1.0927,
+      0.6007,
+      -0.049,
+      1.0943,
+      0.6987,
+      0.049
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Thrust washers",
+     "d": "split thrust washer at the centre main"
+    },
+    {
+     "n": "ENGINE_V8_Thrust_Washer_F",
+     "node": "crank",
+     "b": [
+      1.1147,
+      0.6007,
+      -0.049,
+      1.1163,
+      0.6987,
+      0.049
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Thrust washers",
+     "d": "split thrust washer at the centre main"
+    },
+    {
+     "n": "ENGINE_V8_Crank_Seal_Rear",
+     "node": "crank",
+     "b": [
+      0.884,
+      0.5997,
+      -0.05,
+      0.892,
+      0.6997,
+      0.05
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Crankshaft front and rear oil seals",
+     "d": "rear crank seal"
+    },
+    {
+     "n": "ENGINE_V8_Crank_Seal_Front",
+     "node": "crank",
+     "b": [
+      1.327,
+      0.6157,
+      -0.034,
+      1.335,
+      0.6837,
+      0.034
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Crankshaft front and rear oil seals",
+     "d": "front crank seal"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_L1",
+     "node": "rods",
+     "b": [
+      0.937,
+      0.6587,
+      -0.148,
+      0.956,
+      0.7981,
+      0.0116
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L1U",
+     "node": "rods",
+     "b": [
+      0.938,
+      0.6672,
+      -0.0475,
+      0.955,
+      0.7186,
+      -0.0003
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L1L",
+     "node": "rods",
+     "b": [
+      0.938,
+      0.6609,
+      -0.037,
+      0.955,
+      0.7122,
+      0.0102
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_L1",
+     "node": "pistons",
+     "b": [
+      0.9024,
+      0.7407,
+      -0.1858,
+      0.9906,
+      0.8355,
+      -0.091
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_L1",
+     "node": "pistons",
+     "b": [
+      0.9021,
+      0.7618,
+      -0.1799,
+      0.9909,
+      0.8296,
+      -0.1121
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_L1",
+     "node": "pistons",
+     "b": [
+      0.9057,
+      0.7731,
+      -0.1458,
+      0.9873,
+      0.7961,
+      -0.1239
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_L2",
+     "node": "rods",
+     "b": [
+      1.035,
+      0.6,
+      -0.1258,
+      1.054,
+      0.7758,
+      -0.0098
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L2U",
+     "node": "rods",
+     "b": [
+      1.036,
+      0.617,
+      -0.0688,
+      1.053,
+      0.6599,
+      -0.0146
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L2L",
+     "node": "rods",
+     "b": [
+      1.036,
+      0.6022,
+      -0.0654,
+      1.053,
+      0.6451,
+      -0.0112
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_L2",
+     "node": "pistons",
+     "b": [
+      1.0004,
+      0.7184,
+      -0.1636,
+      1.0886,
+      0.8133,
+      -0.0687
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_L2",
+     "node": "pistons",
+     "b": [
+      1.0001,
+      0.7395,
+      -0.1577,
+      1.0889,
+      0.8074,
+      -0.0898
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_L2",
+     "node": "pistons",
+     "b": [
+      1.0037,
+      0.7508,
+      -0.1235,
+      1.0853,
+      0.7738,
+      -0.1017
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_L3",
+     "node": "rods",
+     "b": [
+      1.133,
+      0.6374,
+      -0.1044,
+      1.152,
+      0.7545,
+      0.0702
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L3U",
+     "node": "rods",
+     "b": [
+      1.134,
+      0.643,
+      0.0112,
+      1.151,
+      0.6972,
+      0.054
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L3L",
+     "node": "rods",
+     "b": [
+      1.134,
+      0.6395,
+      0.026,
+      1.151,
+      0.6937,
+      0.0688
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_L3",
+     "node": "pistons",
+     "b": [
+      1.0984,
+      0.697,
+      -0.1422,
+      1.1866,
+      0.7919,
+      -0.0473
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_L3",
+     "node": "pistons",
+     "b": [
+      1.0981,
+      0.7182,
+      -0.1363,
+      1.1869,
+      0.786,
+      -0.0685
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_L3",
+     "node": "pistons",
+     "b": [
+      1.1017,
+      0.7295,
+      -0.1022,
+      1.1833,
+      0.7525,
+      -0.0803
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_L4",
+     "node": "rods",
+     "b": [
+      1.231,
+      0.5787,
+      -0.0894,
+      1.25,
+      0.7394,
+      0.0489
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L4U",
+     "node": "rods",
+     "b": [
+      1.232,
+      0.5913,
+      -0.0102,
+      1.249,
+      0.6385,
+      0.0411
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_L4L",
+     "node": "rods",
+     "b": [
+      1.232,
+      0.5808,
+      -0.0038,
+      1.249,
+      0.628,
+      0.0475
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_L4",
+     "node": "pistons",
+     "b": [
+      1.1964,
+      0.682,
+      -0.1272,
+      1.2846,
+      0.7769,
+      -0.0323
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_L4",
+     "node": "pistons",
+     "b": [
+      1.1961,
+      0.7031,
+      -0.1213,
+      1.2849,
+      0.771,
+      -0.0534
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_L4",
+     "node": "pistons",
+     "b": [
+      1.1997,
+      0.7144,
+      -0.0871,
+      1.2813,
+      0.7374,
+      -0.0653
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_R1",
+     "node": "rods",
+     "b": [
+      0.959,
+      0.6587,
+      -0.0489,
+      0.978,
+      0.7758,
+      0.1258
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R1U",
+     "node": "rods",
+     "b": [
+      0.96,
+      0.6643,
+      -0.0327,
+      0.977,
+      0.7185,
+      0.0102
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R1L",
+     "node": "rods",
+     "b": [
+      0.96,
+      0.6609,
+      -0.0475,
+      0.977,
+      0.7151,
+      -0.0046
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_R1",
+     "node": "pistons",
+     "b": [
+      0.9244,
+      0.7184,
+      0.0687,
+      1.0126,
+      0.8133,
+      0.1636
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_R1",
+     "node": "pistons",
+     "b": [
+      0.9241,
+      0.7395,
+      0.0898,
+      1.0129,
+      0.8074,
+      0.1577
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_R1",
+     "node": "pistons",
+     "b": [
+      0.9277,
+      0.7508,
+      0.1017,
+      1.0093,
+      0.7738,
+      0.1235
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_R2",
+     "node": "rods",
+     "b": [
+      1.057,
+      0.6,
+      -0.0702,
+      1.076,
+      0.7394,
+      0.0894
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R2U",
+     "node": "rods",
+     "b": [
+      1.058,
+      0.6086,
+      -0.0584,
+      1.075,
+      0.6599,
+      -0.0112
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R2L",
+     "node": "rods",
+     "b": [
+      1.058,
+      0.6022,
+      -0.0689,
+      1.075,
+      0.6535,
+      -0.0217
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_R2",
+     "node": "pistons",
+     "b": [
+      1.0224,
+      0.682,
+      0.0323,
+      1.1106,
+      0.7769,
+      0.1272
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_R2",
+     "node": "pistons",
+     "b": [
+      1.0221,
+      0.7031,
+      0.0534,
+      1.1109,
+      0.771,
+      0.1213
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_R2",
+     "node": "pistons",
+     "b": [
+      1.0257,
+      0.7144,
+      0.0653,
+      1.1073,
+      0.7374,
+      0.0871
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_R3",
+     "node": "rods",
+     "b": [
+      1.155,
+      0.6374,
+      0.0098,
+      1.174,
+      0.7981,
+      0.148
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R3U",
+     "node": "rods",
+     "b": [
+      1.156,
+      0.65,
+      0.0175,
+      1.173,
+      0.6972,
+      0.0689
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R3L",
+     "node": "rods",
+     "b": [
+      1.156,
+      0.6395,
+      0.0112,
+      1.173,
+      0.6867,
+      0.0625
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_R3",
+     "node": "pistons",
+     "b": [
+      1.1204,
+      0.7407,
+      0.091,
+      1.2086,
+      0.8355,
+      0.1858
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_R3",
+     "node": "pistons",
+     "b": [
+      1.1201,
+      0.7618,
+      0.1121,
+      1.2089,
+      0.8296,
+      0.1799
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_R3",
+     "node": "pistons",
+     "b": [
+      1.1237,
+      0.7731,
+      0.1239,
+      1.2053,
+      0.7961,
+      0.1458
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Connecting_Rod_R4",
+     "node": "rods",
+     "b": [
+      1.253,
+      0.5787,
+      -0.0116,
+      1.272,
+      0.7545,
+      0.1044
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R4U",
+     "node": "rods",
+     "b": [
+      1.254,
+      0.5957,
+      -0.0067,
+      1.271,
+      0.6385,
+      0.0475
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Shell_R4L",
+     "node": "rods",
+     "b": [
+      1.254,
+      0.5809,
+      -0.0102,
+      1.271,
+      0.6237,
+      0.044
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V8_Piston_R4",
+     "node": "pistons",
+     "b": [
+      1.2184,
+      0.697,
+      0.0473,
+      1.3066,
+      0.7919,
+      0.1422
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Rings_R4",
+     "node": "pistons",
+     "b": [
+      1.2181,
+      0.7182,
+      0.0685,
+      1.3069,
+      0.786,
+      0.1363
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V8_Piston_Pin_R4",
+     "node": "pistons",
+     "b": [
+      1.2217,
+      0.7295,
+      0.0803,
+      1.3033,
+      0.7525,
+      0.1022
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V8_Rod_Bolts",
+     "node": "rods",
+     "b": [
+      0.9381,
+      0.5403,
+      -0.1093,
+      1.2709,
+      0.7142,
+      0.1094
+     ],
+     "t": 1152,
+     "k": 16,
+     "i": true,
+     "bom": "Connecting-rod bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Main_Bolts",
+     "node": "block",
+     "b": [
+      0.8987,
+      0.5662,
+      -0.0935,
+      1.3103,
+      0.6332,
+      0.0935
+     ],
+     "t": 1440,
+     "k": 20,
+     "i": true,
+     "bom": "Main-bearing and bedplate bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Windage_Tray",
+     "node": "sump",
+     "b": [
+      0.91,
+      0.5655,
+      -0.113,
+      1.298,
+      0.5675,
+      0.113
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Windage tray",
+     "d": "louvred windage tray between bedplate and sump"
+    },
+    {
+     "n": "ENGINE_V8_Front_Timing_Cover",
+     "node": "front",
+     "b": [
+      1.323,
+      0.5627,
+      -0.3401,
+      1.349,
+      0.993,
+      0.3401
+     ],
+     "t": 92,
+     "k": 1,
+     "bom": "Front timing cover",
+     "d": "cast front cover over the chain drive, carries the water pump, seal and sensors"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Chain_Primary_L",
+     "node": "front",
+     "b": [
+      1.324,
+      0.6167,
+      -0.1675,
+      1.332,
+      0.8172,
+      0.033
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "primary timing chain, left bank"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Primary_L0",
+     "node": "front",
+     "b": [
+      1.322,
+      0.6877,
+      -0.0787,
+      1.334,
+      0.7866,
+      0.0167
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Primary_L1",
+     "node": "front",
+     "b": [
+      1.322,
+      0.633,
+      -0.1369,
+      1.334,
+      0.7284,
+      -0.038
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Chain_Secondary_L",
+     "node": "front",
+     "b": [
+      1.33,
+      0.7512,
+      -0.3122,
+      1.338,
+      0.9619,
+      -0.1015
+     ],
+     "t": 248,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "secondary timing chain, left bank"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Secondary_L0",
+     "node": "front",
+     "b": [
+      1.328,
+      0.8174,
+      -0.1751,
+      1.34,
+      0.9246,
+      -0.1088
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Secondary_L1",
+     "node": "front",
+     "b": [
+      1.328,
+      0.7585,
+      -0.2749,
+      1.34,
+      0.8248,
+      -0.1677
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Chain_Primary_R",
+     "node": "front",
+     "b": [
+      1.336,
+      0.6167,
+      -0.033,
+      1.344,
+      0.8172,
+      0.1675
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "primary timing chain, right bank"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Primary_R0",
+     "node": "front",
+     "b": [
+      1.334,
+      0.6877,
+      -0.0167,
+      1.346,
+      0.7866,
+      0.0787
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Primary_R1",
+     "node": "front",
+     "b": [
+      1.334,
+      0.633,
+      0.038,
+      1.346,
+      0.7284,
+      0.1369
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Chain_Secondary_R",
+     "node": "front",
+     "b": [
+      1.33,
+      0.7512,
+      0.1015,
+      1.338,
+      0.9619,
+      0.3122
+     ],
+     "t": 248,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "secondary timing chain, right bank"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Secondary_R0",
+     "node": "front",
+     "b": [
+      1.328,
+      0.8174,
+      0.1088,
+      1.34,
+      0.9246,
+      0.1751
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Guide_Secondary_R1",
+     "node": "front",
+     "b": [
+      1.328,
+      0.7585,
+      0.1677,
+      1.34,
+      0.8248,
+      0.2749
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Sprocket_Crank_L",
+     "node": "front",
+     "b": [
+      1.3245,
+      0.6207,
+      -0.0286,
+      1.3315,
+      0.6787,
+      0.0286
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "crank sprocket"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Sprocket_Intermediate_A_L",
+     "node": "front",
+     "b": [
+      1.3245,
+      0.7472,
+      -0.163,
+      1.3315,
+      0.8132,
+      -0.098
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate a sprocket"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Sprocket_Intermediate_B_L",
+     "node": "front",
+     "b": [
+      1.3305,
+      0.7552,
+      -0.1551,
+      1.3375,
+      0.8052,
+      -0.1058
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate b sprocket"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Sprocket_Crank_R",
+     "node": "front",
+     "b": [
+      1.3365,
+      0.6207,
+      -0.0286,
+      1.3435,
+      0.6787,
+      0.0286
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "crank sprocket"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Sprocket_Intermediate_A_R",
+     "node": "front",
+     "b": [
+      1.3365,
+      0.7472,
+      0.098,
+      1.3435,
+      0.8132,
+      0.163
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate a sprocket"
+    },
+    {
+     "n": "ENGINE_V8_Timing_Sprocket_Intermediate_B_R",
+     "node": "front",
+     "b": [
+      1.3305,
+      0.7552,
+      0.1058,
+      1.3375,
+      0.8052,
+      0.1551
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate b sprocket"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Tensioner_L",
+     "node": "front",
+     "b": [
+      1.322,
+      0.7923,
+      -0.2583,
+      1.346,
+      0.8261,
+      -0.2207
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Hydraulic chain tensioners",
+     "d": "hydraulic tensioner with ratchet"
+    },
+    {
+     "n": "ENGINE_V8_Chain_Tensioner_R",
+     "node": "front",
+     "b": [
+      1.322,
+      0.7923,
+      0.2207,
+      1.346,
+      0.8261,
+      0.2583
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Hydraulic chain tensioners",
+     "d": "hydraulic tensioner with ratchet"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Phaser_L0",
+     "node": "cams",
+     "b": [
+      1.315,
+      0.8909,
+      -0.2545,
+      1.332,
+      0.9509,
+      -0.1945
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V8_Cam_OCV_L0",
+     "node": "cams",
+     "b": [
+      1.2725,
+      0.9219,
+      -0.2769,
+      1.2935,
+      0.9793,
+      -0.2256
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Position_Sensor_L0",
+     "node": "front",
+     "b": [
+      1.349,
+      0.9244,
+      -0.233,
+      1.379,
+      0.9549,
+      -0.216
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Phaser_L1",
+     "node": "cams",
+     "b": [
+      1.315,
+      0.8442,
+      -0.3012,
+      1.332,
+      0.9042,
+      -0.2412
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V8_Cam_OCV_L1",
+     "node": "cams",
+     "b": [
+      1.2425,
+      0.8753,
+      -0.3236,
+      1.2635,
+      0.9326,
+      -0.2722
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Position_Sensor_L1",
+     "node": "front",
+     "b": [
+      1.349,
+      0.8777,
+      -0.2797,
+      1.379,
+      0.9082,
+      -0.2627
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Phaser_R0",
+     "node": "cams",
+     "b": [
+      1.315,
+      0.8909,
+      0.1945,
+      1.332,
+      0.9509,
+      0.2545
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V8_Cam_OCV_R0",
+     "node": "cams",
+     "b": [
+      1.2725,
+      0.9219,
+      0.2256,
+      1.2935,
+      0.9793,
+      0.2769
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Position_Sensor_R0",
+     "node": "front",
+     "b": [
+      1.349,
+      0.9244,
+      0.216,
+      1.379,
+      0.9549,
+      0.233
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Phaser_R1",
+     "node": "cams",
+     "b": [
+      1.315,
+      0.8442,
+      0.2412,
+      1.332,
+      0.9042,
+      0.3012
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V8_Cam_OCV_R1",
+     "node": "cams",
+     "b": [
+      1.2425,
+      0.8753,
+      0.2722,
+      1.2635,
+      0.9326,
+      0.3236
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Position_Sensor_R1",
+     "node": "front",
+     "b": [
+      1.349,
+      0.8777,
+      0.2627,
+      1.379,
+      0.9082,
+      0.2797
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V8_Torsional_Damper",
+     "node": "front",
+     "b": [
+      1.351,
+      0.5757,
+      -0.074,
+      1.385,
+      0.7237,
+      0.074
+     ],
+     "t": 480,
+     "k": 1,
+     "bom": "Torsional vibration damper",
+     "d": "viscous torsional damper with poly-V pulley, r 72 mm"
+    },
+    {
+     "n": "ENGINE_V8_Oil_Pump",
+     "node": "sump",
+     "b": [
+      1.248,
+      0.536,
+      0.03,
+      1.327,
+      0.569,
+      0.14
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Variable-displacement oil pump",
+     "d": "vane-type variable-displacement oil pump in the sump front"
+    },
+    {
+     "n": "ENGINE_V8_Oil_Pump_Chain",
+     "node": "front",
+     "b": [
+      1.3235,
+      0.5365,
+      -0.0214,
+      1.3295,
+      0.6722,
+      0.1026
+     ],
+     "t": 208,
+     "k": 1,
+     "bom": "Oil-pump drive chain",
+     "d": "oil-pump drive chain from the crank"
+    },
+    {
+     "n": "ENGINE_V8_Oil_Pickup",
+     "node": "sump",
+     "b": [
+      1.015,
+      0.532,
+      -0.035,
+      1.2548,
+      0.5638,
+      0.0909
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Oil pickup and strainer",
+     "d": "pickup tube and strainer at the rear sump well"
+    },
+    {
+     "n": "ENGINE_V8_Crank_Position_Sensor",
+     "node": "block",
+     "b": [
+      0.883,
+      0.6912,
+      0.19,
+      0.9,
+      0.7117,
+      0.23
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Crankshaft position sensor",
+     "d": "inductive crank sensor reading the rear reluctor"
+    },
+    {
+     "n": "ENGINE_V8_Knock_Sensor_L0",
+     "node": "block",
+     "b": [
+      0.9835,
+      0.6678,
+      -0.1445,
+      1.0075,
+      0.6953,
+      -0.1199
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V8_Knock_Sensor_L1",
+     "node": "block",
+     "b": [
+      1.1795,
+      0.6678,
+      -0.1445,
+      1.2035,
+      0.6953,
+      -0.1199
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V8_Knock_Sensor_R0",
+     "node": "block",
+     "b": [
+      1.0055,
+      0.6678,
+      0.1199,
+      1.0295,
+      0.6953,
+      0.1445
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V8_Knock_Sensor_R1",
+     "node": "block",
+     "b": [
+      1.2015,
+      0.6678,
+      0.1199,
+      1.2255,
+      0.6953,
+      0.1445
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V8_Oil_Pan_Upper",
+     "node": "sump",
+     "b": [
+      0.894,
+      0.5467,
+      -0.125,
+      1.3,
+      0.5647,
+      0.125
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Oil pan, upper and lower sections",
+     "d": "structural upper oil pan (bolted to bedplate and bell housing)"
+    },
+    {
+     "n": "ENGINE_V8_Oil_Pan_Lower",
+     "node": "sump",
+     "b": [
+      0.95,
+      0.528,
+      -0.1204,
+      1.26,
+      0.5467,
+      0.1204
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Oil pan, upper and lower sections",
+     "d": "pressed-steel lower pan (rear sump well, bottom z 0.528)"
+    },
+    {
+     "n": "ENGINE_V8_Turbocharger_L",
+     "node": "turbos",
+     "b": [
+      0.936,
+      0.8995,
+      -0.1394,
+      1.17,
+      1.0312,
+      -0.0079
+     ],
+     "t": 700,
+     "k": 1,
+     "bom": "Twin-scroll turbochargers, inside the vee",
+     "d": "twin-scroll turbo in the hot vee, fed by the left bank (exhaust ports on the vee side)"
+    },
+    {
+     "n": "ENGINE_V8_Wastegate_Actuator_L",
+     "node": "turbos",
+     "b": [
+      0.989,
+      1.02,
+      -0.094,
+      1.025,
+      1.065,
+      -0.042
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Electric wastegate actuators",
+     "d": "electric wastegate actuator with position sensor and linkage"
+    },
+    {
+     "n": "ENGINE_V8_Turbo_Oil_Feed_L",
+     "node": "turbos",
+     "b": [
+      1.0539,
+      0.8334,
+      -0.0711,
+      1.1827,
+      1.0221,
+      -0.0269
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "braided oil feed line to the bearing housing"
+    },
+    {
+     "n": "ENGINE_V8_Turbo_Oil_Drain_L",
+     "node": "turbos",
+     "b": [
+      1.0495,
+      0.8199,
+      -0.0755,
+      1.0675,
+      0.931,
+      -0.0377
+     ],
+     "t": 92,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "oil drain from the bearing housing to the block"
+    },
+    {
+     "n": "ENGINE_V8_Turbo_Coolant_Line_L",
+     "node": "turbos",
+     "b": [
+      1.0653,
+      0.8326,
+      -0.0998,
+      1.2031,
+      0.9866,
+      -0.0462
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "bearing-housing coolant line (after-run cooling by the electric pump)"
+    },
+    {
+     "n": "ENGINE_V8_Downpipe_L",
+     "node": "exhaust",
+     "b": [
+      0.7946,
+      0.5472,
+      -0.3794,
+      0.94,
+      1.011,
+      -0.022
+     ],
+     "t": 540,
+     "k": 1,
+     "bom": null,
+     "d": "downpipe, turbine outlet to the catalyst (replaces Exhaust_Head_Outlet)"
+    },
+    {
+     "n": "ENGINE_V8_Catalytic_Converter_L",
+     "node": "exhaust",
+     "b": [
+      0.6065,
+      0.456,
+      -0.433,
+      0.845,
+      0.584,
+      -0.307
+     ],
+     "t": 296,
+     "k": 1,
+     "bom": "Close-coupled catalytic converters",
+     "d": "close-coupled catalyst on the base catalyst axis, downpipe entering from the inboard top"
+    },
+    {
+     "n": "ENGINE_V8_Oxygen_Sensor_L",
+     "node": "exhaust",
+     "b": [
+      0.841,
+      0.7717,
+      -0.2996,
+      0.859,
+      0.8214,
+      -0.2122
+     ],
+     "t": 64,
+     "k": 1,
+     "bom": null,
+     "d": "upstream wide-band oxygen sensor in the downpipe (replaces Oxygen_Sensor_Upstream)"
+    },
+    {
+     "n": "ENGINE_V8_Turbocharger_R",
+     "node": "turbos",
+     "b": [
+      0.936,
+      0.8995,
+      0.0079,
+      1.17,
+      1.0312,
+      0.1394
+     ],
+     "t": 700,
+     "k": 1,
+     "bom": "Twin-scroll turbochargers, inside the vee",
+     "d": "twin-scroll turbo in the hot vee, fed by the right bank (exhaust ports on the vee side)"
+    },
+    {
+     "n": "ENGINE_V8_Wastegate_Actuator_R",
+     "node": "turbos",
+     "b": [
+      0.989,
+      1.02,
+      0.042,
+      1.025,
+      1.065,
+      0.094
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Electric wastegate actuators",
+     "d": "electric wastegate actuator with position sensor and linkage"
+    },
+    {
+     "n": "ENGINE_V8_Turbo_Oil_Feed_R",
+     "node": "turbos",
+     "b": [
+      1.0539,
+      0.8334,
+      0.0269,
+      1.1827,
+      1.0221,
+      0.0711
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "braided oil feed line to the bearing housing"
+    },
+    {
+     "n": "ENGINE_V8_Turbo_Oil_Drain_R",
+     "node": "turbos",
+     "b": [
+      1.0495,
+      0.8199,
+      0.0377,
+      1.0675,
+      0.931,
+      0.0755
+     ],
+     "t": 92,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "oil drain from the bearing housing to the block"
+    },
+    {
+     "n": "ENGINE_V8_Turbo_Coolant_Line_R",
+     "node": "turbos",
+     "b": [
+      1.0653,
+      0.8326,
+      0.0462,
+      1.2031,
+      0.9866,
+      0.0998
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "bearing-housing coolant line (after-run cooling by the electric pump)"
+    },
+    {
+     "n": "ENGINE_V8_Downpipe_R",
+     "node": "exhaust",
+     "b": [
+      0.7946,
+      0.5472,
+      0.022,
+      0.94,
+      1.011,
+      0.3794
+     ],
+     "t": 540,
+     "k": 1,
+     "bom": null,
+     "d": "downpipe, turbine outlet to the catalyst (replaces Exhaust_Head_Outlet)"
+    },
+    {
+     "n": "ENGINE_V8_Catalytic_Converter_R",
+     "node": "exhaust",
+     "b": [
+      0.6065,
+      0.456,
+      0.307,
+      0.845,
+      0.584,
+      0.433
+     ],
+     "t": 296,
+     "k": 1,
+     "bom": "Close-coupled catalytic converters",
+     "d": "close-coupled catalyst on the base catalyst axis, downpipe entering from the inboard top"
+    },
+    {
+     "n": "ENGINE_V8_Oxygen_Sensor_R",
+     "node": "exhaust",
+     "b": [
+      0.841,
+      0.7717,
+      0.2122,
+      0.859,
+      0.8214,
+      0.2996
+     ],
+     "t": 64,
+     "k": 1,
+     "bom": null,
+     "d": "upstream wide-band oxygen sensor in the downpipe (replaces Oxygen_Sensor_Upstream)"
+    },
+    {
+     "n": "ENGINE_V8_Charge_Pipe_L",
+     "node": "intercoolers",
+     "b": [
+      1.0921,
+      0.7651,
+      -0.3999,
+      1.4395,
+      1.0673,
+      -0.077
+     ],
+     "t": 620,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "aluminium charge pipe, compressor outlet to the throttle body"
+    },
+    {
+     "n": "ENGINE_V8_Charge_Pipe_Coupling_L",
+     "node": "intercoolers",
+     "b": [
+      1.0765,
+      1.0013,
+      -0.1381,
+      1.1335,
+      1.0586,
+      -0.0729
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "silicone coupling at the compressor outlet"
+    },
+    {
+     "n": "ENGINE_V8_Throttle_Body_L",
+     "node": "plenum",
+     "b": [
+      1.3005,
+      0.754,
+      -0.411,
+      1.3455,
+      0.826,
+      -0.317
+     ],
+     "t": 236,
+     "k": 1,
+     "bom": "Electronic throttle bodies",
+     "d": "electronic throttle body, drive-by-wire"
+    },
+    {
+     "n": "ENGINE_V8_Charge_Air_Cooler_L",
+     "node": "intercoolers",
+     "b": [
+      1.12,
+      0.72,
+      -0.428,
+      1.3,
+      0.866,
+      -0.325
+     ],
+     "t": 168,
+     "k": 1,
+     "bom": "Charge-air coolers, air-to-water",
+     "d": "air-to-water charge-air cooler in the plenum inlet (low-temperature coolant loop)"
+    },
+    {
+     "n": "ENGINE_V8_Intake_Plenum_L",
+     "node": "plenum",
+     "b": [
+      0.92,
+      0.73,
+      -0.42,
+      1.2615,
+      0.85,
+      -0.2521
+     ],
+     "t": 360,
+     "k": 1,
+     "bom": "Intake plenums",
+     "d": "cast plenum with tuned runners, outboard of each head (cold side of the hot-vee engine)"
+    },
+    {
+     "n": "ENGINE_V8_Charge_Pipe_R",
+     "node": "intercoolers",
+     "b": [
+      1.0921,
+      0.7651,
+      0.077,
+      1.4395,
+      1.0673,
+      0.3999
+     ],
+     "t": 620,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "aluminium charge pipe, compressor outlet to the throttle body"
+    },
+    {
+     "n": "ENGINE_V8_Charge_Pipe_Coupling_R",
+     "node": "intercoolers",
+     "b": [
+      1.0765,
+      1.0013,
+      0.0729,
+      1.1335,
+      1.0586,
+      0.1381
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "silicone coupling at the compressor outlet"
+    },
+    {
+     "n": "ENGINE_V8_Throttle_Body_R",
+     "node": "plenum",
+     "b": [
+      1.3005,
+      0.754,
+      0.339,
+      1.3455,
+      0.826,
+      0.433
+     ],
+     "t": 236,
+     "k": 1,
+     "bom": "Electronic throttle bodies",
+     "d": "electronic throttle body, drive-by-wire"
+    },
+    {
+     "n": "ENGINE_V8_Charge_Air_Cooler_R",
+     "node": "intercoolers",
+     "b": [
+      1.12,
+      0.72,
+      0.325,
+      1.3,
+      0.866,
+      0.428
+     ],
+     "t": 168,
+     "k": 1,
+     "bom": "Charge-air coolers, air-to-water",
+     "d": "air-to-water charge-air cooler in the plenum inlet (low-temperature coolant loop)"
+    },
+    {
+     "n": "ENGINE_V8_Intake_Plenum_R",
+     "node": "plenum",
+     "b": [
+      0.92,
+      0.73,
+      0.2521,
+      1.2835,
+      0.85,
+      0.42
+     ],
+     "t": 316,
+     "k": 1,
+     "bom": "Intake plenums",
+     "d": "cast plenum with tuned runners, outboard of each head (cold side of the hot-vee engine)"
+    },
+    {
+     "n": "ENGINE_V8_HP_Fuel_Pump_L",
+     "node": "injectors",
+     "b": [
+      1.349,
+      0.8164,
+      -0.3283,
+      1.417,
+      0.8784,
+      -0.2776
+     ],
+     "t": 188,
+     "k": 1,
+     "bom": "High-pressure fuel pumps",
+     "d": "cam-driven single-piston high-pressure pump with volume-control valve"
+    },
+    {
+     "n": "ENGINE_V8_HP_Fuel_Line_L",
+     "node": "injectors",
+     "b": [
+      1.2917,
+      0.7489,
+      -0.307,
+      1.364,
+      0.8202,
+      -0.2344
+     ],
+     "t": 116,
+     "k": 1,
+     "bom": null,
+     "d": "high-pressure line, pump to rail"
+    },
+    {
+     "n": "ENGINE_V8_HP_Fuel_Pump_R",
+     "node": "injectors",
+     "b": [
+      1.349,
+      0.8164,
+      0.2776,
+      1.417,
+      0.8784,
+      0.3283
+     ],
+     "t": 188,
+     "k": 1,
+     "bom": "High-pressure fuel pumps",
+     "d": "cam-driven single-piston high-pressure pump with volume-control valve"
+    },
+    {
+     "n": "ENGINE_V8_HP_Fuel_Line_R",
+     "node": "injectors",
+     "b": [
+      1.3007,
+      0.7493,
+      0.2336,
+      1.364,
+      0.8202,
+      0.307
+     ],
+     "t": 116,
+     "k": 1,
+     "bom": null,
+     "d": "high-pressure line, pump to rail"
+    },
+    {
+     "n": "ENGINE_V8_HP_Fuel_Rail_L",
+     "node": "injectors",
+     "b": [
+      0.9115,
+      0.7406,
+      -0.2478,
+      1.2855,
+      0.7646,
+      -0.2238
+     ],
+     "t": 256,
+     "k": 1,
+     "bom": "High-pressure fuel rails",
+     "d": "forged high-pressure rail"
+    },
+    {
+     "n": "ENGINE_V8_HP_Fuel_Rail_R",
+     "node": "injectors",
+     "b": [
+      0.9335,
+      0.7406,
+      0.2238,
+      1.3075,
+      0.7646,
+      0.2478
+     ],
+     "t": 256,
+     "k": 1,
+     "bom": "High-pressure fuel rails",
+     "d": "forged high-pressure rail"
+    },
+    {
+     "n": "ENGINE_V8_Fuel_Injectors",
+     "node": "injectors",
+     "b": [
+      0.938,
+      0.7477,
+      -0.2393,
+      1.2785,
+      0.7937,
+      0.2393
+     ],
+     "t": 864,
+     "k": 8,
+     "i": true,
+     "bom": "Direct fuel injectors, 350 bar",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Injector_Seals_And_Clamps",
+     "node": "injectors",
+     "b": [
+      0.9335,
+      0.764,
+      -0.214,
+      1.2755,
+      0.7815,
+      0.214
+     ],
+     "t": 736,
+     "k": 8,
+     "i": true,
+     "bom": "Injector seals and clamps",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Fuel_Feed_Line_Rerouted",
+     "node": null,
+     "b": [
+      -1.032,
+      0.5039,
+      -0.5563,
+      1.446,
+      0.8459,
+      -0.3001
+     ],
+     "t": 452,
+     "k": 1,
+     "bom": null,
+     "d": "low-pressure fuel feed to the high-pressure pumps (replaces Fuel_Feed_Line forward of the firewall)"
+    },
+    {
+     "n": "ENGINE_V8_LP_Fuel_Crossover",
+     "node": "injectors",
+     "b": [
+      1.4181,
+      0.8481,
+      -0.3057,
+      1.4482,
+      0.9082,
+      0.3057
+     ],
+     "t": 116,
+     "k": 1,
+     "bom": null,
+     "d": "low-pressure crossover to the right-bank pump"
+    },
+    {
+     "n": "ENGINE_V8_Accessory_Drive_Belt",
+     "node": "belt",
+     "b": [
+      1.3575,
+      0.5703,
+      -0.2498,
+      1.3785,
+      0.8548,
+      0.2747
+     ],
+     "t": 808,
+     "k": 1,
+     "bom": "Accessory drive belt",
+     "d": "6-rib poly-V accessory belt"
+    },
+    {
+     "n": "ENGINE_V8_Belt_Idler_Pulley",
+     "node": "belt",
+     "b": [
+      1.338,
+      0.717,
+      -0.138,
+      1.381,
+      0.773,
+      -0.082
+     ],
+     "t": 96,
+     "k": 1,
+     "bom": "Belt tensioner and idler pulleys",
+     "d": "belt idler"
+    },
+    {
+     "n": "ENGINE_V8_Belt_Tensioner_Pulley",
+     "node": "belt",
+     "b": [
+      1.338,
+      0.678,
+      0.082,
+      1.381,
+      0.766,
+      0.138
+     ],
+     "t": 108,
+     "k": 1,
+     "bom": "Belt tensioner and idler pulleys",
+     "d": "belt tensioner"
+    },
+    {
+     "n": "ENGINE_V8_Coolant_Pump_Mechanical",
+     "node": "waterPump",
+     "b": [
+      1.3367,
+      0.6427,
+      -0.06,
+      1.6267,
+      0.88,
+      0.1856
+     ],
+     "t": 532,
+     "k": 1,
+     "bom": "Mechanical coolant pump",
+     "d": "belt-driven coolant pump with inlet pipe to the radiator lower hose"
+    },
+    {
+     "n": "ENGINE_V8_Split_Cooling_Thermostat_Module",
+     "node": "waterPump",
+     "b": [
+      1.349,
+      0.866,
+      -0.2532,
+      1.6272,
+      0.9914,
+      -0.03
+     ],
+     "t": 280,
+     "k": 1,
+     "bom": "Split-cooling thermostat module",
+     "d": "split-cooling thermostat module (block/head circuits) with outlet to the radiator upper hose"
+    },
+    {
+     "n": "ENGINE_V8_Coolant_Pump_Electric",
+     "node": "waterPump",
+     "b": [
+      1.3451,
+      0.572,
+      -0.2773,
+      1.485,
+      0.8053,
+      -0.1632
+     ],
+     "t": 204,
+     "k": 1,
+     "bom": "Electric auxiliary coolant pump",
+     "d": "electric auxiliary pump (after-run turbo cooling and cabin heat)"
+    },
+    {
+     "n": "ENGINE_V8_Integrated_Starter_Generator",
+     "node": "isg",
+     "b": [
+      1.19,
+      0.578,
+      -0.305,
+      1.381,
+      0.732,
+      -0.138
+     ],
+     "t": 1516,
+     "k": 1,
+     "bom": "48 V integrated starter-generator (15 kW)",
+     "d": "water-cooled 48 V belt-driven starter-generator with integrated inverter; replaces the base belt starter-generator"
+    },
+    {
+     "n": "ENGINE_V8_ISG_48V_Jumper_Cable",
+     "node": "isg",
+     "b": [
+      1.2967,
+      0.659,
+      -0.4613,
+      1.5555,
+      0.8018,
+      -0.3
+     ],
+     "t": 220,
+     "k": 1,
+     "bom": null,
+     "d": "48 V jumper cable, ISG terminal to the existing 48 V cable lug"
+    },
+    {
+     "n": "ENGINE_V8_ISG_Bracket",
+     "node": "isg",
+     "b": [
+      1.205,
+      0.605,
+      -0.165,
+      1.3,
+      0.695,
+      -0.124
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Accessory brackets",
+     "d": "cast ISG bracket on the block skirt"
+    },
+    {
+     "n": "ENGINE_V8_AC_Compressor_Relocated",
+     "node": "belt",
+     "b": [
+      1.2,
+      0.565,
+      0.15,
+      1.381,
+      0.708,
+      0.28
+     ],
+     "t": 284,
+     "k": 1,
+     "bom": null,
+     "d": "A/C compressor moved behind the V8 belt plane (same unit as the base car, re-mounted; replaces AC_Compressor)"
+    },
+    {
+     "n": "ENGINE_V8_AC_Compressor_Bracket",
+     "node": "belt",
+     "b": [
+      1.215,
+      0.585,
+      0.1475,
+      1.3,
+      0.665,
+      0.1475
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Accessory brackets",
+     "d": "cast A/C compressor bracket on the block skirt"
+    },
+    {
+     "n": "ENGINE_V8_AC_Refrigerant_Line_0_Rerouted",
+     "node": "belt",
+     "b": [
+      0.64,
+      0.7124,
+      0.2204,
+      1.4394,
+      0.8857,
+      0.5097
+     ],
+     "t": 284,
+     "k": 1,
+     "bom": null,
+     "d": "A/C refrigerant line to the relocated compressor (replaces the base line forward of x 1.18)"
+    },
+    {
+     "n": "ENGINE_V8_AC_Refrigerant_Line_1_Rerouted",
+     "node": "belt",
+     "b": [
+      0.64,
+      0.7124,
+      0.2009,
+      1.4395,
+      0.9257,
+      0.5097
+     ],
+     "t": 284,
+     "k": 1,
+     "bom": null,
+     "d": "A/C refrigerant line to the relocated compressor (replaces the base line forward of x 1.18)"
+    },
+    {
+     "n": "ENGINE_V8_Intake_Duct_Twin",
+     "node": "turbos",
+     "b": [
+      1.1709,
+      0.9321,
+      -0.101,
+      1.788,
+      1.0429,
+      0.4576
+     ],
+     "t": 860,
+     "k": 1,
+     "bom": null,
+     "d": "air intake duct, base airbox to both compressor inlets (replaces Intake_Duct)"
+    },
+    {
+     "n": "ENGINE_V8_EVAP_Purge_Line_Rerouted",
+     "node": null,
+     "b": [
+      -1.7001,
+      0.4386,
+      0.2976,
+      1.5624,
+      0.9315,
+      0.5038
+     ],
+     "t": 308,
+     "k": 1,
+     "bom": null,
+     "d": "EVAP vapour line to the purge valve on the intake duct (replaces EVAP_Vapour_Line forward of x 0.83)"
+    },
+    {
+     "n": "ENGINE_V8_EVAP_Purge_Valve",
+     "node": "turbos",
+     "b": [
+      1.563,
+      0.961,
+      0.239,
+      1.607,
+      0.989,
+      0.271
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": null,
+     "d": "canister purge valve on the compressor inlet duct"
+    },
+    {
+     "n": "ENGINE_V8_Oil_Filter_Cooler_Housing",
+     "node": "oilFilter",
+     "b": [
+      0.905,
+      0.655,
+      0.123,
+      0.975,
+      0.735,
+      0.19
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Oil filter and cooler housing",
+     "d": "oil filter / oil-to-coolant cooler housing"
+    },
+    {
+     "n": "ENGINE_V8_Oil_Filter_Cartridge_Cap",
+     "node": "oilFilter",
+     "b": [
+      0.906,
+      0.596,
+      0.1596,
+      0.974,
+      0.7026,
+      0.2614
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Oil filter cartridge and cap",
+     "d": "paper cartridge in a screw cap (top service)"
+    },
+    {
+     "n": "ENGINE_V8_Dipstick_Tube",
+     "node": "sump",
+     "b": [
+      0.884,
+      0.5418,
+      -0.356,
+      0.9745,
+      0.9413,
+      -0.0956
+     ],
+     "t": 248,
+     "k": 1,
+     "bom": "Dipstick tube and filler cap",
+     "d": "dipstick tube with filler cap"
+    },
+    {
+     "n": "ENGINE_V8_Active_Engine_Mount_L",
+     "node": "mounts",
+     "b": [
+      1.11,
+      0.5235,
+      -0.36,
+      1.19,
+      0.66,
+      -0.125
+     ],
+     "t": 304,
+     "k": 1,
+     "bom": "Active hydraulic engine mounts",
+     "d": "active hydraulic mount (switchable damping) on the existing body bracket, with cast engine arm"
+    },
+    {
+     "n": "ENGINE_V8_Active_Engine_Mount_R",
+     "node": "mounts",
+     "b": [
+      1.11,
+      0.5235,
+      0.125,
+      1.19,
+      0.66,
+      0.36
+     ],
+     "t": 304,
+     "k": 1,
+     "bom": "Active hydraulic engine mounts",
+     "d": "active hydraulic mount (switchable damping) on the existing body bracket, with cast engine arm"
+    },
+    {
+     "n": "ENGINE_V8_Flexplate",
+     "node": "crank",
+     "b": [
+      0.8595,
+      0.4657,
+      -0.184,
+      0.8705,
+      0.8337,
+      0.184
+     ],
+     "t": 768,
+     "k": 1,
+     "bom": "Flexplate with starter ring gear",
+     "d": "flexplate with ring gear to the torque converter (same plane as the base flexplate, x 0.859-0.871)"
+    },
+    {
+     "n": "ENGINE_V8_Heater_Hose_L",
+     "node": "waterPump",
+     "b": [
+      0.5171,
+      0.8073,
+      -0.2754,
+      0.888,
+      0.9184,
+      -0.1537
+     ],
+     "t": 316,
+     "k": 1,
+     "bom": null,
+     "d": "heater feed/return hose, firewall stub to the engine (replaces the V6 heater hose)"
+    },
+    {
+     "n": "ENGINE_V8_Heater_Hose_R",
+     "node": "waterPump",
+     "b": [
+      0.5171,
+      0.8073,
+      0.1537,
+      0.888,
+      0.9184,
+      0.2754
+     ],
+     "t": 316,
+     "k": 1,
+     "bom": null,
+     "d": "heater feed/return hose, firewall stub to the engine (replaces the V6 heater hose)"
+    },
+    {
+     "n": "ENGINE_V8_Battery_Positive_Cable_Rerouted",
+     "node": null,
+     "b": [
+      0.0774,
+      0.5438,
+      -0.6421,
+      1.3188,
+      1.0046,
+      0.468
+     ],
+     "t": 452,
+     "k": 1,
+     "bom": null,
+     "d": "battery positive cable to the bay fuse box, rerouted up the firewall and across under the cowl (replaces Battery_Positive_Cable)"
+    },
+    {
+     "n": "ENGINE_V8_Ground_Strap_Bracket",
+     "node": "block",
+     "b": [
+      0.8615,
+      0.888,
+      -0.016,
+      0.894,
+      0.932,
+      0.016
+     ],
+     "t": 88,
+     "k": 1,
+     "bom": "Accessory brackets",
+     "d": "ground-strap tab on the block rear face (meets ELECTRIC_Engine_Ground_Strap at x 0.8595)"
+    },
+    {
+     "n": "ENGINE_V8_Cam_Carrier_And_Timing_Bolts",
+     "node": "front",
+     "b": [
+      0.8902,
+      0.5774,
+      -0.3039,
+      1.356,
+      1.0569,
+      0.3039
+     ],
+     "t": 2688,
+     "k": 56,
+     "i": true,
+     "bom": "Cam carrier, chain guide and timing fasteners",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Cover_Sump_Intake_Bolts",
+     "node": "covers",
+     "b": [
+      0.9042,
+      0.5407,
+      -0.4097,
+      1.387,
+      0.9771,
+      0.4097
+     ],
+     "t": 4032,
+     "k": 84,
+     "i": true,
+     "bom": "Cover, sump, intake and accessory fasteners",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Turbo_Exhaust_Studs",
+     "node": "exhaust",
+     "b": [
+      0.8077,
+      0.5871,
+      -0.3679,
+      1.0285,
+      0.9993,
+      0.3679
+     ],
+     "t": 1152,
+     "k": 24,
+     "i": true,
+     "bom": "Turbo and exhaust flange studs and nuts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Engine_Mount_Bolts",
+     "node": "mounts",
+     "b": [
+      1.1114,
+      0.5295,
+      -0.33,
+      1.1886,
+      0.6566,
+      0.33
+     ],
+     "t": 384,
+     "k": 8,
+     "i": true,
+     "bom": "Engine-mount bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Damper_Flexplate_Bolts",
+     "node": "crank",
+     "b": [
+      0.8705,
+      0.6103,
+      -0.0382,
+      1.393,
+      0.6891,
+      0.0382
+     ],
+     "t": 432,
+     "k": 9,
+     "i": true,
+     "bom": "Damper and flexplate bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Hose_Clamps_And_Clips",
+     "node": "waterPump",
+     "b": [
+      0.7908,
+      0.6843,
+      -0.4871,
+      1.7602,
+      1.0516,
+      0.501
+     ],
+     "t": 1840,
+     "k": 20,
+     "i": true,
+     "bom": "Hose clamps and pipe clips",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_O_Rings",
+     "node": "injectors",
+     "b": [
+      0.8924,
+      0.5952,
+      -0.3876,
+      1.3526,
+      0.9036,
+      0.3876
+     ],
+     "t": 1792,
+     "k": 28,
+     "i": true,
+     "bom": "O-rings and flat seals",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Flat_Seals",
+     "node": "exhaust",
+     "b": [
+      0.796,
+      0.5974,
+      -0.3757,
+      1.046,
+      1.011,
+      0.3757
+     ],
+     "t": 576,
+     "k": 6,
+     "i": true,
+     "bom": "O-rings and flat seals",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V8_Shaft_Seals",
+     "node": "front",
+     "b": [
+      1.305,
+      0.535,
+      -0.323,
+      1.361,
+      0.8624,
+      0.323
+     ],
+     "t": 384,
+     "k": 4,
+     "i": true,
+     "bom": "Shaft seals",
+     "d": ""
+    }
+   ],
+   "routed": [
+    "ENGINE_V8_Fuel_Feed_Line_Rerouted",
+    "ENGINE_V8_EVAP_Purge_Line_Rerouted",
+    "ENGINE_V8_Battery_Positive_Cable_Rerouted"
+   ],
+   "replaces": [
+    "POWER_V6_Engine_Assembly",
+    "AC_Compressor",
+    "AC_Refrigerant_Line_0.87",
+    "AC_Refrigerant_Line_0.91",
+    "Battery_Positive_Cable",
+    "CloseCoupled_Catalyst_-1",
+    "CloseCoupled_Catalyst_1",
+    "Coolant_Bleed_Screw",
+    "Crankcase_Vent_Hose",
+    "EGR_Cooler",
+    "EGR_Gas_Return",
+    "EGR_Valve",
+    "EVAP_Vapour_Line",
+    "Electronic_Throttle_Body",
+    "Engine_Elastomer_Mount_-1",
+    "Engine_Elastomer_Mount_1",
+    "Exhaust_Head_Outlet_-1",
+    "Exhaust_Head_Outlet_1",
+    "Flexplate_Starter_Ring",
+    "Fuel_Feed_Line",
+    "Fuel_Rail_-1",
+    "Fuel_Rail_1",
+    "Heater_Coolant_Hose_-1",
+    "Heater_Coolant_Hose_1",
+    "Intake_Duct",
+    "Intake_Runner_-1_1",
+    "Intake_Runner_-1_2",
+    "Intake_Runner_-1_3",
+    "Intake_Runner_1_1",
+    "Intake_Runner_1_2",
+    "Intake_Runner_1_3",
+    "Oxygen_Sensor_Upstream_-1",
+    "Oxygen_Sensor_Upstream_1",
+    "Port_Fuel_Injector_-1_1",
+    "Port_Fuel_Injector_-1_2",
+    "Port_Fuel_Injector_-1_3",
+    "Port_Fuel_Injector_1_1",
+    "Port_Fuel_Injector_1_2",
+    "Port_Fuel_Injector_1_3",
+    "V6_Intake_Plenum"
+   ],
+   "hides": [
+    "HYBRID_MHEV_Belt_Starter_Generator",
+    "HYBRID_MHEV_Accessory_Belt"
+   ],
+   "bom": {
+    "Cylinder block, cast aluminium": 1,
+    "Cylinder bores, thermal-spray coated": 8,
+    "Bedplate and main-bearing support": 1,
+    "Cylinder heads with integrated exhaust manifolds": 2,
+    "Head gaskets, multi-layer steel": 2,
+    "Camshaft carriers": 2,
+    "Camshaft covers": 2,
+    "Front timing cover": 1,
+    "Oil pan, upper and lower sections": 2,
+    "Core and gallery plugs": 12,
+    "Crankshaft, forged steel": 1,
+    "Main-bearing shells": 10,
+    "Thrust washers": 2,
+    "Connecting rods, fracture-split": 8,
+    "Rod-bearing shells": 16,
+    "Pistons, forged aluminium": 8,
+    "Piston ring sets (3 rings)": 8,
+    "Piston pins and circlips": 8,
+    "Crankshaft front and rear oil seals": 2,
+    "Torsional vibration damper": 1,
+    "Camshafts, intake and exhaust": 4,
+    "Valves (sodium-filled exhaust)": 32,
+    "Valve guides and stem seals": 32,
+    "Valve springs, retainers and keepers": 32,
+    "Roller finger followers": 32,
+    "Hydraulic lash adjusters": 32,
+    "Timing chains": 4,
+    "Timing sprockets": 6,
+    "Chain guides and shoes": 8,
+    "Hydraulic chain tensioners": 2,
+    "Camshaft phasers": 4,
+    "Cam-timing oil-control valves": 4,
+    "Variable-displacement oil pump": 1,
+    "Oil-pump drive chain": 1,
+    "Oil pickup and strainer": 1,
+    "Oil filter cartridge and cap": 1,
+    "Oil filter and cooler housing": 1,
+    "Windage tray": 1,
+    "Dipstick tube and filler cap": 1,
+    "Accessory drive belt": 1,
+    "Belt tensioner and idler pulleys": 2,
+    "Accessory brackets": 3,
+    "Direct fuel injectors, 350 bar": 8,
+    "Injector seals and clamps": 8,
+    "High-pressure fuel rails": 2,
+    "Coil-on-plug ignition coils": 8,
+    "Spark plugs, iridium": 8,
+    "Knock sensors": 4,
+    "Camshaft position sensors": 4,
+    "Crankshaft position sensor": 1,
+    "Electronic throttle bodies": 2,
+    "Close-coupled catalytic converters": 2,
+    "Mechanical coolant pump": 1,
+    "Electric auxiliary coolant pump": 1,
+    "Split-cooling thermostat module": 1,
+    "Flexplate with starter ring gear": 1,
+    "Twin-scroll turbochargers, inside the vee": 2,
+    "Electric wastegate actuators": 2,
+    "Turbo oil feed and coolant lines": 6,
+    "Charge-air coolers, air-to-water": 2,
+    "Charge-air pipes and couplings": 4,
+    "Intake plenums": 2,
+    "High-pressure fuel pumps": 2,
+    "48 V integrated starter-generator (15 kW)": 1,
+    "Active hydraulic engine mounts": 2,
+    "Cylinder-head bolts, M11 torque-to-yield": 20,
+    "Main-bearing and bedplate bolts": 20,
+    "Connecting-rod bolts": 16,
+    "Cam carrier, chain guide and timing fasteners": 56,
+    "Damper and flexplate bolts": 9,
+    "Cover, sump, intake and accessory fasteners": 84,
+    "Turbo and exhaust flange studs and nuts": 24,
+    "Engine-mount bolts": 8,
+    "Hose clamps and pipe clips": 20,
+    "O-rings and flat seals": 34,
+    "Shaft seals": 4
+   },
+   "bomQty": {
+    "Cylinder block, cast aluminium": 1,
+    "Cylinder bores, thermal-spray coated": 8,
+    "Bedplate and main-bearing support": 1,
+    "Cylinder heads with integrated exhaust manifolds": 2,
+    "Head gaskets, multi-layer steel": 2,
+    "Camshaft carriers": 2,
+    "Camshaft covers": 2,
+    "Front timing cover": 1,
+    "Oil pan, upper and lower sections": 2,
+    "Core and gallery plugs": 12,
+    "Crankshaft, forged steel": 1,
+    "Main-bearing shells": 10,
+    "Thrust washers": 2,
+    "Connecting rods, fracture-split": 8,
+    "Rod-bearing shells": 16,
+    "Pistons, forged aluminium": 8,
+    "Piston ring sets (3 rings)": 8,
+    "Piston pins and circlips": 8,
+    "Crankshaft front and rear oil seals": 2,
+    "Torsional vibration damper": 1,
+    "Camshafts, intake and exhaust": 4,
+    "Valves (sodium-filled exhaust)": 32,
+    "Valve guides and stem seals": 32,
+    "Valve springs, retainers and keepers": 32,
+    "Roller finger followers": 32,
+    "Hydraulic lash adjusters": 32,
+    "Timing chains": 4,
+    "Timing sprockets": 6,
+    "Chain guides and shoes": 8,
+    "Hydraulic chain tensioners": 2,
+    "Camshaft phasers": 4,
+    "Cam-timing oil-control valves": 4,
+    "Variable-displacement oil pump": 1,
+    "Oil-pump drive chain": 1,
+    "Oil pickup and strainer": 1,
+    "Oil filter cartridge and cap": 1,
+    "Oil filter and cooler housing": 1,
+    "Windage tray": 1,
+    "Dipstick tube and filler cap": 1,
+    "Accessory drive belt": 1,
+    "Belt tensioner and idler pulleys": 2,
+    "Accessory brackets": 3,
+    "Direct fuel injectors, 350 bar": 8,
+    "Injector seals and clamps": 8,
+    "High-pressure fuel rails": 2,
+    "Coil-on-plug ignition coils": 8,
+    "Spark plugs, iridium": 8,
+    "Knock sensors": 4,
+    "Camshaft position sensors": 4,
+    "Crankshaft position sensor": 1,
+    "Electronic throttle bodies": 2,
+    "Close-coupled catalytic converters": 2,
+    "Mechanical coolant pump": 1,
+    "Electric auxiliary coolant pump": 1,
+    "Split-cooling thermostat module": 1,
+    "Flexplate with starter ring gear": 1,
+    "Twin-scroll turbochargers, inside the vee": 2,
+    "Electric wastegate actuators": 2,
+    "Turbo oil feed and coolant lines": 6,
+    "Charge-air coolers, air-to-water": 2,
+    "Charge-air pipes and couplings": 4,
+    "Intake plenums": 2,
+    "High-pressure fuel pumps": 2,
+    "48 V integrated starter-generator (15 kW)": 1,
+    "Active hydraulic engine mounts": 2,
+    "Cylinder-head bolts, M11 torque-to-yield": 20,
+    "Main-bearing and bedplate bolts": 20,
+    "Connecting-rod bolts": 16,
+    "Cam carrier, chain guide and timing fasteners": 56,
+    "Damper and flexplate bolts": 9,
+    "Cover, sump, intake and accessory fasteners": 84,
+    "Turbo and exhaust flange studs and nuts": 24,
+    "Engine-mount bolts": 8,
+    "Hose clamps and pipe clips": 20,
+    "O-rings and flat seals": 34,
+    "Shaft seals": 4
+   },
+   "bomElsewhere": {},
+   "triangles": {
+    "stored": 35620,
+    "rendered": 67220
+   },
+   "checks": {
+    "clashes": 0,
+    "inherited": 84,
+    "pool": 596,
+    "clearance_mm": {
+     "radiator": 187.0,
+     "crossmember": 141.0,
+     "steering": 8.1,
+     "front_axle": 3.6,
+     "half_shafts": 130.7,
+     "bell_housing": 0.5,
+     "exhaust_joint": 3.0,
+     "hood": 49.2
+    },
+    "hood_nearest_mm": 49.2
+   },
+   "hybridGroups": {
+    "isg": {
+     "explode": [
+      0.2,
+      0,
+      -0.32
+     ],
+     "nodes": [
+      "HYBRID_MHEV_48V_Battery",
+      "HYBRID_MHEV_48V_DCDC_Converter",
+      "HYBRID_MHEV_48V_Cable"
+     ]
+    }
+   }
+  },
+  "v12": {
+   "root": "ENGINE_V12",
+   "specs": {
+    "cylinders": 12,
+    "vee_deg": 60,
+    "bore_mm": 103.0,
+    "stroke_mm": 60.0,
+    "displacement_l": 5.999,
+    "bore_pitch_mm": 114.0,
+    "bank_stagger_mm": 25.0,
+    "rod_mm": 125.0,
+    "crank_axis_z": 0.6497,
+    "rear_face_x": 0.88,
+    "block_front_x": 1.612,
+    "firing_throws_deg": [
+     0,
+     120,
+     240,
+     240,
+     120,
+     0
+    ]
+   },
+   "nodes": {
+    "block": {
+     "name": "ENGINE_V12_block",
+     "explode": [
+      0,
+      0,
+      0
+     ]
+    },
+    "heads": {
+     "name": "ENGINE_V12_heads",
+     "explode": [
+      0.0,
+      0.32,
+      0.0
+     ]
+    },
+    "cams": {
+     "name": "ENGINE_V12_cams",
+     "explode": [
+      0.0,
+      0.46,
+      0.0
+     ]
+    },
+    "covers": {
+     "name": "ENGINE_V12_covers",
+     "explode": [
+      0.0,
+      0.62,
+      0.0
+     ]
+    },
+    "coils": {
+     "name": "ENGINE_V12_coils",
+     "explode": [
+      0.0,
+      0.74,
+      0.0
+     ]
+    },
+    "crank": {
+     "name": "ENGINE_V12_crank",
+     "explode": [
+      0.0,
+      -0.18,
+      0.0
+     ]
+    },
+    "rods": {
+     "name": "ENGINE_V12_rods",
+     "explode": [
+      0.0,
+      0.04,
+      0.0
+     ]
+    },
+    "pistons": {
+     "name": "ENGINE_V12_pistons",
+     "explode": [
+      0.0,
+      0.16,
+      0.0
+     ]
+    },
+    "sump": {
+     "name": "ENGINE_V12_sump",
+     "explode": [
+      0.0,
+      -0.32,
+      0.0
+     ]
+    },
+    "front": {
+     "name": "ENGINE_V12_front",
+     "explode": [
+      0.32,
+      0.0,
+      0.0
+     ]
+    },
+    "turbos": {
+     "name": "ENGINE_V12_turbos",
+     "explode": [
+      0.0,
+      0.78,
+      0.0
+     ]
+    },
+    "exhaust": {
+     "name": "ENGINE_V12_exhaust",
+     "explode": [
+      0.0,
+      0.6,
+      0.0
+     ]
+    },
+    "intercoolers": {
+     "name": "ENGINE_V12_intercoolers",
+     "explode": [
+      0.0,
+      0.5,
+      0.0
+     ]
+    },
+    "plenum": {
+     "name": "ENGINE_V12_plenum",
+     "explode": [
+      0.0,
+      0.9,
+      0.0
+     ]
+    },
+    "injectors": {
+     "name": "ENGINE_V12_injectors",
+     "explode": [
+      0.0,
+      0.4,
+      0.0
+     ]
+    },
+    "belt": {
+     "name": "ENGINE_V12_belt",
+     "explode": [
+      0.48,
+      0.0,
+      0.0
+     ]
+    },
+    "waterPump": {
+     "name": "ENGINE_V12_waterPump",
+     "explode": [
+      0.38,
+      0.12,
+      0.0
+     ]
+    },
+    "oilFilter": {
+     "name": "ENGINE_V12_oilFilter",
+     "explode": [
+      0.0,
+      -0.1,
+      -0.3
+     ]
+    },
+    "mounts": {
+     "name": "ENGINE_V12_mounts",
+     "explode": [
+      0.0,
+      -0.1,
+      0.0
+     ]
+    }
+   },
+   "parts": [
+    {
+     "n": "ENGINE_V12_Cylinder_Block",
+     "node": "block",
+     "b": [
+      0.8805,
+      0.5847,
+      -0.226,
+      1.612,
+      0.8757,
+      0.226
+     ],
+     "t": 988,
+     "k": 1,
+     "bom": "Cylinder block, cast aluminium",
+     "d": "60\u00b0 V12 aluminium block, closed deck, 103 mm bores at 114 mm pitch; rear face on the bell-housing face at x 0.88"
+    },
+    {
+     "n": "ENGINE_V12_Bedplate",
+     "node": "block",
+     "b": [
+      0.894,
+      0.5847,
+      -0.115,
+      1.612,
+      0.6497,
+      0.115
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Bedplate and main-bearing support",
+     "d": "one-piece bedplate, bottom at z 0.5847"
+    },
+    {
+     "n": "ENGINE_V12_Cylinder_Bores",
+     "node": "block",
+     "b": [
+      0.8985,
+      0.7076,
+      -0.1371,
+      1.5995,
+      0.8342,
+      0.1371
+     ],
+     "t": 1152,
+     "k": 12,
+     "i": true,
+     "bom": "Cylinder bores, thermal-spray coated",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Core_Plugs",
+     "node": "block",
+     "b": [
+      0.89,
+      0.7124,
+      -0.1392,
+      1.616,
+      0.7907,
+      0.1392
+     ],
+     "t": 768,
+     "k": 16,
+     "i": true,
+     "bom": "Core and gallery plugs",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Cylinder_Head_L",
+     "node": "heads",
+     "b": [
+      0.886,
+      0.7734,
+      -0.2216,
+      1.609,
+      0.944,
+      -0.0337
+     ],
+     "t": 376,
+     "k": 1,
+     "bom": "Cylinder heads with integrated exhaust manifolds",
+     "d": "left bank head, 4 valves per cylinder, exhaust manifold cast in (outboard side)"
+    },
+    {
+     "n": "ENGINE_V12_Head_Gasket_L",
+     "node": "heads",
+     "b": [
+      0.89,
+      0.7721,
+      -0.1557,
+      1.605,
+      0.8464,
+      -0.0285
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Head gaskets, multi-layer steel",
+     "d": "MLS head gasket"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Carrier_L",
+     "node": "cams",
+     "b": [
+      0.894,
+      0.8712,
+      -0.226,
+      1.601,
+      0.966,
+      -0.0845
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Camshaft carriers",
+     "d": "ladder-frame cam carrier"
+    },
+    {
+     "n": "ENGINE_V12_Camshaft_Cover_L",
+     "node": "covers",
+     "b": [
+      0.89,
+      0.891,
+      -0.2421,
+      1.605,
+      0.9918,
+      -0.094
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Camshaft covers",
+     "d": "cam cover with coil wells and baffled breather"
+    },
+    {
+     "n": "ENGINE_V12_Cylinder_Head_R",
+     "node": "heads",
+     "b": [
+      0.886,
+      0.7734,
+      0.0337,
+      1.609,
+      0.944,
+      0.2216
+     ],
+     "t": 376,
+     "k": 1,
+     "bom": "Cylinder heads with integrated exhaust manifolds",
+     "d": "right bank head, 4 valves per cylinder, exhaust manifold cast in (outboard side)"
+    },
+    {
+     "n": "ENGINE_V12_Head_Gasket_R",
+     "node": "heads",
+     "b": [
+      0.89,
+      0.7721,
+      0.0285,
+      1.605,
+      0.8464,
+      0.1557
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Head gaskets, multi-layer steel",
+     "d": "MLS head gasket"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Carrier_R",
+     "node": "cams",
+     "b": [
+      0.894,
+      0.8712,
+      0.0845,
+      1.601,
+      0.966,
+      0.226
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Camshaft carriers",
+     "d": "ladder-frame cam carrier"
+    },
+    {
+     "n": "ENGINE_V12_Camshaft_Cover_R",
+     "node": "covers",
+     "b": [
+      0.89,
+      0.891,
+      0.094,
+      1.605,
+      0.9918,
+      0.2421
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Camshaft covers",
+     "d": "cam cover with coil wells and baffled breather"
+    },
+    {
+     "n": "ENGINE_V12_Camshaft_LI",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.9146,
+      -0.1417,
+      1.621,
+      0.9486,
+      -0.1077
+     ],
+     "t": 560,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V12_Camshaft_LE",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.8816,
+      -0.1988,
+      1.621,
+      0.9156,
+      -0.1648
+     ],
+     "t": 560,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V12_Camshaft_RI",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.9146,
+      0.1077,
+      1.621,
+      0.9486,
+      0.1417
+     ],
+     "t": 560,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V12_Camshaft_RE",
+     "node": "cams",
+     "b": [
+      0.896,
+      0.8816,
+      0.1648,
+      1.621,
+      0.9156,
+      0.1988
+     ],
+     "t": 560,
+     "k": 1,
+     "bom": "Camshafts, intake and exhaust",
+     "d": "hollow assembled camshaft, 2 lobes per cylinder"
+    },
+    {
+     "n": "ENGINE_V12_Valves",
+     "node": "heads",
+     "b": [
+      0.9184,
+      0.7929,
+      -0.1656,
+      1.5796,
+      0.9142,
+      0.1656
+     ],
+     "t": 2880,
+     "k": 48,
+     "i": true,
+     "bom": "Valves (sodium-filled exhaust)",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Valve_Guides",
+     "node": "heads",
+     "b": [
+      0.928,
+      0.8235,
+      -0.1597,
+      1.57,
+      0.894,
+      0.1597
+     ],
+     "t": 3456,
+     "k": 48,
+     "i": true,
+     "bom": "Valve guides and stem seals",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Valve_Springs",
+     "node": "heads",
+     "b": [
+      0.9224,
+      0.8464,
+      -0.1812,
+      1.5756,
+      0.9214,
+      0.1812
+     ],
+     "t": 5184,
+     "k": 48,
+     "i": true,
+     "bom": "Valve springs, retainers and keepers",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Roller_Finger_Followers",
+     "node": "heads",
+     "b": [
+      0.9165,
+      0.8843,
+      -0.181,
+      1.5815,
+      0.9286,
+      0.181
+     ],
+     "t": 3264,
+     "k": 48,
+     "i": true,
+     "bom": "Roller finger followers",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Lash_Adjusters",
+     "node": "heads",
+     "b": [
+      0.9291,
+      0.847,
+      -0.1906,
+      1.5689,
+      0.9261,
+      0.1906
+     ],
+     "t": 2304,
+     "k": 48,
+     "i": true,
+     "bom": "Hydraulic lash adjusters",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Spark_Plugs",
+     "node": "heads",
+     "b": [
+      0.9441,
+      0.8073,
+      -0.14,
+      1.5539,
+      0.8867,
+      0.14
+     ],
+     "t": 1056,
+     "k": 12,
+     "i": true,
+     "bom": "Spark plugs, iridium",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Ignition_Coils",
+     "node": "coils",
+     "b": [
+      0.9345,
+      0.9053,
+      -0.2105,
+      1.5635,
+      1.0042,
+      0.2193
+     ],
+     "t": 1440,
+     "k": 12,
+     "i": true,
+     "bom": "Coil-on-plug ignition coils",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Head_Bolts",
+     "node": "heads",
+     "b": [
+      0.8833,
+      0.7114,
+      -0.2045,
+      1.6147,
+      0.932,
+      0.2045
+     ],
+     "t": 2016,
+     "k": 28,
+     "i": true,
+     "bom": "Cylinder-head bolts, M11 torque-to-yield",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Crankshaft",
+     "node": "crank",
+     "b": [
+      0.826,
+      0.5902,
+      -0.0598,
+      1.642,
+      0.7108,
+      0.0638
+     ],
+     "t": 1088,
+     "k": 1,
+     "bom": "Crankshaft, forged steel",
+     "d": "6-throw forged crankshaft, 60.0 mm stroke, 7 main journals"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_0U",
+     "node": "crank",
+     "b": [
+      0.8975,
+      0.6497,
+      -0.0362,
+      0.9165,
+      0.6859,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_0L",
+     "node": "crank",
+     "b": [
+      0.8975,
+      0.6135,
+      -0.0362,
+      0.9165,
+      0.6497,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_1U",
+     "node": "crank",
+     "b": [
+      1.0115,
+      0.6497,
+      -0.0362,
+      1.0305,
+      0.6859,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_1L",
+     "node": "crank",
+     "b": [
+      1.0115,
+      0.6135,
+      -0.0362,
+      1.0305,
+      0.6497,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_2U",
+     "node": "crank",
+     "b": [
+      1.1255,
+      0.6497,
+      -0.0362,
+      1.1445,
+      0.6859,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_2L",
+     "node": "crank",
+     "b": [
+      1.1255,
+      0.6135,
+      -0.0362,
+      1.1445,
+      0.6497,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_3U",
+     "node": "crank",
+     "b": [
+      1.2395,
+      0.6497,
+      -0.0362,
+      1.2585,
+      0.6859,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_3L",
+     "node": "crank",
+     "b": [
+      1.2395,
+      0.6135,
+      -0.0362,
+      1.2585,
+      0.6497,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_4U",
+     "node": "crank",
+     "b": [
+      1.3535,
+      0.6497,
+      -0.0362,
+      1.3725,
+      0.6859,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_4L",
+     "node": "crank",
+     "b": [
+      1.3535,
+      0.6135,
+      -0.0362,
+      1.3725,
+      0.6497,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_5U",
+     "node": "crank",
+     "b": [
+      1.4675,
+      0.6497,
+      -0.0362,
+      1.4865,
+      0.6859,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_5L",
+     "node": "crank",
+     "b": [
+      1.4675,
+      0.6135,
+      -0.0362,
+      1.4865,
+      0.6497,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_6U",
+     "node": "crank",
+     "b": [
+      1.5815,
+      0.6497,
+      -0.0362,
+      1.6005,
+      0.6859,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Main_Shell_6L",
+     "node": "crank",
+     "b": [
+      1.5815,
+      0.6135,
+      -0.0362,
+      1.6005,
+      0.6497,
+      0.0362
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Main-bearing shells",
+     "d": "tri-metal main shell"
+    },
+    {
+     "n": "ENGINE_V12_Thrust_Washer_R",
+     "node": "crank",
+     "b": [
+      1.2372,
+      0.5997,
+      -0.05,
+      1.2388,
+      0.6997,
+      0.05
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Thrust washers",
+     "d": "split thrust washer at the centre main"
+    },
+    {
+     "n": "ENGINE_V12_Thrust_Washer_F",
+     "node": "crank",
+     "b": [
+      1.2592,
+      0.5997,
+      -0.05,
+      1.2608,
+      0.6997,
+      0.05
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Thrust washers",
+     "d": "split thrust washer at the centre main"
+    },
+    {
+     "n": "ENGINE_V12_Crank_Seal_Rear",
+     "node": "crank",
+     "b": [
+      0.884,
+      0.5997,
+      -0.05,
+      0.892,
+      0.6997,
+      0.05
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Crankshaft front and rear oil seals",
+     "d": "rear crank seal"
+    },
+    {
+     "n": "ENGINE_V12_Crank_Seal_Front",
+     "node": "crank",
+     "b": [
+      1.616,
+      0.6157,
+      -0.034,
+      1.624,
+      0.6837,
+      0.034
+     ],
+     "t": 128,
+     "k": 1,
+     "bom": "Crankshaft front and rear oil seals",
+     "d": "front crank seal"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_L1",
+     "node": "rods",
+     "b": [
+      0.942,
+      0.6459,
+      -0.0906,
+      0.961,
+      0.7973,
+      0.0175
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L1U",
+     "node": "rods",
+     "b": [
+      0.943,
+      0.6624,
+      -0.0404,
+      0.96,
+      0.7046,
+      0.0113
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L1L",
+     "node": "rods",
+     "b": [
+      0.943,
+      0.6492,
+      -0.0366,
+      0.96,
+      0.6914,
+      0.015
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_L1",
+     "node": "pistons",
+     "b": [
+      0.9004,
+      0.7447,
+      -0.1347,
+      1.0026,
+      0.8326,
+      -0.0276
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_L1",
+     "node": "pistons",
+     "b": [
+      0.9001,
+      0.7663,
+      -0.1295,
+      1.0029,
+      0.8251,
+      -0.0391
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_L1",
+     "node": "pistons",
+     "b": [
+      0.9037,
+      0.7723,
+      -0.0884,
+      0.9993,
+      0.7953,
+      -0.0665
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_L2",
+     "node": "rods",
+     "b": [
+      1.056,
+      0.5941,
+      -0.0678,
+      1.075,
+      0.7579,
+      0.013
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L2U",
+     "node": "rods",
+     "b": [
+      1.057,
+      0.6167,
+      -0.0451,
+      1.074,
+      0.653,
+      0.0095
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L2L",
+     "node": "rods",
+     "b": [
+      1.057,
+      0.5972,
+      -0.0439,
+      1.074,
+      0.6335,
+      0.0107
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_L2",
+     "node": "pistons",
+     "b": [
+      1.0144,
+      0.7052,
+      -0.1119,
+      1.1166,
+      0.7932,
+      -0.0049
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_L2",
+     "node": "pistons",
+     "b": [
+      1.0141,
+      0.7269,
+      -0.1067,
+      1.1169,
+      0.7857,
+      -0.0163
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_L2",
+     "node": "pistons",
+     "b": [
+      1.0177,
+      0.7329,
+      -0.0656,
+      1.1133,
+      0.7559,
+      -0.0437
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_L3",
+     "node": "rods",
+     "b": [
+      1.17,
+      0.6161,
+      -0.0658,
+      1.189,
+      0.7544,
+      0.0601
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L3U",
+     "node": "rods",
+     "b": [
+      1.171,
+      0.6286,
+      0.0019,
+      1.188,
+      0.675,
+      0.0509
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L3L",
+     "node": "rods",
+     "b": [
+      1.171,
+      0.6191,
+      0.0089,
+      1.188,
+      0.6656,
+      0.0578
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_L3",
+     "node": "pistons",
+     "b": [
+      1.1284,
+      0.7018,
+      -0.1099,
+      1.2306,
+      0.7897,
+      -0.0029
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_L3",
+     "node": "pistons",
+     "b": [
+      1.1281,
+      0.7234,
+      -0.1048,
+      1.2309,
+      0.7823,
+      -0.0143
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_L3",
+     "node": "pistons",
+     "b": [
+      1.1317,
+      0.7294,
+      -0.0636,
+      1.2273,
+      0.7524,
+      -0.0417
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_L4",
+     "node": "rods",
+     "b": [
+      1.284,
+      0.6161,
+      -0.0658,
+      1.303,
+      0.7544,
+      0.0601
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L4U",
+     "node": "rods",
+     "b": [
+      1.285,
+      0.6286,
+      0.0019,
+      1.302,
+      0.675,
+      0.0509
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L4L",
+     "node": "rods",
+     "b": [
+      1.285,
+      0.6191,
+      0.0089,
+      1.302,
+      0.6656,
+      0.0578
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_L4",
+     "node": "pistons",
+     "b": [
+      1.2424,
+      0.7018,
+      -0.1099,
+      1.3446,
+      0.7897,
+      -0.0029
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_L4",
+     "node": "pistons",
+     "b": [
+      1.2421,
+      0.7234,
+      -0.1048,
+      1.3449,
+      0.7823,
+      -0.0143
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_L4",
+     "node": "pistons",
+     "b": [
+      1.2457,
+      0.7294,
+      -0.0636,
+      1.3413,
+      0.7524,
+      -0.0417
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_L5",
+     "node": "rods",
+     "b": [
+      1.398,
+      0.5941,
+      -0.0678,
+      1.417,
+      0.7579,
+      0.013
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L5U",
+     "node": "rods",
+     "b": [
+      1.399,
+      0.6167,
+      -0.0451,
+      1.416,
+      0.653,
+      0.0095
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L5L",
+     "node": "rods",
+     "b": [
+      1.399,
+      0.5972,
+      -0.0439,
+      1.416,
+      0.6335,
+      0.0107
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_L5",
+     "node": "pistons",
+     "b": [
+      1.3564,
+      0.7052,
+      -0.1119,
+      1.4586,
+      0.7932,
+      -0.0049
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_L5",
+     "node": "pistons",
+     "b": [
+      1.3561,
+      0.7269,
+      -0.1067,
+      1.4589,
+      0.7857,
+      -0.0163
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_L5",
+     "node": "pistons",
+     "b": [
+      1.3597,
+      0.7329,
+      -0.0656,
+      1.4553,
+      0.7559,
+      -0.0437
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_L6",
+     "node": "rods",
+     "b": [
+      1.512,
+      0.6459,
+      -0.0906,
+      1.531,
+      0.7973,
+      0.0175
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L6U",
+     "node": "rods",
+     "b": [
+      1.513,
+      0.6624,
+      -0.0404,
+      1.53,
+      0.7046,
+      0.0113
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_L6L",
+     "node": "rods",
+     "b": [
+      1.513,
+      0.6492,
+      -0.0366,
+      1.53,
+      0.6914,
+      0.015
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_L6",
+     "node": "pistons",
+     "b": [
+      1.4704,
+      0.7447,
+      -0.1347,
+      1.5726,
+      0.8326,
+      -0.0276
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_L6",
+     "node": "pistons",
+     "b": [
+      1.4701,
+      0.7663,
+      -0.1295,
+      1.5729,
+      0.8251,
+      -0.0391
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_L6",
+     "node": "pistons",
+     "b": [
+      1.4737,
+      0.7723,
+      -0.0884,
+      1.5693,
+      0.7953,
+      -0.0665
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_R1",
+     "node": "rods",
+     "b": [
+      0.967,
+      0.6459,
+      -0.0429,
+      0.986,
+      0.7842,
+      0.083
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R1U",
+     "node": "rods",
+     "b": [
+      0.968,
+      0.6584,
+      -0.0337,
+      0.985,
+      0.7048,
+      0.0153
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R1L",
+     "node": "rods",
+     "b": [
+      0.968,
+      0.6489,
+      -0.0406,
+      0.985,
+      0.6954,
+      0.0083
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_R1",
+     "node": "pistons",
+     "b": [
+      0.9254,
+      0.7316,
+      0.0201,
+      1.0276,
+      0.8195,
+      0.1271
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_R1",
+     "node": "pistons",
+     "b": [
+      0.9251,
+      0.7532,
+      0.0315,
+      1.0279,
+      0.8121,
+      0.122
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_R1",
+     "node": "pistons",
+     "b": [
+      0.9287,
+      0.7592,
+      0.0589,
+      1.0243,
+      0.7822,
+      0.0808
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_R2",
+     "node": "rods",
+     "b": [
+      1.081,
+      0.5941,
+      -0.0474,
+      1.1,
+      0.7455,
+      0.0607
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R2U",
+     "node": "rods",
+     "b": [
+      1.082,
+      0.6106,
+      -0.0412,
+      1.099,
+      0.6528,
+      0.0105
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R2L",
+     "node": "rods",
+     "b": [
+      1.082,
+      0.5974,
+      -0.0449,
+      1.099,
+      0.6396,
+      0.0067
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_R2",
+     "node": "pistons",
+     "b": [
+      1.0394,
+      0.6929,
+      -0.0022,
+      1.1416,
+      0.7808,
+      0.1048
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_R2",
+     "node": "pistons",
+     "b": [
+      1.0391,
+      0.7145,
+      0.0092,
+      1.1419,
+      0.7734,
+      0.0996
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_R2",
+     "node": "pistons",
+     "b": [
+      1.0427,
+      0.7205,
+      0.0366,
+      1.1383,
+      0.7435,
+      0.0585
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_R3",
+     "node": "rods",
+     "b": [
+      1.195,
+      0.6161,
+      -0.0003,
+      1.214,
+      0.7798,
+      0.0805
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R3U",
+     "node": "rods",
+     "b": [
+      1.196,
+      0.6387,
+      0.0032,
+      1.213,
+      0.675,
+      0.0578
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R3L",
+     "node": "rods",
+     "b": [
+      1.196,
+      0.6192,
+      0.002,
+      1.213,
+      0.6555,
+      0.0566
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_R3",
+     "node": "pistons",
+     "b": [
+      1.1534,
+      0.7272,
+      0.0176,
+      1.2556,
+      0.8151,
+      0.1246
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_R3",
+     "node": "pistons",
+     "b": [
+      1.1531,
+      0.7488,
+      0.029,
+      1.2559,
+      0.8077,
+      0.1194
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_R3",
+     "node": "pistons",
+     "b": [
+      1.1567,
+      0.7548,
+      0.0564,
+      1.2523,
+      0.7778,
+      0.0783
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_R4",
+     "node": "rods",
+     "b": [
+      1.309,
+      0.6161,
+      -0.0003,
+      1.328,
+      0.7798,
+      0.0805
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R4U",
+     "node": "rods",
+     "b": [
+      1.31,
+      0.6387,
+      0.0032,
+      1.327,
+      0.675,
+      0.0578
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R4L",
+     "node": "rods",
+     "b": [
+      1.31,
+      0.6192,
+      0.002,
+      1.327,
+      0.6555,
+      0.0566
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_R4",
+     "node": "pistons",
+     "b": [
+      1.2674,
+      0.7272,
+      0.0176,
+      1.3696,
+      0.8151,
+      0.1246
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_R4",
+     "node": "pistons",
+     "b": [
+      1.2671,
+      0.7488,
+      0.029,
+      1.3699,
+      0.8077,
+      0.1194
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_R4",
+     "node": "pistons",
+     "b": [
+      1.2707,
+      0.7548,
+      0.0564,
+      1.3663,
+      0.7778,
+      0.0783
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_R5",
+     "node": "rods",
+     "b": [
+      1.423,
+      0.5941,
+      -0.0474,
+      1.442,
+      0.7455,
+      0.0607
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R5U",
+     "node": "rods",
+     "b": [
+      1.424,
+      0.6106,
+      -0.0412,
+      1.441,
+      0.6528,
+      0.0105
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R5L",
+     "node": "rods",
+     "b": [
+      1.424,
+      0.5974,
+      -0.0449,
+      1.441,
+      0.6396,
+      0.0067
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_R5",
+     "node": "pistons",
+     "b": [
+      1.3814,
+      0.6929,
+      -0.0022,
+      1.4836,
+      0.7808,
+      0.1048
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_R5",
+     "node": "pistons",
+     "b": [
+      1.3811,
+      0.7145,
+      0.0092,
+      1.4839,
+      0.7734,
+      0.0996
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_R5",
+     "node": "pistons",
+     "b": [
+      1.3847,
+      0.7205,
+      0.0366,
+      1.4803,
+      0.7435,
+      0.0585
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Connecting_Rod_R6",
+     "node": "rods",
+     "b": [
+      1.537,
+      0.6459,
+      -0.0429,
+      1.556,
+      0.7842,
+      0.083
+     ],
+     "t": 60,
+     "k": 1,
+     "bom": "Connecting rods, fracture-split",
+     "d": "forged fracture-split rod"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R6U",
+     "node": "rods",
+     "b": [
+      1.538,
+      0.6584,
+      -0.0337,
+      1.555,
+      0.7048,
+      0.0153
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Shell_R6L",
+     "node": "rods",
+     "b": [
+      1.538,
+      0.6489,
+      -0.0406,
+      1.555,
+      0.6954,
+      0.0083
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Rod-bearing shells",
+     "d": "rod bearing shell"
+    },
+    {
+     "n": "ENGINE_V12_Piston_R6",
+     "node": "pistons",
+     "b": [
+      1.4954,
+      0.7316,
+      0.0201,
+      1.5976,
+      0.8195,
+      0.1271
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Pistons, forged aluminium",
+     "d": "forged piston with valve pockets"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Rings_R6",
+     "node": "pistons",
+     "b": [
+      1.4951,
+      0.7532,
+      0.0315,
+      1.5979,
+      0.8121,
+      0.122
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston ring sets (3 rings)",
+     "d": "top, second and oil-control rings"
+    },
+    {
+     "n": "ENGINE_V12_Piston_Pin_R6",
+     "node": "pistons",
+     "b": [
+      1.4987,
+      0.7592,
+      0.0589,
+      1.5943,
+      0.7822,
+      0.0808
+     ],
+     "t": 240,
+     "k": 1,
+     "bom": "Piston pins and circlips",
+     "d": "floating pin with two circlips"
+    },
+    {
+     "n": "ENGINE_V12_Rod_Bolts",
+     "node": "rods",
+     "b": [
+      0.9431,
+      0.5561,
+      -0.0793,
+      1.5549,
+      0.6863,
+      0.0963
+     ],
+     "t": 1728,
+     "k": 24,
+     "i": true,
+     "bom": "Connecting-rod bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Main_Bolts",
+     "node": "block",
+     "b": [
+      0.8972,
+      0.5862,
+      -0.0867,
+      1.6008,
+      0.6532,
+      0.0867
+     ],
+     "t": 2016,
+     "k": 28,
+     "i": true,
+     "bom": "Main-bearing and bedplate bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Windage_Tray",
+     "node": "sump",
+     "b": [
+      0.91,
+      0.5855,
+      -0.103,
+      1.587,
+      0.5875,
+      0.103
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Windage tray",
+     "d": "louvred windage tray between bedplate and sump"
+    },
+    {
+     "n": "ENGINE_V12_Front_Timing_Cover",
+     "node": "front",
+     "b": [
+      1.612,
+      0.5827,
+      -0.2434,
+      1.638,
+      0.9967,
+      0.2434
+     ],
+     "t": 92,
+     "k": 1,
+     "bom": "Front timing cover",
+     "d": "cast front cover over the chain drive, carries the water pump, seal and sensors"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Chain_Primary_L",
+     "node": "front",
+     "b": [
+      1.613,
+      0.6167,
+      -0.1088,
+      1.621,
+      0.811,
+      0.033
+     ],
+     "t": 208,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "primary timing chain, left bank"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Primary_L0",
+     "node": "front",
+     "b": [
+      1.611,
+      0.6858,
+      -0.0281,
+      1.623,
+      0.7785,
+      0.0276
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Primary_L1",
+     "node": "front",
+     "b": [
+      1.611,
+      0.646,
+      -0.1014,
+      1.623,
+      0.7363,
+      -0.0411
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Chain_Secondary_L",
+     "node": "front",
+     "b": [
+      1.619,
+      0.745,
+      -0.2228,
+      1.627,
+      0.9726,
+      -0.0428
+     ],
+     "t": 248,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "secondary timing chain, left bank"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Secondary_L0",
+     "node": "front",
+     "b": [
+      1.617,
+      0.759,
+      -0.1929,
+      1.629,
+      0.8454,
+      -0.1053
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Secondary_L1",
+     "node": "front",
+     "b": [
+      1.617,
+      0.7988,
+      -0.0762,
+      1.629,
+      0.9114,
+      -0.0388
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Chain_Primary_R",
+     "node": "front",
+     "b": [
+      1.625,
+      0.6167,
+      -0.033,
+      1.633,
+      0.811,
+      0.1088
+     ],
+     "t": 208,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "primary timing chain, right bank"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Primary_R0",
+     "node": "front",
+     "b": [
+      1.623,
+      0.6858,
+      -0.0276,
+      1.635,
+      0.7785,
+      0.0281
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Primary_R1",
+     "node": "front",
+     "b": [
+      1.623,
+      0.646,
+      0.0411,
+      1.635,
+      0.7363,
+      0.1014
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Chain_Secondary_R",
+     "node": "front",
+     "b": [
+      1.619,
+      0.745,
+      0.0428,
+      1.627,
+      0.9726,
+      0.2228
+     ],
+     "t": 248,
+     "k": 1,
+     "bom": "Timing chains",
+     "d": "secondary timing chain, right bank"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Secondary_R0",
+     "node": "front",
+     "b": [
+      1.617,
+      0.759,
+      0.1053,
+      1.629,
+      0.8454,
+      0.1929
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Guide_Secondary_R1",
+     "node": "front",
+     "b": [
+      1.617,
+      0.7988,
+      0.0388,
+      1.629,
+      0.9114,
+      0.0762
+     ],
+     "t": 12,
+     "k": 1,
+     "bom": "Chain guides and shoes",
+     "d": "nylon-faced chain guide"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Sprocket_Crank_L",
+     "node": "front",
+     "b": [
+      1.6135,
+      0.6207,
+      -0.0286,
+      1.6205,
+      0.6787,
+      0.0286
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "crank sprocket"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Sprocket_Intermediate_A_L",
+     "node": "front",
+     "b": [
+      1.6135,
+      0.741,
+      -0.1042,
+      1.6205,
+      0.807,
+      -0.0393
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate a sprocket"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Sprocket_Intermediate_B_L",
+     "node": "front",
+     "b": [
+      1.6195,
+      0.749,
+      -0.0964,
+      1.6265,
+      0.799,
+      -0.0471
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate b sprocket"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Sprocket_Crank_R",
+     "node": "front",
+     "b": [
+      1.6255,
+      0.6207,
+      -0.0286,
+      1.6325,
+      0.6787,
+      0.0286
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "crank sprocket"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Sprocket_Intermediate_A_R",
+     "node": "front",
+     "b": [
+      1.6255,
+      0.741,
+      0.0393,
+      1.6325,
+      0.807,
+      0.1042
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate a sprocket"
+    },
+    {
+     "n": "ENGINE_V12_Timing_Sprocket_Intermediate_B_R",
+     "node": "front",
+     "b": [
+      1.6195,
+      0.749,
+      0.0471,
+      1.6265,
+      0.799,
+      0.0964
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Timing sprockets",
+     "d": "intermediate b sprocket"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Tensioner_L",
+     "node": "front",
+     "b": [
+      1.611,
+      0.8119,
+      -0.1908,
+      1.635,
+      0.8457,
+      -0.1532
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Hydraulic chain tensioners",
+     "d": "hydraulic tensioner with ratchet"
+    },
+    {
+     "n": "ENGINE_V12_Chain_Tensioner_R",
+     "node": "front",
+     "b": [
+      1.611,
+      0.8119,
+      0.1532,
+      1.635,
+      0.8457,
+      0.1908
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Hydraulic chain tensioners",
+     "d": "hydraulic tensioner with ratchet"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Phaser_L0",
+     "node": "cams",
+     "b": [
+      1.604,
+      0.9016,
+      -0.1547,
+      1.621,
+      0.9616,
+      -0.0947
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V12_Cam_OCV_L0",
+     "node": "cams",
+     "b": [
+      1.5615,
+      0.9368,
+      -0.1647,
+      1.5825,
+      0.9996,
+      -0.1216
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Position_Sensor_L0",
+     "node": "front",
+     "b": [
+      1.638,
+      0.9351,
+      -0.1332,
+      1.668,
+      0.9656,
+      -0.1162
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Phaser_L1",
+     "node": "cams",
+     "b": [
+      1.604,
+      0.8686,
+      -0.2118,
+      1.621,
+      0.9286,
+      -0.1518
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V12_Cam_OCV_L1",
+     "node": "cams",
+     "b": [
+      1.5315,
+      0.9038,
+      -0.2218,
+      1.5525,
+      0.9666,
+      -0.1787
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Position_Sensor_L1",
+     "node": "front",
+     "b": [
+      1.638,
+      0.9021,
+      -0.1903,
+      1.668,
+      0.9326,
+      -0.1733
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Phaser_R0",
+     "node": "cams",
+     "b": [
+      1.604,
+      0.9016,
+      0.0947,
+      1.621,
+      0.9616,
+      0.1547
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V12_Cam_OCV_R0",
+     "node": "cams",
+     "b": [
+      1.5615,
+      0.9368,
+      0.1216,
+      1.5825,
+      0.9996,
+      0.1647
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Position_Sensor_R0",
+     "node": "front",
+     "b": [
+      1.638,
+      0.9351,
+      0.1162,
+      1.668,
+      0.9656,
+      0.1332
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Phaser_R1",
+     "node": "cams",
+     "b": [
+      1.604,
+      0.8686,
+      0.1518,
+      1.621,
+      0.9286,
+      0.2118
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Camshaft phasers",
+     "d": "vane-type cam phaser"
+    },
+    {
+     "n": "ENGINE_V12_Cam_OCV_R1",
+     "node": "cams",
+     "b": [
+      1.5315,
+      0.9038,
+      0.1787,
+      1.5525,
+      0.9666,
+      0.2218
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Cam-timing oil-control valves",
+     "d": "oil-control solenoid valve"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Position_Sensor_R1",
+     "node": "front",
+     "b": [
+      1.638,
+      0.9021,
+      0.1733,
+      1.668,
+      0.9326,
+      0.1903
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Camshaft position sensors",
+     "d": "Hall cam position sensor reading the phaser target"
+    },
+    {
+     "n": "ENGINE_V12_Torsional_Damper",
+     "node": "front",
+     "b": [
+      1.64,
+      0.5577,
+      -0.092,
+      1.674,
+      0.7417,
+      0.092
+     ],
+     "t": 480,
+     "k": 1,
+     "bom": "Torsional vibration damper",
+     "d": "viscous torsional damper with poly-V pulley, r 90 mm"
+    },
+    {
+     "n": "ENGINE_V12_Oil_Pump",
+     "node": "sump",
+     "b": [
+      1.537,
+      0.566,
+      -0.055,
+      1.616,
+      0.6,
+      0.055
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Variable-displacement oil pump",
+     "d": "vane-type variable-displacement oil pump in the sump front"
+    },
+    {
+     "n": "ENGINE_V12_Oil_Pump_Chain",
+     "node": "front",
+     "b": [
+      1.6125,
+      0.5675,
+      -0.0215,
+      1.6185,
+      0.6722,
+      0.0215
+     ],
+     "t": 144,
+     "k": 1,
+     "bom": "Oil-pump drive chain",
+     "d": "oil-pump drive chain from the crank"
+    },
+    {
+     "n": "ENGINE_V12_Oil_Pickup",
+     "node": "sump",
+     "b": [
+      1.015,
+      0.531,
+      -0.035,
+      1.5371,
+      0.6067,
+      0.035
+     ],
+     "t": 204,
+     "k": 1,
+     "bom": "Oil pickup and strainer",
+     "d": "pickup tube and strainer at the rear sump well"
+    },
+    {
+     "n": "ENGINE_V12_Crank_Position_Sensor",
+     "node": "block",
+     "b": [
+      0.883,
+      0.6912,
+      0.19,
+      0.9,
+      0.7117,
+      0.23
+     ],
+     "t": 76,
+     "k": 1,
+     "bom": "Crankshaft position sensor",
+     "d": "inductive crank sensor reading the rear reluctor"
+    },
+    {
+     "n": "ENGINE_V12_Knock_Sensor_L0",
+     "node": "block",
+     "b": [
+      0.9965,
+      0.6753,
+      -0.1243,
+      1.0205,
+      0.7041,
+      -0.1025
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V12_Knock_Sensor_L1",
+     "node": "block",
+     "b": [
+      1.4525,
+      0.6753,
+      -0.1243,
+      1.4765,
+      0.7041,
+      -0.1025
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V12_Knock_Sensor_R0",
+     "node": "block",
+     "b": [
+      1.0215,
+      0.6753,
+      0.1025,
+      1.0455,
+      0.7041,
+      0.1243
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V12_Knock_Sensor_R1",
+     "node": "block",
+     "b": [
+      1.4775,
+      0.6753,
+      0.1025,
+      1.5015,
+      0.7041,
+      0.1243
+     ],
+     "t": 52,
+     "k": 1,
+     "bom": "Knock sensors",
+     "d": "piezo knock sensor"
+    },
+    {
+     "n": "ENGINE_V12_Oil_Pan_Upper",
+     "node": "sump",
+     "b": [
+      0.894,
+      0.5667,
+      -0.115,
+      1.34,
+      0.5847,
+      0.115
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Oil pan, upper and lower sections",
+     "d": "structural upper oil pan (bolted to bedplate and bell housing)"
+    },
+    {
+     "n": "ENGINE_V12_Oil_Pan_Lower",
+     "node": "sump",
+     "b": [
+      0.95,
+      0.528,
+      -0.1108,
+      1.26,
+      0.5667,
+      0.1108
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Oil pan, upper and lower sections",
+     "d": "pressed-steel lower pan (rear sump well, bottom z 0.528)"
+    },
+    {
+     "n": "ENGINE_V12_Turbocharger_L",
+     "node": "turbos",
+     "b": [
+      1.196,
+      0.684,
+      -0.3951,
+      1.43,
+      0.8237,
+      -0.1998
+     ],
+     "t": 700,
+     "k": 1,
+     "bom": "Twin-scroll turbochargers, one per bank",
+     "d": "twin-scroll turbo on the outside of the left bank, fed by its 6-into-2 head manifold"
+    },
+    {
+     "n": "ENGINE_V12_Wastegate_Actuator_L",
+     "node": "turbos",
+     "b": [
+      1.249,
+      0.8,
+      -0.361,
+      1.285,
+      0.845,
+      -0.309
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Electric wastegate actuators",
+     "d": "electric wastegate actuator with position sensor and linkage"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Oil_Feed_L",
+     "node": "turbos",
+     "b": [
+      1.3138,
+      0.7424,
+      -0.3378,
+      1.3232,
+      0.8048,
+      -0.1491
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "braided oil feed line to the bearing housing"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Oil_Drain_L",
+     "node": "turbos",
+     "b": [
+      1.2925,
+      0.6606,
+      -0.3425,
+      1.3245,
+      0.711,
+      -0.1239
+     ],
+     "t": 92,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "oil drain from the bearing housing to the block"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Coolant_Line_L",
+     "node": "turbos",
+     "b": [
+      1.3251,
+      0.7535,
+      -0.3638,
+      1.344,
+      0.7735,
+      -0.1498
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "bearing-housing coolant line (after-run cooling by the electric pump)"
+    },
+    {
+     "n": "ENGINE_V12_Catalytic_Converter_Front_L",
+     "node": "exhaust",
+     "b": [
+      0.986,
+      0.69,
+      -0.3892,
+      1.196,
+      0.8,
+      -0.2808
+     ],
+     "t": 328,
+     "k": 1,
+     "bom": "Close-coupled catalytic converters",
+     "d": "close-coupled pre-catalyst on the turbine outlet"
+    },
+    {
+     "n": "ENGINE_V12_Oxygen_Sensor_L",
+     "node": "exhaust",
+     "b": [
+      1.171,
+      0.773,
+      -0.344,
+      1.189,
+      0.83,
+      -0.326
+     ],
+     "t": 64,
+     "k": 1,
+     "bom": null,
+     "d": "upstream wide-band oxygen sensor ahead of the pre-catalyst (replaces Oxygen_Sensor_Upstream)"
+    },
+    {
+     "n": "ENGINE_V12_Downpipe_L",
+     "node": "exhaust",
+     "b": [
+      0.7946,
+      0.5472,
+      -0.3794,
+      1.0153,
+      0.761,
+      -0.2913
+     ],
+     "t": 284,
+     "k": 1,
+     "bom": null,
+     "d": "downpipe, pre-catalyst to the main catalyst (replaces Exhaust_Head_Outlet)"
+    },
+    {
+     "n": "ENGINE_V12_Catalytic_Converter_L",
+     "node": "exhaust",
+     "b": [
+      0.6065,
+      0.456,
+      -0.433,
+      0.845,
+      0.584,
+      -0.307
+     ],
+     "t": 296,
+     "k": 1,
+     "bom": "Close-coupled catalytic converters",
+     "d": "main catalyst on the base catalyst axis, downpipe entering from the inboard top"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Support_Bracket_L",
+     "node": "turbos",
+     "b": [
+      1.29,
+      0.662,
+      -0.3,
+      1.33,
+      0.69,
+      -0.112
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Accessory brackets",
+     "d": "turbo support bracket from the block skirt"
+    },
+    {
+     "n": "ENGINE_V12_Turbocharger_R",
+     "node": "turbos",
+     "b": [
+      1.196,
+      0.684,
+      0.1961,
+      1.43,
+      0.8217,
+      0.3551
+     ],
+     "t": 700,
+     "k": 1,
+     "bom": "Twin-scroll turbochargers, one per bank",
+     "d": "twin-scroll turbo on the outside of the right bank, fed by its 6-into-2 head manifold"
+    },
+    {
+     "n": "ENGINE_V12_Wastegate_Actuator_R",
+     "node": "turbos",
+     "b": [
+      1.249,
+      0.8,
+      0.269,
+      1.285,
+      0.845,
+      0.321
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Electric wastegate actuators",
+     "d": "electric wastegate actuator with position sensor and linkage"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Oil_Feed_R",
+     "node": "turbos",
+     "b": [
+      1.3138,
+      0.7424,
+      0.1489,
+      1.3232,
+      0.8044,
+      0.2978
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "braided oil feed line to the bearing housing"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Oil_Drain_R",
+     "node": "turbos",
+     "b": [
+      1.2926,
+      0.6606,
+      0.1237,
+      1.3245,
+      0.711,
+      0.3025
+     ],
+     "t": 92,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "oil drain from the bearing housing to the block"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Coolant_Line_R",
+     "node": "turbos",
+     "b": [
+      1.3252,
+      0.7535,
+      0.1497,
+      1.344,
+      0.7735,
+      0.3239
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": "Turbo oil feed and coolant lines",
+     "d": "bearing-housing coolant line (after-run cooling by the electric pump)"
+    },
+    {
+     "n": "ENGINE_V12_Catalytic_Converter_Front_R",
+     "node": "exhaust",
+     "b": [
+      0.986,
+      0.69,
+      0.2408,
+      1.196,
+      0.8,
+      0.3492
+     ],
+     "t": 328,
+     "k": 1,
+     "bom": "Close-coupled catalytic converters",
+     "d": "close-coupled pre-catalyst on the turbine outlet"
+    },
+    {
+     "n": "ENGINE_V12_Oxygen_Sensor_R",
+     "node": "exhaust",
+     "b": [
+      1.171,
+      0.773,
+      0.286,
+      1.189,
+      0.83,
+      0.304
+     ],
+     "t": 64,
+     "k": 1,
+     "bom": null,
+     "d": "upstream wide-band oxygen sensor ahead of the pre-catalyst (replaces Oxygen_Sensor_Upstream)"
+    },
+    {
+     "n": "ENGINE_V12_Downpipe_R",
+     "node": "exhaust",
+     "b": [
+      0.7946,
+      0.5472,
+      0.2667,
+      0.9963,
+      0.7773,
+      0.3794
+     ],
+     "t": 284,
+     "k": 1,
+     "bom": null,
+     "d": "downpipe, pre-catalyst to the main catalyst (replaces Exhaust_Head_Outlet)"
+    },
+    {
+     "n": "ENGINE_V12_Catalytic_Converter_R",
+     "node": "exhaust",
+     "b": [
+      0.6065,
+      0.456,
+      0.307,
+      0.845,
+      0.584,
+      0.433
+     ],
+     "t": 296,
+     "k": 1,
+     "bom": "Close-coupled catalytic converters",
+     "d": "main catalyst on the base catalyst axis, downpipe entering from the inboard top"
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Support_Bracket_R",
+     "node": "turbos",
+     "b": [
+      1.29,
+      0.662,
+      0.112,
+      1.33,
+      0.69,
+      0.3
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Accessory brackets",
+     "d": "turbo support bracket from the block skirt"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Pipe_Lower_L",
+     "node": "intercoolers",
+     "b": [
+      1.34,
+      0.807,
+      -0.36,
+      1.4226,
+      0.983,
+      -0.2862
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "charge pipe, compressor outlet up beside the head"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Pipe_Coupling_L",
+     "node": "intercoolers",
+     "b": [
+      1.3797,
+      0.94,
+      -0.3402,
+      1.4298,
+      1.0025,
+      -0.2779
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "silicone coupling"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Pipe_Upper_L",
+     "node": "intercoolers",
+     "b": [
+      1.4032,
+      0.9478,
+      -0.3326,
+      1.7274,
+      1.0644,
+      -0.0266
+     ],
+     "t": 332,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "charge pipe over the front of the cam cover to the throttle body"
+    },
+    {
+     "n": "ENGINE_V12_Throttle_Body_L",
+     "node": "plenum",
+     "b": [
+      1.5915,
+      1.01,
+      -0.08,
+      1.6365,
+      1.07,
+      0.002
+     ],
+     "t": 236,
+     "k": 1,
+     "bom": "Electronic throttle bodies",
+     "d": "electronic throttle body, drive-by-wire"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Air_Cooler_L",
+     "node": "intercoolers",
+     "b": [
+      1.1,
+      1.012,
+      -0.15,
+      1.54,
+      1.072,
+      -0.004
+     ],
+     "t": 216,
+     "k": 1,
+     "bom": "Charge-air coolers, air-to-water",
+     "d": "air-to-water charge-air cooler on top of the plenum (low-temperature loop)"
+    },
+    {
+     "n": "ENGINE_V12_Intake_Plenum_L",
+     "node": "plenum",
+     "b": [
+      0.93,
+      0.8862,
+      -0.1,
+      1.59,
+      1.012,
+      -0.004
+     ],
+     "t": 452,
+     "k": 1,
+     "bom": "Intake plenums",
+     "d": "cast plenum in the vee with short runners to the inboard intake ports"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Pipe_Lower_R",
+     "node": "intercoolers",
+     "b": [
+      1.34,
+      0.807,
+      0.27,
+      1.4224,
+      0.9819,
+      0.3345
+     ],
+     "t": 140,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "charge pipe, compressor outlet up beside the head"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Pipe_Coupling_R",
+     "node": "intercoolers",
+     "b": [
+      1.3797,
+      0.94,
+      0.2779,
+      1.4298,
+      1.0025,
+      0.3402
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "silicone coupling"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Pipe_Upper_R",
+     "node": "intercoolers",
+     "b": [
+      1.4032,
+      0.9478,
+      0.0266,
+      1.7274,
+      1.0644,
+      0.3326
+     ],
+     "t": 332,
+     "k": 1,
+     "bom": "Charge-air pipes and couplings",
+     "d": "charge pipe over the front of the cam cover to the throttle body"
+    },
+    {
+     "n": "ENGINE_V12_Throttle_Body_R",
+     "node": "plenum",
+     "b": [
+      1.5915,
+      1.01,
+      0.02,
+      1.6365,
+      1.07,
+      0.102
+     ],
+     "t": 236,
+     "k": 1,
+     "bom": "Electronic throttle bodies",
+     "d": "electronic throttle body, drive-by-wire"
+    },
+    {
+     "n": "ENGINE_V12_Charge_Air_Cooler_R",
+     "node": "intercoolers",
+     "b": [
+      1.1,
+      1.012,
+      0.004,
+      1.54,
+      1.072,
+      0.15
+     ],
+     "t": 216,
+     "k": 1,
+     "bom": "Charge-air coolers, air-to-water",
+     "d": "air-to-water charge-air cooler on top of the plenum (low-temperature loop)"
+    },
+    {
+     "n": "ENGINE_V12_Intake_Plenum_R",
+     "node": "plenum",
+     "b": [
+      0.93,
+      0.8862,
+      0.004,
+      1.59,
+      1.012,
+      0.1
+     ],
+     "t": 452,
+     "k": 1,
+     "bom": "Intake plenums",
+     "d": "cast plenum in the vee with short runners to the inboard intake ports"
+    },
+    {
+     "n": "ENGINE_V12_HP_Fuel_Pump_L",
+     "node": "injectors",
+     "b": [
+      1.638,
+      0.9281,
+      -0.111,
+      1.706,
+      0.9901,
+      -0.0604
+     ],
+     "t": 188,
+     "k": 1,
+     "bom": "High-pressure fuel pumps",
+     "d": "cam-driven single-piston high-pressure pump with volume-control valve"
+    },
+    {
+     "n": "ENGINE_V12_HP_Fuel_Line_L",
+     "node": "injectors",
+     "b": [
+      1.5735,
+      0.8613,
+      -0.0897,
+      1.653,
+      0.9319,
+      -0.0213
+     ],
+     "t": 116,
+     "k": 1,
+     "bom": null,
+     "d": "high-pressure line, pump to rail"
+    },
+    {
+     "n": "ENGINE_V12_HP_Fuel_Pump_R",
+     "node": "injectors",
+     "b": [
+      1.638,
+      0.9281,
+      0.0604,
+      1.706,
+      0.9901,
+      0.111
+     ],
+     "t": 188,
+     "k": 1,
+     "bom": "High-pressure fuel pumps",
+     "d": "cam-driven single-piston high-pressure pump with volume-control valve"
+    },
+    {
+     "n": "ENGINE_V12_HP_Fuel_Line_R",
+     "node": "injectors",
+     "b": [
+      1.5967,
+      0.8617,
+      0.0225,
+      1.653,
+      0.9319,
+      0.0897
+     ],
+     "t": 116,
+     "k": 1,
+     "bom": null,
+     "d": "high-pressure line, pump to rail"
+    },
+    {
+     "n": "ENGINE_V12_HP_Fuel_Rail_L",
+     "node": "injectors",
+     "b": [
+      0.9165,
+      0.8531,
+      -0.0359,
+      1.5665,
+      0.8771,
+      -0.0119
+     ],
+     "t": 344,
+     "k": 1,
+     "bom": "High-pressure fuel rails",
+     "d": "forged high-pressure rail"
+    },
+    {
+     "n": "ENGINE_V12_HP_Fuel_Rail_R",
+     "node": "injectors",
+     "b": [
+      0.9415,
+      0.8531,
+      0.0119,
+      1.5915,
+      0.8771,
+      0.0359
+     ],
+     "t": 344,
+     "k": 1,
+     "bom": "High-pressure fuel rails",
+     "d": "forged high-pressure rail"
+    },
+    {
+     "n": "ENGINE_V12_Fuel_Injectors",
+     "node": "injectors",
+     "b": [
+      0.943,
+      0.8237,
+      -0.0707,
+      1.5625,
+      0.8696,
+      0.0707
+     ],
+     "t": 1296,
+     "k": 12,
+     "i": true,
+     "bom": "Direct fuel injectors, 350 bar",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Injector_Seals_And_Clamps",
+     "node": "injectors",
+     "b": [
+      0.9385,
+      0.8386,
+      -0.0524,
+      1.5595,
+      0.8549,
+      0.0524
+     ],
+     "t": 1104,
+     "k": 12,
+     "i": true,
+     "bom": "Injector seals and clamps",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Fuel_Feed_Line_Rerouted",
+     "node": null,
+     "b": [
+      -1.032,
+      0.5039,
+      -0.5563,
+      1.7531,
+      0.957,
+      -0.0831
+     ],
+     "t": 500,
+     "k": 1,
+     "bom": null,
+     "d": "low-pressure fuel feed to the high-pressure pumps (replaces Fuel_Feed_Line forward of the firewall)"
+    },
+    {
+     "n": "ENGINE_V12_LP_Fuel_Crossover",
+     "node": "injectors",
+     "b": [
+      1.7067,
+      0.9553,
+      -0.0863,
+      1.7254,
+      0.9674,
+      0.0863
+     ],
+     "t": 68,
+     "k": 1,
+     "bom": null,
+     "d": "low-pressure crossover to the right-bank pump"
+    },
+    {
+     "n": "ENGINE_V12_Accessory_Drive_Belt",
+     "node": "belt",
+     "b": [
+      1.6465,
+      0.5403,
+      -0.1548,
+      1.6675,
+      0.8848,
+      0.2998
+     ],
+     "t": 792,
+     "k": 1,
+     "bom": "Accessory drive belt",
+     "d": "6-rib poly-V accessory belt"
+    },
+    {
+     "n": "ENGINE_V12_Belt_Idler_Pulley",
+     "node": "belt",
+     "b": [
+      1.627,
+      0.71,
+      -0.15,
+      1.67,
+      0.77,
+      -0.09
+     ],
+     "t": 96,
+     "k": 1,
+     "bom": "Belt tensioner and idler pulleys",
+     "d": "belt idler"
+    },
+    {
+     "n": "ENGINE_V12_Belt_Tensioner_Pulley",
+     "node": "belt",
+     "b": [
+      1.627,
+      0.715,
+      0.07,
+      1.67,
+      0.805,
+      0.13
+     ],
+     "t": 108,
+     "k": 1,
+     "bom": "Belt tensioner and idler pulleys",
+     "d": "belt tensioner"
+    },
+    {
+     "n": "ENGINE_V12_AC_Clutch_Pulley",
+     "node": "belt",
+     "b": [
+      1.6205,
+      0.545,
+      0.2057,
+      1.668,
+      0.635,
+      0.2943
+     ],
+     "t": 112,
+     "k": 1,
+     "bom": null,
+     "d": "clutch pulley on an extended nose of the base A/C compressor, in the V12 belt plane (replaces the V6 compressor pulley)"
+    },
+    {
+     "n": "ENGINE_V12_Coolant_Pump_Mechanical",
+     "node": "waterPump",
+     "b": [
+      1.636,
+      0.772,
+      -0.058,
+      1.669,
+      0.888,
+      0.1609
+     ],
+     "t": 248,
+     "k": 1,
+     "bom": "Mechanical coolant pump",
+     "d": "belt-driven coolant pump; inlet spigot on the front cover, cored passage to the pump"
+    },
+    {
+     "n": "ENGINE_V12_Radiator_Lower_Hose_V12",
+     "node": "waterPump",
+     "b": [
+      1.6495,
+      0.5776,
+      0.138,
+      1.9925,
+      0.8717,
+      0.5035
+     ],
+     "t": 276,
+     "k": 1,
+     "bom": null,
+     "d": "radiator lower hose to the V12 pump inlet (replaces Radiator_Lower_Hose; same radiator end)"
+    },
+    {
+     "n": "ENGINE_V12_Split_Cooling_Thermostat_Module",
+     "node": "waterPump",
+     "b": [
+      1.638,
+      0.79,
+      -0.21,
+      1.7089,
+      0.85,
+      -0.13
+     ],
+     "t": 84,
+     "k": 1,
+     "bom": "Split-cooling thermostat module",
+     "d": "split-cooling thermostat module (block / head circuits) on the front cover"
+    },
+    {
+     "n": "ENGINE_V12_Radiator_Upper_Hose_V12",
+     "node": "waterPump",
+     "b": [
+      1.6879,
+      0.8211,
+      -0.5104,
+      1.991,
+      1.0616,
+      -0.174
+     ],
+     "t": 196,
+     "k": 1,
+     "bom": null,
+     "d": "radiator upper hose from the thermostat module (replaces Radiator_Upper_Hose; same radiator end and expansion-tank tee)"
+    },
+    {
+     "n": "ENGINE_V12_Coolant_Pump_Electric",
+     "node": "waterPump",
+     "b": [
+      1.685,
+      0.572,
+      0.0927,
+      1.755,
+      0.8502,
+      0.1673
+     ],
+     "t": 204,
+     "k": 1,
+     "bom": "Electric auxiliary coolant pump",
+     "d": "electric auxiliary pump (after-run turbo cooling and cabin heat)"
+    },
+    {
+     "n": "ENGINE_V12_Intake_Duct_R",
+     "node": "turbos",
+     "b": [
+      1.4285,
+      0.7105,
+      0.2603,
+      1.778,
+      1.0131,
+      0.4572
+     ],
+     "t": 428,
+     "k": 1,
+     "bom": null,
+     "d": "intake duct, base airbox to the right compressor (replaces Intake_Duct)"
+    },
+    {
+     "n": "ENGINE_V12_Air_Filter_Box_L",
+     "node": "turbos",
+     "b": [
+      1.46,
+      0.83,
+      -0.53,
+      1.9043,
+      0.995,
+      -0.395
+     ],
+     "t": 228,
+     "k": 1,
+     "bom": null,
+     "d": "second air-filter box for the left-bank turbo, fresh air from behind the grille"
+    },
+    {
+     "n": "ENGINE_V12_Intake_Duct_L",
+     "node": "turbos",
+     "b": [
+      1.4302,
+      0.7123,
+      -0.4353,
+      1.5513,
+      0.8571,
+      -0.3022
+     ],
+     "t": 236,
+     "k": 1,
+     "bom": null,
+     "d": "intake duct, left filter box to the left compressor"
+    },
+    {
+     "n": "ENGINE_V12_EVAP_Purge_Line_Rerouted",
+     "node": null,
+     "b": [
+      -1.7001,
+      0.4386,
+      0.4024,
+      1.6024,
+      0.8614,
+      0.5188
+     ],
+     "t": 308,
+     "k": 1,
+     "bom": null,
+     "d": "EVAP vapour line to the purge valve on the intake duct (replaces EVAP_Vapour_Line forward of x 0.83)"
+    },
+    {
+     "n": "ENGINE_V12_EVAP_Purge_Valve",
+     "node": "turbos",
+     "b": [
+      1.598,
+      0.881,
+      0.374,
+      1.642,
+      0.909,
+      0.406
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": null,
+     "d": "canister purge valve on the compressor inlet duct"
+    },
+    {
+     "n": "ENGINE_V12_Oil_Filter_Cooler_Housing",
+     "node": "oilFilter",
+     "b": [
+      0.905,
+      0.655,
+      0.11,
+      0.975,
+      0.735,
+      0.185
+     ],
+     "t": 44,
+     "k": 1,
+     "bom": "Oil filter and cooler housing",
+     "d": "oil filter / oil-to-coolant cooler housing"
+    },
+    {
+     "n": "ENGINE_V12_Oil_Filter_Cartridge_Cap",
+     "node": "oilFilter",
+     "b": [
+      0.906,
+      0.596,
+      0.1546,
+      0.974,
+      0.7026,
+      0.2564
+     ],
+     "t": 152,
+     "k": 1,
+     "bom": "Oil filter cartridge and cap",
+     "d": "paper cartridge in a screw cap (top service)"
+    },
+    {
+     "n": "ENGINE_V12_Dipstick_Tube",
+     "node": "sump",
+     "b": [
+      0.881,
+      0.5421,
+      -0.2845,
+      0.9747,
+      0.98,
+      -0.0855
+     ],
+     "t": 296,
+     "k": 1,
+     "bom": "Dipstick tube and filler cap",
+     "d": "dipstick tube with filler cap"
+    },
+    {
+     "n": "ENGINE_V12_Active_Engine_Mount_L",
+     "node": "mounts",
+     "b": [
+      1.11,
+      0.5235,
+      -0.36,
+      1.19,
+      0.66,
+      -0.115
+     ],
+     "t": 304,
+     "k": 1,
+     "bom": "Active hydraulic engine mounts",
+     "d": "active hydraulic mount (switchable damping) on the existing body bracket, with cast engine arm"
+    },
+    {
+     "n": "ENGINE_V12_Active_Engine_Mount_R",
+     "node": "mounts",
+     "b": [
+      1.11,
+      0.5235,
+      0.115,
+      1.19,
+      0.66,
+      0.36
+     ],
+     "t": 304,
+     "k": 1,
+     "bom": "Active hydraulic engine mounts",
+     "d": "active hydraulic mount (switchable damping) on the existing body bracket, with cast engine arm"
+    },
+    {
+     "n": "ENGINE_V12_Crank_Drive_Disc",
+     "node": "crank",
+     "b": [
+      0.8595,
+      0.4997,
+      -0.15,
+      0.8705,
+      0.7997,
+      0.15
+     ],
+     "t": 256,
+     "k": 1,
+     "bom": null,
+     "d": "flex drive disc from the crank to the K0 clutch hub of the P2 motor module (no starter ring: the motor starts the engine)"
+    },
+    {
+     "n": "ENGINE_V12_Heater_Hose_L",
+     "node": "waterPump",
+     "b": [
+      0.5171,
+      0.807,
+      -0.2754,
+      0.888,
+      0.9184,
+      -0.1137
+     ],
+     "t": 316,
+     "k": 1,
+     "bom": null,
+     "d": "heater feed/return hose, firewall stub to the engine (replaces the V6 heater hose)"
+    },
+    {
+     "n": "ENGINE_V12_Heater_Hose_R",
+     "node": "waterPump",
+     "b": [
+      0.5171,
+      0.807,
+      0.1137,
+      0.888,
+      0.9184,
+      0.2754
+     ],
+     "t": 316,
+     "k": 1,
+     "bom": null,
+     "d": "heater feed/return hose, firewall stub to the engine (replaces the V6 heater hose)"
+    },
+    {
+     "n": "ENGINE_V12_Battery_Positive_Cable_Rerouted",
+     "node": null,
+     "b": [
+      0.0774,
+      0.5438,
+      -0.6421,
+      1.3188,
+      1.0046,
+      0.468
+     ],
+     "t": 452,
+     "k": 1,
+     "bom": null,
+     "d": "battery positive cable to the bay fuse box, rerouted up the firewall and across under the cowl (replaces Battery_Positive_Cable)"
+    },
+    {
+     "n": "ENGINE_V12_Ground_Strap_Bracket",
+     "node": "block",
+     "b": [
+      0.8615,
+      0.888,
+      -0.016,
+      0.894,
+      0.932,
+      0.016
+     ],
+     "t": 88,
+     "k": 1,
+     "bom": "Accessory brackets",
+     "d": "ground-strap tab on the block rear face (meets ELECTRIC_Engine_Ground_Strap at x 0.8595)"
+    },
+    {
+     "n": "ENGINE_V12_Cam_Carrier_And_Timing_Bolts",
+     "node": "front",
+     "b": [
+      0.8873,
+      0.5975,
+      -0.2108,
+      1.645,
+      1.0569,
+      0.2108
+     ],
+     "t": 3456,
+     "k": 72,
+     "i": true,
+     "bom": "Cam carrier, chain guide and timing fasteners",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Cover_Sump_Intake_Bolts",
+     "node": "covers",
+     "b": [
+      0.9042,
+      0.5607,
+      -0.2346,
+      1.676,
+      1.078,
+      0.2346
+     ],
+     "t": 5280,
+     "k": 110,
+     "i": true,
+     "bom": "Cover, sump, intake and accessory fasteners",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Turbo_Exhaust_Studs",
+     "node": "exhaust",
+     "b": [
+      0.796,
+      0.597,
+      -0.3685,
+      1.2885,
+      0.8268,
+      0.3414
+     ],
+     "t": 1152,
+     "k": 24,
+     "i": true,
+     "bom": "Turbo and exhaust flange studs and nuts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Engine_Mount_Bolts",
+     "node": "mounts",
+     "b": [
+      1.1114,
+      0.5295,
+      -0.33,
+      1.1886,
+      0.6566,
+      0.33
+     ],
+     "t": 384,
+     "k": 8,
+     "i": true,
+     "bom": "Engine-mount bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Damper_Flexplate_Bolts",
+     "node": "crank",
+     "b": [
+      0.8705,
+      0.6103,
+      -0.0382,
+      1.682,
+      0.6891,
+      0.0382
+     ],
+     "t": 432,
+     "k": 9,
+     "i": true,
+     "bom": "Damper and flexplate bolts",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Hose_Clamps_And_Clips",
+     "node": "waterPump",
+     "b": [
+      0.7898,
+      0.6255,
+      -0.4761,
+      1.7522,
+      1.0164,
+      0.491
+     ],
+     "t": 2208,
+     "k": 24,
+     "i": true,
+     "bom": "Hose clamps and pipe clips",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_O_Rings",
+     "node": "injectors",
+     "b": [
+      0.9124,
+      0.6152,
+      -0.1826,
+      1.6416,
+      1.0526,
+      0.1901
+     ],
+     "t": 2176,
+     "k": 34,
+     "i": true,
+     "bom": "O-rings and flat seals",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Flat_Seals",
+     "node": "exhaust",
+     "b": [
+      0.796,
+      0.5974,
+      -0.381,
+      1.306,
+      0.8427,
+      0.3757
+     ],
+     "t": 768,
+     "k": 8,
+     "i": true,
+     "bom": "O-rings and flat seals",
+     "d": ""
+    },
+    {
+     "n": "ENGINE_V12_Shaft_Seals",
+     "node": "front",
+     "b": [
+      1.604,
+      0.566,
+      -0.1057,
+      1.65,
+      0.9741,
+      0.1057
+     ],
+     "t": 384,
+     "k": 4,
+     "i": true,
+     "bom": "Shaft seals",
+     "d": ""
+    }
+   ],
+   "routed": [
+    "ENGINE_V12_Fuel_Feed_Line_Rerouted",
+    "ENGINE_V12_EVAP_Purge_Line_Rerouted",
+    "ENGINE_V12_Battery_Positive_Cable_Rerouted"
+   ],
+   "replaces": [
+    "POWER_V6_Engine_Assembly",
+    "Battery_Positive_Cable",
+    "CloseCoupled_Catalyst_-1",
+    "CloseCoupled_Catalyst_1",
+    "Coolant_Bleed_Screw",
+    "Crankcase_Vent_Hose",
+    "EGR_Cooler",
+    "EGR_Gas_Return",
+    "EGR_Valve",
+    "EVAP_Vapour_Line",
+    "Electronic_Throttle_Body",
+    "Engine_Elastomer_Mount_-1",
+    "Engine_Elastomer_Mount_1",
+    "Engine_Lower_Hose_Clamp",
+    "Engine_Upper_Hose_Clamp",
+    "Exhaust_Head_Outlet_-1",
+    "Exhaust_Head_Outlet_1",
+    "Flexplate_Starter_Ring",
+    "Fuel_Feed_Line",
+    "Fuel_Rail_-1",
+    "Fuel_Rail_1",
+    "Heater_Coolant_Hose_-1",
+    "Heater_Coolant_Hose_1",
+    "Intake_Duct",
+    "Intake_Runner_-1_1",
+    "Intake_Runner_-1_2",
+    "Intake_Runner_-1_3",
+    "Intake_Runner_1_1",
+    "Intake_Runner_1_2",
+    "Intake_Runner_1_3",
+    "Oxygen_Sensor_Upstream_-1",
+    "Oxygen_Sensor_Upstream_1",
+    "Port_Fuel_Injector_-1_1",
+    "Port_Fuel_Injector_-1_2",
+    "Port_Fuel_Injector_-1_3",
+    "Port_Fuel_Injector_1_1",
+    "Port_Fuel_Injector_1_2",
+    "Port_Fuel_Injector_1_3",
+    "Radiator_Lower_Hose",
+    "Radiator_Upper_Hose",
+    "V6_Intake_Plenum"
+   ],
+   "hides": [],
+   "bom": {
+    "Cylinder block, cast aluminium": 1,
+    "Cylinder bores, thermal-spray coated": 12,
+    "Bedplate and main-bearing support": 1,
+    "Cylinder heads with integrated exhaust manifolds": 2,
+    "Head gaskets, multi-layer steel": 2,
+    "Camshaft carriers": 2,
+    "Camshaft covers": 2,
+    "Front timing cover": 1,
+    "Oil pan, upper and lower sections": 2,
+    "Core and gallery plugs": 16,
+    "Crankshaft, forged steel": 1,
+    "Main-bearing shells": 14,
+    "Thrust washers": 2,
+    "Connecting rods, fracture-split": 12,
+    "Rod-bearing shells": 24,
+    "Pistons, forged aluminium": 12,
+    "Piston ring sets (3 rings)": 12,
+    "Piston pins and circlips": 12,
+    "Crankshaft front and rear oil seals": 2,
+    "Torsional vibration damper": 1,
+    "Camshafts, intake and exhaust": 4,
+    "Valves (sodium-filled exhaust)": 48,
+    "Valve guides and stem seals": 48,
+    "Valve springs, retainers and keepers": 48,
+    "Roller finger followers": 48,
+    "Hydraulic lash adjusters": 48,
+    "Timing chains": 4,
+    "Timing sprockets": 6,
+    "Chain guides and shoes": 8,
+    "Hydraulic chain tensioners": 2,
+    "Camshaft phasers": 4,
+    "Cam-timing oil-control valves": 4,
+    "Variable-displacement oil pump": 1,
+    "Oil-pump drive chain": 1,
+    "Oil pickup and strainer": 1,
+    "Oil filter cartridge and cap": 1,
+    "Oil filter and cooler housing": 1,
+    "Windage tray": 1,
+    "Dipstick tube and filler cap": 1,
+    "Accessory drive belt": 1,
+    "Belt tensioner and idler pulleys": 2,
+    "Accessory brackets": 3,
+    "Direct fuel injectors, 350 bar": 12,
+    "Injector seals and clamps": 12,
+    "High-pressure fuel rails": 2,
+    "Coil-on-plug ignition coils": 12,
+    "Spark plugs, iridium": 12,
+    "Knock sensors": 4,
+    "Camshaft position sensors": 4,
+    "Crankshaft position sensor": 1,
+    "Electronic throttle bodies": 2,
+    "Close-coupled catalytic converters": 4,
+    "Mechanical coolant pump": 1,
+    "Electric auxiliary coolant pump": 1,
+    "Split-cooling thermostat module": 1,
+    "Twin-scroll turbochargers, one per bank": 2,
+    "Electric wastegate actuators": 2,
+    "Turbo oil feed and coolant lines": 6,
+    "Charge-air coolers, air-to-water": 2,
+    "Charge-air pipes and couplings": 6,
+    "Intake plenums": 2,
+    "High-pressure fuel pumps": 2,
+    "Active hydraulic engine mounts": 2,
+    "Cylinder-head bolts, M11 torque-to-yield": 28,
+    "Main-bearing and bedplate bolts": 28,
+    "Connecting-rod bolts": 24,
+    "Cam carrier, chain guide and timing fasteners": 72,
+    "Damper and flexplate bolts": 9,
+    "Cover, sump, intake and accessory fasteners": 110,
+    "Turbo and exhaust flange studs and nuts": 24,
+    "Engine-mount bolts": 8,
+    "Hose clamps and pipe clips": 24,
+    "O-rings and flat seals": 42,
+    "Shaft seals": 4
+   },
+   "bomQty": {
+    "Cylinder block, cast aluminium": 1,
+    "Cylinder bores, thermal-spray coated": 12,
+    "Bedplate and main-bearing support": 1,
+    "Cylinder heads with integrated exhaust manifolds": 2,
+    "Head gaskets, multi-layer steel": 2,
+    "Camshaft carriers": 2,
+    "Camshaft covers": 2,
+    "Front timing cover": 1,
+    "Oil pan, upper and lower sections": 2,
+    "Core and gallery plugs": 16,
+    "Crankshaft, forged steel": 1,
+    "Main-bearing shells": 14,
+    "Thrust washers": 2,
+    "Connecting rods, fracture-split": 12,
+    "Rod-bearing shells": 24,
+    "Pistons, forged aluminium": 12,
+    "Piston ring sets (3 rings)": 12,
+    "Piston pins and circlips": 12,
+    "Crankshaft front and rear oil seals": 2,
+    "Torsional vibration damper": 1,
+    "Camshafts, intake and exhaust": 4,
+    "Valves (sodium-filled exhaust)": 48,
+    "Valve guides and stem seals": 48,
+    "Valve springs, retainers and keepers": 48,
+    "Roller finger followers": 48,
+    "Hydraulic lash adjusters": 48,
+    "Timing chains": 4,
+    "Timing sprockets": 6,
+    "Chain guides and shoes": 8,
+    "Hydraulic chain tensioners": 2,
+    "Camshaft phasers": 4,
+    "Cam-timing oil-control valves": 4,
+    "Variable-displacement oil pump": 1,
+    "Oil-pump drive chain": 1,
+    "Oil pickup and strainer": 1,
+    "Oil filter cartridge and cap": 1,
+    "Oil filter and cooler housing": 1,
+    "Windage tray": 1,
+    "Dipstick tube and filler cap": 1,
+    "Accessory drive belt": 1,
+    "Belt tensioner and idler pulleys": 2,
+    "Accessory brackets": 3,
+    "Direct fuel injectors, 350 bar": 12,
+    "Injector seals and clamps": 12,
+    "High-pressure fuel rails": 2,
+    "Coil-on-plug ignition coils": 12,
+    "Spark plugs, iridium": 12,
+    "Knock sensors": 4,
+    "Camshaft position sensors": 4,
+    "Crankshaft position sensor": 1,
+    "Electronic throttle bodies": 2,
+    "Close-coupled catalytic converters": 4,
+    "Mechanical coolant pump": 1,
+    "Electric auxiliary coolant pump": 1,
+    "Split-cooling thermostat module": 1,
+    "Twin-scroll turbochargers, one per bank": 2,
+    "Electric wastegate actuators": 2,
+    "Turbo oil feed and coolant lines": 6,
+    "Charge-air coolers, air-to-water": 2,
+    "Charge-air pipes and couplings": 6,
+    "Intake plenums": 2,
+    "High-pressure fuel pumps": 2,
+    "Active hydraulic engine mounts": 2,
+    "Cylinder-head bolts, M11 torque-to-yield": 28,
+    "Main-bearing and bedplate bolts": 28,
+    "Connecting-rod bolts": 24,
+    "Cam carrier, chain guide and timing fasteners": 72,
+    "Damper and flexplate bolts": 9,
+    "Cover, sump, intake and accessory fasteners": 110,
+    "Turbo and exhaust flange studs and nuts": 24,
+    "Engine-mount bolts": 8,
+    "Hose clamps and pipe clips": 24,
+    "O-rings and flat seals": 42,
+    "Shaft seals": 4
+   },
+   "bomElsewhere": {
+    "Traction motor, 150 kW, in the gearbox bell housing": {
+     "qty": 1,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_P2_Motor_Module"
+     ],
+     "objectCount": 1
+    },
+    "Engine disconnect clutch (K0)": {
+     "qty": 1,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_P2_Motor_Module"
+     ],
+     "objectCount": 1
+    },
+    "Traction inverter, 400 V": {
+     "qty": 1,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_Traction_Inverter"
+     ],
+     "objectCount": 1
+    },
+    "Battery modules, 25.9 kWh pack": {
+     "qty": 8,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_Battery_Module_01",
+      "HYBRID_PHEV_Battery_Module_02",
+      "HYBRID_PHEV_Battery_Module_03",
+      "HYBRID_PHEV_Battery_Module_04",
+      "HYBRID_PHEV_Battery_Module_05",
+      "HYBRID_PHEV_Battery_Module_06",
+      "HYBRID_PHEV_Battery_Module_07",
+      "HYBRID_PHEV_Battery_Module_08",
+      "HYBRID_PHEV_Battery_Module_09",
+      "HYBRID_PHEV_Battery_Module_10"
+     ],
+     "objectCount": 10
+    },
+    "Lithium-ion pouch cells": {
+     "qty": 96,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [],
+     "objectCount": 0
+    },
+    "Battery enclosure and lid": {
+     "qty": 2,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_Battery_Enclosure",
+      "HYBRID_PHEV_Battery_Lid"
+     ],
+     "objectCount": 2
+    },
+    "Battery management system": {
+     "qty": 1,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_Battery_Management_System"
+     ],
+     "objectCount": 1
+    },
+    "Battery coolant plates": {
+     "qty": 4,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_Battery_Cooling_Plate"
+     ],
+     "objectCount": 1
+    },
+    "Module bus bars": {
+     "qty": 14,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_Module_Busbars"
+     ],
+     "objectCount": 1
+    },
+    "Orange high-voltage cables": {
+     "qty": 6,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+      "HYBRID_PHEV_HV_Cable_Junction_To_Inverter",
+      "HYBRID_PHEV_P2_Phase_Cables",
+      "HYBRID_PHEV_OBC_HV_Cable"
+     ],
+     "objectCount": 4
+    },
+    "High-voltage junction box": {
+     "qty": 1,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_HV_Junction_Box"
+     ],
+     "objectCount": 1
+    },
+    "On-board charger, 11 kW": {
+     "qty": 1,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_COMMON_Onboard_Charger"
+     ],
+     "objectCount": 1
+    },
+    "DC/DC converter, 400 V to 12 V": {
+     "qty": 1,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [
+      "HYBRID_PHEV_DCDC_Converter"
+     ],
+     "objectCount": 1
+    },
+    "Motor housing bolts": {
+     "qty": 18,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [],
+     "objectCount": 0
+    },
+    "Battery module and enclosure bolts": {
+     "qty": 64,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [],
+     "objectCount": 0
+    },
+    "High-voltage terminal nuts": {
+     "qty": 24,
+     "glb": "assets/saguenay-hybrid.glb",
+     "objects": [],
+     "objectCount": 0
+    }
+   },
+   "triangles": {
+    "stored": 37884,
+    "rendered": 82076
+   },
+   "checks": {
+    "clashes": 2,
+    "inherited": 81,
+    "pool": 631,
+    "clearance_mm": {
+     "radiator": 70.7,
+     "crossmember": 141.0,
+     "steering": 8.1,
+     "front_axle": 0.0,
+     "half_shafts": 152.7,
+     "bell_housing": 0.5,
+     "exhaust_joint": 3.0,
+     "hood": 38.5,
+     "radiator_hoses": 54.9
+    },
+    "hood_nearest_mm": 38.5
+   },
+   "hybridGroups": {
+    "motor": {
+     "explode": [
+      -0.32,
+      0,
+      0
+     ],
+     "nodes": [
+      "HYBRID_PHEV_P2_Motor_Module",
+      "HYBRID_PHEV_P2_HV_Terminal_Box",
+      "HYBRID_PHEV_P2_Coolant_Lines"
+     ]
+    },
+    "inverter": {
+     "explode": [
+      0,
+      0.3,
+      0.3
+     ],
+     "nodes": [
+      "HYBRID_PHEV_Power_Electronics_Tray",
+      "HYBRID_PHEV_Traction_Inverter",
+      "HYBRID_PHEV_HV_Junction_Box",
+      "HYBRID_PHEV_DCDC_Converter"
+     ]
+    },
+    "battery": {
+     "explode": [
+      0,
+      -0.3,
+      0
+     ],
+     "nodes": [
+      "HYBRID_PHEV_Battery_Enclosure",
+      "HYBRID_PHEV_Battery_Lid",
+      "HYBRID_PHEV_Battery_Cooling_Plate",
+      "HYBRID_PHEV_Battery_Module_01",
+      "HYBRID_PHEV_Battery_Module_02",
+      "HYBRID_PHEV_Battery_Module_03",
+      "HYBRID_PHEV_Battery_Module_04",
+      "HYBRID_PHEV_Battery_Module_05",
+      "HYBRID_PHEV_Battery_Module_06",
+      "HYBRID_PHEV_Battery_Module_07",
+      "HYBRID_PHEV_Battery_Module_08",
+      "HYBRID_PHEV_Battery_Module_09",
+      "HYBRID_PHEV_Battery_Module_10",
+      "HYBRID_PHEV_Module_Busbars",
+      "HYBRID_PHEV_Battery_Management_System",
+      "HYBRID_PHEV_Service_Disconnect",
+      "HYBRID_PHEV_Pack_HV_Connector",
+      "HYBRID_PHEV_Pack_Coolant_Ports",
+      "HYBRID_PHEV_Pack_Charge_Connector"
+     ]
+    },
+    "hvCables": {
+     "explode": [
+      0,
+      0.18,
+      0
+     ],
+     "nodes": [
+      "HYBRID_PHEV_HV_Cable_Pack_To_Junction",
+      "HYBRID_PHEV_HV_Cable_Junction_To_Inverter",
+      "HYBRID_PHEV_P2_Phase_Cables",
+      "HYBRID_PHEV_OBC_HV_Cable"
+     ]
+    }
+   }
+  }
+ }
+}

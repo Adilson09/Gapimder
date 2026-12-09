@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8ff">
+<title>Mathematical Index</title>
+<meta name="claude:search" content="A reference site that traces mathematical ideas back through dated proofs, methods and sources, set on a faint wall of working gears. Visitors search seventeen topic records and open browser simulators: a car you configure, drive and build as a firm, a steelworks, offshore oil rigs, a real estate development game, a watch workshop and a film and game studio. It also offers gifts to support the site and a sign-up for its occasional newsletter, Letters from the Index.">
+<meta name="description" content="Start with a mathematical idea and follow the evidence back through earlier proofs, methods and surviving texts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+<link rel="stylesheet" href="type.css">
+<style>
+/* Layout: a working gear wall fills the viewport behind everything. Content sits on dark engraved plates
+   in one centred column; gaps between plates show the mechanism, kept faint. Single light theme by choice:
+   white plates on a ghost-white ground. */
+:root{--wall:#ffffff;--plate:rgba(255,255,255,.9);--plate2:#ffffff;--ink:#151a24;--muted:#56606e;--brass:#1f3a8a;--copper:#2a4fa8;--steel:#2a6a92;--cobalt:#1f3fbf;--ruby:#c2384d;--line:rgba(31,58,138,.3);--line2:rgba(42,106,146,.22);
+--display:"Cormorant Garamond",var(--serif);--body:var(--sans);--mono:"IBM Plex Mono",var(--mono);color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--wall);color:var(--ink);font:16.5px/1.6 var(--body);-webkit-font-smoothing:antialiased;isolation:isolate;overflow-x:hidden}
+a{color:var(--cobalt);text-underline-offset:4px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0}
+h1,h2,h3,h4,.score b,.card b,.modules b,.exhibits b{font-variant-numeric:lining-nums}
+h2{font-size:clamp(30px,4.6vw,50px);line-height:1.05;letter-spacing:-.01em;margin-bottom:.45em}
+h3{font-size:clamp(23px,3vw,30px);line-height:1.12}
+p{margin:0 0 .9em;max-width:68ch}
+[hidden]{display:none!important}
+button,.cta{font:600 15px/1.3 var(--body);cursor:pointer;border:1px solid var(--brass);background:linear-gradient(180deg,#3454b4,#1f3a8a);color:#ffffff;padding:11px 18px;border-radius:3px;text-decoration:none;display:inline-block}
+button.secondary,.chip{background:rgba(31,58,138,.07);color:var(--ink);border:1px solid var(--line);font-weight:500;font-size:14px;padding:7px 11px}
+button:disabled{opacity:.5;cursor:not-allowed}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,canvas:focus-visible{outline:2px solid var(--steel);outline-offset:3px}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.muted{color:var(--muted)}
+#mechanism{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.12;filter:saturate(.35) brightness(1.06);transition:opacity .3s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<canvas id="mechanism" aria-hidden="true"></canvas>
+
+<style>
+.crown{display:flex;justify-content:center;padding:14px 0 2px}
+.crown svg{width:26px;height:42px;filter:drop-shadow(0 0 10px rgba(31,58,138,.55))}
+nav{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding:10px max(16px,5vw) 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(248,248,255,.5),rgba(248,248,255,.92))}
+nav a{color:var(--ink);text-decoration:none;font-size:14.5px;opacity:.86}
+nav a:hover{opacity:1;color:var(--brass)}
+nav .brand{font:700 23px/1 var(--display);letter-spacing:.01em;margin-right:auto;opacity:1}
+@media(max-width:720px){nav .brand{width:100%;text-align:center;margin:0 0 4px}nav{justify-content:center}}
+</style>
+<div class="crown" role="img" aria-label="A cross">
+<svg viewBox="0 0 26 42"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd9f"/><stop offset=".55" stop-color="#d9a84f"/><stop offset="1" stop-color="#9a6b27"/></linearGradient></defs><path d="M10.4 1h5.2v9.4H25v5.2h-9.4V41h-5.2V15.6H1v-5.2h9.4z" fill="url(#cg)" stroke="#5c3d12" stroke-width=".6"/></svg>
+</div>
+<nav aria-label="Sections">
+<a class="brand" href="#top">Mathematical Index</a>
+<a href="steelworks.html" style="color:var(--brass)">Steel Works ↗</a><a href="crater/index.html" style="color:var(--brass)">Crater Maker ↗</a><a href="rigs.html" style="color:var(--brass)">Oil Rigs ↗</a><a href="dealmaker.html" style="color:var(--brass)">Deal Maker ↗</a><a href="music.html" style="color:var(--brass)">Music ↗</a><a href="repair.html" style="color:var(--brass)">Watch Repair ↗</a><a href="gamestudio.html" style="color:var(--brass)">Game Studio ↗</a><a href="watchmaking/index.html" style="color:var(--brass)">Swiss Watch Manufacturing ↗</a><!-- sda:pagelink:begin --><a href="staredecisisarts/index.html" style="color:var(--brass)">StareDecisisArts ↗</a><!-- sda:pagelink:end --><a href="agp.html" style="color:var(--brass)">Particularization ↗</a><a href="aurivane/index.html" style="color:var(--brass)">Aurivane ↗</a><a href="drivelab/index.html" style="color:var(--brass)">Drive Lab ↗</a><a href="about.html" style="color:var(--brass)">About</a>
+<a href="#knowledge">Topic search</a>
+<a href="#topics">Index</a>
+<a href="#foundry">Steel Works</a>
+<a href="#watchmaking">Watchmaking</a>
+<!-- sda:anchorlink:begin --><a href="#staredecisisarts">Studio</a><!-- sda:anchorlink:end -->
+<a href="#particularization">Particularization</a>
+<a href="#aurivane">Aurivane</a>
+<a href="#drivelab">Drive Lab</a>
+<a data-live="atlas.html" href="#">Discovery atlas</a>
+<a data-live="gallery.html" href="#">People</a>
+<a data-live="cge.html" href="#">CGE Observatory</a>
+<a data-live="princeton.html" href="#">Princeton</a>
+<a href="#time">Time</a>
+<a data-live="directory.html" href="#">Office directory</a>
+<a href="#support">Support</a>
+</nav>
+
+<style>
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(18px,4vw,56px);align-items:end;padding:clamp(28px,7vw,96px) max(16px,5vw) clamp(22px,4vw,48px);min-height:min(78vh,760px)}
+.hero h1{font-size:clamp(54px,9.6vw,132px);line-height:.88;letter-spacing:-.025em;font-weight:700;text-shadow:0 1px 0 #fff}
+.hero h1 span{color:var(--brass)}
+.hero>section{background:radial-gradient(130% 110% at 0% 50%,rgba(255,255,255,.95),rgba(255,255,255,.82) 62%,rgba(255,255,255,0));padding:clamp(14px,2.4vw,30px);margin:-14px;border-radius:8px}
+@media(max-width:820px){.hero>section{background:rgba(255,255,255,.92);backdrop-filter:blur(2px);margin:0;border:1px solid var(--line)}}
+.dek{font-size:clamp(17px,1.6vw,20px);max-width:31em;margin:22px 0 20px}
+.cta.ghost{background:none;color:var(--ink);margin-left:6px}
+.hero figure{margin:0;background:var(--plate);border:1px solid var(--line);border-radius:4px;overflow:hidden;backdrop-filter:blur(3px)}
+.motto{padding:18px 22px;font:500 clamp(21px,2.3vw,31px)/1.2 var(--display)}
+.motto i{color:var(--brass)}
+.motto small{display:block;font:12px/1.5 var(--mono);letter-spacing:.04em;color:var(--muted);margin-top:8px}
+.portrait-video{display:block}.portrait-video img{display:block;width:100%;height:auto}
+.hero figcaption{font:11px/1.5 var(--mono);color:var(--muted);padding:6px 12px;border-top:1px solid var(--line)}
+.beatbar{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:center;padding:10px max(16px,5vw);border-block:1px solid var(--line);background:rgba(255,255,255,.93);font:13px/1.4 var(--mono);color:var(--muted)}
+.beatbar b{color:var(--brass);font-weight:500;font-variant-numeric:tabular-nums}
+.beatbar .heart{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ruby);box-shadow:0 0 0 0 rgba(226,88,106,.7);margin-right:7px}
+.beatbar .heart.on{box-shadow:0 0 12px 4px rgba(226,88,106,.75)}
+.beatbar button{padding:5px 10px;font-size:12.5px}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:0;padding-top:34px}}
+</style>
+<header class="hero" id="top">
+<section>
+<p class="eyebrow">Knowledge and retrieval</p>
+<h1>The Mathematical<br>Index<span>.</span></h1>
+<p class="dek">Start with a mathematical idea and follow the evidence back through earlier proofs, methods and surviving texts.</p>
+<a class="cta" href="#knowledge">Explore a topic</a> <a class="cta ghost" href="#foundry">Open Steel Works</a><a class="cta ghost" href="dealmaker.html">Play Deal Maker</a><a class="cta ghost" href="crater/index.html">Crater Maker</a>
+<div class="hero-menu" id="heroMenu" aria-label="Every page and section"></div>
+<style>.hero-menu{display:flex;flex-wrap:wrap;gap:6px 8px;margin:16px 0 0;max-width:40rem}.hero-menu a{font:500 13.5px/1.2 var(--sans);padding:7px 11px;border:1px solid rgba(31,58,138,.22);border-radius:999px;text-decoration:none;color:var(--ink);background:rgba(255,255,255,.92)}.hero-menu a.out{color:var(--brass);border-color:rgba(31,58,138,.42)}.hero-menu a:hover{border-color:var(--brass)}</style>
+<script>/* The top menu, repeated in the Explore panel. It is copied from the menu itself, so the two can never drift apart. */
+(() => { const nav = document.querySelector('nav[aria-label="Sections"]'), box = document.getElementById('heroMenu'); if (!nav || !box) return;
+  for (const a of nav.querySelectorAll('a')) { if (a.classList.contains('brand') || a.dataset.live || /chatgpt/.test(a.href)) continue; const c = a.cloneNode(true); c.removeAttribute('style'); if (a.textContent.includes('↗') || a.getAttribute('href') === 'about.html') c.className = 'out'; box.append(c); } })();</script>
+<p style="margin:16px 0 0;max-width:36rem;font-size:14.5px;line-height:1.5"><b>New in Steel Works:</b> run the works badly and the board meets. Take the company over by merger, financed by J.P. Morgan &amp; Co. and the Bank of Jamaica, or let it fail and the game ends in the <a href="crater/index.html">Crater Maker</a>.</p>
+</section>
+<figure>
+<div class="motto" lang="en">Nature makes no sudden jumps.<br><i lang="la">Natura non facit saltus.</i><small lang="en">— A Quantum Mechanic (Adilson Candundo)</small></div>
+<a class="portrait-video" id="portrait" href="https://www.youtube.com/watch?v=DeumyOzKqgI" aria-label="Listen to Adele’s Skyfall on YouTube" hidden></a>
+<figcaption>The wall behind this page is one movement. A balance wheel beats four times a second and every wheel takes its motion from it.</figcaption>
+</figure>
+</header>
+<div class="beatbar" aria-live="off">
+<span><span class="heart" id="heartDot" hidden></span>Balance <b id="beatRate">4.00</b> beats/s</span>
+<span>Beats since midnight <b id="beatCount">0</b></span>
+<span>Swing <b id="beatAmp">0°</b></span>
+<button class="secondary" id="dialToggle" type="button" aria-pressed="false">Show the hidden dials</button>
+<button class="secondary" id="tick" type="button">Pause movement</button>
+</div>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,36px) max(16px,4vw) 60px;display:grid;gap:clamp(18px,3vw,34px)}
+main>section,main>details{background:var(--plate);border:1px solid var(--line);border-radius:5px;padding:clamp(18px,3.4vw,40px);backdrop-filter:blur(4px);box-shadow:0 10px 34px rgba(30,40,80,.08)}
+.bar{display:flex;max-width:860px;gap:8px}
+.bar input{flex:1;min-width:0;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:3px;padding:12px}
+label{display:block;font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
+#choices{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0 22px}
+.chip b{font:500 11px var(--mono);color:var(--brass);margin-right:6px}
+.chip[aria-current="true"]{background:rgba(31,58,138,.2);border-color:var(--brass)}
+#results h3{font-size:clamp(28px,4vw,42px);margin:6px 0 12px}
+.plain{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);gap:clamp(14px,3vw,34px);background:var(--plate2);border:1px solid var(--line2);border-left:3px solid var(--brass);border-radius:4px;padding:clamp(14px,2.4vw,26px);margin:14px 0 22px}
+.plain .lead{font:500 clamp(20px,2.2vw,25px)/1.3 var(--display);color:var(--ink)}
+.plain canvas{width:100%;aspect-ratio:1.25;background:#0a1118;border:1px solid var(--line2);border-radius:3px}
+.plain .method{font-size:14.5px;color:var(--steel);border-top:1px solid var(--line2);padding-top:10px}
+.bookrefs{list-style:none;margin:8px 0 0;padding:0;font-size:14px;color:var(--muted)}
+.bookrefs li{padding:5px 0;border-top:1px solid var(--line2)}
+.bookrefs b{color:var(--ink);font-weight:500}
+.exhibits{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:0 0 20px}
+.exhibits a{display:block;padding:12px 14px;border:1px solid var(--line);border-top:3px solid var(--copper);border-radius:3px;text-decoration:none;color:var(--ink);background:rgba(207,130,70,.07)}
+.exhibits b{display:block;font:600 20px/1.15 var(--display)}.exhibits span{font-size:13.5px;color:var(--muted)}
+ol.trail{padding:0;margin:0 0 14px;list-style:none}
+.trail li{display:grid;grid-template-columns:minmax(92px,17%) 1fr;gap:12px;border-top:1px solid var(--line2);padding:13px 0}
+.trail time{font:500 14px/1.5 var(--mono);color:var(--brass)}
+.trail p{margin:2px 0}
+.live{margin:18px 0;padding:16px;background:rgba(134,187,216,.07);border:1px solid var(--line2);border-radius:4px}
+.live h3{font-size:22px;margin:12px 0 4px}.live ul{padding-left:19px}
+.record textarea{width:100%;min-height:84px;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:3px;padding:10px}
+.record button{margin:8px 8px 0 0}
+.principles details{border-top:1px solid var(--line2);padding:9px 0}
+.principles summary{cursor:pointer;font:600 21px/1.2 var(--display);color:var(--brass)}
+.principles dl{margin:8px 0 0;display:grid;gap:10px}
+.principles dt{font-weight:600}.principles dd{margin:2px 0 0;color:var(--muted);font-size:15px}
+.principles dd b{color:var(--steel);font-weight:500}
+@media(max-width:760px){.plain{grid-template-columns:1fr}.trail li{grid-template-columns:76px 1fr}.bar button{max-width:118px}}
+</style>
+<style>
+/* Trace a topic: an instrument-style search field and a ruled register of topics */
+#knowledge .bar{max-width:none;gap:0;background:#fff;border:1px solid var(--line);border-radius:4px;box-shadow:inset 0 -2px 0 var(--brass);overflow:hidden;transition:box-shadow .2s,border-color .2s}
+#knowledge .bar:focus-within{border-color:var(--brass);box-shadow:inset 0 -2px 0 var(--brass),0 0 0 4px rgba(31,58,138,.1)}
+#knowledge .bar input{border:0;border-radius:0;background:transparent;padding:15px 18px 14px;font:500 clamp(20px,2.3vw,25px)/1.2 var(--display);color:var(--ink)}
+#knowledge .bar input::placeholder{color:#98a1b1;font-style:italic}
+#knowledge .bar input:focus-visible{outline:none}
+#knowledge .bar button{border:0;border-left:1px solid var(--line);border-radius:0;padding:0 clamp(16px,2.4vw,28px);font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;max-width:none}
+#knowledge label{margin:18px 0 8px}
+#choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 32px;margin:26px 0 34px;border-top:1px solid var(--line);counter-reset:none}
+#choices .chip{display:flex;align-items:baseline;gap:14px;width:100%;margin:0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:12px 6px 11px;font:500 19.5px/1.25 var(--display);color:var(--ink);transition:color .15s,padding .15s,background .15s}
+#choices .chip b{flex:none;min-width:2.1em;margin:0;font:500 11.5px/1 var(--mono);letter-spacing:.1em;color:var(--brass);font-variant-numeric:lining-nums tabular-nums}
+#choices .chip:hover{color:var(--brass);padding-left:12px}
+#choices .chip[aria-current="true"]{color:var(--brass);background:linear-gradient(90deg,rgba(31,58,138,.09),rgba(31,58,138,0) 80%);box-shadow:inset 3px 0 0 var(--brass);padding-left:14px}
+@media(max-width:560px){#knowledge .bar{flex-direction:column}#knowledge .bar button{width:100%;border-left:0;border-top:1px solid var(--line);padding:14px}}
+</style>
+<main>
+<section id="knowledge">
+<p class="eyebrow">Retrieval</p>
+<h2>Trace a topic</h2>
+<form id="form"><label for="query">Mathematical topic</label><div class="bar"><input id="query" type="search" list="topiclist" placeholder="e.g. hyperbolic geometry" maxlength="180" required><button>Trace its history</button></div><datalist id="topiclist"></datalist></form>
+<div id="choices" aria-label="Indexed topics"></div>
+<div id="results" aria-live="polite"></div>
+</section>
+
+<style>
+#catalogue{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.card{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--plate2);border:1px solid var(--line2);border-radius:4px;padding:14px 15px 13px;color:var(--ink);font:inherit;cursor:pointer}
+.card:hover{border-color:var(--brass)}
+.card .no{font:500 12px var(--mono);color:var(--brass);letter-spacing:.1em}
+.card b{font:600 23px/1.1 var(--display)}
+.card span{font-size:14px;color:var(--muted)}
+.card em{font:normal 12px var(--mono);color:var(--steel);margin-top:auto;padding-top:6px}
+.card.new .no::after{content:" · NEW";color:var(--ruby)}
+</style>
+<section id="topics">
+<p class="eyebrow">The index</p>
+<h2>Seventeen topics, one record shape</h2>
+<p>Each topic keeps the same record: a title, its aliases, a dated trail from newest to oldest, a note on coverage, and further reading. Ten are the original records, unchanged. Seven are new; the newest follows the value chain into the accounting cycle. Every topic now opens with a plain account drawn from <cite>Mathematics: Its Content, Methods and Meaning</cite>, with the chapters it rests on.</p>
+<div id="catalogue"></div>
+</section>
+
+<style>
+#foundry .stage{position:relative;margin:16px 0 12px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#d6cebe}
+#plant{display:block;width:100%;height:min(74vh,720px);touch-action:none}
+#foundry .hud{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap}
+#foundry .hud{right:10px;pointer-events:none}#foundry .hud>*{pointer-events:auto}#foundry .hud button,#foundry .hud select{padding:6px 10px;font:500 12.5px/1.2 inherit;font-family:inherit;border-radius:3px;border:1px solid rgba(31,58,138,.45);background:rgba(8,12,17,.72);color:#efe8d8;backdrop-filter:blur(3px);white-space:nowrap}#foundry .hud select{max-width:11.5em}
+@media (max-width:640px){#foundry .hud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#foundry .hud::-webkit-scrollbar{display:none}}
+#foundry .stage.dark #plantNote{color:#dfe5f2;text-shadow:none}
+#plantStart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1}
+#plantNote{position:absolute;inset:auto 10px 10px 10px;font:12px/1.45 var(--mono);color:#3a3530;text-shadow:0 1px 0 rgba(255,255,255,.7);pointer-events:none}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
+.stations div{border:1px solid var(--line2);border-radius:3px;padding:8px 10px;font-size:13px;color:var(--muted)}
+.stations b{display:block;color:var(--ink);font-weight:500}
+.stations i{display:block;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--copper),var(--brass));margin-top:6px;transform-origin:left}
+.stations input{width:100%;accent-color:#6f8fe0;margin:6px 0 0}
+.sims{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.sims a,.sims span{font:12.5px/1.3 var(--mono);padding:6px 10px;border:1px solid var(--line);border-radius:3px;color:var(--ink);text-decoration:none}.sims span{color:var(--muted);border-style:dashed}
+h2 a{color:inherit;text-decoration-color:var(--brass);text-decoration-thickness:2px}
+.lede{font:500 clamp(20px,2.4vw,27px)/1.2 var(--display);color:var(--brass);margin:-6px 0 14px}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:4px 0 8px}
+.score div{background:var(--plate2);border:1px solid var(--line);border-radius:3px;padding:9px 12px;font:12px/1.4 var(--mono);color:var(--muted);letter-spacing:.04em}
+.score b{display:block;font:600 27px/1.1 var(--display);color:var(--ink);letter-spacing:0;font-variant-numeric:tabular-nums}
+.score .best b{color:#1f8a3b}
+</style>
+<section id="foundry">
+<p class="eyebrow">Game theory · Scientific management · simulator</p>
+<h2><a href="steelworks.html" id="simTitle">Steel Works</a></h2>
+<p class="lede">Andrew Carnegie Foundry Simulator · <a href="steelworks.html">open full screen</a></p>
+<p><b>New · the board and the ending.</b> Run the works badly, with stations driven unevenly or far past takt, and the treasury drains. When it is empty the board meets and asks whether you will take the company over by merger and acquisition, buying it with financing from J.P. Morgan &amp; Co. and the Bank of Jamaica. Refuse, and the works falls: the game ends in the <a href="crater/index.html">Steelworks Crater Maker</a>.</p>
+<div class="sims" id="sims" aria-label="Simulator modules"></div>
+<p>Twin automated steelworks stand on an exposed iron ore body, drawn as a cutaway so the drill galleries, water lines and drains show beneath the ground. Sparks, smoke, steam and dust are particles computed on the graphics card. The molten runners and the water are a liquid simulation. Everything in the view, the callouts included, is drawn in WebGL.</p>
+<p>Read it as a game. Each station chooses a pace. The line can only move as fast as its slowest station, so running faster than your neighbours earns nothing and costs energy. Every common pace is an equilibrium. The controller’s job is to pick the best one and make it the one all stations expect. Then read it as the cost controller would: set the six paces below and find the lowest cost per tonne.</p>
+<div class="stage">
+<canvas id="plant" tabindex="0" role="img" aria-label="Three-dimensional cutaway of twin automated steelworks on an iron ore body: blast furnaces, casting line, robotic assembly bay, rollout yard, water works and underground services, with sparks, steam and molten metal."></canvas>
+<div class="hud"><select id="plantGo" aria-label="Go to a station"><option value="">Go to a station…</option></select><select id="plantMood" aria-label="Ambiance"><option value="day">Day</option><option value="dawn">Dawn</option><option value="dusk">Dusk</option><option value="night">Night</option><option value="cycle">Day and night cycle</option></select><button class="secondary" id="plantPlay" type="button">Pause plant</button><button class="secondary" id="plantTour" type="button" aria-pressed="true">Tour on</button><button class="secondary" id="plantFast" type="button" aria-pressed="false">Run stations unevenly</button><button class="secondary" id="plantLabels" type="button" aria-pressed="true">Labels on</button><button class="secondary" id="plantGate" type="button">Whole works</button></div>
+<button class="cta" id="plantStart" type="button">Start Steel Works</button>
+<p id="plantNote">The plant starts when this section comes into view, or when you press Start.</p>
+</div>
+<div class="score" id="score"></div>
+<p id="boardLine" class="bd-line"></p>
+<div class="stations" id="stations"></div>
+<p><button class="secondary" id="paceReset" type="button">Return every station to takt</button> <span class="muted" style="font-size:13px">Illustrative model. Tonnes, energy and cost are notional units.</span></p>
+<p class="muted">Drag to orbit, pinch or scroll to zoom. Tap “Labels on” in the view to hide the callouts. The model is your Steelworks on Ore diorama, laid out twice as mirrored twin works.</p>
+<button class="secondary" type="button" data-trace="Game theory">Open game theory and its 25 principles</button> <button class="secondary" type="button" data-trace="Scientific management">Open scientific management</button>
+</section>
+
+<style>
+#watchmaking .stage{position:relative;margin:16px 0 12px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f8f8ff;height:min(66vh,600px)}
+#watchmaking .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#watchmaking .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#watchmaking .labels button{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--brass);background:#fff;color:var(--ink);white-space:nowrap;will-change:transform;border-radius:2px;font-family:var(--body);box-shadow:none}
+#watchmaking .ztag{display:flex;align-items:center;gap:7px;padding:3px 8px 3px 3px;font:500 11px/1 var(--body)}
+#watchmaking .ztag b{font:500 11px/1 var(--mono);background:var(--brass);color:#fff;padding:4px 5px;border-radius:1px}
+#watchmaking .ztag.compact{padding:3px}#watchmaking .ztag.compact span{display:none}
+#watchmaking .pin{width:22px;height:22px;border-radius:50%;padding:0;font:500 10.5px/1 var(--mono);display:grid;place-items:center}
+#watchmaking .pin:hover,#watchmaking .pin.on{background:var(--brass);color:#fff}
+#watchmaking .tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--brass);color:#fff;font-size:12px;padding:5px 9px;border-radius:2px;white-space:nowrap;z-index:5}
+#watchmaking .tip b{font:500 11px var(--mono);opacity:.75;margin-right:5px}
+#watchmaking .hud{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:2}
+#watchmaking .hud button{pointer-events:auto;padding:6px 10px;font:500 12.5px/1.2 var(--body);white-space:nowrap;flex:none}
+#watchmaking .hud button[aria-pressed="true"]{background:var(--brass);color:#fff;border-color:var(--brass)}
+#wmStart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+#wmNote{position:absolute;inset:auto 10px 10px 10px;margin:0;font:12px/1.45 var(--mono);color:var(--muted);pointer-events:none;max-width:none}
+#wmFig{min-height:3.2em;font-size:15px}
+#wmFig b{font-weight:600;color:var(--ink)}
+@media (max-width:640px){#watchmaking .hud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#watchmaking .hud::-webkit-scrollbar{display:none}}
+</style>
+<section id="watchmaking">
+<p class="eyebrow">Horology · Scientific management · workshop</p>
+<h2><a href="watchmaking/index.html">Swiss Watch Manufacturing</a></h2>
+<p class="lede">The Wisemen Atelier · <a href="watchmaking/index.html">open the full workshop</a></p>
+<p>Through the eighteenth and much of the nineteenth century, Swiss watches were made by <i>établissage</i>. Specialists in the Jura made one part or performed one operation, often in workshops at home, and an <i>établisseur</i> gathered the parts and assembled the watch. In 1876 the Swiss sent Jacques David, chief engineer of Longines, to the Centennial Exhibition in Philadelphia. He found American factories making watches by machine, and his report warned that the Swiss trade would be lost unless it changed. The factory and its machine tools then spread through the Swiss watch districts. A house that makes its own movements is still called a <i>manufacture</i>. <a href="https://watkinsr.id.au/david.html">David’s report, in Richard Watkins’s translation</a></p>
+<p>The Wisemen Atelier is a manufacture made small: one building that takes metal from ore to a finished, timed watch. Smelting and forging stand at the far end, behind brick and across an open breezeway. The watchmaker sits at the other end in filtered north light, bent over a movement with a loupe at his eye. Thirty-seven numbered stations stand between them in the order the work travels.</p>
+<div class="stage" id="wmStage">
+<canvas tabindex="0" role="img" aria-label="A cut-away model of the workshop. From left to right: smelting yard, hot shop, breezeway, finishing bay, machine room, wash lock and bench room, where a watchmaker sits at his bench working on a movement."></canvas>
+<div class="labels"></div><div class="tip" hidden></div>
+<div class="hud"><button class="secondary" type="button" data-wm="all" aria-pressed="true">Whole shop</button><button class="secondary" type="button" data-wm="watchmaker" aria-pressed="false">The watchmaker</button><button class="secondary" type="button" data-wm="plan" aria-pressed="false">From above</button><button class="secondary" type="button" id="wmNum" aria-pressed="false">Figure numbers</button></div>
+<button class="cta" id="wmStart" type="button">Open the workshop</button>
+<p id="wmNote">The workshop opens when this section comes into view, or when you press the button.</p>
+</div>
+<div class="score" id="wmScore"></div>
+<p id="wmFig" class="muted" aria-live="polite"></p>
+<p><a class="cta" href="watchmaking/index.html#plan">Measured plan and all 37 machines</a> <a class="cta ghost" href="watchmaking/index.html#journal">Thirty essays on materials and mechanisms</a></p>
+<button class="secondary" type="button" data-trace="Horology">Trace horology</button> <button class="secondary" type="button" data-trace="Scientific management">Open scientific management</button>
+</section>
+<!-- sda:section:begin -->
+<style>
+#staredecisisarts .stage{position:relative;margin:16px 0 12px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f8f8ff;height:min(66vh,600px)}
+#staredecisisarts .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+#staredecisisarts .labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#staredecisisarts .labels button{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--brass);background:#fff;color:var(--ink);white-space:nowrap;will-change:transform;border-radius:2px;font-family:var(--body);box-shadow:none}
+#staredecisisarts .rtag{display:flex;align-items:center;gap:7px;padding:3px 8px 3px 3px;font:500 11px/1 var(--body)}
+#staredecisisarts .rtag b{font:500 11px/1 var(--mono);background:var(--brass);color:#fff;padding:4px 5px;border-radius:1px}
+#staredecisisarts .rtag.compact{padding:3px}#staredecisisarts .rtag.compact span{display:none}
+#staredecisisarts .labels .pin{width:22px;height:22px;border-radius:50%;padding:0;font:500 10.5px/1 var(--mono);display:grid;place-items:center}
+#staredecisisarts .labels .pin:hover,#staredecisisarts .labels .pin.on{background:var(--brass);color:#fff}
+#staredecisisarts .tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--brass);color:#fff;font-size:12px;padding:5px 9px;border-radius:2px;white-space:nowrap;z-index:5}
+#staredecisisarts .tip b{font:500 11px var(--mono);opacity:.75;margin-right:5px}
+#staredecisisarts .hud{position:absolute;left:10px;top:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none;z-index:2}
+#staredecisisarts .hud button{pointer-events:auto;padding:6px 10px;font:500 12.5px/1.2 var(--body);white-space:nowrap;flex:none;background:#fff;color:var(--ink)}
+#staredecisisarts .hud button[aria-pressed="true"]{background:var(--brass);color:#fff;border-color:var(--brass)}
+#staredecisisarts #sdaStart{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2}
+#staredecisisarts #sdaNote{position:absolute;inset:auto 10px 10px 10px;margin:0;font:12px/1.45 var(--mono);color:var(--muted);pointer-events:none;max-width:none}
+#staredecisisarts #sdaFig{min-height:3.2em;font-size:15px}
+#staredecisisarts #sdaFig b{font-weight:600;color:var(--ink)}
+@media (max-width:640px){#staredecisisarts .hud{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#staredecisisarts .hud::-webkit-scrollbar{display:none}}
+</style>
+<section id="staredecisisarts">
+<p class="eyebrow">Film production · Game design · Scientific management</p>
+<h2><a href="staredecisisarts/index.html">StareDecisisArts</a></h2>
+<p class="lede">A film and game studio of ten offices · <a href="staredecisisarts/index.html">open the studio</a></p>
+<p>In 1991 Steven D. Katz published <i>Film Directing Shot by Shot</i>. It teaches a director to see the film before shooting it: storyboards, staging, coverage and the moving camera, worked out frame by frame. The storyboard itself came from Disney’s story department in the early 1930s. <a href="https://en.wikipedia.org/wiki/Storyboard">Storyboard, Wikipedia</a></p>
+<p>StareDecisisArts is an invented studio of ten people at ten computers, each in their own office. You run one production, a film or a game, and try to sell as many copies as you can without overspending, missing the quality bar or breaking the team. A new game starts on the studio’s own project, <i>Civil Wars</i>: an original space-opera video game in which nine moons that share one ring of ice go to war over who owns the water. Creative chances arrive with a price in weeks and money, and the game shows what the same weeks would have earned elsewhere. Rules you decide become precedent: cheap to follow, costly to overturn.</p>
+<div class="stage" id="sdaStage">
+<canvas tabindex="0" role="img" aria-label="A cut-away model of a studio with ten offices on two sides of a corridor. Back row, west to east: kitchen, producer, director, writer, storyboard artist, cinematographer. Front row, east to west: animator, programmer, editor, sound designer, QA lead, then the screening room. Each person sits at a desk with two screens."></canvas>
+<div class="labels"></div><div class="tip" hidden></div>
+<div class="hud"><button class="secondary" type="button" data-sda="all" aria-pressed="true">Whole studio</button><button class="secondary" type="button" data-sda="office" aria-pressed="false">One office</button><button class="secondary" type="button" data-sda="plan" aria-pressed="false">From above</button><button class="secondary" type="button" id="sdaNum" aria-pressed="false">Figure numbers</button></div>
+<button class="cta" id="sdaStart" type="button">Open the studio</button>
+<p id="sdaNote">The studio opens when this section comes into view, or when you press the button.</p>
+</div>
+<div class="score" id="sdaScore"></div>
+<p id="sdaFig" class="muted" aria-live="polite"></p>
+<p><a class="cta" href="staredecisisarts/index.html">Run the studio</a> <a class="cta ghost" href="staredecisisarts/plan.html">Measured plan and all ten offices</a> <a class="cta ghost" href="staredecisisarts/progress.html">Production record</a></p>
+<button class="secondary" type="button" data-trace="Film production: story boarding and cinematography">Trace film production</button> <button class="secondary" type="button" data-trace="Scientific management">Open scientific management</button>
+</section>
+<!-- sda:section:end -->
+<section id="particularization">
+<p class="eyebrow">Geometry · Computer graphics · method</p>
+<h2><a href="agp.html">Adaptive Geometric Particularization</a></h2>
+<p class="lede">Detail only where the eye needs it · <a href="agp.html">open the specimens</a></p>
+<p>Every model on these pages starts as plain boxes, cylinders and spheres. Adaptive geometric particularization cuts them finer only where the surface bends, where an edge is still too long, or where the view matters most. The choice is made edge by edge, so the faces on either side always agree and no crack can open. Each new point is then set out or in along its normal by a fixed sum of finer and weaker bands. Nothing moves and nothing is simulated.</p>
+<p>The same steps give the offshore platforms their welded plate and slipformed concrete, lay sand ripples and cobbles over the seabed, grow the rocks, raise the mountains of the globe, and put skin and the folds of a coat on the watchmaker in the atelier. The specimens page lets you turn each one, change the levels, the scale, the relief and the triangle budget, and see the mesh. <b>New:</b> blue specimens, two cars, two aircraft, a motorcycle, a small house and a carbine with every accessory, each over ten thousand triangles, fly together from simulated particles and can be scattered and reassembled.</p>
+<p><b>New · the car.</b> The same steps now dress the 1,001 parts of the Saguenay, the car on the <a href="#aurivane">Aurivane</a> pages. Smoothing follows the sharp edges the modeller drew and stays within 2° of the modeller’s normals. That ended a saw-tooth bulge along the rim of the hood: the parts held back to stop it fell from 343 to 12. At the high setting the 95th-percentile error on screen is 0.51 pixel, and under one pixel at medium. Run backwards, the method becomes the progressive mesh that rebuilds the car in the particle reconstruction.</p>
+</section>
+<section id="aurivane">
+<p class="eyebrow">Industrial design · Geometry · Computer graphics</p>
+<h2><a href="aurivane/index.html">Aurivane</a></h2>
+<p class="lede">An invented Canadian marque and its first car, the Saguenay · <a href="aurivane/index.html">open the factory</a></p>
+<div class="sims" aria-label="Aurivane pages"><a href="aurivane/index.html">Factory</a><a href="aurivane/saguenay.html">Configurator</a><a href="aurivane/drive.html">Drive</a><a href="aurivane/bespoke.html">Bespoke Canada</a><a href="aurivane/blueprint.html">Technical sheets B01–B08</a><a href="aurivane/reconstruct.html">Particle reconstruction</a><a href="aurivane/notes.html">WebGPU notes</a></div>
+<p>Aurivane is a carmaker that does not exist, named for the Saguenay fjord in Quebec. Its first automobile, the Saguenay, is a four-door SUV modelled in Blender to eight technical sheets, with a hybrid drive and a V8 and a V12 built part by part to one bill of materials. Seven pages show it: the mega-factory that builds it, a configurator, a first-person drive on a circuit, a dealer game set across Canada, the eight sheets, a reconstruction of the body from particles, and notes on the WebGPU renderer the pages share, with WebGL 2 where WebGPU is missing.</p>
+<p>The reconstruction gives no particle a target. Each one falls along a distance field towards the body, pushes its neighbours away, splits where the surface is thinly covered and dies where it is crowded. It stops once it is within 0.2 mm of the surface. Then the surface is rebuilt by particularization run backwards: the car starts coarse and gains detail one vertex split at a time, each split blended in so nothing jumps. The work of preparing the splits, and their number, grow almost in proportion to the size of the mesh.</p>
+<div class="score"><div><b>262,144</b>particles locked</div><div><b>99.3%</b>of the surface covered</div><div><b>7%</b>spread in neighbour spacing</div><div class="best"><b>4.64 mm</b>worst error at 10,000 triangles</div></div>
+<p class="muted" style="font-size:14px">At 10,000 triangles marching cubes, the usual way to turn points into a surface, is up to 95.7 mm out on the painted panels, or 50.1 mm once its built-in offset is allowed for. The particle figures are from the highest tier, measured with a software renderer. Aurivane, the Saguenay and its builder, Laurentide Vehicle Works, are invented: no real company, plant or agreement is shown.</p>
+</section>
+<section id="drivelab">
+<p class="eyebrow">Mechanics · Computation · Accounting</p>
+<h2><a href="drivelab/index.html">Particle Car Drive Lab</a></h2>
+<p class="lede">One car, configured, driven and built as a firm · <a href="drivelab/index.html">open the lab</a></p>
+<div class="sims" aria-label="Drive Lab pages"><a href="drivelab/index.html#drive">Drive</a><a href="drivelab/index.html#configure">Configure</a><a href="drivelab/index.html#console">Console</a><a href="drivelab/index.html#firm">Firm</a><a href="research/value-chain-accounting-cycle.pdf">Research note (PDF)</a></div>
+<p>An SUV rebuilt in Blender from particles: seed spheres grow, relax and fill the body until no empty voxel is left, and the fused skin is faired until no edge is sharper than 30°. Drive it on a kerbed circuit with an on-screen joystick and gas and brake buttons, the keyboard, or a game controller. The car follows a dynamic bicycle model at 240 steps a second, with load transfer, a friction circle on each axle, differentials, traction control and ABS.</p>
+<p>Every system can be specified: engine, gearbox and final drive, the driven wheels and torque split, the power steering’s assist and ratio, spring rates, damping and anti-roll bars, tyres and brakes, the speakers and their equalizer, and the infotainment screen. The specification sheet computes 0–100 km/h and top speed from the same force model the car drives on. An in-car console draws a lidar map of the circuit as you drive, shows simulated vision boxes, and sizes an invented GPU with a roofline: peak = 2 × compute units × lanes × clock, and each task is capped at bandwidth × arithmetic intensity.</p>
+<p>The Firm tab is the newest topic in the index, <a href="#t-value-chain-and-the-accounting-cycle" data-trace="Value chain and the accounting cycle">the value chain and the accounting cycle</a>, made executable. The car’s bill of materials is bought, converted, completed, sold on credit and collected. Each event posts a balanced journal entry, the balance sheet is checked after it, and profit is annualized over the length of the cycle.</p>
+<div class="score"><div><b>712,525</b>particles in the standard build</div><div><b>0</b>empty voxels</div><div><b>0</b>edges sharper than 30°</div><div class="best"><b>A = L + E</b>after every event</div></div>
+<p class="muted" style="font-size:14px">Costs in the Firm tab are illustrative, not supplier quotes. The GPU module is invented, and vision boxes come from the simulator’s own objects, not from a neural network. The car is inspired by a production SUV but is a concept, not the manufacturer’s design.</p>
+</section>
+
+<style>
+.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 22px}
+.modules a{border-top:3px solid var(--brass);padding:13px 0 4px;text-decoration:none;color:inherit}
+.modules b{display:block;font:600 25px/1.1 var(--display);margin-bottom:4px}
+.modules span{display:block;color:var(--muted);font-size:15px}
+.modules a.new{border-top-color:var(--copper)}
+</style>
+<section id="collection">
+<p class="eyebrow">Collection</p>
+<h2>Explore the collection</h2>
+<div class="modules">
+<a data-live="cge.html" href="#"><b>CGE country films</b><span>Watch the original films and trace general equilibrium from Ricardo and Walras to contemporary policy models.</span></a>
+<a data-live="atlas.html" href="#"><b>Discovery atlas</b><span>Follow connections between ideas across twenty-one centuries.</span></a>
+<a data-live="gallery.html" href="#"><b>People index</b><span>Find a historical figure, biography and image record.</span></a>
+<a data-live="princeton.html" href="#"><b>Princeton collection</b><span>Read original works on proof and computation alongside the two Princeton Companions.</span></a>
+<a href="https://threshold-geonosis-field-atlas.adilsoncandundo.chatgpt.site/mathematics.html"><b>Mathematics in the Field Atlas</b><span>See how mathematical ideas become measurements and representations in an interactive atlas.</span></a>
+<a class="new" href="https://cge-observatory-atlas.adilsoncandundo.chatgpt.site"><b>CGE Observatory · World Atlas</b><span>Economies on a globe, comparisons from 1950 to 2026, and a three-sector scenario studio.</span></a>
+<a class="new" href="https://equilibrium-atlas-neural.adilsoncandundo.chatgpt.site"><b>Equilibrium Atlas · Neural CGE Lab</b><span>Eighty economies and fifty industries, with neural previews checked against the solver.</span></a>
+<a class="new" href="watchmaking/index.html#journal"><b>Wisemen — A Journal of Horology</b><span>Thirty essays on materials, mechanisms and the workshop, now kept under Swiss Watch Manufacturing.</span></a>
+<a class="new" href="https://wisemen-watch-lab-oscillator.adilsoncandundo.chatgpt.site"><b>The mathematics of a watch</b><span>A spring, a swing, a second. The oscillator that drives this page.</span></a>
+<a class="new" href="https://digital-conductor-addy.adilsoncandundo.chatgpt.site"><b>Digital Conductor</b><span>Hear an orchestral score and follow every part, measure and note.</span></a>
+<a class="new" href="https://claude.ai/artifact/9DvAUoZfEm2E4kXh2GLirc"><b>Steelworks Crater Maker</b><span>A companion steelworks exhibit, filed under scientific management.</span></a>
+<a class="new" href="aurivane/index.html"><b>Aurivane · the Saguenay</b><span>An invented Canadian marque: a factory, a configurator, a drive, a dealer game, eight technical sheets and a particle reconstruction.</span></a>
+<a class="new" href="https://claude.ai/artifact/1yuCCV44twYJRfYSbovhYB"><b>Atlas of Financial Theory</b><span>Pricing, portfolios, derivatives, markets and algorithms, one theory to a page.</span></a>
+<!-- sda:card:begin --><a class="new" href="staredecisisarts/index.html"><b>StareDecisisArts</b><span>Ten people at ten computers make one film or one game. Sell as many copies as you can.</span></a><!-- sda:card:end -->
+</div>
+</section>
+
+<style>
+.clock{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.clock canvas{background:#0d1826;width:100%;height:auto;aspect-ratio:1.85;border:1px solid var(--line2);border-radius:4px}
+.train{font:13px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--line2);padding-top:10px;margin-top:10px}
+.train b{color:var(--brass);font-weight:500}
+@media(max-width:760px){.clock{grid-template-columns:1fr}}
+.speech blockquote{margin:20px 0;padding-left:22px;border-left:3px solid var(--brass);font:500 clamp(20px,2.1vw,24px)/1.45 var(--display);max-width:840px}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}
+#shelf a{background:rgba(125,153,255,.1);border:1px solid var(--line2);padding:13px;text-decoration:none;color:var(--ink);border-radius:3px}
+#shelf a:nth-child(3n+2){background:rgba(31,58,138,.13)}
+</style>
+<section class="clock" id="time">
+<div>
+<p class="eyebrow">Horology</p>
+<h2>The mathematics of time</h2>
+<p>A balance wheel turns through an angle <i>θ</i>. If the spring’s restoring torque is proportional to this angle, a freely oscillating wheel obeys <i>Iθ″ + κθ = 0</i>. Here <i>I</i> is the wheel’s moment of inertia and <i>κ</i> the spring’s torsional stiffness. Its ideal period is <i>T = 2π√(I/κ)</i>. A working watch loses energy to friction and receives small impulses through its escapement. <a href="https://openstax.org/books/university-physics-volume-1/pages/15-4-pendulums">Derivation in <cite>University Physics</cite>, §15.4</a></p>
+<p>Count seven ticks in the diagram. The 30-tooth wheel advances 7/30 of a turn, the 22-tooth wheel reverses through 7/22 of a turn, and the 14-tooth wheel makes half a turn in the first wheel’s direction. One tooth passes each point of contact per tick. The balance marks the beat at the right.</p>
+<p class="train">The wall keeps real time. Escape wheel <b>20</b> teeth, one tooth per two beats · pinion <b>10</b> → seconds wheel <b>60</b> · <b>10</b> → <b>75</b> · <b>10</b> → minute wheel <b>80</b> · motion work <b>12</b> → <b>36</b>, <b>10</b> → <b>40</b> for the hour wheel. Hidden clock reads <b id="hiddenTime">--:--:--</b>.</p>
+<button class="secondary" type="button" data-trace="Measurement of time">Trace time measurement</button> <button class="secondary" type="button" data-trace="Horology">Trace horology</button>
+</div>
+<canvas id="balance" role="img" aria-label="A wheel train moving in steps beside an oscillating balance and hairspring"></canvas>
+</section>
+
+<section class="speech">
+<p class="eyebrow">Königsberg, 1930</p>
+<h2>David Hilbert on the purpose of science</h2>
+<p>Königsberg radio address, 1930. In this passage Hilbert recounts Poincaré’s disagreement with Tolstoy and invokes Jacobi. The English rendering below was supplied by Adilson Candundo. The linked MAA article gives access to the broadcast and a separate transcript.</p>
+<blockquote><p>The great mathematician Poincare once sharply disagreed with Tolstoy's declaration that the proposition "science for the sake of science" would be silly.</p><p>The achievements of industry for example would not have seen the light of the world if only applied people had existed and if uninterested fools had failed to promote these achievements.</p><p>The honor of the human spirit, so said the famous Konigsburg mathematician Jacobi, is the only goal of all science. We ought not believe those who today, with a philosophical air and reflective tone, prophesy the decline of culture, and are pleased with themselves in their own ignorance. For us there is no ignorance, especially not, in my opinion, for the natural sciences.</p><p>Instead of this silly ignorance, on the contrary let our fate be: "We must know, we will know".</p></blockquote>
+<a href="https://maa.org/math-values/radio-speeches-traffic-patterns-and-teaching-mathematics-with-its-history/">Read the Mathematical Association of America’s account and follow its link to the recording</a>
+</section>
+
+<section id="princeton-references">
+<p class="eyebrow">Reference</p>
+<h2>Three guides to the mathematics</h2>
+<p>For the history of mathematical proof, start with §II.6 (p. 129) of <cite>The Princeton Companion to Mathematics</cite>, edited by Timothy Gowers with June Barrow-Green and Imre Leader (Princeton University Press, 2008). The next chapter follows the disputes over foundations. <a href="https://press.princeton.edu/books/hardcover/9780691118802/the-princeton-companion-to-mathematics">Publisher’s edition</a> · <a href="https://assets.press.princeton.edu/chapters/c8350.pdf">Contents</a></p>
+<p>For the balance wheel above, read §IV.2 (p. 181) on ordinary differential equations and §IV.19 (p. 374) on classical mechanics in <cite>The Princeton Companion to Applied Mathematics</cite>, edited by Nicholas J. Higham (Princeton University Press, 2015). These chapters explain how a physical assumption becomes an equation whose predictions can be tested. <a href="https://press.princeton.edu/books/hardcover/9780691150390/the-princeton-companion-to-applied-mathematics">Publisher’s edition</a> · <a href="https://assets.press.princeton.edu/chapters/c10592.pdf">Contents</a></p>
+<p>For the plain accounts on this page, the source is <cite>Mathematics: Its Content, Methods and Meaning</cite>, edited by A. D. Aleksandrov, A. N. Kolmogorov and M. A. Lavrent’ev, in the three-volume English translation edited by S. H. Gould (1963–1964). Each topic lists the chapters it draws on. Where the book has no chapter on a subject, the account says so.</p>
+</section>
+
+<section>
+<p class="eyebrow">Shelves</p>
+<h2>Reading shelves</h2>
+<p>The supplied covers guide the collection. Choose a topic to open its history and sources.</p>
+<div id="shelf"></div>
+</section>
+
+<style>
+.support{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,36px)}
+.amounts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.support form .bar{max-width:none}
+.state{font:12.5px/1.5 var(--mono);color:var(--muted);margin-top:8px}
+.state.ok{color:#1f7a36}.state.err{color:#b3261e}
+@media(max-width:760px){.support{grid-template-columns:1fr}}
+footer{background:#141c32;border-top:1px solid var(--line);color:#d5dbe6;padding:24px max(16px,5vw);font-size:14px}
+summary{cursor:pointer;font:600 22px var(--display)}
+</style>
+<section id="support">
+<p class="eyebrow">Support</p>
+<h2>Keep the Index open</h2>
+<div class="support">
+<div>
+<h3>Give once or monthly</h3>
+<p class="muted">Payments are taken by Stripe on its own page. This site never sees a card number.</p>
+<div class="amounts" id="donate"></div>
+<p class="state" id="payState"></p>
+</div>
+<div>
+<h3>Letters from the Index</h3>
+<p class="muted">New topics and exhibits, sent occasionally. You confirm by email before anything is sent, and every letter carries a one-click unsubscribe.</p>
+<p><a class="cta" id="newsLink" href="https://mathindex-mail.ample.run/subscribe_form.html?token=799babcdc037" target="_blank" rel="noopener">Subscribe to the letters</a></p>
+<p class="state" id="newsState">The sign-up form opens on its own page.</p>
+</div>
+</div>
+</section>
+
+<details><summary>How the index treats origins and evidence</summary><p>Curated histories connect dated developments to their sources. The latest item in a trail is the most recent example included. Independent inventions, surviving texts and modern formulations can have different dates. A trail ends at its earliest documented witness in this collection. Live searches retrieve additional literature and dated passages for inspection. To see why the kind of evidence matters, compare the <a href="https://doi.org/10.1103/PhysRevLett.1.105">1958 measurement of caesium frequency</a> with the <a href="https://www.bipm.org/en/committees/cg/cgpm/13-1967/resolution-1">1967 definition of the second</a>. The first result carried experimental uncertainty. The later agreement made the number of periods in one second exact.</p><p>Save a topic record as JSON to retain source links, dates and your research notes. Notes are stored in this browser. External searches depend on their providers’ availability.</p></details>
+</main>
+<footer>Mathematical Index · Adilson Candundo · <span id="footNote">Gear wall, hidden clock and foundry run in your browser.</span></footer>
+
+<script src="config.js"></script>
+<script src="wall.js" defer></script>
+<script src="index.js" defer></script>
+<script type="module">
+const wm = document.getElementById('watchmaking');
+if (wm) import('./watchmaking/js/home.js').then(m => m.mountHome(wm)).catch(e => { console.error(e); const n = document.getElementById('wmNote'); if (n) n.textContent = 'The workshop could not load in this browser.'; });
+</script>
+<!-- sda:mount:begin -->
+<script type="module">
+const sda = document.getElementById('staredecisisarts');
+if (sda) import('./staredecisisarts/js/home.js').then(m => m.mountHome(sda)).catch(e => { console.error(e); const n = document.getElementById('sdaNote'); if (n) n.textContent = 'The studio could not load in this browser.'; });
+</script>
+<!-- sda:mount:end -->
+</body>
+</html>

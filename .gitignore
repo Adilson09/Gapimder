@@ -6,3 +6,6 @@ output/sim/*.glb
 output/*/sim/*.glb
 output/*/Particle_Car.glb
 output/detailed/Particle_Car.blend
+
+# Mathematical Index: Drive Lab cars are deployed from sim/*.glb
+mathematical-index/drivelab/*.glb

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Swiss watch manufacturing in the Mathematical Index: one compact workshop that takes a watch from ore to the bench, with the Wisemen horology essays.">
+<title>Swiss Watch Manufacturing · Mathematical Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../type.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js"}}</script>
+<style>
+/* A page of the Mathematical Index: its one type set (type.css) and its austere white-on-white look with deep blue.
+   Plan: one living plate (the shop, cut open) across the full width, then a quiet reading column.
+   Steel blue marks the clean bench end, ruby the fire end. Light only, by choice. */
+:root{
+  color-scheme:light;
+  --paper:#ffffff; --white:#ffffff; --ghost:#f8f8ff; --ink:#151a24; --muted:#56606e; --line:rgba(31,58,138,.2);
+  --accent:#1f3a8a; --clean:#2a6a92; --heat:#c2384d;
+  --shell:min(1240px,calc(100% - 48px));
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.04;text-wrap:balance;letter-spacing:0}
+h1{font-size:clamp(44px,5.8vw,78px)} h2{font-size:clamp(32px,3.6vw,48px)} h3{font-size:25px;line-height:1.15}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+button{font:inherit;color:inherit;cursor:pointer}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{width:var(--shell);margin-inline:auto}
+.eyebrow{font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.deck{font:500 22px/1.4 var(--serif);color:var(--muted);max-width:56ch}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.skip{position:fixed;left:12px;top:-60px;background:var(--ink);color:#fff;padding:10px 14px;z-index:50}.skip:focus{top:10px}
+[hidden]{display:none!important}
+section{scroll-margin-top:84px}
+.sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px 56px;align-items:end;padding:88px 0 34px}
+.sec-head .eyebrow{grid-column:1/-1}
+@media (max-width:820px){.sec-head{grid-template-columns:1fr;padding:64px 0 26px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<style>
+.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.site-header .shell{display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand b{font:700 24px/1 var(--serif);letter-spacing:.01em;display:block}
+.brand small{font:500 10px/1 var(--mono);letter-spacing:.16em;display:block;margin-top:6px;color:var(--accent)}
+.site-header nav{display:flex;gap:4px 20px;flex-wrap:wrap;font-size:13px}
+.site-header nav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.site-header nav a:hover,.site-header nav a[aria-current]{color:var(--accent);border-color:var(--accent)}
+</style>
+<header class="site-header"><div class="shell">
+  <a class="brand" href="../index.html#watchmaking" aria-label="Back to the Mathematical Index">
+    <span><b>Mathematical Index</b><small>SWISS WATCH MANUFACTURING</small></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#atelier">The atelier</a><a href="#plan">Plan</a><a href="#machines">Machines</a><a href="#parts">Parts</a><a href="#watch">The watch</a><a href="#journal">Journal</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<div id="home">
+
+<style>
+.hero-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:14px 56px;align-items:end;padding:44px 0 26px}
+.hero-head .eyebrow{grid-column:1/-1}
+.hero-head h1 em{font-style:italic;color:var(--accent)}
+@media (max-width:820px){.hero-head{grid-template-columns:1fr;padding:30px 0 20px}}
+.plate{display:grid;grid-template-columns:minmax(0,1fr) 372px;height:clamp(440px,66vh,680px);border-block:1px solid var(--line);background:var(--ghost)}
+.stage{position:relative;overflow:hidden;min-width:0}
+.plate canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y;outline-offset:-3px}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.labels button{position:absolute;left:0;top:0;pointer-events:auto;border:1px solid var(--accent);background:var(--white);color:var(--ink);white-space:nowrap;will-change:transform}
+.ztag{display:flex;align-items:center;gap:7px;padding:3px 8px 3px 3px;border-radius:2px;font:500 11px/1 var(--sans)}
+.ztag b{font:500 11px/1 var(--mono);background:var(--accent);color:#fff;padding:4px 5px;border-radius:1px}
+.ztag.compact{padding:3px}.ztag.compact span{display:none}
+.ztag:hover{border-color:var(--accent)}.ztag:hover b{background:var(--accent)}
+.pin{width:22px;height:22px;border-radius:50%;padding:0;font:500 10.5px/1 var(--mono);display:grid;place-items:center}
+.pin:hover,.pin.on{background:var(--accent);border-color:var(--accent);color:#fff;z-index:2}
+.tip{position:absolute;left:0;top:0;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;padding:5px 9px;border-radius:2px;white-space:nowrap;z-index:5}
+.tip b{font:500 11px var(--mono);opacity:.75;margin-right:5px}
+.plate-cap{position:absolute;right:24px;top:16px;text-align:right;font:400 11px/1.5 var(--mono);color:var(--muted);letter-spacing:.04em;pointer-events:none;max-width:40ch}
+.plate-cap b{font-weight:500;color:var(--ink);letter-spacing:.12em}
+.plate-cap{transition:opacity .3s}.stage.near .plate-cap{opacity:0}
+.zoom{position:absolute;left:24px;bottom:18px;display:flex;align-items:center;gap:6px}
+.zoom button{width:34px;height:34px;border:1px solid var(--accent);background:var(--white);border-radius:2px;font:400 18px/1 var(--mono)}
+.zoom button:hover{background:var(--accent);color:#fff}
+.zoom span{font-size:12px;color:var(--muted);margin-left:6px;padding:4px 8px;background:rgba(248,248,255,.86);border-radius:2px}
+.card{position:relative;overflow:auto;background:var(--white);border-left:1px solid var(--line);padding:26px 24px 22px;display:grid;gap:12px;align-content:start;font-size:14.5px;line-height:1.55}
+.card .k{font:500 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent);padding-right:64px}
+.card h3{font-size:28px}
+.card .why{border-left:2px solid var(--clean);padding-left:10px;color:var(--muted)}
+.card .why b{display:block;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--clean);margin-bottom:2px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.card li a{font:600 18px/1.25 var(--serif)}
+.card .nav{position:absolute;right:16px;top:18px;display:flex;gap:4px}
+.card .nav button{width:26px;height:26px;border:1px solid var(--line);background:var(--white);border-radius:2px;font:14px/1 var(--mono);padding:0}
+.card .nav button:hover{border-color:var(--ink)}
+.key{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.key i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+@media (max-width:900px){.plate{grid-template-columns:1fr;height:auto}.stage{height:min(60vh,440px)}.card{border-left:0;border-top:1px solid var(--line);overflow:visible}.plate-cap{display:none}.zoom{left:14px;bottom:12px}.zoom span{display:none}}
+.controls{display:grid;gap:14px;padding:18px 0 0}
+.strip{display:flex;gap:2px;font-size:12px}
+.strip button{flex:var(--len) 1 0;min-width:0;border:0;border-top:4px solid var(--z);background:color-mix(in srgb,var(--z) 13%,var(--white));padding:8px 8px 9px;text-align:left;display:grid;gap:2px;overflow:hidden}
+.strip button b{font:500 11px var(--mono)}
+.strip button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip button small{font:400 10.5px var(--mono);color:var(--muted)}
+.strip button:hover,.strip button[aria-pressed=true]{background:color-mix(in srgb,var(--z) 30%,var(--white))}
+.strip button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent)}
+.strip-cap{display:flex;justify-content:space-between;font:400 11px var(--mono);color:var(--muted);margin-top:-8px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1px solid var(--accent);background:var(--white);padding:8px 14px;border-radius:3px;font-size:13px}
+.btn:hover{background:rgba(31,58,138,.07)}
+.btn[aria-pressed=true]{background:var(--accent);color:#fff}
+.tools .gap{flex:1}
+@media (max-width:640px){.strip button span,.strip button small{display:none}.strip button{text-align:center;padding:8px 2px}}
+</style>
+<section class="hero" id="atelier" aria-labelledby="hero-h">
+  <div class="shell hero-head">
+    <p class="eyebrow">Swiss watch manufacturing / the Wisemen Atelier</p>
+    <h1 id="hero-h">From ore to watch, in <em>seventeen metres.</em></h1>
+    <p class="deck">A manufacture, in the Swiss sense, made small: every part of the watch is made under one roof. The fire is at one end and the watchmaker at the other, with every machine a hand maker needs set between them in the order the work travels.</p>
+  </div>
+  <div class="plate" id="plate">
+    <div class="stage" id="stage">
+    <canvas tabindex="0" role="img" aria-label="A cut-away model of the workshop. From left to right: smelting yard, hot shop, breezeway, finishing bay, machine room, wash lock and bench room, where a watchmaker sits at his bench working on a movement."></canvas>
+    <div class="labels"></div>
+    <div class="tip" hidden></div>
+    <p class="plate-cap"><b>PLATE I.</b> The atelier with its roof and north wall removed. Fire to the left, bench to the right.</p>
+    <div class="zoom"><button type="button" id="zoom-out" aria-label="Zoom out">&minus;</button><button type="button" id="zoom-in" aria-label="Zoom in">+</button><span>Drag to turn the model. Click a machine.</span></div>
+    </div>
+    <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+  <div class="shell controls">
+    <div class="strip" id="strip" role="group" aria-label="Rooms, drawn to their real lengths"></div>
+    <div class="strip-cap"><span>&larr; fire, smoke, grit</span><span>each room is drawn to its real length</span><span>filtered air, the bench &rarr;</span></div>
+    <div class="tools">
+      <button class="btn" type="button" data-view="all" aria-pressed="true">Whole shop</button>
+      <button class="btn" type="button" data-view="watchmaker" aria-pressed="false">The watchmaker</button>
+      <button class="btn" type="button" data-view="plan" aria-pressed="false">From above</button>
+      <span class="gap"></span>
+      <button class="btn" type="button" id="t-num" aria-pressed="false">Figure numbers</button>
+      <button class="btn" type="button" id="t-air" aria-pressed="true">Air path</button>
+    </div>
+  </div>
+</section>
+
+<style>
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin:0}
+.facts div{padding:22px 22px 24px 0;border-right:1px solid var(--line);margin-right:22px}
+.facts div:last-child{border:0;margin:0}
+.facts dt{font:600 clamp(38px,4vw,56px)/1 var(--serif)}
+.facts dt small{font:400 15px var(--mono);margin-left:4px;color:var(--muted)}
+.facts dd{margin:8px 0 0;font-size:14px;color:var(--muted);max-width:26ch}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding-top:34px}
+.rules h3{margin-bottom:8px}.rules p{color:var(--muted);font-size:15px}
+.rules .mono{color:var(--accent);font-size:11px;letter-spacing:.12em;display:block;margin-bottom:10px}
+@media (max-width:820px){.facts{grid-template-columns:1fr 1fr}.facts div{border-right:0;margin:0;border-bottom:1px solid var(--line)}.rules{grid-template-columns:1fr;gap:26px}}
+</style>
+<section class="shell" id="rule" aria-labelledby="rule-h">
+  <div class="sec-head">
+    <p class="eyebrow">The rule of the shop</p>
+    <h2 id="rule-h">Heat and dirt travel one way, away from the bench.</h2>
+    <p class="deck">A watch is finished in thousandths of a millimetre. One grain of abrasive or one flake of forge scale in a pivot hole undoes the work, so the plan is a single line with the dirtiest work at one end and the cleanest at the other.</p>
+  </div>
+  <dl class="facts" id="facts"></dl>
+  <div class="rules">
+    <div><span class="mono">RULE 1</span><h3>The fire is furthest.</h3><p>Smelting, melting, forging and hardening sit behind brick at the far end, across an open breezeway that no wall or roof space connects to the clean rooms. On a real site, put that end downwind.</p></div>
+    <div><span class="mono">RULE 2</span><h3>Air moves one way.</h3><p>Filtered air enters above the bench and leaves through the extractor in the finishing bay. Pressure falls room by room, so an open door leaks clean air out and never lets dust in. The hot shop draws its own air and sends it up its own chimney.</p></div>
+    <div><span class="mono">RULE 3</span><h3>Parts come in washed.</h3><p>Work moves toward the bench and is washed and measured in the lock before it gets there. Abrasive, oil and swarf stop at that counter. Nothing dirty has a reason to pass it.</p></div>
+  </div>
+</section>
+
+<style>
+.plan-wrap{overflow-x:auto;border:1px solid var(--line);background:var(--white)}
+#plan-svg{display:block;min-width:900px;width:100%;height:auto;font-family:var(--mono)}
+#plan-svg .m{cursor:pointer}
+#plan-svg .m rect{fill:var(--white);stroke:var(--ink);stroke-width:1}
+#plan-svg .m text{font-size:9.5px;fill:var(--ink);text-anchor:middle;dominant-baseline:central;font-weight:500}
+#plan-svg .m:hover rect,#plan-svg .m.on rect,#plan-svg .m:focus-visible rect{fill:var(--accent);stroke:var(--accent)}
+#plan-svg .m:hover text,#plan-svg .m.on text,#plan-svg .m:focus-visible text{fill:#fff}
+#plan-svg .m:focus-visible{outline:none}
+#plan-svg .m.stop rect{stroke:var(--accent);stroke-width:2.2}
+.plan-note{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:13px;color:var(--muted);padding:12px 0 0}
+.plan-note i{display:inline-block;width:22px;height:0;border-top:2px solid var(--ink);vertical-align:middle;margin-right:8px}
+</style>
+<section class="shell" id="plan" aria-labelledby="plan-h">
+  <div class="sec-head">
+    <p class="eyebrow">Plate II / measured plan</p>
+    <h2 id="plan-h">Fifty-six square metres under roof.</h2>
+    <p class="deck">Seventeen metres long and four deep, with one straight walkway through every door. Machines stand against the back wall, benches under the north light. Select any numbered footprint to see it in the model.</p>
+  </div>
+  <div class="plan-wrap"><svg id="plan-svg" role="img" aria-labelledby="plan-h"></svg></div>
+  <p class="plan-note"><span><i></i>Solid wall</span><span><i style="border-top:1px solid var(--clean)"></i>Glazed north front</span><span><i style="border-top:1.5px dashed var(--muted)"></i>Walkway through all doors</span><span><i style="border-top:2px solid var(--accent)"></i>Route of the selected part</span></p>
+</section>
+
+<style>
+.zone-block{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:12px 48px;padding:26px 0;border-top:1px solid var(--line)}
+.zone-block:first-of-type{border-top:1px solid var(--accent)}
+.zone-id{display:flex;gap:12px;align-items:baseline}
+.zone-id b{font:500 13px var(--mono);background:var(--z);color:#fff;padding:3px 7px;border-radius:1px}
+.zone-block .meta{font:400 12px var(--mono);color:var(--muted);margin-top:8px}
+.zone-block .note{font-size:14px;color:var(--muted);margin-top:6px;max-width:32ch}
+.mlist{display:grid;margin:0;padding:0;list-style:none}
+.mlist button{display:grid;grid-template-columns:34px minmax(0,5fr) minmax(0,8fr);gap:4px 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 6px 11px 0;align-items:baseline}
+.mlist li:last-child button{border-bottom:0}
+.mlist .n{font:500 12px var(--mono);color:var(--muted)}
+.mlist .name{font:600 21px/1.2 var(--serif)}
+.mlist .does{font-size:14px;color:var(--muted)}
+.mlist button:hover .name,.mlist button.on .name{color:var(--accent)}
+.mlist button:hover .n,.mlist button.on .n{color:var(--accent)}
+@media (max-width:820px){.zone-block{grid-template-columns:1fr}.mlist button{grid-template-columns:30px 1fr}.mlist .does{grid-column:2}}
+</style>
+<section class="shell" id="machines" aria-labelledby="mach-h">
+  <div class="sec-head">
+    <p class="eyebrow">Index of figures</p>
+    <h2 id="mach-h">Every machine, from the cleanest room to the dirtiest.</h2>
+    <p class="deck">Thirty-seven stations cover the whole making of a watch: stock, fire, turning, cutting, finishing, washing, measuring, assembly and timing. Select one to find it in the model.</p>
+  </div>
+  <div id="mach-list"></div>
+</section>
+
+<style>
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.part{display:grid;grid-template-columns:64px 1fr;gap:6px 12px;align-items:start;text-align:left;background:var(--white);border:1px solid var(--line);padding:12px;border-radius:2px}
+.part img{width:64px;height:64px;border-radius:1px;grid-row:span 3;background:#454d59}
+.part .name{font:600 19px/1.15 var(--serif)}
+.part .meta{font:400 11px var(--mono);color:var(--muted)}
+.part .len{font:500 12px var(--mono);color:var(--accent)}
+.part:hover{border-color:var(--accent)}
+.part[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.route-out{margin-top:20px;border:1px solid var(--accent);background:var(--white);padding:18px 20px;display:grid;gap:10px}
+.route-out h3 small{font:400 12px var(--mono);color:var(--muted);margin-left:10px;letter-spacing:0}
+.route-out ol{display:flex;flex-wrap:wrap;gap:6px 4px;margin:0;padding:0;list-style:none;font-size:13px;align-items:center}
+.route-out li{display:flex;align-items:center;gap:4px}
+.route-out li+li::before{content:"\2192";color:var(--muted);margin-right:2px}
+.route-out li button{border:1px solid var(--line);background:var(--ghost);border-radius:2px;padding:3px 8px 3px 4px;display:flex;gap:6px;align-items:center}
+.route-out li button b{font:500 10.5px var(--mono);background:var(--accent);color:#fff;border-radius:50%;min-width:20px;height:20px;display:grid;place-items:center}
+.route-out li button:hover{border-color:var(--accent)}
+.route-out p{color:var(--muted);font-size:14px}
+</style>
+<section class="shell" id="parts" aria-labelledby="parts-h">
+  <div class="sec-head">
+    <p class="eyebrow">Follow a part</p>
+    <h2 id="parts-h">Twelve parts, and how far each one walks.</h2>
+    <p class="deck">Parts from the Daniels Component Atlas, each traced through the stations that make it. The distance is measured along the walkway on the plan above. Select a part to draw its route on the plan and in the model.</p>
+  </div>
+  <div class="parts" id="part-list"></div>
+  <div class="route-out" id="route-out" aria-live="polite"></div>
+</section>
+
+<style>
+.watch{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:48px;align-items:start}
+.panels{display:grid;gap:14px;min-width:0}
+.panel{border:1px solid var(--line);background:var(--white);min-width:0}
+.panel>header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:13px}
+.panel>header b{font:500 10.5px/1 var(--mono);letter-spacing:.1em;background:var(--accent);color:#fff;padding:5px 7px;border-radius:1px;white-space:nowrap}
+@media (max-width:520px){.panel>header em{display:none}}
+.panel>header em{margin-left:auto;font:400 11px var(--mono);font-style:normal;color:var(--muted)}
+.film-box{position:relative;aspect-ratio:16/10;background:#14181d;display:grid;place-items:center;overflow:hidden}
+.film-box video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#14181d}
+.film-wait{color:#c9d5d9;text-align:center;padding:24px;display:grid;gap:8px;max-width:46ch}
+.film-wait b{font:500 11px var(--mono);letter-spacing:.14em;color:#8fa3ab}
+.film-wait span{font:500 20px/1.4 var(--serif)}
+.film-box::before,.film-box::after{content:"";position:absolute;background:#2a333b}
+.film-box::before{left:0;right:0;top:50%;height:1px}.film-box::after{top:0;bottom:0;left:50%;width:1px}
+.film-box.live::before,.film-box.live::after{display:none}
+.film-wait{position:relative;z-index:1;background:#14181d}
+.watch-fig{display:grid;grid-template-columns:2fr 1fr;gap:8px;padding:8px;background:#16191f}
+.watch-fig img{width:100%;height:100%;object-fit:cover}
+.watch-fig img:first-child{grid-row:span 2}
+.panel figcaption{font:400 11px/1.5 var(--mono);color:var(--muted);padding:9px 12px;border-top:1px solid var(--line)}
+.watch-notes{position:sticky;top:90px}
+.watch dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;margin:22px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+.watch dt{font:500 13px var(--mono);white-space:nowrap}.watch dd{margin:0;color:var(--muted)}
+.watch p{color:var(--muted);max-width:56ch}.watch p+p{margin-top:12px}
+@media (max-width:820px){.watch{grid-template-columns:1fr;gap:26px}.watch-notes{position:static}}
+</style>
+<section class="shell" id="watch" aria-labelledby="watch-h">
+  <div class="sec-head">
+    <p class="eyebrow">On the bench</p>
+    <h2 id="watch-h">What he is working on: the W01.</h2>
+    <p class="deck">The movement in the holder under his loupe belongs to the Wisemen W01, an automatic perpetual-calendar study. Its case rests on the cushion at his left hand.</p>
+  </div>
+  <div class="watch">
+    <div class="panels">
+      <figure class="panel" id="film">
+        <header><b>FILM</b><span>On the bench</span><em id="film-state">No film loaded</em></header>
+        <div class="film-box" id="film-box">
+          <div class="film-wait"><b>FILM &middot; WAITING</b><span>The recording for this panel has not arrived yet. When it does, it plays here on its own, without sound, as soon as the panel is on screen.</span></div>
+        </div>
+      </figure>
+      <figure class="panel" id="watch-panel">
+        <header><b>WATCH</b><span>The Wisemen W01</span><em>hero, dial, back</em></header>
+        <div class="watch-fig">
+          <img src="img/w01-hero.jpg" alt="The W01 wristwatch: steel case, navy chapter ring, curved gold bridges over an open movement, day and month subdials." width="1000" height="1143">
+          <img src="img/w01-dial.jpg" alt="The W01 dial seen square on." width="900" height="900">
+          <img src="img/w01-back.jpg" alt="The W01 seen from the back." width="800" height="800">
+        </div>
+        <figcaption>Renders from the W01 Blender assembly. The mechanism is an original visualisation design and the dimensions are design assumptions, not a production specification.</figcaption>
+      </figure>
+    </div>
+    <div class="watch-notes">
+      <p>Everything in the shop exists to make and finish parts like these: plates and bridges from the jig borer, wheels from the cutting engine, steelwork hardened at the far end of the building and black-polished three doors from the bench.</p>
+      <dl>
+        <dt>819</dt><dd>individually numbered model items, each with a function, material and subsystem</dd>
+        <dt>42 mm</dt><dd>steel case on a three-piece bracelet</dd>
+        <dt>1,461 days</dt><dd>stored in a traditional 48-month calendar programme, with February running 28, 28, 28, 29</dd>
+        <dt>2100</dt><dd>the first year it will need correcting by hand</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.chips button{border:1px solid var(--line);background:var(--white);padding:8px 14px;border-radius:2px;font-size:13px}
+.chips button small{font:400 11px var(--mono);color:var(--muted);margin-left:6px}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}.chips button[aria-pressed=true] small{color:#c9d5d9}
+.essays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;border-top:1px solid var(--accent)}
+.essay{display:grid;gap:7px;padding:22px 0;border-bottom:1px solid var(--line);text-decoration:none;align-content:start}
+.essay .meta{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.essay h3{font-size:28px}
+.essay p{color:var(--muted);font-size:15px}
+.essay .at{font:400 12px var(--mono);color:var(--clean)}
+.essay:hover h3{color:var(--accent)}
+@media (max-width:820px){.essays{grid-template-columns:1fr}}
+</style>
+<section class="shell" id="journal" aria-labelledby="jour-h">
+  <div class="sec-head">
+    <p class="eyebrow" id="jour-count">The journal</p>
+    <h2 id="jour-h">Materials.</h2>
+    <p class="deck" id="jour-deck">From ore and scrap to finished watchwork: the industrial routes, microstructures, heat treatment, inspection and surface processes behind the part.</p>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter essays"></div>
+  <div class="essays" id="essays"></div>
+</section>
+
+</div>
+
+<style>
+.reader{padding:44px 0 30px}
+.reader .back{font-size:13px;display:inline-block;margin-bottom:30px}
+.reader header{max-width:820px}
+.reader header h1{font-size:clamp(40px,5vw,66px);margin:14px 0 16px}
+.stations{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px;font-size:13px}
+.stations span{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--clean)}
+.stations button{border:1px solid var(--accent);background:var(--white);border-radius:2px;padding:5px 10px 5px 5px;display:flex;gap:7px;align-items:center;font-size:13px}
+.stations button b{font:500 10.5px var(--mono);background:var(--accent);color:#fff;border-radius:50%;min-width:20px;height:20px;display:grid;place-items:center}
+.stations button:hover{border-color:var(--accent)}.stations button:hover b{background:var(--accent)}
+.r-grid{display:grid;grid-template-columns:minmax(0,700px) minmax(0,1fr);gap:56px;margin-top:40px;align-items:start}
+.r-body section{padding:0 0 30px;scroll-margin-top:90px}
+.r-body h2{font-size:32px;margin-bottom:14px}
+.r-body p{font:17px/1.68 var(--sans);margin-bottom:14px}
+.r-body .num{font:500 11px var(--mono);color:var(--accent);letter-spacing:.1em;display:block;margin-bottom:8px}
+.citation{font:500 11px var(--mono);text-decoration:none;color:var(--clean);vertical-align:2px}
+.table-wrap{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--ink);padding:8px 14px 8px 0;color:var(--muted)}
+td{border-bottom:1px solid var(--line);padding:10px 14px 10px 0;vertical-align:top}
+ol.steps{margin:16px 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;font-size:15.5px}
+ol.steps li::before{content:counter(s);font:500 12px var(--mono);color:var(--accent);padding-top:3px}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;font:italic 500 22px/1.4 var(--serif);margin:18px 0}
+.equation{overflow-x:auto;padding:14px 0;margin:10px 0;border-block:1px solid var(--line);font-size:17px}
+.calc{border:1px solid var(--accent);background:var(--white);padding:20px 22px;margin:4px 0 34px;display:grid;gap:12px}
+.calc p{font:15px/1.5 var(--sans);color:var(--muted);margin:0}
+.calc label{font:500 12px var(--mono);color:var(--muted);display:grid;gap:6px}
+.calc input{font:16px var(--mono);padding:9px 10px;border:1px solid var(--line);border-radius:2px;background:var(--ghost);color:var(--ink);width:100%;min-width:0}
+.calc .row{display:flex;gap:8px;flex-wrap:wrap}.calc .row input{flex:1 1 180px}
+.calc .row3{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.calc output{font:600 21px/1.35 var(--serif)}
+.proof{font-size:15px;color:var(--muted);margin:12px 0}.proof b{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.proof ol{margin:8px 0 0;padding-left:20px;display:grid;gap:6px}
+.r-side{display:grid;gap:28px;position:sticky;top:90px;font-size:14px}
+.r-side figure{border:1px solid var(--line);background:var(--white);padding:12px}
+.r-side figcaption{font-size:12.5px;color:var(--muted);margin-top:10px}
+.r-side figcaption b{display:block;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);margin-bottom:3px}
+.r-side h4{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.r-side dl{margin:0;display:grid;gap:10px}.r-side dt{font:600 18px var(--serif)}.r-side dd{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.r-side .pages{display:flex;flex-wrap:wrap;gap:6px}
+.r-side .pages span{font:400 12px var(--mono);border:1px solid var(--line);padding:4px 8px;border-radius:2px;background:var(--white)}
+.refs{border-top:1px solid var(--accent);margin-top:16px;padding-top:20px}
+.refs ol{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:14px}
+.refs li{display:grid;grid-template-columns:44px 1fr}.refs li b{font:500 11px var(--mono);color:var(--clean)}
+.refs a{overflow-wrap:anywhere}
+.r-next{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);margin-top:40px;padding-top:22px;font:600 21px/1.25 var(--serif)}
+.r-next small{display:block;font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.r-next a{text-decoration:none;max-width:44%}.r-next a:hover{color:var(--accent)}.r-next a:last-child{text-align:right;margin-left:auto}
+@media (max-width:980px){.r-grid{grid-template-columns:1fr;gap:30px}.r-side{position:static}}
+</style>
+<article class="shell reader" id="reader" hidden></article>
+</main>
+
+<style>
+.site-footer{margin-top:96px;background:#141c32;color:#d5dbe6;padding:40px 0 56px;font-size:14px}
+.site-footer .shell{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:36px}
+.site-footer b.w{font:700 26px var(--serif);display:block;margin-bottom:8px;color:#fff}
+.site-footer p{color:#aeb8c9}
+.site-footer h4{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;color:#fff}
+.site-footer ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.site-footer a{color:#d5dbe6}
+@media (max-width:820px){.site-footer .shell{grid-template-columns:1fr}}
+</style>
+<footer class="site-footer"><div class="shell">
+  <div><b class="w">Mathematical Index</b><p>Swiss Watch Manufacturing &middot; the Wisemen Atelier.<br>Adilson Candundo.</p><p style="margin-top:14px">Essays from the Wisemen horology journal: an 1881 source with a modern editorial edition, 2026.</p></div>
+  <div><h4>Elsewhere in the Index</h4><ul>
+    <li><a href="../index.html#watchmaking">Swiss Watch Manufacturing</a></li>
+    <li><a href="../index.html#time">The mathematics of time</a></li>
+    <li><a href="../index.html#foundry">Steel Works</a></li>
+    <li><a href="../index.html#knowledge">Topic search</a></li>
+    <li><a href="../about.html">About</a></li>
+  </ul></div>
+  <div><h4>About this exhibit</h4><p>The shop is a design study, not a building specification. Machine sizes are typical bench and floor footprints. Part imagery comes from the Daniels Component Atlas (WJ-GD-001), a modern supplement whose geometry is inferred from photographs. The watch is the Wisemen W01 study. Page numbers in the essays refer to the 1881 handbook, which is not reproduced here.</p></div>
+</div></footer>
+
+<noscript><p class="shell" style="padding:20px 0">This journal draws its workshop model, plan and essays with JavaScript. Please enable it to read them.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

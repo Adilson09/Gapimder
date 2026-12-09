@@ -196,8 +196,8 @@ Promise.all(['data/lineages.json', 'data/time.json', 'data/additions.json'].map(
     card.append(elt('span', no(t), 'no'), elt('b', t.title), elt('span', add.explain[t.title]?.lead || ''), elt('em', `${t.steps.length} entries · ${t.steps[t.steps.length - 1].date} → ${t.steps[0].date}`)); $('catalogue').append(card);
     const dl = $('topiclist'); for (const s of [t.title, ...t.aliases]) { const o = elt('option'); o.value = s; dl.append(o); }
   }
-  trace(fromAddress() || library[0].title, true);
-  addEventListener('hashchange', () => { const q = fromAddress(); if (q && norm(q) !== norm($('query').value)) trace(q, true); });
+  { const asked = fromAddress(); trace(asked || library[0].title, !asked); }
+  addEventListener('hashchange', () => { const q = fromAddress(); if (q && norm(q) !== norm($('query').value)) trace(q); });
 }).catch(() => { $('results').append(elt('p', 'The topic records could not be loaded. Reload the page to try again.')); });
 
 // ---------- the movement readout ----------

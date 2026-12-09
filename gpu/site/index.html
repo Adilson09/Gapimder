@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATC-1 Blueprint Assembly</title>
+<meta name="claude:search" content="An interactive WebGPU blueprint of a GPU test-chip programme: scroll through eight assembly stations from NAND gates to a tile, the die, the QFN package, the bring-up board, a production graphics card and the wafer, with parts lifting apart in white line on blueprint blue, then two stations for what the hardware runs: the Aurivane Saguenay car on a rolling road, driven live by a fixed-step physics model, and the Aurivane aircraft factory line replaying the player's saved management game. A configurator recomputes throughput, bandwidth, roofline, die count, yield and card cost live. Similar to a car configurator or factory tour, with linked manufacturing specifications.">
+<meta name="description" content="Scroll-driven WebGPU blueprint of the ATC-1 twin-core test chip (ADAPT-16 + CGPU-4) and its production reference card, with the Aurivane car and aircraft factory running live on the same table, a configurator and the full specification register.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/blueprint.css">
+<script src="../../assets/models.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/webgpu":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.webgpu.js","three/tsl":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.tsl.js"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 8h4v4H8zM14 8h4v4h-4zM8 14h4v4H8zM14 14h4v4h-4z" fill="currentColor"/></svg>ATC-1</a>
+  <nav aria-label="Site">
+    <a href="index.html" aria-current="page">Assembly</a>
+    <a href="#configurator">Configurator</a>
+    <a href="specs.html">Specifications</a>
+    <a href="#register">Register</a>
+    <a href="../../index.html">Aurivane</a>
+  </nav>
+</header>
+
+<main class="story" id="story">
+  <nav class="chapters" aria-label="Chapters">
+    <a href="#overview">Overview</a><a href="#nand">NAND to GPU</a><a href="#tile">Tile</a><a href="#mesh">Core</a><a href="#die">Die</a><a href="#package">Package</a><a href="#board">Board</a><a href="#wafer">Wafer</a><a href="#production">Production card</a><a href="#car">Car</a><a href="#factory">Factory</a><a href="#lineup">Lineup</a><a href="#alternatives">Alternatives</a><a href="#configurator">Configurator</a>
+  </nav>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-label="3D blueprint of the assembly stations"></canvas>
+    <div class="scrim"></div>
+    <div class="tags" id="tags"></div>
+    <div class="loading" id="loading"><div><span id="loading-text">Loading the drafting table</span><div class="bar"><i id="loading-bar"></i></div></div></div>
+  </div>
+
+  <section class="ch hero" id="overview" data-view="overview" data-station="">
+    <div class="card">
+      <h1>One die, two GPUs, one honest experiment</h1>
+      <p class="lede">ATC-1 puts the ADAPT dataflow processor and a conventional SIMT GPU on the same piece of silicon, with the same arithmetic, the same memory and separate power rails, so the ADAPT proposition can finally be measured rather than argued.</p>
+      <dl class="figs">
+        <div><dt>Die</dt><dd>6.5 × 6.5 <small>mm, GF180MCU</small></dd></div>
+        <div><dt>Each core</dt><dd>6.4 <small>GFLOP/s at 50 MHz</small></dd></div>
+        <div><dt>Programme</dt><dd>≈ 1.30 <small>M USD to results</small></dd></div>
+        <div><dt>Register</dt><dd>30 / 30 <small>documents, Rev A</small></dd></div>
+      </dl>
+      <p class="src">Scroll to walk the drafting table from a NAND gate to a 350 W graphics card. Built from the supplied GPU Theory Index (ADAPT, CGPU) and Universal GPU Engineering register; every figure traces to <a href="specs.html">the specifications</a>.</p>
+    </div>
+  </section>
+
+  <section class="ch" id="nand" data-view="nand" data-station="stack">
+    <div class="card">
+      <h2>From NAND to a graphics processor</h2>
+      <p>NAND is functionally complete: NOT, AND, OR and XOR follow, then adders, multiplexers, flip-flops, the fused multiply-add, SIMD lanes, schedulers and clusters. Eight layers separate a transistor from a GPU.</p>
+      <p>ATC-1 is built from foundry standard cells, not NAND gates. The NAND chain is kept as a proof: NAND-only netlists of an adder, a mux, a flip-flop and a multiplier are formally checked equal to the RTL.</p>
+      <p class="src">Volume 03 §4.1 · source: CGPU §1–2</p>
+    </div>
+  </section>
+
+  <section class="ch" id="tile" data-view="tile" data-station="tile">
+    <div class="card">
+      <h2>One ADAPT tile, lifted apart</h2>
+      <p>Every tile shares a shell: a five-port router with two virtual channels, a 1 KiB scratchpad, 64 dataflow instructions of 48 bits, and a dependency scheduler that fires an instruction when its operands arrive. The datapath on top changes with the tile type.</p>
+      <dl class="figs">
+        <div><dt>Router hop</dt><dd>2 <small>cycles</small></dd></div>
+        <div><dt>Instruction</dt><dd>48 <small>bits</small></dd></div>
+        <div><dt>Vector tile</dt><dd>4 <small>BF16 FMA lanes</small></dd></div>
+        <div><dt>Tensor tile</dt><dd>4 × 4 <small>systolic MACs</small></dd></div>
+      </dl>
+      <p class="src">Volume 02 §3.1–3.2 · volume 03 §2</p>
+    </div>
+  </section>
+
+  <section class="ch" id="mesh" data-view="mesh" data-station="mesh">
+    <div class="card">
+      <h2>Two cores with identical hardware</h2>
+      <p>West: ADAPT-16, a 4 × 4 mesh of seven tile types, memory tiles at the edge and dataflow tiles in the centre. East: CGPU-4, four SIMT clusters with warps of 32. Each core has exactly 32 FMA lanes, 32 systolic MACs, 2 ray-intersection pipes and 30 KiB of SRAM.</p>
+      <p>Only the organisation differs, which is the ADAPT hypothesis. ADAPT pays about 245 kGE more for routers and schedulers; results are reported per mm² as well as raw.</p>
+      <dl class="figs">
+        <div><dt>Peak, each core</dt><dd>128 <small>FLOP/cycle</small></dd></div>
+        <div><dt>Ridge point</dt><dd>64 <small>FLOP/byte</small></dd></div>
+      </dl>
+      <p class="src">Volume 02 §2–3 · volume 05 §2.1</p>
+    </div>
+  </section>
+
+  <section class="ch" id="die" data-view="die" data-station="die">
+    <div class="card">
+      <h2>The die</h2>
+      <p>6.5 mm square on GlobalFoundries 180 nm through an open-PDK shared run. 25.3 mm² of cells and SRAM fill 78 % of the core, leaving room for the mesh wiring. Each core's supplies enter on its own side, so energy per operation is measured at its own rail.</p>
+      <dl class="figs">
+        <div><dt>Sign-off</dt><dd>40 <small>MHz slow corner</small></dd></div>
+        <div><dt>Power</dt><dd>&lt; 0.5 <small>W, no heatsink</small></dd></div>
+        <div><dt>Pads</dt><dd>88 <small>40 signal, 48 supply</small></dd></div>
+        <div><dt>Yield model</dt><dd>0.92 <small>at D₀ 0.2 cm⁻²</small></dd></div>
+      </dl>
+      <p class="src">Volume 05 · volume 04 §2 · volume 09 §4</p>
+    </div>
+  </section>
+
+  <section class="ch" id="package" data-view="pkg" data-station="pkg">
+    <div class="card">
+      <h2>Package: QFN-88</h2>
+      <p>The die sits on an exposed paddle tied to ground; 88 gold wires of 25 µm join its pads to the leads one-to-one. Plastic parts go to the benchmark campaign, five air-cavity parts to failure analysis, the first three dies straight onto boards.</p>
+      <p>Flip-chip was rejected: bumping and a substrate would cost more than the whole shared run for a 0.5 W chip.</p>
+      <p class="src">Volume 06 §3</p>
+    </div>
+  </section>
+
+  <section class="ch" id="board" data-view="board" data-station="board">
+    <div class="card">
+      <h2>ATB-1, the measuring board</h2>
+      <p>A socket takes any packaged ATC-1. Three adjustable regulators feed the ADAPT, CGPU and uncore rails through 0.1 Ω shunts into 20-bit energy monitors. An ECP5 FPGA with 32 MB of SDRAM plays external memory with programmable latency and bandwidth, so one board can mimic the compute-to-bandwidth ratio of any GPU.</p>
+      <dl class="figs">
+        <div><dt>BOM</dt><dd>≈ 104 <small>USD, socket ≈ 350</small></dd></div>
+        <div><dt>Telemetry</dt><dd>1 <small>kHz per rail</small></dd></div>
+      </dl>
+      <p class="src">Volume 07 §1, §3 · volume 08 §2</p>
+    </div>
+  </section>
+
+  <section class="ch" id="wafer" data-view="wafer" data-station="wafer">
+    <div class="card">
+      <h2>The wafer and the yield model</h2>
+      <p>A 200 mm wafer holds 626 whole ATC-1 sites with 3 mm edge exclusion and 0.1 mm scribe; a shared run returns only our slot. Red sites fail at the configured yield. Open the configurator to change the die, defect density and wafer size.</p>
+      <p>For the 600 mm² production die the supplied calculator assumed 70 % yield. The model gives 55–58 % for a whole die, and 80 % when 128 of 144 clusters are enough. So the production reference specifies spare clusters.</p>
+      <p class="src">Volume 01 Q6–Q7 · volume 09 §4</p>
+    </div>
+  </section>
+
+  <section class="ch" id="production" data-view="card" data-station="card">
+    <div class="card">
+      <h2>The production reference card</h2>
+      <p>CGPU-P is the source's 128 × 128 × 2.5 GHz configuration made buildable: a 600 mm² die with 16 spare clusters, 384-bit GDDR7 at 28 Gb/s, a 10-phase 278 A core regulator, a vapour chamber and three fans. ADAPT-P must fit the same card; its tile mix is fixed only after ATC-1 passes its gate.</p>
+      <dl class="figs">
+        <div><dt>Peak FP32</dt><dd>81.92 <small>TFLOPS</small></dd></div>
+        <div><dt>Bandwidth</dt><dd>1,344 <small>GB/s</small></dd></div>
+        <div><dt>Board power</dt><dd>350 <small>W</small></dd></div>
+        <div><dt>Unit cost</dt><dd>≈ 762 <small>USD (assumptions)</small></dd></div>
+      </dl>
+      <p class="src">Volume 02 §1.2 · volume 04 §2.3 · volume 07 §2, §4 · volume 10 §2</p>
+    </div>
+  </section>
+
+  <section class="ch" id="car" data-view="car" data-station="car">
+    <div class="card">
+      <h2>What the hardware runs: the Saguenay on a rolling road</h2>
+      <p>The table ends with the work these chips are for. The Saguenay is driven by the Aurivane car model: engine torque through seven gears and a 3.15 final drive, against drag, rolling resistance and the grip of the rear axle. It steps at a fixed 240 Hz whatever the frame rate, so the car is in the same state at the same simulated second on every screen. As you scroll, the body lifts to show the drivetrain.</p>
+      <dl class="figs" data-needs-models>
+        <div><dt>Speed</dt><dd><span id="car-speed">0</span> <small>km/h</small></dd></div>
+        <div><dt>Gear</dt><dd id="car-gear">1</dd></div>
+        <div><dt>Engine</dt><dd><span id="car-rpm">900</span> <small>rpm</small></dd></div>
+        <div><dt>Test driver</dt><dd><small id="car-pedal">throttle 0 %</small></dd></div>
+      </dl>
+      <table class="dec sweep" id="car-sweep"><thead><tr><th>Mass</th><th class="n">0–100 km/h</th><th class="n">Fixed steps</th></tr></thead><tbody></tbody></table>
+      <p class="small" id="car-bench"></p>
+      <p>A sensitivity sweep is many cars like this, each independent of the others: one GPU thread per variant in principle, checked against the CPU result within a stated tolerance. No GPU speed-up is claimed until it is measured on the same inputs.</p>
+      <p class="src">Car model: <a href="../../enterprise.html#drive">Aurivane Explore page</a>, <code>assets/models.js</code> · drivetrain catalogue entry SAG-DRV-7DCT · integration report, chapters 13 and 23 · a concept model, not validated vehicle dynamics</p>
+    </div>
+  </section>
+
+  <section class="ch" id="factory" data-view="factory" data-station="factory">
+    <div class="card">
+      <h2>What the hardware runs: the aircraft line</h2>
+      <p>The same table holds Aurivane’s aircraft plant from the bottleneck game. Fabrication feeds the wing hall and the fuselage line in parallel, then final assembly, interiors, paint and flight test. Each white token is an aircraft in work, and the station outlined in red is this month’s constraint. A wing bay shows a crew when someone runs it; blue blocks beside a station are line extensions.</p>
+      <p id="fac-src" data-needs-models></p>
+      <dl class="figs">
+        <div><dt>Month</dt><dd><small id="fac-month">–</small></dd></div>
+        <div><dt>Delivered</dt><dd id="fac-del">–</dd></div>
+        <div><dt>Open orders</dt><dd id="fac-open">–</dd></div>
+        <div><dt>Constraint</dt><dd><small id="fac-con">–</small></dd></div>
+      </dl>
+      <div class="seg"><button type="button" id="fac-play" aria-pressed="true">Pause</button><button type="button" id="fac-step">Next month</button><a class="btn" href="../../play.html">Play the bottleneck</a></div>
+      <p class="small" id="fac-bench"></p>
+      <p>Each counterfactual in the game’s debrief replays the firm on another seed, with nothing shared between runs: the Monte Carlo work the integration report gives to the GPU track. The books stay on the CPU in integer cents, so no account ever depends on GPU precision.</p>
+      <p class="src">Factory model: <code>assets/models.js</code> <code>M.bottleneck</code> · integration report, chapters 4, 5 and 23</p>
+    </div>
+  </section>
+
+  <section class="ch lineup" id="lineup" data-view="lineup" data-station="">
+    <div class="card">
+      <h2>The lineup</h2>
+      <p>Three items are specified for manufacture now; two production references wait for evidence. Select one to find it on the table.</p>
+      <div class="specs" id="lineup-strip"></div>
+      <p class="src" style="margin-top:10px">Volume 02 §1 · go/no-go rule in volume 01 §5</p>
+    </div>
+  </section>
+
+  <section class="ch alts" id="alternatives" data-view="alternatives" data-station="">
+    <div class="card">
+      <h2>Alternatives considered first</h2>
+      <p>Each decision was scored against the options before anything was specified.</p>
+      <div class="scroll"><table class="dec stack" id="decisions"><thead><tr><th>Question</th><th>Chosen</th><th>Rejected or deferred</th></tr></thead><tbody></tbody></table></div>
+      <p class="src" style="margin-top:10px">Volume 01 §4</p>
+    </div>
+  </section>
+
+  <section class="ch control" id="configurator" data-view="configurator" data-station="wafer">
+    <div class="cr">
+      <div class="pd" id="cr-controls">
+        <h2>Configurator</h2>
+        <p class="small" style="color:#b9cde3">Pick a starting point, then change any input. The wafer and card on the table follow.</p>
+        <div class="seg" id="presets" role="group" aria-label="Preset"></div>
+        <div id="ranges"></div>
+      </div>
+      <div class="cr-view" id="cr-view"><span>Live view: wafer and card</span></div>
+      <div class="pd">
+        <h3>Result</h3>
+        <dl class="kpis" id="kpis"></dl>
+        <p class="warn" id="warn"></p>
+        <h3>Roofline</h3>
+        <div class="fig" id="roof"><svg id="roof-svg" role="img" aria-label="Roofline: attainable throughput against arithmetic intensity"></svg></div>
+        <p class="small" style="color:#9fb6cf;margin-top:8px">Money inputs are assumptions (volume 10). Formulas match <code>models/gpu_model.py</code>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section class="band" id="register">
+  <h2>Specification register</h2>
+  <p>All 30 documents of the supplied register now exist at Revision A. ATC-1 and ATB-1 are specified for manufacture; production items are reference envelopes because leading-edge PDKs and recipes are proprietary.</p>
+  <div class="scroll"><table class="reg stack" id="reg"><thead><tr><th>ID</th><th>Document</th><th>Where</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band">
+  <div class="cols">
+    <div>
+      <h3>Corrections made to the sources</h3>
+      <ul>
+        <li>70 % yield at 600 mm² holds only with spare clusters; a whole die yields 55–58 % at D₀ 0.1 cm⁻².</li>
+        <li>The calculator's 512-bit × 28 Gb/s default contradicts CGPU §7 (384-bit × 24 Gb/s); one reference is used.</li>
+        <li>Efabless closed in 2025; the open-silicon route is now wafer.space, ChipFoundry or IHP shuttles.</li>
+        <li>1,000 Hz monitors shipped in 2026; the frame target is 1.000 ms, with 1,020 Hz as a stretch.</li>
+        <li>The NUPEA citation could not be found and is excluded from the specifications.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What would stop the programme</h3>
+      <p>ADAPT continues only if, on the same die, it is at least 1.3× faster or more energy-efficient on 4 of 7 benchmark kernels, without more than 1.1× the external traffic and without worse tail latency. Otherwise its tiles become accelerators beside a conventional GPU.</p>
+      <p><a href="specs.html#vol-01">Read the audit and the gate</a></p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <p>ATC-1 blueprint assembly · Revision A · 8 December 2026. An independent engineering reconstruction: no vendor RTL, masks or recipes are used or implied. Money figures are planning assumptions. 3D: three.js r181 WebGPU renderer with automatic WebGL 2 fallback. The car and the aircraft line run the Aurivane models from this repository; Aurivane, its Saguenay and its plant are fictional.</p>
+</footer>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

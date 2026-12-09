@@ -808,11 +808,14 @@
       if (x < 7) return [1, 0]; if (x < 9) return [0, 0.6]; if (x < 11) return [0.3, 0];
       if (x < 17) return [1, 0]; if (x < 19) return [0, 0.8]; if (x < 20) return [0, 0]; return [0.7, 0];
     },
-    zeroTo100(p) {
-      const s = car.create(), dt = 1 / 240;
-      while (s.v < 100 / 3.6 && s.t < 30) car.step(s, p, 1, 0, dt);
-      return s.t;
-    }
+    /* Full-throttle run to a target speed with an explicit result: a timeout is never reported as a time. */
+    accelerate(p, kmh, limit) {
+      const target = (kmh || 100) / 3.6, lim = limit || 30, s = car.create(), dt = 1 / 240;
+      while (s.v < target && s.t < lim) car.step(s, p, 1, 0, dt);
+      const reached = s.v >= target;
+      return { reached, t: reached ? s.t : null, limit: lim, steps: s.steps, v: s.v };
+    },
+    zeroTo100(p) { const r = car.accelerate(p, 100, 30); return r.reached ? r.t : Infinity; }
   };
   M.car = car;
 

@@ -251,6 +251,30 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
       await ctx.close();
     }
   } else console.log('SKIP  notes 3D checks: set THREE_DIR to a local three@0.181.0 package');
+  // Blueprint: the ATC-1 drafting table with the car and the aircraft line on it, on both backends.
+  if (THREE_DIR) {
+    for (const gl of [false, true]) {
+      const label = gl ? 'WebGL 2' : 'WebGPU';
+      const { ctx, page, errors } = await open(browser, base, 'gpu/site/index.html' + (gl ? '?gl' : ''), { width: 1280, height: 900, scheme: 'light' });
+      const ready = await page.waitForFunction(() => window.__atc && window.__atc.ready, null, { timeout: 60000 }).then(() => true, () => false);
+      check(`blueprint ${label}: the table is ready`, ready && (await page.evaluate(() => window.__atc.backend)) === label);
+      await page.evaluate(() => document.getElementById('car').scrollIntoView({ block: 'start' }));
+      const v1 = await page.textContent('#car-speed'); await sleep(1500); const v2 = await page.textContent('#car-speed');
+      check(`blueprint ${label}: the car drives on the rolling road`, +v2 > 0 && v1 !== v2, `${v1} → ${v2} km/h`);
+      check(`blueprint ${label}: the 0–100 sweep is filled`, (await page.$$('#car-sweep tbody tr')).length === 4 && /s$/.test((await page.textContent('#car-sweep tbody tr td:nth-child(2)')).trim()));
+      await page.evaluate(() => document.getElementById('factory').scrollIntoView({ block: 'start' }));
+      await sleep(400); const m1 = await page.textContent('#fac-month'); await sleep(3200); const m2 = await page.textContent('#fac-month');
+      check(`blueprint ${label}: the aircraft line replays month by month`, m1 !== m2 && /Year 1, month/.test(m2), `${m1} → ${m2}`);
+      if (!gl) {
+        await page.waitForFunction(() => /Web Worker/.test(document.getElementById('fac-bench').textContent), null, { timeout: 60000 }).catch(() => {});
+        check('blueprint: the factory benchmark runs in a Web Worker', /Web Worker/.test(await page.textContent('#fac-bench')));
+      }
+      check(`blueprint ${label}: no sideways overflow`, (await overflow(page)) <= 0);
+      check(`blueprint ${label}: no page errors`, !errors.length, errors.join(' | '));
+      await page.screenshot({ path: path.join(OUT, `blueprint-factory-${gl ? 'webgl2' : 'webgpu'}.png`) });
+      await ctx.close();
+    }
+  }
 
   await browser.close(); server.close();
   fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 2));

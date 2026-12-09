@@ -1,0 +1,16 @@
+{
+  runs: 1000,
+  months: 12000,
+  unbalancedClosingStatements: 0,
+  runsWithNegativeMonthlyCash: 0
+}
+Baseline seed 42: {
+  net: 303,
+  cash: 464.1,
+  delivered: 138,
+  onTimeRate: 1,
+  lateOpen: 0,
+  backlog: 39,
+  bays: 6,
+  hash: '3e4e2be0'
+}

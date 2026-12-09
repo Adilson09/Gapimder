@@ -1,0 +1,31 @@
+ID,Document,Status
+GPU-001,Product requirements,Required; not completed
+GPU-002,System architecture,Required; not completed
+GPU-003,ISA specification,Required; not completed
+GPU-004,Microarchitecture,Required; not completed
+GPU-005,Logic design,Required; not completed
+GPU-006,RTL source,Required; not completed
+GPU-007,Arithmetic design,Required; not completed
+GPU-008,Memory architecture,Required; not completed
+GPU-009,Graphics pipeline,Required; not completed
+GPU-010,Ray tracing architecture,Required; not completed
+GPU-011,Interconnect design,Required; not completed
+GPU-012,Clock architecture,Required; not completed
+GPU-013,Power architecture,Required; not completed
+GPU-014,Transistor-level design,Required; not completed
+GPU-015,Physical design,Required; not completed
+GPU-016,Timing specification,Required; not completed
+GPU-017,Process design kit,Required; not completed
+GPU-018,Mask layout,Required; not completed
+GPU-019,Fabrication specification,Required; not completed
+GPU-020,Packaging design,Required; not completed
+GPU-021,PCB engineering,Required; not completed
+GPU-022,Bill of materials,Required; not completed
+GPU-023,Thermal engineering,Required; not completed
+GPU-024,Firmware,Required; not completed
+GPU-025,Driver architecture,Required; not completed
+GPU-026,Verification,Required; not completed
+GPU-027,Manufacturing testing,Required; not completed
+GPU-028,Yield engineering,Required; not completed
+GPU-029,Reliability engineering,Required; not completed
+GPU-030,Production economics,Required; not completed

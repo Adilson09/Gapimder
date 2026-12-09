@@ -365,3 +365,14 @@ test('a heavier car accelerates more slowly', () => {
   assert.ok(heavy > light);
   assert.ok(light > 3 && heavy < 10);
 });
+
+test('a car that cannot reach the target reports a timeout, not a time', () => {
+  const ok = M.car.accelerate(M.car.params, 100, 30);
+  assert.ok(ok.reached && ok.t > 3 && ok.t < 10);
+  const weak = Object.assign({}, M.car.params, { mass: 60000 });
+  const r = M.car.accelerate(weak, 100, 5);
+  assert.equal(r.reached, false);
+  assert.equal(r.t, null);
+  assert.ok(r.v < 100 / 3.6);
+  assert.equal(M.car.zeroTo100(Object.assign({}, M.car.params, { mass: 1e7 })), Infinity);
+});

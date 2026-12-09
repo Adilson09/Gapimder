@@ -35,7 +35,7 @@
 </style>
 </head>
 <body>
-<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="research.html">Research</a><a href="notes.html">Engineering notes</a></nav></div></header>
+<header class="top"><div class="topin"><a class="mark" href="index.html">Aurivane</a><nav class="tnav" aria-label="Site"><a href="enterprise.html">Explore</a><a href="play.html">Play</a><a href="theory.html">Theory</a><a href="research.html">Research</a><a href="notes.html">Engineering notes</a><a href="gpu/site/index.html">Blueprint</a></nav></div></header>
 
 <div class="band dark hero"><div class="wrap">
   <div class="kicker">Aurivane</div>
@@ -52,7 +52,7 @@
 
 <div class="band"><div class="wrap cards four">
   <a class="card" href="enterprise.html"><h3>Explore the enterprise</h3><p>Manufacturing, engineering and global operations: the wing-hall constraint, the Saguenay as a parametric product, Circuit du Fjord telemetry and the Bespoke Canada dealership.</p><span class="go">Explore</span></a>
-  <a class="card" href="play.html"><h3>Play the simulation</h3><p>Twelve months to keep 150 aircraft a year flowing through a hall built for 131, with a CFO, a COO and a chief of staff reporting to you.</p><span class="go">Play</span></a>
+  <a class="card" href="play.html"><h3>Play the simulation</h3><p>Keep the aircraft flowing through a hall built for too few, month after month, with a CFO, a COO and a chief of staff reporting to you, until the firm fails or a buyer calls.</p><span class="go">Play</span></a>
   <a class="card" href="theory.html"><h3>Study the underlying theory</h3><p>A dealership month told events first and closed into statements, the Theory of Constraints, dealer unit economics and a regional demand model.</p><span class="go">Study</span></a>
   <a class="card" href="research.html"><h3>Read the research</h3><p>The firm as a hybrid system in three levels, after McCarthy’s Resource–Event–Agent model, with the literature classified paper by paper.</p><span class="go">Research</span></a>
 </div></div>
@@ -122,7 +122,7 @@
 <script>
 {
   const R=[
-    ['P0','Shared simulation state and data contracts','1–2 weeks','tested','One shared model module used by every page, the worker and the tests; a component data contract for the Saguenay'],
+    ['P0','Shared simulation state and data contracts','1–2 weeks','tested','One shared model module used by every page, the worker and the tests; a component data contract for the Saguenay. The ATC-1 blueprint drives its car and aircraft line from the same module'],
     ['P0','Events-first accounting engine (REA)','1–2 weeks','tested','Events and commitments recorded first; recognition rules derive balanced entries; month-end adjusting entries, year-end close, period statements and direct cash flow'],
     ['P0','Real-device performance validation','1 week','impl','A benchmark in the engineering notes measures any visitor’s device and copies the results; no real-device results collected yet'],
     ['P1','Factory capital investment and procurement','2 weeks','tested','The bottleneck: wing bays as capital spending, overtime, maintenance, hall wear and outsourced wing sets'],
@@ -130,6 +130,7 @@
     ['P1','Vehicle engineering and telemetry','2–4 weeks','tested','A 240 Hz longitudinal drivetrain model with live telemetry; tyres, suspension and the parametric configurator are proposed'],
     ['P1','Campaign objectives and assessment','2 weeks','impl','One of eight scenarios is playable, with a briefing, an assessment and same-seed counterfactuals'],
     ['P2','Competitor AI and endogenous markets','3–4 weeks','impl','A partial-equilibrium demand explorer with the Lerner pricing rule; no competitor AI yet'],
+    ['P1','Hardware blueprint for the simulations','2–3 weeks','tested','The ATC-1 drafting table in three.js r181 (WebGPU, WebGL 2 fallback): the chip from gate to card, then the Saguenay on a rolling road and the aircraft line replaying your saved game; CPU and Web Worker timings on the visitor’s device, no GPU speed-up claimed'],
     ['P2','Unified enterprise management dashboard','2 weeks','prop',''],
     ['P3','Multi-industry simulation framework','4–8 weeks','prop',''],
     ['P3','Instructor tools and multiplayer','4–8 weeks','prop','']

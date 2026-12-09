@@ -121,6 +121,7 @@ ttopic = {
  'exhibits': [
    {'label': 'Arithmetica Universalis', 'url': '#t-arithmetica-universalis-from-universal-arithmetic-to-arithmetic-processors', 'note': 'The processor these algorithms run on, built up from one gate.'},
    {'label': 'Index Manufacturing · decide by the numbers', 'url': 'nandtotetris/game/game.html', 'note': 'Alpha–beta and expected value at work: choose prices, capacity and designs month by month.'},
+   {'label': 'Serious Computerists and the Common Laws of Artificial Systems', 'url': 'common-laws/index.html', 'note': 'Ten organising principles and twenty-three subjects, each as problem, method and application, with a recursive ledger and demonstrations.'},
    {'label': 'Software capitalization', 'url': 'nandtotetris/capitalization.html', 'note': 'When the cost of writing software becomes an asset, stated as premises and conclusions.'},
  ],
  'steps': tsteps,

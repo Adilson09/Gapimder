@@ -1,0 +1,655 @@
+[
+ {
+  "id": "CL-001",
+  "date": "c. 300 BC",
+  "citation": "Euclid, Elements, Book VII, Propositions 1–2",
+  "url": "https://mathcs.clarku.edu/~djoyce/java/elements/bookVII/propVII2.html",
+  "classification": "Number theory",
+  "statement": "Repeated subtraction of the smaller from the larger yields the greatest common measure.",
+  "predecessors": [],
+  "subjects": [
+   "Algorithms"
+  ],
+  "principles": [
+   "Transformation"
+  ]
+ },
+ {
+  "id": "CL-002",
+  "date": "1202",
+  "citation": "Leonardo of Pisa, Liber Abaci (trans. L. E. Sigler, 2002)",
+  "url": "https://doi.org/10.1007/978-1-4613-0079-3",
+  "classification": "Recurrences",
+  "statement": "The rabbit problem defines the sequence in which each term is the sum of the two before.",
+  "predecessors": [],
+  "subjects": [
+   "Fibonacci numbers"
+  ],
+  "principles": [
+   "Recursion"
+  ]
+ },
+ {
+  "id": "CL-003",
+  "date": "1738",
+  "citation": "D. Bernoulli, Specimen theoriae novae de mensura sortis (trans. Econometrica 1954)",
+  "url": "https://doi.org/10.2307/1909829",
+  "classification": "Decision theory",
+  "statement": "The value of a gain is proportional to its logarithm, so a gamble is worth its expected utility.",
+  "predecessors": [],
+  "subjects": [
+   "Utility theory"
+  ],
+  "principles": [
+   "Utility"
+  ]
+ },
+ {
+  "id": "CL-004",
+  "date": "1740",
+  "citation": "L. Euler, De progressionibus harmonicis observationes (E43)",
+  "url": "https://doi.org/10.1090/spec/098/23",
+  "classification": "Analysis",
+  "statement": "The harmonic sum differs from the logarithm by a constant, now called γ.",
+  "predecessors": [],
+  "subjects": [
+   "Harmonic numbers"
+  ],
+  "principles": [
+   "Complexity"
+  ]
+ },
+ {
+  "id": "CL-005",
+  "date": "1741",
+  "citation": "L. Euler, Solutio problematis ad geometriam situs pertinentis (E53)",
+  "url": "https://scholarlycommons.pacific.edu/euler-works/53/",
+  "classification": "Graph theory",
+  "statement": "A walk crossing every bridge once exists only if at most two land masses touch an odd number of bridges.",
+  "predecessors": [],
+  "subjects": [
+   "Graphs"
+  ],
+  "principles": [
+   "Connectivity"
+  ]
+ },
+ {
+  "id": "CL-006",
+  "date": "1881",
+  "citation": "A. Cayley, On the Analytical Forms Called Trees, American Journal of Mathematics",
+  "url": "https://doi.org/10.2307/2369158",
+  "classification": "Combinatorics",
+  "statement": "Trees are counted and classified as mathematical objects.",
+  "predecessors": [],
+  "subjects": [
+   "Trees"
+  ],
+  "principles": [
+   "Recursion"
+  ]
+ },
+ {
+  "id": "CL-007",
+  "date": "1936",
+  "citation": "A. M. Turing, On Computable Numbers, Proc. London Math. Soc.",
+  "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+  "classification": "Computability",
+  "statement": "A machine with finite states and an unbounded tape can carry out any effective procedure.",
+  "predecessors": [
+   "CL-001"
+  ],
+  "subjects": [
+   "Algorithms"
+  ],
+  "principles": [
+   "Transformation"
+  ]
+ },
+ {
+  "id": "CL-008",
+  "date": "1944",
+  "citation": "J. von Neumann and O. Morgenstern, Theory of Games and Economic Behavior",
+  "url": "https://doi.org/10.1515/9781400829460",
+  "classification": "Decision theory",
+  "statement": "Preferences obeying four axioms can be represented by expected utility.",
+  "predecessors": [
+   "CL-003"
+  ],
+  "subjects": [
+   "Utility theory"
+  ],
+  "principles": [
+   "Utility"
+  ]
+ },
+ {
+  "id": "CL-009",
+  "date": "1945",
+  "citation": "J. von Neumann, First Draft of a Report on the EDVAC (pub. 1993)",
+  "url": "https://doi.org/10.1109/85.238389",
+  "classification": "Architecture",
+  "statement": "Program and data share one memory; a control unit fetches and executes instructions in sequence.",
+  "predecessors": [
+   "CL-007"
+  ],
+  "subjects": [
+   "MIX architecture"
+  ],
+  "principles": [
+   "State"
+  ]
+ },
+ {
+  "id": "CL-010",
+  "date": "1950",
+  "citation": "A. M. Turing, Computing Machinery and Intelligence, Mind",
+  "url": "https://doi.org/10.1093/mind/LIX.236.433",
+  "classification": "Artificial intelligence",
+  "statement": "Whether a machine can think is replaced by whether it can pass the imitation game.",
+  "predecessors": [
+   "CL-007"
+  ],
+  "subjects": [
+   "Artificial intelligence"
+  ],
+  "principles": [
+   "Utility"
+  ]
+ },
+ {
+  "id": "CL-011",
+  "date": "1951",
+  "citation": "M. V. Wilkes, D. J. Wheeler and S. Gill, The Preparation of Programs for an Electronic Digital Computer (review)",
+  "url": "https://doi.org/10.2307/2002428",
+  "classification": "Programming",
+  "statement": "A library of subroutines and an assembly system turn programming into composition.",
+  "predecessors": [
+   "CL-009"
+  ],
+  "subjects": [
+   "Assembly language"
+  ],
+  "principles": [
+   "Transformation"
+  ]
+ },
+ {
+  "id": "CL-012",
+  "date": "1953",
+  "citation": "D. G. Kendall, Stochastic Processes Occurring in the Theory of Queues, Ann. Math. Stat.",
+  "url": "https://doi.org/10.1214/aoms/1177728975",
+  "classification": "Probability",
+  "statement": "Queues are classified by arrival and service distributions and analysed through an embedded Markov chain.",
+  "predecessors": [],
+  "subjects": [
+   "Queues"
+  ],
+  "principles": [
+   "Probability"
+  ]
+ },
+ {
+  "id": "CL-013",
+  "date": "1957",
+  "citation": "A. Newell and J. C. Shaw, Programming the Logic Theory Machine",
+  "url": "https://doi.org/10.1145/1455567.1455606",
+  "classification": "Information structures",
+  "statement": "Lists of linked cells let a program grow and reshape its data while it runs.",
+  "predecessors": [
+   "CL-011"
+  ],
+  "subjects": [
+   "Information structures",
+   "Linked lists"
+  ],
+  "principles": [
+   "Connectivity",
+   "Representation"
+  ]
+ },
+ {
+  "id": "CL-014",
+  "date": "1959",
+  "citation": "E. W. Dijkstra, A Note on Two Problems in Connexion with Graphs, Numer. Math.",
+  "url": "https://doi.org/10.1007/BF01386390",
+  "classification": "Graph algorithms",
+  "statement": "Shortest paths are found by settling the nearest unsettled node first.",
+  "predecessors": [
+   "CL-005"
+  ],
+  "subjects": [
+   "Graphs"
+  ],
+  "principles": [
+   "Connectivity"
+  ]
+ },
+ {
+  "id": "CL-015",
+  "date": "1960",
+  "citation": "J. McCarthy, Recursive Functions of Symbolic Expressions, CACM",
+  "url": "https://doi.org/10.1145/367177.367199",
+  "classification": "Recursion",
+  "statement": "Programs defined by recursive functions over lists can be evaluated by machine.",
+  "predecessors": [
+   "CL-007",
+   "CL-013"
+  ],
+  "subjects": [
+   "Recursion"
+  ],
+  "principles": [
+   "Recursion"
+  ]
+ },
+ {
+  "id": "CL-016",
+  "date": "1960",
+  "citation": "K. Samelson and F. L. Bauer, Sequential Formula Translation, CACM",
+  "url": "https://doi.org/10.1145/366959.366968",
+  "classification": "Information structures",
+  "statement": "A last-in, first-out cellar translates nested formulas in one pass.",
+  "predecessors": [],
+  "subjects": [
+   "Stacks"
+  ],
+  "principles": [
+   "State"
+  ]
+ },
+ {
+  "id": "CL-017",
+  "date": "1962",
+  "citation": "C. A. R. Hoare, Quicksort, The Computer Journal",
+  "url": "https://doi.org/10.1093/comjnl/5.1.10",
+  "classification": "Sorting",
+  "statement": "Partition about a pivot and sort each side; on random permutations the cost is about 2n ln n comparisons.",
+  "predecessors": [],
+  "subjects": [
+   "Permutations"
+  ],
+  "principles": [
+   "Probability"
+  ]
+ },
+ {
+  "id": "CL-018",
+  "date": "1965",
+  "citation": "J. Hartmanis and R. E. Stearns, On the Computational Complexity of Algorithms, Trans. AMS",
+  "url": "https://doi.org/10.1090/S0002-9947-1965-0170805-7",
+  "classification": "Complexity",
+  "statement": "Problems are classified by the time a multitape machine needs, as a function of input length.",
+  "predecessors": [
+   "CL-007"
+  ],
+  "subjects": [
+   "Computational complexity"
+  ],
+  "principles": [
+   "Complexity"
+  ]
+ },
+ {
+  "id": "CL-019",
+  "date": "1965",
+  "citation": "K. C. Knowlton, A Fast Storage Allocator, CACM",
+  "url": "https://doi.org/10.1145/365628.365655",
+  "classification": "Memory management",
+  "statement": "Blocks of size 2ᵏ split and merge with their buddies.",
+  "predecessors": [],
+  "subjects": [
+   "Memory allocation"
+  ],
+  "principles": [
+   "Optimization"
+  ]
+ },
+ {
+  "id": "CL-020",
+  "date": "1967",
+  "citation": "R. W. Floyd, Assigning Meanings to Programs",
+  "url": "https://doi.org/10.1090/psapm/019/0235771",
+  "classification": "Verification",
+  "statement": "Assertions attached to a flowchart, proved by induction along its paths, establish correctness.",
+  "predecessors": [],
+  "subjects": [
+   "Mathematical induction"
+  ],
+  "principles": [
+   "Verification"
+  ]
+ },
+ {
+  "id": "CL-021",
+  "date": "1968",
+  "citation": "D. E. Knuth, The Art of Computer Programming, Vol. 1: Fundamental Algorithms",
+  "url": "https://cs.stanford.edu/~knuth/taocp.html",
+  "classification": "Analysis of algorithms",
+  "statement": "Algorithms are defined, expressed for the MIX machine, and analysed with exact mathematics.",
+  "predecessors": [
+   "CL-001",
+   "CL-002",
+   "CL-004",
+   "CL-009",
+   "CL-016",
+   "CL-013",
+   "CL-006",
+   "CL-019"
+  ],
+  "subjects": [
+   "Algorithms",
+   "Mathematical induction",
+   "Recursion",
+   "Permutations",
+   "Harmonic numbers",
+   "Fibonacci numbers",
+   "Generating functions",
+   "MIX architecture",
+   "Assembly language",
+   "Information structures",
+   "Stacks",
+   "Queues",
+   "Linked lists",
+   "Trees",
+   "Memory allocation"
+  ],
+  "principles": [
+   "Complexity",
+   "Connectivity",
+   "Optimization",
+   "Probability",
+   "Recursion",
+   "Representation",
+   "State",
+   "Transformation",
+   "Verification"
+  ]
+ },
+ {
+  "id": "CL-022",
+  "date": "1969",
+  "citation": "C. A. R. Hoare, An Axiomatic Basis for Computer Programming, CACM",
+  "url": "https://doi.org/10.1145/363235.363259",
+  "classification": "Verification",
+  "statement": "Triples {P} S {Q} and rules of inference make program proofs formal.",
+  "predecessors": [
+   "CL-020"
+  ],
+  "subjects": [
+   "Mathematical induction",
+   "Full-stack development"
+  ],
+  "principles": [
+   "Verification"
+  ]
+ },
+ {
+  "id": "CL-023",
+  "date": "1974",
+  "citation": "D. E. Knuth, Computer Programming as an Art (Turing Award lecture), CACM",
+  "url": "https://doi.org/10.1145/361604.361612",
+  "classification": "Method",
+  "statement": "Programming is an art as well as a science: a craft guided by taste.",
+  "predecessors": [
+   "CL-021"
+  ],
+  "subjects": [],
+  "principles": []
+ },
+ {
+  "id": "CL-024",
+  "date": "1975",
+  "citation": "D. E. Knuth and R. W. Moore, An Analysis of Alpha-Beta Pruning, Artificial Intelligence",
+  "url": "https://doi.org/10.1016/0004-3702(75)90019-3",
+  "classification": "Search",
+  "statement": "Pruning branches that cannot change the minimax value gives the same answer from far fewer positions.",
+  "predecessors": [
+   "CL-010",
+   "CL-008"
+  ],
+  "subjects": [
+   "Artificial intelligence"
+  ],
+  "principles": [
+   "Utility"
+  ]
+ },
+ {
+  "id": "CL-025",
+  "date": "1975",
+  "citation": "G. Salton, A. Wong and C. S. Yang, A Vector Space Model for Automatic Indexing, CACM",
+  "url": "https://doi.org/10.1145/361219.361220",
+  "classification": "Information retrieval",
+  "statement": "Documents and queries become term vectors; relevance is the angle between them.",
+  "predecessors": [],
+  "subjects": [
+   "SEO"
+  ],
+  "principles": [
+   "Representation"
+  ]
+ },
+ {
+  "id": "CL-026",
+  "date": "1976",
+  "citation": "D. E. Knuth, Big Omicron and Big Omega and Big Theta, SIGACT News",
+  "url": "https://doi.org/10.1145/1008328.1008329",
+  "classification": "Complexity",
+  "statement": "O, Ω and Θ name upper, lower and tight bounds on growth.",
+  "predecessors": [
+   "CL-018",
+   "CL-021"
+  ],
+  "subjects": [
+   "Computational complexity"
+  ],
+  "principles": [
+   "Complexity"
+  ]
+ },
+ {
+  "id": "CL-027",
+  "date": "1989",
+  "citation": "R. L. Graham, D. E. Knuth and O. Patashnik, Concrete Mathematics (review)",
+  "url": "https://doi.org/10.2307/2324448",
+  "classification": "Discrete mathematics",
+  "statement": "Sums, recurrences and generating functions are the working tools of algorithm analysis.",
+  "predecessors": [
+   "CL-021",
+   "CL-004"
+  ],
+  "subjects": [
+   "Generating functions"
+  ],
+  "principles": [
+   "Representation"
+  ]
+ },
+ {
+  "id": "CL-028",
+  "date": "1990",
+  "citation": "H. S. Wilf, generatingfunctionology",
+  "url": "https://doi.org/10.1201/b10576",
+  "classification": "Generating functions",
+  "statement": "A sequence is a clothesline on which to hang a power series.",
+  "predecessors": [
+   "CL-027"
+  ],
+  "subjects": [
+   "Generating functions"
+  ],
+  "principles": [
+   "Representation"
+  ]
+ },
+ {
+  "id": "CL-029",
+  "date": "1995",
+  "citation": "P. R. Wilson et al., Dynamic Storage Allocation: A Survey and Critical Review",
+  "url": "https://doi.org/10.1007/3-540-60368-9_19",
+  "classification": "Memory management",
+  "statement": "Fragmentation depends on program behaviour; placement policy matters more than mechanism.",
+  "predecessors": [
+   "CL-019",
+   "CL-021"
+  ],
+  "subjects": [
+   "Memory allocation"
+  ],
+  "principles": [
+   "Optimization"
+  ]
+ },
+ {
+  "id": "CL-030",
+  "date": "1998",
+  "citation": "S. Brin and L. Page, The Anatomy of a Large-Scale Hypertextual Web Search Engine",
+  "url": "https://doi.org/10.1016/S0169-7552(98)00110-X",
+  "classification": "Link analysis",
+  "statement": "A page’s rank is the stationary probability of a random surfer who follows links and sometimes jumps.",
+  "predecessors": [
+   "CL-025"
+  ],
+  "subjects": [
+   "PageRank",
+   "SEO"
+  ],
+  "principles": [
+   "Connectivity",
+   "Representation"
+  ]
+ },
+ {
+  "id": "CL-031",
+  "date": "1999",
+  "citation": "J. M. Kleinberg, Authoritative Sources in a Hyperlinked Environment, JACM",
+  "url": "https://doi.org/10.1145/324133.324140",
+  "classification": "Link analysis",
+  "statement": "Hubs point to good authorities; authorities are pointed to by good hubs.",
+  "predecessors": [
+   "CL-025"
+  ],
+  "subjects": [
+   "PageRank"
+  ],
+  "principles": [
+   "Connectivity"
+  ]
+ },
+ {
+  "id": "CL-032",
+  "date": "2002",
+  "citation": "R. T. Fielding and R. N. Taylor, Principled Design of the Modern Web Architecture, ACM TOIT",
+  "url": "https://doi.org/10.1145/514183.514185",
+  "classification": "Software architecture",
+  "statement": "Stateless requests on uniform resource interfaces let the web scale.",
+  "predecessors": [],
+  "subjects": [
+   "Full-stack development"
+  ],
+  "principles": [
+   "Verification"
+  ]
+ },
+ {
+  "id": "CL-033",
+  "date": "2006",
+  "citation": "A. N. Langville and C. D. Meyer, Google’s PageRank and Beyond",
+  "url": "https://doi.org/10.1515/9781400830329",
+  "classification": "Link analysis",
+  "statement": "PageRank is the dominant eigenvector of a stochastic, primitive matrix, found by power iteration.",
+  "predecessors": [
+   "CL-030",
+   "CL-031"
+  ],
+  "subjects": [
+   "PageRank"
+  ],
+  "principles": [
+   "Connectivity"
+  ]
+ },
+ {
+  "id": "CL-034",
+  "date": "2008",
+  "citation": "J. Nickolls et al., Scalable Parallel Programming with CUDA, ACM Queue",
+  "url": "https://doi.org/10.1145/1365490.1365500",
+  "classification": "Parallel programming",
+  "statement": "A kernel runs over a grid of thread blocks; the hardware schedules the blocks.",
+  "predecessors": [
+   "CL-035"
+  ],
+  "subjects": [
+   "GPU computing"
+  ],
+  "principles": [
+   "Optimization"
+  ]
+ },
+ {
+  "id": "CL-035",
+  "date": "2008",
+  "citation": "E. Lindholm et al., NVIDIA Tesla: A Unified Graphics and Computing Architecture, IEEE Micro",
+  "url": "https://doi.org/10.1109/MM.2008.31",
+  "classification": "Architecture",
+  "statement": "Graphics and general computing share arrays of scalar processors running threads in groups of 32.",
+  "predecessors": [
+   "CL-009"
+  ],
+  "subjects": [
+   "GPU computing"
+  ],
+  "principles": [
+   "Optimization"
+  ]
+ },
+ {
+  "id": "CL-036",
+  "date": "2019",
+  "citation": "J. L. Hennessy and D. A. Patterson, A New Golden Age for Computer Architecture, CACM",
+  "url": "https://doi.org/10.1145/3282307",
+  "classification": "Architecture",
+  "statement": "With Dennard scaling ended, gains come from domain-specific architectures and languages.",
+  "predecessors": [
+   "CL-009",
+   "CL-035"
+  ],
+  "subjects": [
+   "GPU computing"
+  ],
+  "principles": [
+   "Optimization"
+  ]
+ },
+ {
+  "id": "CL-037",
+  "date": "current",
+  "citation": "Google Search Central, SEO Starter Guide",
+  "url": "https://developers.google.com/search/docs/fundamentals/seo-starter-guide",
+  "classification": "Information retrieval",
+  "statement": "Pages are found by crawling links and ranked on relevance and quality signals.",
+  "predecessors": [
+   "CL-030"
+  ],
+  "subjects": [
+   "SEO"
+  ],
+  "principles": [
+   "Representation"
+  ]
+ },
+ {
+  "id": "CL-038",
+  "date": "2025",
+  "citation": "D. E. Knuth, TAOCP Vol. 4, Fascicle 7: Constraint Satisfaction",
+  "url": "https://cs.stanford.edu/~knuth/taocp.html",
+  "classification": "Combinatorial algorithms",
+  "statement": "Constraint satisfaction opens Volume 4C.",
+  "predecessors": [
+   "CL-021"
+  ],
+  "subjects": [],
+  "principles": []
+ }
+]

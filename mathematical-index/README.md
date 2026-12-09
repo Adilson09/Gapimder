@@ -15,6 +15,14 @@ The scripts read and write absolute scratch paths (`SRC`, `OUT`). Change these t
 - Every entry is filed in one of 15 pigeonholes, mapped by subject to a volume of the series, and stated three ways: a categorical sentence, a condition (if the task is this, the method is that), and a conclusion shown as interface (∴ result, with tags). Chips above the trail filter by pigeonhole; the figure is a cabinet of the pigeonholes set in type.
 - `tools/taocp_topic.py` holds the records; `tools/taocp_build.py` adds the topic and the trail renderer to `index.js`.
 
+## Common Laws of Artificial Systems (`common-laws/`)
+
+- Ten proposed organising principles, which are not claims of new scientific laws, and 23 subjects. Each subject has one governing principle, a problem sentence, a method condition, an application conclusion and references.
+- `ledger.json` holds 38 records, each with a permanent id (CL-001…), a citation checked against Crossref or the publisher, its date, its classification, a statement and its predecessor ids. The page traverses this ancestry recursively.
+- 16 interactive demonstrations are in `demos.js`.
+- No books are hosted. TAOCP links go to Knuth's series page.
+- `tools/common_laws.py` builds the page. Run it after `build.py`.
+
 ## Software capitalization (`nandtotetris/capitalization.html`)
 
 A shorter rewrite of the supplied report, in the same three forms: each section gives its rule in one sentence, its conditions in a paragraph, and its conclusion in a ∴ box. The charts use plain SVG instead of d3. Figures are cited to HBS case 526-011, exhibits 4a and 4c.

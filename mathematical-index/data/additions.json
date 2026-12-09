@@ -20,7 +20,7 @@
   "Film production: story boarding and cinematography",
   "Value chain and the accounting cycle",
   "Transistors",
-  "NandtoTetris"
+  "Arithmetica Universalis: from universal arithmetic to arithmetic processors"
  ],
  "book": {
   "title": "Mathematics: Its Content, Methods and Meaning",
@@ -1218,7 +1218,7 @@
     "circuit complexity",
     "Bell Labs"
    ],
-   "coverage": "This trail starts at the switch as an algebraic object, in Claude Shannon’s 1938 paper, and follows the physical switch that made the algebra fast: the point-contact and junction transistors at Bell Labs, the integrated circuit, the MOSFET, CMOS, the scaling rules of Moore and Dennard, and the FinFET and gate-all-around devices in today’s GPUs. It is read backwards. Each entry names what it needed from the entries beneath it, so reading down the list reduces a modern device to the smallest set of earlier results it depends on, the way reverse mathematics reduces a theorem to the axioms it needs. Shannon is the root chosen for this trail, not the beginning of the subject. Before him lie Boole’s algebra of logic (1854), Charles Peirce’s 1886 remark that logic could be done with electrical switches, Ferdinand Braun’s rectifying crystal contact (1874), Julius Lilienfeld’s field-effect patents (1925–1930) and Akira Nakashima’s switching theory, developed in Japan in the same years as Shannon’s. Patents are linked where the invention was first disclosed in a patent. The line before Shannon, from the deus ex machina through Archimedes, Babbage and De Morgan, is traced under NandtoTetris.",
+   "coverage": "This trail starts at the switch as an algebraic object, in Claude Shannon’s 1938 paper, and follows the physical switch that made the algebra fast: the point-contact and junction transistors at Bell Labs, the integrated circuit, the MOSFET, CMOS, the scaling rules of Moore and Dennard, and the FinFET and gate-all-around devices in today’s GPUs. It is read backwards. Each entry names what it needed from the entries beneath it, so reading down the list reduces a modern device to the smallest set of earlier results it depends on, the way reverse mathematics reduces a theorem to the axioms it needs. Shannon is the root chosen for this trail, not the beginning of the subject. Before him lie Boole’s algebra of logic (1854), Charles Peirce’s 1886 remark that logic could be done with electrical switches, Ferdinand Braun’s rectifying crystal contact (1874), Julius Lilienfeld’s field-effect patents (1925–1930) and Akira Nakashima’s switching theory, developed in Japan in the same years as Shannon’s. Patents are linked where the invention was first disclosed in a patent. The line before Shannon, from the deus ex machina through Archimedes, Babbage and De Morgan, is traced under Arithmetica Universalis.",
    "exhibits": [
     {
      "label": "Nand to Tetris · every chip from one gate",
@@ -1622,8 +1622,23 @@
    ]
   },
   {
-   "title": "NandtoTetris",
+   "title": "Arithmetica Universalis: from universal arithmetic to arithmetic processors",
    "aliases": [
+    "NandtoTetris",
+    "Arithmetica Universalis",
+    "universal arithmetic",
+    "Universal Arithmetick",
+    "Isaac Newton",
+    "Newton",
+    "Herbert Simon",
+    "Simon",
+    "Allen Newell",
+    "Newell",
+    "J. C. Shaw",
+    "Logic Theory Machine",
+    "bounded rationality",
+    "Sciences of the Artificial",
+    "physical symbol system",
     "Nand to Tetris",
     "nand2tetris",
     "NAND",
@@ -1664,7 +1679,7 @@
     "gpgpu-sim",
     "Index Manufacturing"
    ],
-   "coverage": "This trail follows one idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, through Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra (Charles Peirce had found it in 1880 but did not publish), Boole and De Morgan’s algebra of logic, Babbage’s engines, Leibniz’s binary arithmetic, the Antikythera gears and Archimedes’ balance. The source is the deus ex machina of Greek theatre, the god lowered by crane to settle what the plot could not. The symbol of the topic is a woman holding the scales: Libra, the balance, whose two pans are the first two-state device and whose equilibrium Archimedes made a theorem. The physical gate has its own trail, under Transistors.",
+   "coverage": "Arithmetica Universalis is Newton’s name for algebra as universal arithmetic: one set of rules that works for every quantity. This trail follows that idea to the processors that carry such rules out, and to a second idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, through Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra (Charles Peirce had found it in 1880 but did not publish), Herbert Simon and his colleagues on symbols, search and hierarchy, Boole and De Morgan’s algebra of logic, Babbage’s engines, Newton’s universal arithmetic, Leibniz’s binary arithmetic, the Antikythera gears and Archimedes’ balance. The source is the deus ex machina of Greek theatre, the god lowered by crane to settle what the plot could not. The symbol of the topic is a woman holding the scales: Libra, the balance, whose two pans are the first two-state device and whose equilibrium Archimedes made a theorem. The physical gate has its own trail, under Transistors.",
    "exhibits": [
     {
      "label": "Open the NandtoTetris section",
@@ -1747,10 +1762,66 @@
      "url": ""
     },
     {
+     "date": "1976",
+     "who": "Allen Newell and Herbert Simon · Communications of the ACM, Turing Award lecture",
+     "claim": "Computer Science as Empirical Inquiry: Symbols and Search states the physical symbol system hypothesis: a system that stores and transforms symbols has the necessary and sufficient means for general intelligent action. The gate, the processor and the program are one such system.",
+     "url": "https://doi.org/10.1145/360018.360022"
+    },
+    {
+     "date": "1969",
+     "who": "Herbert Simon · The Sciences of the Artificial",
+     "claim": "A science of designed things. An artifact is an interface between an inner environment and an outer one, and design is search among alternatives under bounded resources. This is the stance of the whole climb from NAND to a working machine.",
+     "url": "https://doi.org/10.7551/mitpress/12107.001.0001"
+    },
+    {
      "date": "1966",
      "who": "MIT Instrumentation Laboratory · Apollo Guidance Computer, Block II",
      "claim": "A flight computer built almost entirely from one kind of integrated circuit, a dual three-input NOR gate. NOR, like NAND, is enough for everything. Eldon Hall tells the story.",
      "url": "https://doi.org/10.2514/4.868023"
+    },
+    {
+     "date": "1962",
+     "who": "Herbert Simon · The Architecture of Complexity",
+     "claim": "Complex systems that evolve or are built are hierarchic and nearly decomposable: they are made of subsystems that interact strongly inside and weakly between. Simon’s parable of two watchmakers shows why assembly from stable sub-assemblies wins. It is the reason a computer can be built in layers at all.",
+     "url": "https://doi.org/10.1007/978-1-4899-0718-9_31"
+    },
+    {
+     "date": "1958",
+     "who": "Allen Newell, J. C. Shaw and Herbert Simon · Psychological Review",
+     "claim": "Elements of a Theory of Human Problem Solving proposes that a program is a theory: if a program solves a problem the way a person does, it explains how the person does it. The same group wrote on chess programs and on heuristic search in operations research, and Edward Feigenbaum’s EPAM, written with Simon, modelled memory.",
+     "url": "https://doi.org/10.1037/h0048495",
+     "alsoRead": [
+      {
+       "label": "Newell, Shaw & Simon, Chess-playing programs (1958)",
+       "url": "https://doi.org/10.1147/rd.24.0320"
+      },
+      {
+       "label": "Simon & Newell, Heuristic problem solving (1958)",
+       "url": "https://doi.org/10.1287/opre.6.1.1"
+      },
+      {
+       "label": "Feigenbaum & Simon, EPAM reading task",
+       "url": "https://doi.org/10.1002/bs.3830080109"
+      }
+     ]
+    },
+    {
+     "date": "1956",
+     "who": "Allen Newell and Herbert Simon, with J. C. Shaw · IRE Transactions on Information Theory",
+     "claim": "The Logic Theory Machine proves theorems of Whitehead and Russell’s Principia Mathematica by heuristic search, the first program to do mathematics. Boole’s algebra, run on a processor, reasons back about logic.",
+     "url": "https://doi.org/10.1109/TIT.1956.1056797",
+     "alsoRead": [
+      {
+       "label": "Newell, Shaw & Simon, Empirical explorations of the logic theory machine (1957)",
+       "url": "https://doi.org/10.1145/1455567.1455605"
+      }
+     ]
+    },
+    {
+     "date": "1955",
+     "who": "Herbert Simon · Quarterly Journal of Economics",
+     "claim": "A Behavioral Model of Rational Choice replaces the all-knowing optimiser with a chooser who has limited information and limited computation, and who stops at a good enough answer. Bounded rationality treats a mind, or a firm, as a processor with finite capacity.",
+     "url": "https://doi.org/10.2307/1884852"
     },
     {
      "date": "1949",
@@ -1841,6 +1912,12 @@
      "who": "Charles Babbage · the Difference Engine",
      "claim": "A machine to compute and print mathematical tables by the method of differences, so that a polynomial is evaluated with additions alone. Babbage reported the plan in a letter to Humphry Davy and in the Philosophical Magazine.",
      "url": "https://doi.org/10.1080/14786442508628423"
+    },
+    {
+     "date": "1707",
+     "who": "Isaac Newton · Arithmetica Universalis",
+     "claim": "Newton’s Cambridge lectures on algebra, published by William Whiston in 1707 and in English as Universal Arithmetick in 1720. Algebra is arithmetic done with letters: the same rules of operation hold for any quantity, so one procedure serves every case. The book gives Newton’s identities for the sums of powers of the roots of an equation and his rule for counting imaginary roots. A rule that works the same for every input is what a processor carries out. Helena Pycior traces the book’s legacy.",
+     "url": "https://doi.org/10.1017/CBO9780511895470.008"
     },
     {
      "date": "1703",
@@ -2276,12 +2353,14 @@
     ]
    ]
   },
-  "NandtoTetris": {
+  "Arithmetica Universalis: from universal arithmetic to arithmetic processors": {
    "figure": "libra",
-   "lead": "One gate is enough. From NAND alone you can build every other gate, then a processor, then the software that runs on it.",
+   "lead": "Arithmetic made universal becomes a processor. From one NAND gate you can build every other gate, then the processor, then the software that runs on it.",
    "body": [
     "NAND outputs 0 only when both inputs are 1. Tie its two inputs together and it is NOT. Follow it with NOT and it is AND. Put NOT on both inputs and it is OR, by De Morgan’s law. Since AND, OR and NOT express every truth table, NAND does too. Sheffer proved this in 1913; the book’s chapter on algebraic systems explains how one operation can generate a whole algebra.",
     "The climb then repeats one move: take a layer as given, build the next from it, and test it before going on. Gates make an adder and an ALU, flip-flops make memory, and these make a CPU. An assembler, a virtual machine, a compiler and an operating system follow, until a game runs. Nothing is taken on trust except NAND itself.",
+    "Newton called algebra universal arithmetic: rules that hold for any number, applied the same way every time. A processor is that idea in hardware. Herbert Simon and his colleagues took the next step: a machine that manipulates symbols by rules can solve problems, and complex systems can be built from nearly independent layers.",
+    "Read to its end, the trail reaches the deus ex machina, the god a crane lowered onto the Greek stage to end a plot by decree. Aristotle objected that an answer should follow from what came before. Every entry above it is that objection carried out: Archimedes proves the balance instead of trusting it, Newton makes arithmetic universal, Babbage mechanises the table, Boole and De Morgan reduce reasoning to rules, and NAND reduces the rules to one gate. The woman with the scales stands for the same demand: weigh, do not decree.",
     "This index carries the climb one step further, to a graphics processor: thousands of simple cores that run the same instruction on different data. It then asks what such a chip costs to make and sell. Read the trail backwards and each layer reduces to the one below, the same direction as the rest of this index."
    ],
    "method": "Take one primitive as given, build each layer from the one below, and test it before climbing.",

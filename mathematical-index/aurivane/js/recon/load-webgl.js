@@ -12,7 +12,7 @@
 //   { "saguenay.pm.bin": "<id>" } or { "pm": { "blob": "<id>" } }. A listed blob that fails falls back to the file.
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-const GLB_SOURCES = ['/_blob/79b5f42cbba17ca93ef319771c0a1a40', new URL('../../assets/saguenay.glb', import.meta.url).href];
+const GLB_SOURCES = [new URL('../../assets/saguenay.glb', import.meta.url).href];
 const GLB_BYTES = 6015712;
 const PLAN_JSON = new URL('../../data/pm/saguenay.pm.json', import.meta.url).href;
 const PLAN_BIN = new URL('../../data/pm/saguenay.pm.bin', import.meta.url).href;

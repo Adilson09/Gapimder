@@ -1,0 +1,743 @@
+{
+  "project": "Borealis S1",
+  "revision": "P0",
+  "coordinate_system": {
+    "origin": "front axle centre projected to ground plane",
+    "x": "positive rearward",
+    "y": "positive vehicle left",
+    "z": "positive upward",
+    "units": "mm"
+  },
+  "vehicle": {
+    "overall_length": 4750,
+    "overall_width": 1900,
+    "overall_height": 1455,
+    "wheelbase": 2920,
+    "front_overhang": 890,
+    "rear_overhang": 940,
+    "front_track": 1640,
+    "rear_track": 1635,
+    "ground_clearance": 155,
+    "wheel_radius": 351.5,
+    "tire": "245/45 R19",
+    "battery_x_min": 350,
+    "battery_x_max": 2620,
+    "battery_y_min": -750,
+    "battery_y_max": 750,
+    "battery_z_min": 165,
+    "battery_z_max": 315
+  },
+  "hardpoints": [
+    {
+      "id": "REF-0",
+      "system": "Reference",
+      "name": "Vehicle origin",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 0,
+      "notes": "Front axle ground projection"
+    },
+    {
+      "id": "REF-1",
+      "system": "Reference",
+      "name": "Front axle centre",
+      "x_mm": 0,
+      "y_mm": 0,
+      "z_mm": 351.5,
+      "notes": "Axle centreline"
+    },
+    {
+      "id": "REF-2",
+      "system": "Reference",
+      "name": "Rear axle centre",
+      "x_mm": 2920,
+      "y_mm": 0,
+      "z_mm": 351.5,
+      "notes": "Axle centreline"
+    },
+    {
+      "id": "REF-3",
+      "system": "Reference",
+      "name": "CG target",
+      "x_mm": 1550,
+      "y_mm": 0,
+      "z_mm": 535,
+      "notes": "Preliminary curb-mass target"
+    },
+    {
+      "id": "O1",
+      "system": "Occupant",
+      "name": "Driver H-point",
+      "x_mm": 830,
+      "y_mm": 380,
+      "z_mm": 615,
+      "notes": "Front left seat"
+    },
+    {
+      "id": "O2",
+      "system": "Occupant",
+      "name": "Front passenger H-point",
+      "x_mm": 830,
+      "y_mm": -380,
+      "z_mm": 615,
+      "notes": "Front right seat"
+    },
+    {
+      "id": "O3",
+      "system": "Occupant",
+      "name": "Rear left H-point",
+      "x_mm": 1940,
+      "y_mm": 390,
+      "z_mm": 650,
+      "notes": "Rear outboard"
+    },
+    {
+      "id": "O4",
+      "system": "Occupant",
+      "name": "Rear centre H-point",
+      "x_mm": 1940,
+      "y_mm": 0,
+      "z_mm": 650,
+      "notes": "Rear centre"
+    },
+    {
+      "id": "O5",
+      "system": "Occupant",
+      "name": "Rear right H-point",
+      "x_mm": 1940,
+      "y_mm": -390,
+      "z_mm": 650,
+      "notes": "Rear outboard"
+    },
+    {
+      "id": "O6",
+      "system": "Occupant",
+      "name": "Driver eye point",
+      "x_mm": 760,
+      "y_mm": 380,
+      "z_mm": 1190,
+      "notes": "Nominal 50th-percentile reference"
+    },
+    {
+      "id": "O7",
+      "system": "Occupant",
+      "name": "Front passenger eye point",
+      "x_mm": 760,
+      "y_mm": -380,
+      "z_mm": 1190,
+      "notes": "Nominal 50th-percentile reference"
+    },
+    {
+      "id": "O8",
+      "system": "Occupant",
+      "name": "Rear left eye point",
+      "x_mm": 1900,
+      "y_mm": 390,
+      "z_mm": 1200,
+      "notes": "Nominal eye reference"
+    },
+    {
+      "id": "O9",
+      "system": "Occupant",
+      "name": "Rear right eye point",
+      "x_mm": 1900,
+      "y_mm": -390,
+      "z_mm": 1200,
+      "notes": "Nominal eye reference"
+    },
+    {
+      "id": "B1",
+      "system": "Battery",
+      "name": "Battery front-left-lower",
+      "x_mm": 350,
+      "y_mm": 750,
+      "z_mm": 165,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B2",
+      "system": "Battery",
+      "name": "Battery front-right-lower",
+      "x_mm": 350,
+      "y_mm": -750,
+      "z_mm": 165,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B3",
+      "system": "Battery",
+      "name": "Battery rear-left-lower",
+      "x_mm": 2620,
+      "y_mm": 750,
+      "z_mm": 165,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B4",
+      "system": "Battery",
+      "name": "Battery rear-right-lower",
+      "x_mm": 2620,
+      "y_mm": -750,
+      "z_mm": 165,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B5",
+      "system": "Battery",
+      "name": "Battery front-left-upper",
+      "x_mm": 350,
+      "y_mm": 750,
+      "z_mm": 315,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B6",
+      "system": "Battery",
+      "name": "Battery front-right-upper",
+      "x_mm": 350,
+      "y_mm": -750,
+      "z_mm": 315,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B7",
+      "system": "Battery",
+      "name": "Battery rear-left-upper",
+      "x_mm": 2620,
+      "y_mm": 750,
+      "z_mm": 315,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B8",
+      "system": "Battery",
+      "name": "Battery rear-right-upper",
+      "x_mm": 2620,
+      "y_mm": -750,
+      "z_mm": 315,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B9",
+      "system": "Battery",
+      "name": "HV service disconnect",
+      "x_mm": 2450,
+      "y_mm": 0,
+      "z_mm": 340,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "B10",
+      "system": "Battery",
+      "name": "Charge inlet datum",
+      "x_mm": 3350,
+      "y_mm": -870,
+      "z_mm": 790,
+      "notes": "Preliminary package datum"
+    },
+    {
+      "id": "F1",
+      "system": "Front suspension",
+      "name": "FL wheel centre",
+      "x_mm": 0,
+      "y_mm": 820,
+      "z_mm": 351.5,
+      "notes": "Track datum"
+    },
+    {
+      "id": "F2",
+      "system": "Front suspension",
+      "name": "FL upper arm front inboard",
+      "x_mm": -55,
+      "y_mm": 420,
+      "z_mm": 590,
+      "notes": "Chassis bracket centre"
+    },
+    {
+      "id": "F3",
+      "system": "Front suspension",
+      "name": "FL upper arm rear inboard",
+      "x_mm": 170,
+      "y_mm": 430,
+      "z_mm": 590,
+      "notes": "Chassis bracket centre"
+    },
+    {
+      "id": "F4",
+      "system": "Front suspension",
+      "name": "FL upper ball joint",
+      "x_mm": 20,
+      "y_mm": 770,
+      "z_mm": 560,
+      "notes": "Knuckle joint centre"
+    },
+    {
+      "id": "F5",
+      "system": "Front suspension",
+      "name": "FL lower arm front inboard",
+      "x_mm": -125,
+      "y_mm": 380,
+      "z_mm": 250,
+      "notes": "Chassis bracket centre"
+    },
+    {
+      "id": "F6",
+      "system": "Front suspension",
+      "name": "FL lower arm rear inboard",
+      "x_mm": 175,
+      "y_mm": 400,
+      "z_mm": 240,
+      "notes": "Chassis bracket centre"
+    },
+    {
+      "id": "F7",
+      "system": "Front suspension",
+      "name": "FL lower ball joint",
+      "x_mm": 15,
+      "y_mm": 795,
+      "z_mm": 265,
+      "notes": "Knuckle joint centre"
+    },
+    {
+      "id": "F8",
+      "system": "Front suspension",
+      "name": "FL tie-rod inner",
+      "x_mm": 120,
+      "y_mm": 350,
+      "z_mm": 365,
+      "notes": "Steering rack joint"
+    },
+    {
+      "id": "F9",
+      "system": "Front suspension",
+      "name": "FL tie-rod outer",
+      "x_mm": 80,
+      "y_mm": 785,
+      "z_mm": 365,
+      "notes": "Knuckle steering arm"
+    },
+    {
+      "id": "F10",
+      "system": "Front suspension",
+      "name": "FL damper upper",
+      "x_mm": 80,
+      "y_mm": 500,
+      "z_mm": 760,
+      "notes": "Body tower centre"
+    },
+    {
+      "id": "F11",
+      "system": "Front suspension",
+      "name": "FL damper lower",
+      "x_mm": 35,
+      "y_mm": 720,
+      "z_mm": 300,
+      "notes": "Lower clevis centre"
+    },
+    {
+      "id": "F12",
+      "system": "Front suspension",
+      "name": "FL anti-roll bar chassis",
+      "x_mm": -60,
+      "y_mm": 300,
+      "z_mm": 260,
+      "notes": "Bar bushing centre"
+    },
+    {
+      "id": "F13",
+      "system": "Front suspension",
+      "name": "FL anti-roll link lower",
+      "x_mm": -25,
+      "y_mm": 700,
+      "z_mm": 330,
+      "notes": "Link-to-arm joint"
+    },
+    {
+      "id": "R1",
+      "system": "Rear suspension",
+      "name": "RL wheel centre",
+      "x_mm": 2920,
+      "y_mm": 817.5,
+      "z_mm": 351.5,
+      "notes": "Track datum"
+    },
+    {
+      "id": "R2",
+      "system": "Rear suspension",
+      "name": "RL upper camber link inboard",
+      "x_mm": 2850,
+      "y_mm": 450,
+      "z_mm": 590,
+      "notes": "Subframe bracket centre"
+    },
+    {
+      "id": "R3",
+      "system": "Rear suspension",
+      "name": "RL upper camber link outboard",
+      "x_mm": 2910,
+      "y_mm": 780,
+      "z_mm": 560,
+      "notes": "Knuckle joint centre"
+    },
+    {
+      "id": "R4",
+      "system": "Rear suspension",
+      "name": "RL lower lateral link inboard",
+      "x_mm": 2900,
+      "y_mm": 420,
+      "z_mm": 260,
+      "notes": "Subframe bracket centre"
+    },
+    {
+      "id": "R5",
+      "system": "Rear suspension",
+      "name": "RL lower lateral link outboard",
+      "x_mm": 2920,
+      "y_mm": 790,
+      "z_mm": 275,
+      "notes": "Knuckle joint centre"
+    },
+    {
+      "id": "R6",
+      "system": "Rear suspension",
+      "name": "RL toe link inboard",
+      "x_mm": 3060,
+      "y_mm": 450,
+      "z_mm": 360,
+      "notes": "Subframe bracket centre"
+    },
+    {
+      "id": "R7",
+      "system": "Rear suspension",
+      "name": "RL toe link outboard",
+      "x_mm": 3000,
+      "y_mm": 785,
+      "z_mm": 350,
+      "notes": "Knuckle steering point"
+    },
+    {
+      "id": "R8",
+      "system": "Rear suspension",
+      "name": "RL trailing link inboard",
+      "x_mm": 2600,
+      "y_mm": 500,
+      "z_mm": 280,
+      "notes": "Body/subframe bracket centre"
+    },
+    {
+      "id": "R9",
+      "system": "Rear suspension",
+      "name": "RL trailing link outboard",
+      "x_mm": 2910,
+      "y_mm": 785,
+      "z_mm": 300,
+      "notes": "Knuckle joint centre"
+    },
+    {
+      "id": "R10",
+      "system": "Rear suspension",
+      "name": "RL forward lateral link inboard",
+      "x_mm": 2800,
+      "y_mm": 430,
+      "z_mm": 310,
+      "notes": "Subframe bracket centre"
+    },
+    {
+      "id": "R11",
+      "system": "Rear suspension",
+      "name": "RL forward lateral link outboard",
+      "x_mm": 2860,
+      "y_mm": 790,
+      "z_mm": 310,
+      "notes": "Knuckle joint centre"
+    },
+    {
+      "id": "R12",
+      "system": "Rear suspension",
+      "name": "RL damper upper",
+      "x_mm": 2870,
+      "y_mm": 510,
+      "z_mm": 730,
+      "notes": "Body tower centre"
+    },
+    {
+      "id": "R13",
+      "system": "Rear suspension",
+      "name": "RL damper lower",
+      "x_mm": 2950,
+      "y_mm": 700,
+      "z_mm": 300,
+      "notes": "Knuckle/lower arm joint"
+    },
+    {
+      "id": "R14",
+      "system": "Rear suspension",
+      "name": "RL spring upper",
+      "x_mm": 2800,
+      "y_mm": 540,
+      "z_mm": 650,
+      "notes": "Body spring seat centre"
+    },
+    {
+      "id": "R15",
+      "system": "Rear suspension",
+      "name": "RL spring lower",
+      "x_mm": 2820,
+      "y_mm": 650,
+      "z_mm": 280,
+      "notes": "Lower arm spring seat centre"
+    },
+    {
+      "id": "F1R",
+      "system": "Front suspension",
+      "name": "FR wheel centre",
+      "x_mm": 0,
+      "y_mm": -820,
+      "z_mm": 351.5,
+      "notes": "Track datum; mirrored from left"
+    },
+    {
+      "id": "F2R",
+      "system": "Front suspension",
+      "name": "FR upper arm front inboard",
+      "x_mm": -55,
+      "y_mm": -420,
+      "z_mm": 590,
+      "notes": "Chassis bracket centre; mirrored from left"
+    },
+    {
+      "id": "F3R",
+      "system": "Front suspension",
+      "name": "FR upper arm rear inboard",
+      "x_mm": 170,
+      "y_mm": -430,
+      "z_mm": 590,
+      "notes": "Chassis bracket centre; mirrored from left"
+    },
+    {
+      "id": "F4R",
+      "system": "Front suspension",
+      "name": "FR upper ball joint",
+      "x_mm": 20,
+      "y_mm": -770,
+      "z_mm": 560,
+      "notes": "Knuckle joint centre; mirrored from left"
+    },
+    {
+      "id": "F5R",
+      "system": "Front suspension",
+      "name": "FR lower arm front inboard",
+      "x_mm": -125,
+      "y_mm": -380,
+      "z_mm": 250,
+      "notes": "Chassis bracket centre; mirrored from left"
+    },
+    {
+      "id": "F6R",
+      "system": "Front suspension",
+      "name": "FR lower arm rear inboard",
+      "x_mm": 175,
+      "y_mm": -400,
+      "z_mm": 240,
+      "notes": "Chassis bracket centre; mirrored from left"
+    },
+    {
+      "id": "F7R",
+      "system": "Front suspension",
+      "name": "FR lower ball joint",
+      "x_mm": 15,
+      "y_mm": -795,
+      "z_mm": 265,
+      "notes": "Knuckle joint centre; mirrored from left"
+    },
+    {
+      "id": "F8R",
+      "system": "Front suspension",
+      "name": "FR tie-rod inner",
+      "x_mm": 120,
+      "y_mm": -350,
+      "z_mm": 365,
+      "notes": "Steering rack joint; mirrored from left"
+    },
+    {
+      "id": "F9R",
+      "system": "Front suspension",
+      "name": "FR tie-rod outer",
+      "x_mm": 80,
+      "y_mm": -785,
+      "z_mm": 365,
+      "notes": "Knuckle steering arm; mirrored from left"
+    },
+    {
+      "id": "F10R",
+      "system": "Front suspension",
+      "name": "FR damper upper",
+      "x_mm": 80,
+      "y_mm": -500,
+      "z_mm": 760,
+      "notes": "Body tower centre; mirrored from left"
+    },
+    {
+      "id": "F11R",
+      "system": "Front suspension",
+      "name": "FR damper lower",
+      "x_mm": 35,
+      "y_mm": -720,
+      "z_mm": 300,
+      "notes": "Lower clevis centre; mirrored from left"
+    },
+    {
+      "id": "F12R",
+      "system": "Front suspension",
+      "name": "FR anti-roll bar chassis",
+      "x_mm": -60,
+      "y_mm": -300,
+      "z_mm": 260,
+      "notes": "Bar bushing centre; mirrored from left"
+    },
+    {
+      "id": "F13R",
+      "system": "Front suspension",
+      "name": "FR anti-roll link lower",
+      "x_mm": -25,
+      "y_mm": -700,
+      "z_mm": 330,
+      "notes": "Link-to-arm joint; mirrored from left"
+    },
+    {
+      "id": "R1R",
+      "system": "Rear suspension",
+      "name": "RR wheel centre",
+      "x_mm": 2920,
+      "y_mm": -817.5,
+      "z_mm": 351.5,
+      "notes": "Track datum; mirrored from left"
+    },
+    {
+      "id": "R2R",
+      "system": "Rear suspension",
+      "name": "RR upper camber link inboard",
+      "x_mm": 2850,
+      "y_mm": -450,
+      "z_mm": 590,
+      "notes": "Subframe bracket centre; mirrored from left"
+    },
+    {
+      "id": "R3R",
+      "system": "Rear suspension",
+      "name": "RR upper camber link outboard",
+      "x_mm": 2910,
+      "y_mm": -780,
+      "z_mm": 560,
+      "notes": "Knuckle joint centre; mirrored from left"
+    },
+    {
+      "id": "R4R",
+      "system": "Rear suspension",
+      "name": "RR lower lateral link inboard",
+      "x_mm": 2900,
+      "y_mm": -420,
+      "z_mm": 260,
+      "notes": "Subframe bracket centre; mirrored from left"
+    },
+    {
+      "id": "R5R",
+      "system": "Rear suspension",
+      "name": "RR lower lateral link outboard",
+      "x_mm": 2920,
+      "y_mm": -790,
+      "z_mm": 275,
+      "notes": "Knuckle joint centre; mirrored from left"
+    },
+    {
+      "id": "R6R",
+      "system": "Rear suspension",
+      "name": "RR toe link inboard",
+      "x_mm": 3060,
+      "y_mm": -450,
+      "z_mm": 360,
+      "notes": "Subframe bracket centre; mirrored from left"
+    },
+    {
+      "id": "R7R",
+      "system": "Rear suspension",
+      "name": "RR toe link outboard",
+      "x_mm": 3000,
+      "y_mm": -785,
+      "z_mm": 350,
+      "notes": "Knuckle steering point; mirrored from left"
+    },
+    {
+      "id": "R8R",
+      "system": "Rear suspension",
+      "name": "RR trailing link inboard",
+      "x_mm": 2600,
+      "y_mm": -500,
+      "z_mm": 280,
+      "notes": "Body/subframe bracket centre; mirrored from left"
+    },
+    {
+      "id": "R9R",
+      "system": "Rear suspension",
+      "name": "RR trailing link outboard",
+      "x_mm": 2910,
+      "y_mm": -785,
+      "z_mm": 300,
+      "notes": "Knuckle joint centre; mirrored from left"
+    },
+    {
+      "id": "R10R",
+      "system": "Rear suspension",
+      "name": "RR forward lateral link inboard",
+      "x_mm": 2800,
+      "y_mm": -430,
+      "z_mm": 310,
+      "notes": "Subframe bracket centre; mirrored from left"
+    },
+    {
+      "id": "R11R",
+      "system": "Rear suspension",
+      "name": "RR forward lateral link outboard",
+      "x_mm": 2860,
+      "y_mm": -790,
+      "z_mm": 310,
+      "notes": "Knuckle joint centre; mirrored from left"
+    },
+    {
+      "id": "R12R",
+      "system": "Rear suspension",
+      "name": "RR damper upper",
+      "x_mm": 2870,
+      "y_mm": -510,
+      "z_mm": 730,
+      "notes": "Body tower centre; mirrored from left"
+    },
+    {
+      "id": "R13R",
+      "system": "Rear suspension",
+      "name": "RR damper lower",
+      "x_mm": 2950,
+      "y_mm": -700,
+      "z_mm": 300,
+      "notes": "Knuckle/lower arm joint; mirrored from left"
+    },
+    {
+      "id": "R14R",
+      "system": "Rear suspension",
+      "name": "RR spring upper",
+      "x_mm": 2800,
+      "y_mm": -540,
+      "z_mm": 650,
+      "notes": "Body spring seat centre; mirrored from left"
+    },
+    {
+      "id": "R15R",
+      "system": "Rear suspension",
+      "name": "RR spring lower",
+      "x_mm": 2820,
+      "y_mm": -650,
+      "z_mm": 280,
+      "notes": "Lower arm spring seat centre; mirrored from left"
+    }
+  ]
+}

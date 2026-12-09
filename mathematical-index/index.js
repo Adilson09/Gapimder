@@ -72,13 +72,7 @@ const FIG = {
     sw(S2, a, E2, false, BRASS); sw(S2, b, E2, true, BRASS); txt(c, 'x', (S2 + E2) / 2, a - 10, INK, 11, 'center'); txt(c, 'y', (S2 + E2) / 2, b - 10, INK, 11, 'center'); txt(c, 'parallel · x OR y', (S2 + E2) / 2, b + 24, STEEL, 11, 'center');
     const yb = h - 42; [['relay 1938', RUBY], ['transistor 1947', BRASS], ['MOSFET 1960', BRASS], ['CMOS 1963', BRASS], ['GAA 2017', STEEL]].forEach(([s, col], i, arr) => { const x = w * (.1 + .8 * i / (arr.length - 1)); dot(c, x, yb, 4, col); if (i) L(c, [[w * (.1 + .8 * (i - 1) / (arr.length - 1)) + 6, yb], [x - 6, yb]], DIM, 1); txt(c, s, x, yb + (i % 2 ? 30 : 17), INK, 9.5, 'center'); });
     txt(c, 'same algebra, faster switch', w / 2, yb - 12, DIM, 10, 'center'); },
-  libra(c, w, h) { const cx = w * .5, hy = h * .2, k = Math.min(1, h / 270), hx = cx + 36 * k, by = h * .08 + 4, a = -.08, B = 86 * k;
-    const robe = [[cx - 15 * k, hy + 18 * k], [cx + 15 * k, hy + 18 * k], [cx + 44 * k, h - 30], [cx - 44 * k, h - 30]]; c.beginPath(); robe.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = 'rgba(111,143,224,.22)'; c.fill(); L(c, robe, BRASS, 1.4, true);
-    L(c, [[cx - 15 * k, hy + 19 * k], [cx - 26 * k, hy + 52 * k], [cx - 22 * k, h * .6]], BRASS, 2); L(c, [[cx + 15 * k, hy + 19 * k], [hx, by + 22 * k]], BRASS, 2.2); L(c, [[hx, by + 22 * k], [hx, by]], INK, 1.6); L(c, [[cx, hy + 11 * k], [cx, hy + 18 * k]], BRASS, 2);
-    c.beginPath(); c.arc(cx, hy, 11 * k, 0, 7); c.fillStyle = '#0d141c'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke(); L(c, [[cx - 12 * k, hy - 2], [cx + 12 * k, hy - 2]], STEEL, 2.4);
-    const e = s => [hx + s * B * Math.cos(a), by + s * B * Math.sin(a)]; L(c, [e(-1), e(1)], INK, 2.2); dot(c, hx, by, 3, INK);
-    for (const [s, lab, col] of [[-1, '0', STEEL], [1, '1', RUBY]]) { const [x, y] = e(s), py = y + 44 * k, r = 18 * k; L(c, [[x, y], [x - r, py]], DIM, 1); L(c, [[x, y], [x + r, py]], DIM, 1); c.beginPath(); c.arc(x, py, r, 0, Math.PI); c.strokeStyle = col; c.lineWidth = 2; c.stroke(); txt(c, lab, x, py + 13 * k, col, 13, 'center'); }
-    txt(c, 'weigh, do not decree', w / 2, h - 10, DIM, 10.5, 'center'); },
+  libra(c, w, h) { const img = new Image(); img.onload = () => { const s = Math.min(w / 400, (h - 18) / 560), iw = 400 * s, ih = 560 * s; c.drawImage(img, (w - iw) / 2, 2, iw, ih); txt(c, 'weigh, do not decree', w / 2, h - 5, DIM, 10.5, 'center'); }; img.src = 'img/justitia.svg'; },
   // sda:fig-begin
   frustum(c, w, h) { const y0 = h * .36, A = [w * .38, y0], B = [w * .62, y0], M = [w * .5, y0], deg = Math.PI / 180;
     c.fillStyle = 'rgba(134,187,216,.07)'; c.fillRect(0, 0, w, y0); c.setLineDash([6, 5]); L(c, [[8, y0], [w - 8, y0]], STEEL, 1.4); c.setLineDash([]); txt(c, 'line of action', 8, y0 - 8, STEEL, 10);

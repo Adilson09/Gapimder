@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drive Lab · Aurivane</title>
+<meta name="claude:search" content="Part of the Aurivane pages: one app for an SUV rebuilt in Blender from particles: drive it on a kerbed circuit with an on-screen joystick, gas and brake buttons, keyboard or game controller; configure every system from drivetrain, steering and suspension to speakers and the infotainment screen; use an in-car console with a live 3D lidar map, simulated computer vision, telemetry and a fictional GPU compute module; and see the build's bill of materials flow through a value-chain accounting cycle. Like a car configurator, racing game and business simulation in one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE: an engineering bay: exact numbers, short labels, everything adjustable
+   IDEA: one vehicle program: the car you configure is the car you drive, the console you use and the batch the firm builds
+   PICTURE: the 3D circuit fills the Drive view; Configure pairs controls with a live spec sheet; Console is an in-car screen
+   COLOUR and TYPE: the Aurivane livery (css/aurivane.css): ink, Laurentian red for the primary action, graphite, ice; Archivo expanded for figures, normal width for text
+   LAYOUT: one header with four tabs, full-bleed stage, cards in a responsive grid, sticky spec sheet above 900px */
+:root{--mut:var(--muted);--card:var(--panel);--navy:var(--graphite);--acc:var(--red);--hud:rgba(11,14,16,.8);--lab-display:var(--display)}
+*{box-sizing:border-box;min-width:0}
+.sub-nav{border-bottom:1px solid var(--line);padding:0 var(--gutter)}.sub-nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;align-items:center}
+.sub-nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:6px 12px;color:var(--muted);text-decoration:none;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.sub-nav a:hover{color:var(--ink)}.sub-nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
+.lab-title{margin:0 6px 0 0;padding-right:12px;border-right:1px solid var(--line);font-size:15px;font-stretch:125%;white-space:nowrap;flex:none}
+button{font:600 14px var(--text);min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+h2{margin:0 0 6px}
+h3{margin:0 0 8px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px);max-width:1280px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.mut{color:var(--mut);font-size:14px}
+kbd{font:600 13px var(--text);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card)}
+[hidden]{display:none!important}
+/* drive */
+#stage{position:relative;height:min(76vh,760px);min-height:440px;background:var(--scene);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov{pointer-events:none}
+.hud{position:absolute;color:#fff;background:var(--hud);border-radius:10px;padding:8px 12px;font:500 15px var(--display);pointer-events:none;font-variant-numeric:tabular-nums}
+#tower{left:12px;top:12px;min-width:160px}#tower div{display:flex;justify-content:space-between;gap:14px}#tower em{font-style:normal;color:#bfc9d4}
+#speed{right:12px;top:12px;text-align:right;min-width:130px}#speed b{display:block;font:700 56px/1 var(--display)}#speed span{color:#bfc9d4}
+#mini{left:50%;bottom:12px;transform:translateX(-50%);pointer-events:auto;padding:8px;border:1px solid rgba(255,255,255,.16)}
+#mini .tabs{display:flex;gap:4px;margin-bottom:6px}#mini .tabs button{min-height:32px;padding:0 9px;font-size:12px;background:transparent;color:#fff;border-color:rgba(255,255,255,.22)}
+#mini .tabs button[aria-pressed=true]{background:var(--acc)}
+#mini canvas{display:block;width:100%;border-radius:6px;background:#06101a}
+#miniTxt{font:500 14px/1.35 var(--display);white-space:pre;color:#dbe4ee}
+.joy{position:absolute;left:18px;bottom:18px;width:132px;height:132px;border-radius:50%;background:rgba(10,18,28,.55);border:2px solid rgba(255,255,255,.3);touch-action:none}
+.joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45);transition:transform .08s}
+.joy span{position:absolute;inset:auto 0 -22px;text-align:center;color:#fff;font:500 13px var(--text);text-shadow:0 1px 3px #000}
+#pedals{position:absolute;right:18px;bottom:18px;display:flex;gap:12px;align-items:flex-end}
+#pedals button{touch-action:none;border-radius:14px;color:#fff;font:700 18px var(--display);border:2px solid rgba(255,255,255,.35)}
+#gas{width:86px;height:120px;background:rgba(32,140,80,.75)}#brk{width:86px;height:92px;background:rgba(190,40,30,.75)}#hb{width:64px;height:56px;background:rgba(10,18,28,.75);font-size:14px!important}
+#pedals button.on{filter:brightness(1.35);transform:translateY(2px)}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:var(--scene);color:#fff;font:600 16px var(--text);z-index:5;text-align:center;padding:20px}
+#load .p{width:min(320px,70vw);height:6px;background:#273342;border-radius:3px;margin:10px auto 0;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--acc)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(3vw,14px);border-bottom:1px solid var(--line);align-items:center}
+.tool .mut{margin-left:auto}
+@media(max-width:700px){#speed b{font-size:40px}#tower{font-size:13px;min-width:130px}#mini{left:auto;right:12px;bottom:auto;top:96px;transform:none;max-width:46vw}.tool{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 14px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.tool::-webkit-scrollbar{display:none}.tool button{flex:none}.tool .mut{display:none}#stage{height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:420px;max-height:760px}.hud{padding:6px 9px}#tower{font-size:12px;min-width:118px;left:8px;top:8px}#speed{right:8px;top:8px;min-width:0}#speed span{font-size:12px}#mini{top:84px;right:8px;padding:6px;max-width:42vw}#mini .tabs{flex-wrap:wrap}#mini .tabs button{min-height:30px;padding:0 7px;font-size:11.5px}#miniTxt{font-size:12px}.sub-nav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}#pedals{right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.joy{left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom))}.joy{width:116px;height:116px}#gas{width:72px;height:104px}#brk{width:72px;height:80px}}
+@media(max-height:520px) and (orientation:landscape){.tool{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 14px}.tool::-webkit-scrollbar{display:none}.tool button{flex:none;min-height:40px}.tool .mut{display:none}#stage{height:calc(100vh - var(--nav-h) - 8px);height:calc(100svh - var(--nav-h) - 8px);min-height:280px}.hud{padding:5px 8px}#tower{font-size:12px;min-width:118px}#speed b{font-size:36px}#speed span{font-size:12px}#mini{display:none}.joy{width:104px;height:104px;left:max(14px,env(safe-area-inset-left))}#gas{width:66px;height:96px}#brk{width:66px;height:74px}#pedals{right:max(12px,env(safe-area-inset-right))}}
+/* configure */
+.cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){#sheet{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+.f{padding:10px 0;border-top:1px solid var(--line)}.f:first-of-type{border-top:0}
+.f label,.f .l{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px;margin-bottom:6px}
+.f output{font:600 15px var(--text);color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:40px;padding:0 11px;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sw button{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid var(--line)}
+.sw button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px;background:inherit}
+.sw input{width:44px;height:36px;border:0;background:none;padding:0}
+#sheet table{width:100%;border-collapse:collapse;font-size:14px}#sheet td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}#sheet td+td{text-align:right;font-variant-numeric:tabular-nums;padding-left:10px}
+#sheet .big{font:700 40px/1 var(--display);font-variant-numeric:tabular-nums}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+/* console */
+.screen{background:#07111c;color:#e6eef6;border-radius:16px;padding:14px;border:1px solid #1c2c3d}
+.screen.day{background:#eef3f8;color:#0f1a26;border-color:#cdd6df}
+.screen .apps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.screen .apps button{background:transparent;color:inherit;border-color:currentColor;opacity:.8}
+.screen .apps button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;opacity:1}
+.app{min-height:420px}
+#bigmap{width:100%;height:440px;display:block;border-radius:10px;background:#06101a}
+.meter{display:grid;grid-template-columns:9em minmax(0,1fr) 5.5em;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.meter .t{height:14px;background:rgba(127,140,160,.25);border-radius:4px;position:relative;overflow:hidden}.meter .t i{position:absolute;inset:0 auto 0 0;background:var(--acc);border-radius:4px}
+.meter span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kv div{background:rgba(127,140,160,.12);border-radius:8px;padding:8px 10px}.kv b{display:block;font:700 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.note{font-size:13px;opacity:.75;margin-top:10px}
+/* firm */
+table.t{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+table.t th,table.t td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left;white-space:normal}
+table.t thead th{background:var(--panel-2);color:var(--ink);font-weight:600}
+.scroll{overflow-x:auto}
+.ok{color:#1f8a4c;font-weight:600}.bad{color:#c0392b;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:10px;height:180px;padding-top:20px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:13px}
+.bars i{display:block;width:100%;background:#33678c;border-radius:4px 4px 0 0}
+.fi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.fi label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.fi input{font:16px var(--text);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+@media (prefers-reduced-motion:reduce){.joy i{transition:none}}
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="borealis.html">Borealis S1</a>
+    <a href="drivelab.html" aria-current="page">Drive Lab</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<nav class="sub-nav" aria-label="Drive Lab apps"><div class="wrap"><h1 class="lab-title">Drive Lab</h1><a href="#drive" data-v="drive">Drive</a><a href="#configure" data-v="configure">Configure</a><a href="#console" data-v="console">Console</a><a href="#firm" data-v="firm">Firm</a></div></nav>
+
+<main id="v-drive" data-view>
+  <div class="tool">
+    <button data-car="particle" aria-pressed="true">Particle-built car</button>
+    <button data-car="detailed" aria-pressed="false">Detailed particle car</button>
+    <button data-car="concept" aria-pressed="false">Original concept</button>
+    <button data-car="borealis" aria-pressed="false">Borealis S1</button>
+    <button id="cam">Camera: chase</button><button id="rst">Reset</button>
+    <span class="mut" id="inputSrc">Input: keyboard, joystick and buttons · no controller</span>
+  </div>
+  <div id="stage">
+    <canvas id="ov"></canvas>
+    <div id="load"><div>Loading car… <span id="lb">0 MB</span><div class="p"><i id="lp"></i></div></div></div>
+    <div class="hud" id="tower">
+      <div><em>Lap</em><span id="lap">0</span></div><div><em>Time</em><span id="lt">0:00.00</span></div>
+      <div><em>Last</em><span id="ll">–</span></div><div><em>Best</em><span id="lbst">–</span></div>
+      <div><em>Cones hit</em><span id="cn">0</span></div><div><em>Surface</em><span id="sf">tarmac</span></div>
+      <div><em>Assists</em><span id="asst">–</span></div>
+    </div>
+    <div class="hud" id="speed"><b id="kmh">0</b><span>km/h · <span id="gear">N</span> · <span id="rpm">0</span> rpm</span></div>
+    <div class="hud" id="mini"><div class="tabs" role="group" aria-label="Screen app"><button data-mini="map" aria-pressed="true">Map</button><button data-mini="vision" aria-pressed="false">Vision</button><button data-mini="tele" aria-pressed="false">Telemetry</button><button data-mini="media" aria-pressed="false">Media</button></div><canvas id="miniMap" width="520" height="300"></canvas><div id="miniTxt" hidden></div></div>
+    <div class="joy" id="joy" role="slider" aria-label="Steering joystick" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="knob"></i><span>Steer</span></div>
+    <div id="pedals"><button id="hb" aria-label="Handbrake">Hand&shy;brake</button><button id="brk" aria-label="Brake">Brake</button><button id="gas" aria-label="Gas">Gas</button></div>
+  </div>
+  <section class="band"><div class="grid">
+    <div class="card"><h3>Controls</h3><p>Drag the <b>joystick</b> to steer; hold <b>Gas</b> and <b>Brake</b> (hold Brake when stopped to reverse). Keyboard: <kbd>W</kbd><kbd>S</kbd> or <kbd>↑</kbd><kbd>↓</kbd>, <kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd>, <kbd>Space</kbd> handbrake, <kbd>C</kbd> camera, <kbd>R</kbd> reset. Controller: left stick steers, right trigger gas, left trigger brake, A handbrake, Y camera, Start reset.</p></div>
+    <div class="card"><h3>What you are driving</h3><p class="mut" id="carinfo">Loading…</p></div>
+    <div class="card"><h3>Vehicle model</h3><p class="mut">Dynamic bicycle model at 240 Hz with axle load transfer, a friction circle per axle, driven-axle traction, differential yaw locking, roll-stiffness grip balance, ABS and traction control. Every number comes from the Configure tab.</p></div>
+  </div></section>
+</main>
+
+<main id="v-configure" data-view hidden><section class="band">
+  <h2>Configure every system</h2>
+  <p class="mut">Each choice changes the car you drive: its physics, look, sound, console and cost. Saved in this browser.</p>
+  <div class="pre" role="group" aria-label="Presets"><button data-pre="comfort">Comfort</button><button data-pre="trail">Trail</button><button data-pre="track">Track</button><button data-pre="eco">Eco</button><button data-pre="borealis">Borealis S1 targets</button><button data-pre="reset">Factory default</button></div>
+  <div class="cfg"><div id="groups" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))"></div><aside class="card" id="sheet" aria-live="polite"></aside></div>
+</section></main>
+
+<main id="v-console" data-view hidden><section class="band">
+  <h2>Entertainment and compute console</h2>
+  <p class="mut">The in-car screen. The map and vision apps run while you drive and fill in as the car moves; the compute module is fictional, sized with a roofline model.</p>
+  <div class="screen" id="screen"><div class="apps" role="group" aria-label="Console apps"><button data-app="map" aria-pressed="true">3D map</button><button data-app="vision" aria-pressed="false">Vision</button><button data-app="tele" aria-pressed="false">Telemetry</button><button data-app="media" aria-pressed="false">Media</button><button data-app="gpu" aria-pressed="false">Compute</button></div>
+    <div class="app" id="a-map"><canvas id="bigmap" width="1200" height="880"></canvas><div class="note" id="mapNote"></div></div>
+    <div class="app" id="a-vision" hidden><div class="kv" id="visKv"></div><div class="scroll" style="margin-top:12px"><table class="t" id="visTab"></table></div><div class="note">Simulated perception: detections are the simulator's own objects projected through the driving camera, with a confidence that falls with distance. No neural network runs. Turn the overlay on to draw the boxes and lane lines in the Drive view.</div><p><button id="visToggle" aria-pressed="true">Overlay in Drive view</button></p></div>
+    <div class="app" id="a-tele" hidden><div class="kv" id="teleKv"></div><canvas id="spark" width="1200" height="220" style="width:100%;height:150px;margin-top:12px;display:block"></canvas><div class="note">Speed over the last 30 s.</div></div>
+    <div class="app" id="a-media" hidden><div class="kv" id="medKv"></div><p class="seg" style="margin-top:12px"><button id="play">Play</button><button data-st="0" aria-pressed="true">Station: Coastline</button><button data-st="1" aria-pressed="false">Station: Pulse</button><button id="eng" aria-pressed="true">Engine sound</button></p><label class="f" style="display:block">Volume <input type="range" id="vol" min="0" max="100" value="60"></label><div class="note">Original generated music. It and the engine sound play through the configured speaker system: channel count sets stereo width, the subwoofer adds low end, the amplifier sets headroom, and the EQ shapes the tone.</div></div>
+    <div class="app" id="a-gpu" hidden><div class="kv" id="gpuKv"></div><div id="gpuM" style="margin-top:12px"></div><div class="note">Fictional "Threshold" compute module, after the Threshold Virtual GPU proposal. Peak FP32 = 2 × compute units × lanes × clock; each workload is capped by min(peak, bandwidth × arithmetic intensity) (roofline). Utilization over 100 % slows the map and vision rates in the Drive view. These are model figures, not a measured device.</div></div>
+  </div>
+</section></main>
+
+<main id="v-firm" data-view hidden><section class="band">
+  <h2>From configuration to the accounting cycle</h2>
+  <p class="mut">The value chain generates the accounting cycle: the bill of materials of the car you configured is procured, converted, completed, sold on credit and collected. Every event posts a balanced journal entry and keeps Assets = Liabilities + Equity. Costs are illustrative, not supplier quotes.</p>
+  <div class="card" style="margin:16px 0"><h3>Batch assumptions</h3><div class="fi" id="firmIn"></div></div>
+  <div class="grid" style="margin-bottom:16px"><div class="card"><h3>Unit economics</h3><div class="kv" id="unitKv"></div></div><div class="card"><h3>Cycle result</h3><div class="kv" id="cycKv"></div><p id="checks" style="margin:10px 0 0"></p></div></div>
+  <div class="card scroll" style="margin-bottom:16px"><h3>Bill of materials (per vehicle)</h3><table class="t stack" id="bom"></table></div>
+  <div class="card scroll" style="margin-bottom:16px"><h3>Stocks by economic event (CAD)</h3><table class="t" id="ev"></table></div>
+  <div class="grid"><div class="card"><h3>Total assets by event</h3><div class="bars" id="abars"></div><p class="mut">Transformations preserve total assets until the sale recognizes the margin; collection changes composition, not profit.</p></div>
+  <div class="card scroll"><h3>Journal</h3><table class="t" id="jr"></table></div></div>
+  <p class="mut" style="margin-top:16px">Model: <a href="../research/value-chain-accounting-cycle.pdf" style="color:inherit">"The value chain as the generative mechanism of the accounting cycle"</a> (research note 1; <a href="../index.html#t-value-chain-and-the-accounting-cycle" style="color:inherit">topic 17 in the index</a>) and the Resource–Event–Agent event table of the Aurivane integration report. Simple annualized profit = cycle profit × 365 ÷ cycle days; it assumes repeatable cycles, constant margin and capital, no idle time and no compounding.</p>
+</section></main>
+
+<script>
+{ // ================= shared state: catalogue, physics parameters, GPU model, audio, router (no 3D dependency) =================
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=0)=>Number(v).toLocaleString('en-CA',{maximumFractionDigits:d,minimumFractionDigits:d});
+const cad=v=>(v<0?'−':'')+'$'+fmt(Math.abs(v));
+// field: k key, l label, t type (seg|rng|color|tog), v default, o options [id,label,cost CAD,mass kg], c cost(v), m mass(v)
+const G=[
+ {id:'ext',n:'Exterior',f:[
+  {k:'paint',l:'Paint colour',t:'color',v:'#aeb7bf',sw:['#aeb7bf','#1d2733','#8a1c1c','#ebe8e2','#2e5a3a','#c4651a','#17304d']},
+  {k:'finish',l:'Paint finish',t:'seg',v:'metallic',o:[['gloss','Gloss',0],['metallic','Metallic',650],['matte','Matte',1900]]},
+  {k:'tint',l:'Glass tint',t:'rng',v:35,min:0,max:80,u:'%',c:v=>v>40?240:120},
+  {k:'rim',l:'Wheel finish',t:'color',v:'#c9cdd1',sw:['#c9cdd1','#2a2d31','#b08d57','#ff5a1f']},
+  {k:'rideH',l:'Ride height',t:'rng',v:0,min:-40,max:60,u:' mm'}]},
+ {id:'pt',n:'Powertrain',f:[
+  {k:'engine',l:'Engine',t:'seg',v:'v6',o:[['v6','3.6 L V6',7800,0],['i4t','2.0 L turbo I4',6200,-60],['phev','Plug-in hybrid',13900,280],['bev','Dual-motor electric',21500,520]]},
+  {k:'power',l:'Peak power',t:'rng',v:210,min:150,max:420,u:' kW',c:v=>Math.max(0,v-200)*28},
+  {k:'torque',l:'Peak torque',t:'rng',v:352,min:300,max:800,u:' Nm',c:v=>Math.max(0,v-350)*6},
+  {k:'gearbox',l:'Transmission',t:'seg',v:'8at',o:[['8at','8-speed automatic',3100,0],['6mt','6-speed manual',1900,-25],['1sp','Single-speed reduction',900,-40]]},
+  {k:'final',l:'Final drive ratio',t:'rng',v:3.45,min:2.8,max:4.6,step:.05,u:':1'}]},
+ {id:'dt',n:'Drivetrain',f:[
+  {k:'layout',l:'Driven wheels',t:'seg',v:'awd',o:[['rwd','Rear',600,0],['fwd','Front',500,-20],['awd','All-wheel',2400,70]]},
+  {k:'split',l:'AWD torque to front',t:'rng',v:40,min:10,max:60,u:'%'},
+  {k:'cdiff',l:'Centre differential',t:'seg',v:'open',o:[['open','Open',0],['lsd','Limited-slip',650],['locked','Locked',900]]},
+  {k:'rdiff',l:'Rear differential',t:'seg',v:'lsd',o:[['open','Open',0],['lsd','Limited-slip',650],['locking','Locking',1150]]},
+  {k:'tc',l:'Traction control',t:'tog',v:true},
+  {k:'low',l:'Low-range transfer case (2.72:1)',t:'tog',v:false,c:v=>v?1400:0,m:v=>v?24:0}]},
+ {id:'st',n:'Power steering',f:[
+  {k:'assist',l:'Assist type',t:'seg',v:'electric',o:[['hydraulic','Hydraulic',700],['electric','Electric',950],['variable','Electric, variable ratio',1400]]},
+  {k:'assistLv',l:'Assist level',t:'rng',v:60,min:0,max:100,u:'%'},
+  {k:'ratio',l:'Steering ratio',t:'rng',v:15.5,min:12,max:20,step:.5,u:':1'},
+  {k:'lock',l:'Maximum wheel angle',t:'rng',v:34,min:26,max:42,u:'°'}]},
+ {id:'su',n:'Suspension tuning',f:[
+  {k:'springF',l:'Front spring rate',t:'rng',v:45,min:20,max:95,u:' N/mm'},
+  {k:'springR',l:'Rear spring rate',t:'rng',v:42,min:20,max:95,u:' N/mm'},
+  {k:'damp',l:'Damping',t:'rng',v:50,min:10,max:100,u:'%'},
+  {k:'arbF',l:'Front anti-roll bar',t:'rng',v:55,min:0,max:100,u:'%'},
+  {k:'arbR',l:'Rear anti-roll bar',t:'rng',v:45,min:0,max:100,u:'%'},
+  {k:'adaptive',l:'Adaptive dampers (firm up with speed)',t:'tog',v:false,c:v=>v?1800:0,m:v=>v?9:0}]},
+ {id:'ty',n:'Tyres and brakes',f:[
+  {k:'tyre',l:'Tyre compound',t:'seg',v:'allseason',o:[['allseason','All-season',640],['performance','Performance',980],['allterrain','All-terrain',860,12]]},
+  {k:'width',l:'Tyre width',t:'rng',v:265,min:235,max:305,step:10,u:' mm',c:v=>(v-235)*3},
+  {k:'brakes',l:'Brake package',t:'seg',v:'standard',o:[['standard','Standard',900],['performance','Performance, 6-piston',2300,12]]},
+  {k:'bias',l:'Front brake bias',t:'rng',v:65,min:50,max:80,u:'%'},
+  {k:'abs',l:'ABS',t:'tog',v:true}]},
+ {id:'in',n:'Interior and audio',f:[
+  {k:'seats',l:'Seats',t:'seg',v:'leather',o:[['cloth','Cloth',1100],['leather','Leather',2600,6],['sport','Sport buckets',3400,-8]]},
+  {k:'ambient',l:'Ambient lighting',t:'color',v:'#ff5a1f',sw:['#ff5a1f','#3aa0ff','#9b5cff','#f3f3f3']},
+  {k:'speakers',l:'Speaker system',t:'seg',v:'9s',o:[['6','6 speakers',380,4],['9s','9 speakers + subwoofer',1150,9],['19s','19 speakers + subwoofer',2900,16]]},
+  {k:'amp',l:'Amplifier power',t:'rng',v:500,min:120,max:1200,step:20,u:' W',c:v=>v*.9},
+  {k:'bass',l:'EQ bass',t:'rng',v:2,min:-12,max:12,u:' dB'},{k:'mid',l:'EQ mid',t:'rng',v:0,min:-12,max:12,u:' dB'},{k:'treble',l:'EQ treble',t:'rng',v:1,min:-12,max:12,u:' dB'}]},
+ {id:'ent',n:'Entertainment console',f:[
+  {k:'screen',l:'Centre screen',t:'seg',v:'10.1',o:[['8.4','8.4 in',620],['10.1','10.1 in',840],['12.3','12.3 in',1250]]},
+  {k:'theme',l:'Console theme',t:'seg',v:'night',o:[['night','Night',0],['day','Day',0]]},
+  {k:'rear',l:'Rear-seat screens',t:'tog',v:false,c:v=>v?1600:0,m:v=>v?8:0}]},
+ {id:'gpu',n:'GPU compute module (fictional)',f:[
+  {k:'cu',l:'Compute units',t:'rng',v:48,min:16,max:128,step:8,c:v=>900+v*38},
+  {k:'lanes',l:'Lanes per unit',t:'seg',v:'64',o:[['32','32',0],['64','64',420]]},
+  {k:'clock',l:'Clock',t:'rng',v:2.2,min:1,max:3,step:.1,u:' GHz'},
+  {k:'bw',l:'Memory bandwidth',t:'rng',v:512,min:128,max:1024,step:64,u:' GB/s',c:v=>v*1.6},
+  {k:'vram',l:'Memory',t:'rng',v:24,min:8,max:48,step:8,u:' GB',c:v=>v*22},
+  {k:'rays',l:'Lidar rays per scan',t:'rng',v:360,min:90,max:720,step:30},
+  {k:'hz',l:'Lidar scan rate',t:'rng',v:10,min:5,max:20,u:' Hz'},
+  {k:'vres',l:'Vision resolution',t:'seg',v:'1080',o:[['720','720p',0],['1080','1080p',0],['2160','4K',0]]},
+  {k:'vfps',l:'Vision frame rate',t:'rng',v:30,min:10,max:60,step:5,u:' fps'}]}];
+const F={};G.forEach(g=>g.f.forEach(f=>F[f.k]=f));
+const DEF=Object.fromEntries(Object.values(F).map(f=>[f.k,f.v]));
+const ENG={v6:{p:[150,240,210],t:[300,400,352]},i4t:{p:[160,260,200],t:[350,450,400]},phev:{p:[200,300,280],t:[500,640,600]},bev:{p:[250,500,320],t:[450,820,620]}};
+const PRESETS={comfort:{finish:'metallic',rideH:10,springF:32,springR:30,damp:35,arbF:40,arbR:30,adaptive:true,assist:'electric',assistLv:85,ratio:17,tyre:'allseason',seats:'leather',speakers:'19s',amp:900,screen:'12.3',rear:true},
+ trail:{rideH:60,layout:'awd',split:50,cdiff:'locked',rdiff:'locking',low:true,tyre:'allterrain',width:285,springF:38,springR:36,arbF:20,arbR:15,damp:45,assist:'hydraulic',ratio:18},
+ track:{engine:'i4t',power:260,torque:450,gearbox:'6mt',final:3.9,layout:'rwd',rdiff:'lsd',tc:false,rideH:-40,springF:85,springR:80,damp:85,arbF:75,arbR:55,tyre:'performance',width:305,brakes:'performance',bias:62,assist:'variable',assistLv:40,ratio:13,seats:'sport'},
+ borealis:{engine:'bev',power:500,torque:820,gearbox:'1sp',final:3.2,layout:'awd',split:45,cdiff:'open',rdiff:'lsd',tyre:'performance',width:275,rideH:50,ratio:14.5,assist:'electric',assistLv:60,brakes:'performance',bias:64,springF:55,springR:52,arbF:60,arbR:50,adaptive:true,paint:'#2a2f34',finish:'metallic'},
+ eco:{engine:'bev',power:280,torque:520,gearbox:'1sp',layout:'awd',split:35,final:3.2,tyre:'allseason',width:245,rideH:-10,speakers:'6',amp:200,cu:96,clock:2.4,bw:768}};
+let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('drivelab-cfg-v1')||'{}'))}catch(e){}
+const subs=[];
+const LAB=window.LAB={cfg,on:f=>subs.push(f),map:{pts:[],keys:new Set(),traj:[],scans:0},vision:{dets:[],lanes:0,fps:0},tel:{v:0,hist:[],pose:{x:0,z:0,h:0}},miniApp:'map',overlay:true};
+function sanitize(){const e=ENG[cfg.engine];cfg.power=Math.min(e.p[1],Math.max(e.p[0],cfg.power));cfg.torque=Math.min(e.t[1],Math.max(e.t[0],cfg.torque));
+ if(cfg.engine==='bev')cfg.gearbox='1sp';else if(cfg.gearbox==='1sp')cfg.gearbox='8at'}
+function set(k,v){cfg[k]=v;if(k==='engine'){const e=ENG[v];cfg.power=e.p[2];cfg.torque=e.t[2]}sanitize();save()}
+function save(){try{localStorage.setItem('drivelab-cfg-v1',JSON.stringify(cfg))}catch(e){}LAB.P=derive();subs.forEach(f=>f(cfg));render()}
+// ---- physics parameters derived from the configuration ----
+const GR={'8at':[4.71,3.14,2.11,1.67,1.29,1,.84,.67],'6mt':[4.0,2.3,1.5,1.13,.9,.75],'1sp':[2.6]};
+const RAD=.386,L=2.91,TRACK=1.62,g=9.81;
+function opt(k){const f=F[k];return f.o?f.o.find(o=>o[0]===cfg[k]):null}
+function derive(){const c=cfg,m0=2050;let mass=m0;Object.values(F).forEach(f=>{const o=f.o&&f.o.find(o=>o[0]===c[f.k]);if(o&&o[3])mass+=o[3];if(f.m)mass+=f.m(c[f.k])});
+ const wf=c.engine==='bev'||c.engine==='phev'?.5:.53,h=.68+c.rideH/1000,tyre={allseason:[.95,1,.013,.5],performance:[1.1,1.22,.012,.45],allterrain:[.86,.86,.017,.72]}[c.tyre];
+ const mu=tyre[0]*(1+(c.width-265)*.0015),Ks=1+(c.width-265)*.003;
+ const fs=c.layout==='rwd'?0:c.layout==='fwd'?1:c.split/100,Kf=c.springF+c.arbF*1.1,Kr=c.springR+c.arbR*1.1;
+ const yawLock=(c.layout==='awd'?{open:0,lsd:500,locked:1800}[c.cdiff]:0)+(c.layout!=='fwd'?{open:0,lsd:450,locking:1500}[c.rdiff]:0);
+ return{mass,IZ:mass*1.64,wf,h,mu,grass:tyre[3],roll:tyre[2],CF:85000*tyre[1]*Ks*mass/2200,CR:95000*tyre[1]*Ks*mass/2200,fs,rf:Kf/(Kf+Kr),yawLock,
+  tc:c.tc,abs:c.abs,bias:c.bias/100,brakeMax:c.brakes==='performance'?23000:17500,lock:c.lock*Math.PI/180*(16/c.ratio)**0,ratio:c.ratio,
+  steerRate:(1.2+2.6*c.assistLv/100)*(c.assist==='hydraulic'?.9:1)*(15.5/c.ratio),steerFade:c.assist==='variable'?16:26,
+  pitchG:.0045*45/((c.springF+c.springR)/2),rollG:.0062*45/((c.springF+c.springR)/2)*(1-.45*(c.arbF+c.arbR)/200),damp:c.damp,adaptive:c.adaptive,
+  power:c.power*1000,torque:c.torque,gears:GR[c.gearbox].map(x=>x*(c.low?2.72:1)),final:c.final,redline:c.engine==='bev'?16000:c.engine==='i4t'?6800:6400,bev:c.engine==='bev'}}
+function driveForce(v,P){v=Math.abs(v);let best=0,gear=1,rpm=0;P.gears.forEach((gr,i)=>{const r=v/RAD*gr*P.final*60/(2*Math.PI);if(r>P.redline&&i<P.gears.length-1)return;
+  const Ft=P.torque*gr*P.final*.9/RAD,Fp=P.power*.9/Math.max(v,.5),F=r>P.redline?0:Math.min(Ft,Fp);if(F>=best*.999){best=F;gear=i+1;rpm=Math.max(r,P.bev?0:850)}});return{F:best,gear,rpm}}
+LAB.driveForce=driveForce;LAB.RAD=RAD;LAB.L=L;LAB.TRACK=TRACK;
+function perf(P){let v=0,t=0,t100=null;const drag=v=>.66*v*v,trac=P.mu*g*P.mass*(P.fs*P.wf+(1-P.fs)*(1-P.wf))*1.05;
+ while(t<40&&t100===null){const F=Math.min(driveForce(v,P).F,trac)-drag(v)-P.roll*P.mass*g;v+=F/P.mass*.01;t+=.01;if(v>=27.78)t100=t;if(F<=0)break}
+ let vmax=0;for(let s=1;s<120;s+=.25){if(driveForce(s,P).F>drag(s)+P.roll*P.mass*g)vmax=s}
+ const dec=Math.min(P.brakeMax/P.mass,P.mu*g*(P.abs?.95:.8));return{t100,vmax:vmax*3.6,stop:27.78**2/(2*dec)}}
+// ---- fictional GPU: roofline ----
+function gpu(){const c=cfg,C=c.cu,Ln=+c.lanes,f=c.clock,B=c.bw,peak=2*C*Ln*f/1000;
+ const px={720:.92,1080:2.07,2160:8.29}[c.vres],W=[{n:'3D mapping (lidar)',d:c.rays*2*c.hz*420*60/1e12,I:4},{n:'Computer vision',d:px*1e6*c.vfps*2400/1e12,I:24},{n:'Telemetry and media',d:.04,I:2}];
+ let util=0;W.forEach(w=>{w.bound=Math.min(peak,B*w.I/1000);w.u=w.d/w.bound;util+=w.u});const slow=Math.max(1,util);
+ return{peak,W,util,slow,mapHz:c.hz/slow,visFps:c.vfps/slow,watts:25+.42*C*f*Math.min(1,util)*(Ln/64),vram:c.vram}}
+LAB.gpu=gpu;
+// ---- bill of materials ----
+function bom(){const rows=[['Body, chassis and particle skin','Base vehicle',14500]];
+ G.forEach(gr=>gr.f.forEach(f=>{let cost=0,label='';if(f.o){const o=f.o.find(o=>o[0]===cfg[f.k]);cost=o[2];label=o[1]}else if(f.c){cost=f.c(cfg[f.k]);label=f.t==='tog'?(cfg[f.k]?'Yes':'No'):fmt(cfg[f.k],f.step&&f.step<1?2:0)+(f.u||'')}else return;
+  if(f.k==='split'&&cfg.layout!=='awd')return;if(cost||f.o)rows.push([`${gr.n}: ${f.l}`,label,Math.round(cost)])}));return rows}
+// ---------------- rendering: configure ----------------
+const fv=(f,v)=>f.t==='tog'?(v?'On':'Off'):f.o?f.o.find(o=>o[0]===v)[1]:f.t==='color'?v:fmt(v,f.step&&f.step<1?(f.step<.1?2:1):0)+(f.u||'');
+function disabled(k){return(k==='split'&&cfg.layout!=='awd')||(k==='cdiff'&&cfg.layout!=='awd')||(k==='rdiff'&&cfg.layout==='fwd')}
+function optDis(k,id){return k==='gearbox'&&((cfg.engine==='bev')!==(id==='1sp'))}
+function ctl(f){const v=cfg[f.k],dis=disabled(f.k)?' disabled':'';
+ if(f.t==='seg')return`<div class="f"><div class="l">${f.l}</div><div class="seg" role="group" aria-label="${f.l}">${f.o.map(o=>`<button data-k="${f.k}" data-v="${o[0]}" aria-pressed="${v===o[0]}"${dis||(optDis(f.k,o[0])?' disabled':'')}>${o[1]}</button>`).join('')}</div></div>`;
+ if(f.t==='tog')return`<div class="f"><div class="l">${f.l}<button data-k="${f.k}" data-tog aria-pressed="${!!v}" style="min-height:36px">${v?'On':'Off'}</button></div></div>`;
+ if(f.t==='color')return`<div class="f"><div class="l">${f.l}<output>${esc(v)}</output></div><div class="sw">${f.sw.map(s=>`<button data-k="${f.k}" data-v="${s}" aria-label="${s}" aria-pressed="${v===s}" style="background:${s}"></button>`).join('')}<input type="color" data-k="${f.k}" value="${esc(v)}" aria-label="Custom ${f.l}"></div></div>`;
+ let mn=f.min,mx=f.max;if(f.k==='power'||f.k==='torque'){const e=ENG[cfg.engine][f.k==='power'?'p':'t'];mn=e[0];mx=e[1]}
+ return`<div class="f"><label for="r-${f.k}">${f.l}<output id="o-${f.k}">${fv(f,v)}</output></label><input type="range" id="r-${f.k}" data-k="${f.k}" min="${mn}" max="${mx}" step="${f.step||1}" value="${v}"${dis}></div>`}
+function renderGroups(){$('groups').innerHTML=G.map(g=>`<section class="card"><h3>${g.n}</h3>${g.f.map(ctl).join('')}</section>`).join('')}
+function renderSheet(){const P=LAB.P,pf=perf(P),gp=gpu(),b=bom(),unit=b.reduce((s,r)=>s+r[2],0),pw=cfg.power/(P.mass/1000);
+ const turns=2*cfg.lock*cfg.ratio/360,tc=2*L/Math.sin(cfg.lock*Math.PI/180);
+ const rows=[['0–100 km/h',pf.t100?pf.t100.toFixed(1)+' s':'n/a'],['Top speed',fmt(pf.vmax)+' km/h'],['100–0 km/h stop',pf.stop.toFixed(1)+' m'],['Power / torque',`${cfg.power} kW / ${cfg.torque} Nm`],['Power to weight',fmt(pw)+' kW/t'],
+  ['Kerb mass',fmt(P.mass)+' kg'],['Weight front / rear',`${Math.round(P.wf*100)} / ${Math.round(100-P.wf*100)}`],['Drive split front / rear',`${Math.round(P.fs*100)} / ${Math.round(100-P.fs*100)}`],
+  ['Roll stiffness front',Math.round(P.rf*100)+' %  ('+(P.rf>.55?'understeer':P.rf<.47?'oversteer':'neutral')+' bias)'],['Peak lateral grip',(P.mu).toFixed(2)+' g'],
+  ['Steering lock to lock',turns.toFixed(1)+' turns'],['Turning circle',tc.toFixed(1)+' m'],['Ride height',(220+cfg.rideH)+' mm'],
+  ['Audio',`${opt('speakers')[1]}, ${cfg.amp} W`],['Screen',opt('screen')[1]+(cfg.rear?' + rear':'')],
+  ['GPU peak FP32',gp.peak.toFixed(1)+' TFLOP/s'],['GPU load',Math.round(gp.util*100)+' %'+(gp.util>1?' (over budget)':'')],['Unit cost (BOM)',cad(unit)]];
+ $('sheet').innerHTML=`<h3>Live specification</h3><div class="big">${pf.t100?pf.t100.toFixed(1):'–'} s</div><p class="mut" style="margin:2px 0 10px">0–100 km/h, from the same force model the simulator drives</p><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>
+ <p style="margin:12px 0 0"><a href="#drive" style="color:var(--acc);font-weight:600">Drive this configuration</a></p>`}
+function syncCtl(){document.querySelectorAll('#groups [data-k]').forEach(el=>{const k=el.dataset.k,v=cfg[k];if(el.dataset.v!==undefined)el.setAttribute('aria-pressed',String(v)===el.dataset.v);
+  else if(el.dataset.tog!==undefined){el.setAttribute('aria-pressed',!!v);el.textContent=v?'On':'Off'}else if(el.type==='range'&&document.activeElement!==el)el.value=v;else if(el.type==='color')el.value=v;
+  if(el.type==='range')el.disabled=disabled(k);if(el.dataset.v!==undefined&&F[k].t==='seg')el.disabled=disabled(k)||optDis(k,el.dataset.v)});
+ Object.values(F).forEach(f=>{const o=$('o-'+f.k);if(o)o.textContent=fv(f,cfg[f.k])})}
+$('groups').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;
+ if(b.dataset.tog!==undefined)set(k,!cfg[k]);else{const prev=cfg.engine;set(k,b.dataset.v);if(k==='engine'&&prev!==cfg.engine)renderGroups()}});
+$('groups').addEventListener('input',e=>{const el=e.target;if(!el.dataset.k)return;set(el.dataset.k,el.type==='range'?+el.value:el.value)});
+document.querySelector('.pre').addEventListener('click',e=>{const p=e.target.dataset.pre;if(!p)return;Object.assign(cfg,p==='reset'?DEF:PRESETS[p]);sanitize();renderGroups();save()});
+// ---------------- firm: value chain -> accounting cycle ----------------
+const FI=[['n','Vehicles in the batch',50],['cap','Opening capital (CAD)',3500000],['conv','Conversion cost per vehicle (labour, overhead)',6800],['mk','Markup on unit cost (%)',22],['dP','Procurement on day',1],['dM','Production starts on day',5],['dC','Completion on day',10],['dS','Sale on credit on day',15],['dK','Collection on day',45]];
+let firm=Object.fromEntries(FI.map(f=>[f[0],f[2]]));try{Object.assign(firm,JSON.parse(localStorage.getItem('drivelab-firm-v1')||'{}'))}catch(e){}
+$('firmIn').innerHTML=FI.map(f=>`<label>${f[1]}<input inputmode="numeric" data-fi="${f[0]}" value="${firm[f[0]]}"></label>`).join('');
+$('firmIn').addEventListener('input',e=>{const k=e.target.dataset.fi;if(!k)return;firm[k]=Math.max(0,+String(e.target.value).replace(/[^0-9.]/g,'')||0);try{localStorage.setItem('drivelab-firm-v1',JSON.stringify(firm))}catch(x){}renderFirm()});
+function renderFirm(){const b=bom(),u=b.reduce((s,r)=>s+r[2],0),n=Math.round(firm.n),M=u*n,C=firm.conv*n,cogs=M+C,price=(u+firm.conv)*(1+firm.mk/100),R=price*n,pr=R-cogs,K=firm.cap;
+ $('bom').innerHTML='<thead><tr><th>Component</th><th>Choice</th><th>Cost (CAD)</th></tr></thead><tbody>'+b.map(r=>`<tr><td data-l="Component">${esc(r[0])}</td><td data-l="Choice">${esc(r[1])}</td><td data-l="Cost">${fmt(r[2])}</td></tr>`).join('')+`<tr><td data-l="Component"><b>Unit BOM cost</b></td><td></td><td data-l="Cost"><b>${fmt(u)}</b></td></tr></tbody>`;
+ const S=[['Opening',0,{cash:K}],['Procurement',firm.dP,{cash:K-M,raw:M}],['Production',firm.dM,{cash:K-M-C,wip:M+C}],['Completion',firm.dC,{cash:K-M-C,fg:cogs}],['Sale on credit',firm.dS,{cash:K-M-C,ar:R}],['Collection',firm.dK,{cash:K-M-C+R}]];
+ const eq=i=>i>=4?K+pr:K;let okA=true,minCash=Infinity;
+ $('ev').innerHTML='<thead><tr><th>Day · event</th><th>Cash</th><th>Raw materials</th><th>WIP</th><th>Finished goods</th><th>Receivables</th><th>Total assets</th><th>Equity</th><th>A = L + E</th></tr></thead><tbody>'+S.map((s,i)=>{const v=s[2],a=['cash','raw','wip','fg','ar'].map(k=>v[k]||0),A=a.reduce((x,y)=>x+y,0),ok=Math.abs(A-eq(i))<.5;okA=okA&&ok;minCash=Math.min(minCash,a[0]);
+  return`<tr><td>${s[1]} · ${s[0]}</td>${a.map(x=>`<td>${fmt(x)}</td>`).join('')}<td><b>${fmt(A)}</b></td><td>${fmt(eq(i))}</td><td class="${ok?'ok':'bad'}">${ok?'balanced':'out'}</td></tr>`}).join('')+'</tbody>';
+ const J=[['Procurement','Raw materials',M,'Cash',M],['Production','Work in progress',M+C,'Raw materials / Cash',M+C],['Completion','Finished goods',cogs,'Work in progress',cogs],['Sale','Accounts receivable',R,'Revenue',R],['Sale','Cost of sales',cogs,'Finished goods',cogs],['Collection','Cash',R,'Accounts receivable',R]];
+ const okJ=J.every(j=>Math.abs(j[2]-j[4])<.5);
+ $('jr').innerHTML='<thead><tr><th>Event</th><th>Debit</th><th>Amount</th><th>Credit</th><th>Amount</th></tr></thead><tbody>'+J.map(j=>`<tr><td>${j[0]}</td><td>${j[1]}</td><td>${fmt(j[2])}</td><td>${j[3]}</td><td>${fmt(j[4])}</td></tr>`).join('')+'</tbody>';
+ const days=Math.max(1,firm.dK),ann=pr*365/days;
+ $('unitKv').innerHTML=[['BOM cost',cad(u)],['Conversion',cad(firm.conv)],['Unit cost',cad(u+firm.conv)],['Price',cad(price)],['Margin per vehicle',cad(price-u-firm.conv)]].map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('');
+ $('cycKv').innerHTML=[['Revenue',cad(R)],['Cost of sales',cad(cogs)],['Cycle profit',cad(pr)],['Cycle length',days+' days'],['Annualized profit',cad(ann)],['Return on capital',(K?ann/K*100:0).toFixed(1)+' %']].map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('');
+ $('checks').innerHTML=`<span class="${okJ?'ok':'bad'}">${okJ?'Every journal entry balances (debits = credits).':'A journal entry does not balance.'}</span> <span class="${okA?'ok':'bad'}">${okA?'Assets = Liabilities + Equity after every event.':'Balance sheet out of balance.'}</span> `+(minCash<0?`<span class="bad">Cash goes negative (${cad(minCash)}): the batch needs ${cad(-minCash)} of financing or more opening capital.</span>`:'<span class="ok">Cash stays positive through the cycle.</span>');
+ const tot=S.map((s,i)=>eq(i)),mx=Math.max(...tot,1);$('abars').innerHTML=tot.map((t,i)=>`<div><span>${fmt(t/1000)}k</span><i style="height:${t/mx*100}%"></i><span>${['Open','Buy','Produce','Finish','Sell','Collect'][i]}</span></div>`).join('')}
+// ---------------- console ----------------
+function screenTheme(){$('screen').classList.toggle('day',cfg.theme==='day');const w={'8.4':300,'10.1':360,'12.3':440}[cfg.screen];$('mini').style.width=`min(${w}px,46vw)`;$('mini').style.background=cfg.theme==='day'?'rgba(238,243,248,.92)':'';$('mini').style.color=cfg.theme==='day'?'#0f1a26':'';$('mini').style.borderColor=cfg.ambient}
+function renderGpu(){const gp=gpu();$('gpuKv').innerHTML=[['Peak FP32',gp.peak.toFixed(1)+' TFLOP/s'],['Bandwidth',cfg.bw+' GB/s'],['Memory',cfg.vram+' GB'],['Load',Math.round(gp.util*100)+' %'],['Map rate',gp.mapHz.toFixed(1)+' Hz'],['Vision rate',gp.visFps.toFixed(0)+' fps'],['Module power',fmt(gp.watts)+' W']].map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('');
+ $('gpuM').innerHTML=gp.W.map(w=>`<div class="meter"><span>${w.n}</span><div class="t"><i style="width:${Math.min(100,w.u*100)}%"></i></div><span>${(w.d*1000).toFixed(0)} GFLOP/s</span></div><div class="mut" style="margin:-4px 0 8px 9em">roofline cap ${w.bound.toFixed(2)} TFLOP/s at ${w.I} FLOP/byte · ${(w.u*100).toFixed(1)} % of the module</div>`).join('')}
+let app='map';document.querySelector('#screen .apps').addEventListener('click',e=>{const a=e.target.dataset.app;if(!a)return;app=a;document.querySelectorAll('#screen [data-app]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.app===a));['map','vision','tele','media','gpu'].forEach(x=>$('a-'+x).hidden=x!==a)});
+$('visToggle').onclick=()=>{LAB.overlay=!LAB.overlay;$('visToggle').setAttribute('aria-pressed',LAB.overlay)};
+document.querySelector('#mini .tabs').addEventListener('click',e=>{const a=e.target.dataset.mini;if(!a)return;LAB.miniApp=a;document.querySelectorAll('[data-mini]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mini===a));$('miniMap').hidden=a!=='map';$('miniTxt').hidden=a==='map'});
+const TC={0:'#41556b',1:'#f2f2f2',2:'#ff5a1f',3:'#4f9a55',4:'#d7c8a8',5:'#ffd166'};
+function drawMap(cv,zoom){const x=cv.getContext('2d'),W=cv.width,H=cv.height,m=LAB.map,p=LAB.tel.pose,ch=Math.cos(-p.h),sh=Math.sin(-p.h),tilt=.9,ct=Math.cos(tilt),st=Math.sin(tilt),s=zoom*W/1200;
+ x.fillStyle=cfg.theme==='day'&&cv.id==='bigmap'?'#dfe7ef':'#06101a';x.fillRect(0,0,W,H);
+ const pr=(px,py,pz)=>{const dx=px-p.x,dz=pz-p.z,rx=dx*ch+dz*sh,rz=-dx*sh+dz*ch;return[W/2-rx*s,H*.68-(rz*ct+py*st*1.4)*s]};
+ for(let i=0;i<m.pts.length;i++){const q=m.pts[i],[a,b]=pr(q[0],q[1],q[2]);if(a<0||b<0||a>W||b>H)continue;x.fillStyle=TC[q[3]];x.fillRect(a,b,q[3]?2.2:1.6,q[3]?2.2:1.6)}
+ x.strokeStyle='rgba(255,209,102,.8)';x.lineWidth=2;x.beginPath();m.traj.forEach((t,i)=>{const[a,b]=pr(t[0],.05,t[1]);i?x.lineTo(a,b):x.moveTo(a,b)});x.stroke();
+ const[a,b]=pr(p.x,.3,p.z);x.fillStyle='#ff5a1f';x.beginPath();x.moveTo(a,b-9);x.lineTo(a-6,b+6);x.lineTo(a+6,b+6);x.fill()}
+LAB.drawMap=drawMap;
+// ---------------- audio: speakers, EQ, media ----------------
+const AU=LAB.audio={ctx:null,in:null,on:false,station:0,eng:true};
+function audioInit(){if(AU.ctx)return AU.ctx;try{const c=new AudioContext(),lo=c.createBiquadFilter(),mi=c.createBiquadFilter(),hi=c.createBiquadFilter(),sub=c.createBiquadFilter(),d=c.createDelay(),dg=c.createGain(),m=c.createGain(),inp=c.createGain(),mer=c.createChannelMerger(2);
+ lo.type='lowshelf';lo.frequency.value=140;mi.type='peaking';mi.frequency.value=1000;mi.Q.value=.8;hi.type='highshelf';hi.frequency.value=6000;sub.type='lowshelf';sub.frequency.value=70;d.delayTime.value=.012;
+ inp.connect(lo);lo.connect(mi);mi.connect(hi);hi.connect(sub);sub.connect(mer,0,0);sub.connect(d);d.connect(dg);dg.connect(mer,0,1);sub.connect(mer,0,1);mer.connect(m);m.connect(c.destination);
+ Object.assign(AU,{ctx:c,in:inp,lo,mi,hi,sub,dg,m});applyAudio();return c}catch(e){return null}}
+function applyAudio(){if(!AU.ctx)return;AU.lo.gain.value=cfg.bass;AU.mi.gain.value=cfg.mid;AU.hi.gain.value=cfg.treble;AU.sub.gain.value=cfg.speakers==='6'?0:6;AU.dg.gain.value={6:.15,'9s':.35,'19s':.6}[cfg.speakers];
+ AU.m.gain.value=(+$('vol').value/100)*.35*Math.min(1,cfg.amp/500)}
+LAB.audioInit=audioInit;
+let seq=null,step=0;const CH=[[0,4,7,11],[5,9,12,16],[2,5,9,12],[7,11,14,17]];
+function note(f,t,d,type,gn){const c=AU.ctx,o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(gn,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(AU.in);o.start(t);o.stop(t+d+.05)}
+function tick(){const c=AU.ctx,t=c.currentTime+.05,ch=CH[Math.floor(step/8)%4],base=AU.station?55:110;
+ if(AU.station===0){if(step%8===0)ch.forEach(n=>note(base*2*2**(n/12),t,1.9,'triangle',.05));note(base*4*2**(ch[step%4]/12),t,.35,'sine',.04)}
+ else{note(base*4*2**(ch[(step*3)%4]/12),t,.14,'square',.025);if(step%2===0)note(base*2**(ch[0]/12),t,.22,'sawtooth',.06)}step++}
+$('play').onclick=()=>{if(!audioInit())return;AU.ctx.resume();AU.on=!AU.on;$('play').textContent=AU.on?'Pause':'Play';clearInterval(seq);if(AU.on)seq=setInterval(tick,AU.station?125:250)};
+document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{AU.station=+b.dataset.st;document.querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(AU.on){clearInterval(seq);seq=setInterval(tick,AU.station?125:250)}});
+$('eng').onclick=()=>{AU.eng=!AU.eng;$('eng').setAttribute('aria-pressed',AU.eng);if(AU.eng)audioInit()};$('vol').oninput=applyAudio;
+// ---------------- live panels (10 Hz) ----------------
+const sp=$('spark').getContext('2d');
+function live(){const t=LAB.tel,gp=gpu(),vis=LAB.view;
+ if(vis==='console'){if(app==='map'){drawMap($('bigmap'),1);$('mapNote').textContent=`${fmt(LAB.map.pts.length)} points from ${fmt(LAB.map.scans)} lidar scans at ${gp.mapHz.toFixed(1)} Hz (${cfg.rays} rays). Colour: grey road, white kerb, orange cones, green trees, sand buildings; yellow is your path. The map fills in as you drive.`}
+  if(app==='tele'){$('teleKv').innerHTML=[['Speed',fmt(t.v*3.6)+' km/h'],['Engine',fmt(t.rpm||0)+' rpm · '+(t.gear||'N')],['Throttle / brake',Math.round((t.thr||0)*100)+' / '+Math.round((t.brk||0)*100)+' %'],['Steer angle',((t.steer||0)*57.3).toFixed(1)+'°'],['Lateral g',((t.ay||0)/9.81).toFixed(2)],['Longitudinal g',((t.ax||0)/9.81).toFixed(2)],['Yaw rate',((t.r||0)*57.3).toFixed(0)+' °/s'],['Axle load F / R',fmt(t.nf||0)+' / '+fmt(t.nr||0)+' N'],['Front / rear tyre use',Math.round((t.uf||0)*100)+' / '+Math.round((t.ur||0)*100)+' %'],['Assists',t.assist||'–']].map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('');
+   const W=1200,H=220;sp.clearRect(0,0,W,H);sp.strokeStyle='#ff5a1f';sp.lineWidth=3;sp.beginPath();const hh=t.hist,mx=Math.max(30,...hh);hh.forEach((v,i)=>{const X=i/(300-1)*W,Y=H-6-v/mx*(H-20);i?sp.lineTo(X,Y):sp.moveTo(X,Y)});sp.stroke();sp.fillStyle='#9aa7b5';sp.font='22px Archivo';sp.fillText(fmt(mx)+' km/h',8,24)}
+  if(app==='vision'){const d=LAB.vision.dets;$('visKv').innerHTML=[['Objects',d.length],['Lane boundaries',LAB.vision.lanes?'2 tracked':'none'],['Frame rate',gp.visFps.toFixed(0)+' fps'],['Resolution',opt('vres')[1]]].map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('');
+   $('visTab').innerHTML='<thead><tr><th>Class</th><th>Distance</th><th>Bearing</th><th>Confidence</th></tr></thead><tbody>'+(d.length?d.slice(0,12).map(o=>`<tr><td>${o.cls}</td><td>${o.dist.toFixed(1)} m</td><td>${o.bear.toFixed(0)}°</td><td>${(o.conf*100).toFixed(0)} %</td></tr>`).join(''):'<tr><td colspan="4">Nothing in view. Drive toward the cones on the main straight.</td></tr>')+'</tbody>'}
+  if(app==='media'){$('medKv').innerHTML=[['Now playing',AU.on?(AU.station?'Pulse':'Coastline'):'Paused'],['Speakers',opt('speakers')[1]],['Amplifier',cfg.amp+' W'],['EQ',`${cfg.bass>0?'+':''}${cfg.bass} / ${cfg.mid>0?'+':''}${cfg.mid} / ${cfg.treble>0?'+':''}${cfg.treble} dB`]].map(k=>`<div>${k[0]}<b>${k[1]}</b></div>`).join('')}}
+ if(vis==='drive'){const a=LAB.miniApp;if(a==='map')drawMap($('miniMap'),2.2);else $('miniTxt').textContent=a==='tele'?`${fmt(t.v*3.6)} km/h  ${t.gear||'N'}  ${fmt(t.rpm||0)} rpm\nlat ${((t.ay||0)/9.81).toFixed(2)} g  long ${((t.ax||0)/9.81).toFixed(2)} g\ntyres F ${Math.round((t.uf||0)*100)} %  R ${Math.round((t.ur||0)*100)} %\n${t.assist||''}`:
+  a==='vision'?`${LAB.vision.dets.length} objects · lanes ${LAB.vision.lanes?'tracked':'—'}\n${gp.visFps.toFixed(0)} fps on ${gp.peak.toFixed(1)} TFLOP/s\n`+LAB.vision.dets.slice(0,3).map(o=>`${o.cls} ${o.dist.toFixed(0)} m ${(o.conf*100).toFixed(0)} %`).join('\n'):
+  `${AU.on?'▶ '+(AU.station?'Pulse':'Coastline'):'Media paused (Console › Media)'}\n${opt('speakers')[1]}\n${cfg.amp} W · EQ ${cfg.bass}/${cfg.mid}/${cfg.treble} dB`}}
+setInterval(live,100);
+// ---------------- router ----------------
+function route(){const v=(location.hash||'#drive').slice(1),ok=['drive','configure','console','firm'].includes(v)?v:'drive';LAB.view=ok;
+ document.querySelectorAll('[data-view]').forEach(m=>m.hidden=m.id!=='v-'+ok);document.querySelectorAll('nav a[data-v]').forEach(a=>{if(a.dataset.v===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(ok==='firm')renderFirm();if(ok==='console')renderGpu();window.dispatchEvent(new Event('labresize'))}
+function render(){syncCtl();renderSheet();screenTheme();applyAudio();if(LAB.view==='firm')renderFirm();if(LAB.view==='console')renderGpu()}
+sanitize();LAB.P=derive();renderGroups();addEventListener('hashchange',route);route();render();
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+{
+const LAB=window.LAB,$=id=>document.getElementById(id);
+// each car: hosted asset first, then the file beside this page (repo copy)
+const CARS={particle:{files:['../drivelab/particle_car.glb'],label:'Particle-built car'},detailed:{files:['../drivelab/particle_car_detailed.glb'],label:'Detailed particle car'},concept:{files:['../drivelab/concept_car.glb'],label:'Original concept'},borealis:{build:true,label:'Borealis S1 particle car'}};
+const stage=$('stage'),ov=$('ov'),ox=ov.getContext('2d');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;stage.prepend(R.domElement);
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xbcd3e6,180,900);scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
+const cam=new THREE.PerspectiveCamera(58,1,0.1,2000);
+{const g=new THREE.SphereGeometry(1500,24,12),c=[],p=g.attributes.position;for(let i=0;i<p.count;i++){const t=Math.max(0,p.getY(i)/1500);const a=new THREE.Color(0xdfe9f2).lerp(new THREE.Color(0x4f86c6),Math.pow(t,0.6));c.push(a.r,a.g,a.b)}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));scene.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false})))}
+scene.add(new THREE.HemisphereLight(0xdfefff,0x4a5a3a,0.9));
+const sun=new THREE.DirectionalLight(0xffffff,2.6);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-25,right:25,top:25,bottom:-25,near:1,far:120});scene.add(sun,sun.target);
+// ---------- circuit ----------
+const ctrl=[[0,0],[220,0],[300,40],[310,130],[240,190],[150,170],[90,230],[0,240],[-90,200],[-120,120],[-80,60]].map(([x,z])=>new THREE.Vector3(x,0,z));
+const curve=new THREE.CatmullRomCurve3(ctrl,true,'centripetal');const N=900,HW=7,P=curve.getSpacedPoints(N).slice(0,N);
+const T=P.map((p,i)=>P[(i+1)%N].clone().sub(P[(i+N-1)%N]).normalize()),Lv=T.map(t=>new THREE.Vector3(t.z,0,-t.x));
+const ribbon=(o0,o1,y,colFn)=>{const v=[],c=[],idx=[];for(let i=0;i<=N;i++){const k=i%N,a=P[k].clone().addScaledVector(Lv[k],o0),b=P[k].clone().addScaledVector(Lv[k],o1);v.push(a.x,y,a.z,b.x,y,b.z);const cc=colFn(i);c.push(...cc,...cc);if(i<N)idx.push(2*i,2*i+1,2*i+2,2*i+1,2*i+3,2*i+2)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.setIndex(idx);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.9}));m.receiveShadow=true;scene.add(m)};
+ribbon(HW,-HW,0.02,()=>[0.16,0.17,0.18]);
+ribbon(HW+1.2,HW,0.03,i=>(i>>1)%2?[0.8,0.1,0.08]:[0.95,0.95,0.95]);ribbon(-HW,-HW-1.2,0.03,i=>(i>>1)%2?[0.8,0.1,0.08]:[0.95,0.95,0.95]);
+ribbon(0.15,-0.15,0.035,i=>(i>>2)%2?[0.16,0.17,0.18]:[0.92,0.92,0.9]);
+{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<2;j++){x.fillStyle=(i+j)%2?'#111':'#eee';x.fillRect(i*8,j*32,8,32)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(HW*2,3),new THREE.MeshStandardMaterial({map:t,roughness:.8}));m.rotation.x=-Math.PI/2;m.rotation.z=Math.atan2(-Lv[0].z,Lv[0].x);m.position.set(P[0].x,0.04,P[0].z);scene.add(m);
+ for(const s of[-1,1]){const post=new THREE.Mesh(new THREE.BoxGeometry(.5,6,.5),new THREE.MeshStandardMaterial({color:0xff5a1f}));post.position.copy(P[0]).addScaledVector(Lv[0],s*(HW+2)).setY(3);post.castShadow=true;scene.add(post)}
+ const beam=new THREE.Mesh(new THREE.BoxGeometry(HW*2+4.5,1,0.5),new THREE.MeshStandardMaterial({color:0x17304d}));beam.position.copy(P[0]).setY(6.3);beam.rotation.y=Math.atan2(-Lv[0].z,Lv[0].x);scene.add(beam)}
+{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#5f7d3e';x.fillRect(0,0,256,256);for(let i=0;i<5000;i++){x.fillStyle=`hsl(${85+Math.random()*25},${30+Math.random()*20}%,${28+Math.random()*14}%)`;x.fillRect(Math.random()*256,Math.random()*256,2,2)}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(300,300);t.colorSpace=THREE.SRGBColorSpace;
+ const g=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshStandardMaterial({map:t,roughness:1}));g.rotation.x=-Math.PI/2;g.receiveShadow=true;scene.add(g)}
+const nearest=(x,z,hint)=>{let bi=0,bd=1e18;const span=hint<0?N:40;for(let k=-span;k<=span;k++){const i=((hint<0?0:hint)+k+N)%N,d=(P[i].x-x)**2+(P[i].z-z)**2;if(d<bd){bd=d;bi=i}}return[bi,Math.sqrt(bd)]};
+const trees=[],blds=[];
+{const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(7);while(trees.length<260){const x=(rnd()-.4)*900,z=(rnd()-.4)*800;if(nearest(x,z,-1)[1]>22)trees.push([x,z,.7+rnd()*.8])}
+ const tr=new THREE.InstancedMesh(new THREE.ConeGeometry(2.4,7,7),new THREE.MeshStandardMaterial({color:0x2f5a2c,roughness:1}),trees.length),tk=new THREE.InstancedMesh(new THREE.CylinderGeometry(.35,.45,2.2,6),new THREE.MeshStandardMaterial({color:0x5a3f2b}),trees.length),m=new THREE.Matrix4();
+ trees.forEach(([x,z,s],i)=>{tr.setMatrixAt(i,m.compose(new THREE.Vector3(x,2.2+3.5*s,z),new THREE.Quaternion(),new THREE.Vector3(s,s,s)));tk.setMatrixAt(i,m.makeTranslation(x,1.1,z))});tr.castShadow=true;scene.add(tr,tk);
+ const bm=new THREE.MeshStandardMaterial({color:0xd8d4cc,roughness:.8});for(let i=0;i<14;i++){const h=8+rnd()*26,w=14+rnd()*20,d=14+rnd()*20,b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),bm);b.position.set(-260+i*48,h/2,-120-rnd()*60);scene.add(b);blds.push([b.position.x,b.position.z,w/2,d/2,h])}}
+const coneGeo=new THREE.ConeGeometry(.28,.75,12);coneGeo.translate(0,.375,0);const coneMat=new THREE.MeshStandardMaterial({color:0xff5a1f,roughness:.6});const cones=[];
+const addCone=p=>{const m=new THREE.Mesh(coneGeo,coneMat);m.position.copy(p);m.castShadow=true;scene.add(m);cones.push({m,v:new THREE.Vector3(),w:0,hit:false})};
+for(let i=0;i<9;i++){const k=40+i*14;addCone(P[k].clone().addScaledVector(Lv[k],(i%2?1:-1)*2.2))}
+for(const k of[300,520,700])for(const s of[-1,1])for(let j=0;j<3;j++)addCone(P[k+j*3].clone().addScaledVector(Lv[k+j*3],s*(HW-0.4)));
+// ---------- car loading + appearance ----------
+const loader=new GLTFLoader(),cache={};let car=null,wheels=[];const carRoot=new THREE.Group();scene.add(carRoot);
+async function fetchBuf(url){const r=await fetch(url);if(!r.ok)throw new Error(url+' '+r.status);const len=+r.headers.get('content-length')||0,rd=r.body.getReader(),ch=[];let got=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('lb').textContent=(got/1048576).toFixed(1)+(len?` of ${(len/1048576).toFixed(1)}`:'')+' MB';$('lp').style.width=len?(100*got/len)+'%':Math.min(95,got/2e5)+'%'}
+ const b=new Uint8Array(got);let o=0;for(const c of ch){b.set(c,o);o+=c.length}return b.buffer}
+function prep(gltf){const root=gltf.scene,find=re=>{let f=null;root.traverse(o=>{if(!f&&re.test(o.name))f=o});return f};
+ const W={FL:find(/^wheel_?(FL|Ft_?L|FtL)$/i),FR:find(/^wheel_?(FR|Ft_?R|FtR)$/i),RL:find(/^wheel_?(RL|Bk_?L|BkL)$/i),RR:find(/^wheel_?(RR|Bk_?R|BkR)$/i)};
+ root.updateMatrixWorld(true);const pos={};for(const k in W)pos[k]=W[k].getWorldPosition(new THREE.Vector3());
+ const front=pos.FL.clone().add(pos.FR).multiplyScalar(.5),rear=pos.RL.clone().add(pos.RR).multiplyScalar(.5),fwd=front.clone().sub(rear).setY(0).normalize(),mid=front.clone().add(rear).multiplyScalar(.5);
+ const rad=new THREE.Box3().setFromObject(W.FL).getSize(new THREE.Vector3()).y/2,up=new THREE.Vector3(0,1,0),axle=new THREE.Vector3().crossVectors(up,fwd);
+ const wheelMats=new Set();
+ const ws=Object.entries(W).map(([k,w])=>{const pq=w.parent.getWorldQuaternion(new THREE.Quaternion()).invert();w.traverse(o=>{if(o.isMesh)(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>wheelMats.add(m))});
+  return{w,front:k[0]==='F',q0:w.quaternion.clone(),p0:w.position.clone(),ax:axle.clone().applyQuaternion(pq),up:up.clone().applyQuaternion(pq)}});
+ const mats=new Set();root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>mats.add(m))}});
+ const paint=[],glass=[],rims=[];mats.forEach(m=>{const n=(m.name||'').toLowerCase();if(m.transmission>0||/glass/.test(n)){m.transmission=0;m.transparent=true;m.depthWrite=false;glass.push(m)}
+  else if(/paint/.test(n)&&!/dark/.test(n))paint.push(m);else if(wheelMats.has(m)&&/alum|chrome|rim|steel|metal/.test(n))rims.push(m)});
+ const orient=new THREE.Group();orient.rotation.y=-Math.atan2(fwd.x,fwd.z);const shift=new THREE.Group();shift.position.set(-mid.x,-(pos.FL.y-rad),-mid.z);shift.add(root);orient.add(shift);const tilt=new THREE.Group();tilt.add(orient);
+ let tris=0;root.traverse(o=>{if(o.isMesh)tris+=(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count)/3});
+ return{obj:tilt,root,y0:root.position.y,ws,rad,wb:front.distanceTo(rear),tris,paint,glass,rims}}
+function look(){if(!car)return;const c=LAB.cfg,fin={gloss:[.22,.1],metallic:[.32,.65],matte:[.78,.05]}[c.finish];
+ car.paint.forEach(m=>{m.color.set(c.paint);m.roughness=fin[0];m.metalness=fin[1];m.clearcoat=c.finish==='matte'?0:(m.clearcoat||0)});
+ car.glass.forEach(m=>{m.opacity=.18+c.tint/100*.72;m.color.set(0x1a222b)});car.rims.forEach(m=>m.color.set(c.rim));
+ const dh=c.rideH/1000;car.root.position.y=car.y0+dh;car.ws.forEach(w=>w.w.position.copy(w.p0).addScaledVector(w.up,-dh))}
+LAB.on(look);
+let carKey='particle';
+async function loadCar(key){$('load').hidden=false;try{if(!cache[key]&&CARS[key].build){$('lb').textContent='building from the package';const{buildDrivable}=await import('./js/borealis/chassis.js?v=20261209b');cache[key]=prep(await buildDrivable(THREE))}
+ if(!cache[key])cache[key]=prep(await new Promise(async(res,rej)=>{try{let buf=null,err=null;for(const f of CARS[key].files){try{buf=await fetchBuf(f);break}catch(e){err=e}}if(!buf)throw err;loader.parse(buf,'',res,rej)}catch(e){rej(e)}}))}
+ catch(e){$('load').firstElementChild.textContent='Could not load '+CARS[key].label+': '+e.message;return}
+ if(car)carRoot.remove(car.obj);car=cache[key];carKey=key;carRoot.add(car.obj);wheels=car.ws;look();$('load').hidden=true;
+ document.querySelectorAll('[data-car]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.car===key));
+ $('carinfo').textContent=`${CARS[key].label}: ${car.tris?Math.round(car.tris).toLocaleString()+' triangles':'points only'}, wheelbase ${car.wb.toFixed(2)} m, tyre radius ${car.rad.toFixed(3)} m. `+(key==='borealis'?`The whole seven-seat SUV as ${car.root.userData.particles.toLocaleString()} particles: body from the presentation sheet, suspension and battery from the package hard points. The driving model uses the lab's own geometry, not the Borealis wheelbase.`:key==='concept'?'The model you supplied, loaded unchanged.':key==='detailed'?'Detailed build: 6 mm target, 1.96 M particles, 3.18 M-face polished skin (decimated for real time).':'Standard build: 10 mm target, 712k particles, 1.47 M-face polished skin (decimated for real time).')+' Paint, glass, wheels and ride height follow the Configure tab.'}
+// ---------- inputs: keyboard, joystick + buttons, gamepad ----------
+const S={x:0,z:0,h:0,vx:0,vy:0,r:0,steer:0,spin:0,idx:0,lap:0,t0:null,last:null,best:null,half:false,hits:0,pitch:0,roll:0,ax:0,ay:0,axF:0,ayF:0};
+const reset=()=>{const k=S.idx;Object.assign(S,{x:P[k].x,z:P[k].z,h:Math.atan2(T[k].x,T[k].z),vx:0,vy:0,r:0,steer:0})};
+const kb={},IN={steer:0,thr:0,brk:0,hb:0},joy={x:0,on:false},btn={gas:0,brake:0,hb:0};
+const map={KeyW:'gas',ArrowUp:'gas',KeyS:'brake',ArrowDown:'brake',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'hb'};
+addEventListener('keydown',e=>{if(LAB.view!=='drive'||/INPUT|SELECT/.test(e.target.tagName))return;if(map[e.code]){kb[map[e.code]]=1;e.preventDefault()}if(e.code==='KeyR')reset();if(e.code==='KeyC')cycleCam();audio()});
+addEventListener('keyup',e=>{if(map[e.code])kb[map[e.code]]=0});
+{const J=$('joy'),K=$('knob');const mv=e=>{const r=J.getBoundingClientRect(),R0=r.width/2,dx=e.clientX-r.left-R0,dy=e.clientY-r.top-R0,d=Math.hypot(dx,dy),s=Math.min(1,(R0-12)/Math.max(d,1e-6)),kx=dx*Math.min(1,s),ky=dy*Math.min(1,s);
+  K.style.transform=`translate(${kx}px,${ky}px)`;joy.x=Math.max(-1,Math.min(1,kx/(R0-12)));J.setAttribute('aria-valuenow',Math.round(joy.x*100))};
+ J.addEventListener('pointerdown',e=>{J.setPointerCapture(e.pointerId);joy.on=true;mv(e);audio()});J.addEventListener('pointermove',e=>{if(joy.on)mv(e)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>J.addEventListener(t,()=>{joy.on=false;joy.x=0;K.style.transform='';J.setAttribute('aria-valuenow',0)}));
+ J.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){joy.x=-1}else if(e.key==='ArrowRight'){joy.x=1}});J.addEventListener('keyup',()=>{joy.x=0});
+ [['gas','gas'],['brk','brake'],['hb','hb']].forEach(([id,k])=>{const b=$(id);b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);btn[k]=1;b.classList.add('on');audio()});
+  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>{btn[k]=0;b.classList.remove('on')}));b.addEventListener('contextmenu',e=>e.preventDefault())})}
+let padPrev={},padName='';addEventListener('gamepadconnected',e=>{padName=e.gamepad.id});addEventListener('gamepaddisconnected',()=>{padName=''});
+function readInputs(){let pad=null;try{pad=[...(navigator.getGamepads?navigator.getGamepads():[])].find(p=>p&&p.connected)}catch(e){}
+ let ps=0,pt=0,pb=0,ph=0;if(pad){const a=pad.axes[0]||0;ps=Math.abs(a)>.12?-(a-Math.sign(a)*.12)/.88:0;pt=pad.buttons[7]?.value||0;pb=pad.buttons[6]?.value||0;ph=pad.buttons[0]?.pressed?1:0;
+  const ed=i=>pad.buttons[i]?.pressed&&!padPrev[i];if(ed(3))cycleCam();if(ed(9))reset();padPrev={};pad.buttons.forEach((b,i)=>padPrev[i]=b.pressed);if(pt||pb)audio()}
+ const ks=(kb.left?1:0)-(kb.right?1:0);IN.steer=joy.x?-joy.x:Math.abs(ps)>0?ps:ks;IN.thr=Math.max(kb.gas||0,btn.gas,pt);IN.brk=Math.max(kb.brake||0,btn.brake,pb);IN.hb=Math.max(kb.hb||0,btn.hb,ph);
+ const src=[pad?'controller':null,joy.on||btn.gas||btn.brake?'touch':null,Object.values(kb).some(Boolean)?'keyboard':null].filter(Boolean);
+ $('inputSrc').textContent=`Input: ${src.join(' + ')||'idle'} · ${pad?'controller: '+pad.id.slice(0,40):'no controller (press any button on one to connect)'}`}
+function audio(){const c=LAB.audioInit&&LAB.audio.eng?LAB.audioInit():null;if(c){c.resume();if(!eng){eng=[0,1].map(()=>{const o=c.createOscillator(),g=c.createGain();o.type='sawtooth';g.gain.value=0;o.connect(g);g.connect(LAB.audio.in);o.start();return{o,g}})}}}
+let eng=null;
+// ---------- vehicle dynamics (configured) ----------
+const G=9.81;let assist='';
+function step(dt){const Pp=LAB.P,M=Pp.mass,L=LAB.L,a=L*(1-Pp.wf),b=L*Pp.wf,tarmac=nearest(S.x,S.z,S.idx)[1]<HW+1.2,mu=Pp.mu*(tarmac?1:Pp.grass);
+ const v=Math.hypot(S.vx,S.vy),lockEff=Pp.lock/(1+v/Pp.steerFade)*(LAB.cfg.lock/34)**0,want=IN.steer*LAB.cfg.lock*Math.PI/180/(1+v/Pp.steerFade);S.steer+=Math.max(-Pp.steerRate*dt,Math.min(Pp.steerRate*dt,want-S.steer));
+ const dN=M*S.axF*Pp.h/L;let Nf=Math.max(.15*M*G,M*G*Pp.wf-dN),Nr=Math.max(.15*M*G,M*G*(1-Pp.wf)+dN);
+ const lt=M*Math.abs(S.ayF)*Pp.h/LAB.TRACK,muF=mu*Math.max(.55,1-.3*(lt*Pp.rf/Nf)**2),muR=mu*Math.max(.55,1-.3*(lt*(1-Pp.rf)/Nr)**2);
+ const rev=IN.brk>.1&&IN.thr<.05&&S.vx<.6;const df=LAB.driveForce(S.vx,Pp);let Fd=rev?-IN.brk*4200:IN.thr*df.F;
+ let FdF=Fd*Pp.fs,FdR=Fd*(1-Pp.fs),tcOn=false;
+ if(Pp.tc){const cf=.95*muF*Nf,cr=.95*muR*Nr;if(Math.abs(FdF)>cf){FdF=Math.sign(FdF)*cf;tcOn=true}if(Math.abs(FdR)>cr){FdR=Math.sign(FdR)*cr;tcOn=true}}
+ const sv=Math.sign(S.vx)||1,Fb=rev?0:IN.brk*Pp.brakeMax;let FbF=Fb*Pp.bias,FbR=Fb*(1-Pp.bias),lockF=false,lockR=false,absOn=false;
+ if(Math.abs(S.vx)<.3){FbF=FbR=0}
+ const capB=(Fb_,mu_,N_)=>{if(Fb_<=mu_*N_*.97)return[Fb_,false,false];return Pp.abs?[mu_*N_*.97,false,true]:[mu_*N_*.8,true,false]};
+ [FbF,lockF,absOn]=capB(FbF,muF,Nf);let ab2;[FbR,lockR,ab2]=capB(FbR,muR,Nr);absOn=absOn||ab2;
+ if(IN.hb){FbR=Math.max(FbR,Math.min(4500,muR*Nr*.8));lockR=true}
+ let FxF=FdF-sv*FbF,FxR=FdR-sv*FbR;const spinF=Math.abs(FxF)>muF*Nf,spinR=Math.abs(FxR)>muR*Nr;FxF=Math.max(-muF*Nf,Math.min(muF*Nf,FxF));FxR=Math.max(-muR*Nr,Math.min(muR*Nr,FxR));
+ const capF=Math.sqrt(Math.max(0,(muF*Nf)**2-FxF**2))*(lockF?.3:spinF?.5:1),capR=Math.sqrt(Math.max(0,(muR*Nr)**2-FxR**2))*(lockR?.32:spinR?.5:1);
+ const drag=.66*S.vx*Math.abs(S.vx)+Math.sign(S.vx)*Pp.roll*M*G*(tarmac?1:3.5),d=S.steer;let ax,ay,Fyf=0,Fyr=0;
+ if(Math.abs(S.vx)<2.5){ax=(FxF+FxR-drag)/M;S.vx+=ax*dt;if(IN.thr<.05&&!rev&&Math.abs(S.vx)<.15)S.vx=0;if(Fb>0&&Math.abs(S.vx)<.3&&!rev)S.vx=0;S.r=S.vx*Math.tan(d)/L;S.vy*=Math.max(0,1-8*dt);ay=S.vx*S.r}
+ else{const af=Math.atan2(S.vy+a*S.r,Math.abs(S.vx))-d*sv,ar=Math.atan2(S.vy-b*S.r,Math.abs(S.vx)),cl=(f,c)=>Math.max(-c,Math.min(c,f));
+  Fyf=cl(-Pp.CF*af,capF)*sv;Fyr=cl(-Pp.CR*ar,capR)*sv;
+  ax=(FxF*Math.cos(d)-Fyf*Math.sin(d)+FxR-drag)/M;ay=(Fyf*Math.cos(d)+FxF*Math.sin(d)+Fyr)/M;
+  S.vx+=(ax+S.vy*S.r)*dt;S.vy+=(ay-S.vx*S.r)*dt;S.r+=(a*(Fyf*Math.cos(d)+FxF*Math.sin(d))-b*Fyr-Pp.yawLock*S.r*Math.abs(S.vx)*.6)/Pp.IZ*dt}
+ S.ax=ax;S.ay=ay;S.axF+=(ax-S.axF)*Math.min(1,8*dt);S.ayF+=(ay-S.ayF)*Math.min(1,8*dt);
+ S.h+=S.r*dt;const s=Math.sin(S.h),c=Math.cos(S.h);S.x+=(s*S.vx+c*S.vy)*dt;S.z+=(c*S.vx-s*S.vy)*dt;S.spin+=S.vx/(car?car.rad:.39)*dt;
+ const[i]=nearest(S.x,S.z,S.idx);if(i>N*.45&&i<N*.55)S.half=true;const now=performance.now();if(S.t0===null&&Math.abs(S.vx)>1)S.t0=now;
+ if(S.idx>N-30&&i<30&&S.half&&S.t0!==null){S.last=(now-S.t0)/1000;S.best=S.best===null?S.last:Math.min(S.best,S.last);S.lap++;S.t0=now;S.half=false}
+ S.idx=i;$('sf').textContent=tarmac?'tarmac':'grass';assist=[tcOn?'TC':'',absOn?'ABS':'',lockF||lockR&&!IN.hb?'lock':'',IN.hb?'handbrake':''].filter(Boolean).join(' ')||'–';
+ Object.assign(LAB.tel,{v:Math.abs(S.vx),gear:S.vx<-.3?'R':Math.abs(S.vx)<.3&&!IN.thr?'N':(LAB.P.bev?'D':String(df.gear)),rpm:df.rpm,thr:IN.thr,brk:IN.brk,steer:S.steer,ax:S.axF,ay:S.ayF,r:S.r,nf:Nf,nr:Nr,
+  uf:Math.min(1.5,Math.hypot(FxF,Fyf)/(muF*Nf)),ur:Math.min(1.5,Math.hypot(FxR,Fyr)/(muR*Nr)),assist,pose:{x:S.x,z:S.z,h:S.h}});
+ for(const k of cones){const m=k.m;for(const o of[-1.7,0,1.7]){const cx=S.x+s*o,cz=S.z+c*o,dx=m.position.x-cx,dz=m.position.z-cz,dd=Math.hypot(dx,dz);
+   if(dd<1.25&&dd>1e-3){const vx=s*S.vx+c*S.vy,vz=c*S.vx-s*S.vy,sp=Math.max(2,Math.hypot(vx,vz));k.v.set(dx/dd*sp+vx*.6,0,dz/dd*sp+vz*.6);k.w=6+Math.random()*6;if(!k.hit){k.hit=true;S.hits++;$('cn').textContent=S.hits}}}
+  if(k.v.lengthSq()>1e-4){m.position.addScaledVector(k.v,dt);k.v.multiplyScalar(Math.max(0,1-1.8*dt));m.rotation.x+=k.w*dt;k.w*=Math.max(0,1-2*dt);if(m.rotation.x>Math.PI/2){m.rotation.x=Math.PI/2;k.w=0}}}}
+// ---------- 3D mapping: simulated lidar into a voxel point map ----------
+let lidarT=0,trajT=0,roadIdx=-1;
+function addPt(x,y,z,t){const m=LAB.map;if(m.pts.length>90000)return;const key=Math.round(x/.35)+','+Math.round(y/.35)+','+Math.round(z/.35);if(m.keys.has(key))return;m.keys.add(key);m.pts.push([x,y,z,t])}
+function scan(){const gp=LAB.gpu(),n=LAB.cfg.rays,R=60,ox_=S.x,oz=S.z,obj=[];
+ cones.forEach(k=>{const p=k.m.position;if((p.x-ox_)**2+(p.z-oz)**2<R*R)obj.push(['c',p.x,p.z,.3,2])});trees.forEach(t=>{if((t[0]-ox_)**2+(t[1]-oz)**2<R*R)obj.push(['c',t[0],t[1],1.1*t[2],3,t[2]])});
+ blds.forEach(b=>{if(Math.abs(b[0]-ox_)<R+b[2]&&Math.abs(b[1]-oz)<R+b[3])obj.push(['b',...b])});
+ const seg=[];for(let k=-70;k<=70;k++){const i=(S.idx+k+N)%N,j=(i+1)%N;for(const sd of[1,-1]){const w=sd*(HW+1.2);seg.push([P[i].x+Lv[i].x*w,P[i].z+Lv[i].z*w,P[j].x+Lv[j].x*w,P[j].z+Lv[j].z*w])}}
+ for(let r=0;r<n;r++){const an=r/n*Math.PI*2,dx=Math.sin(an),dz=Math.cos(an);let best=R,hit=null;
+  for(const o of obj){if(o[0]==='c'){const fx=o[1]-ox_,fz=o[2]-oz,tc=fx*dx+fz*dz;if(tc<0)continue;const d2=fx*fx+fz*fz-tc*tc,rr=o[3]*o[3];if(d2>rr)continue;const t=tc-Math.sqrt(rr-d2);if(t>0&&t<best){best=t;hit=o}}
+   else{const[,bx,bz,hx,hz]=o;let t0=-1e9,t1=1e9;for(const[p,dd,c,hh]of[[ox_,dx,bx,hx],[oz,dz,bz,hz]]){if(Math.abs(dd)<1e-9){if(Math.abs(p-c)>hh){t0=1e9}continue}let ta=(c-hh-p)/dd,tb=(c+hh-p)/dd;if(ta>tb)[ta,tb]=[tb,ta];t0=Math.max(t0,ta);t1=Math.min(t1,tb)}if(t0<=t1&&t0>0&&t0<best){best=t0;hit=o}}}
+  for(const q of seg){const ex=q[2]-q[0],ez=q[3]-q[1],den=dx*ez-dz*ex;if(Math.abs(den)<1e-9)continue;const wx=q[0]-ox_,wz=q[1]-oz,t=(wx*ez-wz*ex)/den,u=(wx*dz-wz*dx)/den;if(t>0&&t<best&&u>=0&&u<=1){best=t;hit=['k']}}
+  if(!hit)continue;const hx=ox_+dx*best,hz=oz+dz*best;
+  if(hit[0]==='k')addPt(hx,.12,hz,1);else if(hit[4]===2){addPt(hx,.15,hz,2);addPt(hx,.45,hz,2);addPt(hx,.7,hz,2)}
+  else if(hit[0]==='c'){for(let y=.6;y<2.4+5*hit[5];y+=.7)addPt(hx,y,hz,3)}else{for(let y=1;y<hit[5];y+=2)addPt(hx,y,hz,4)}}
+ LAB.map.scans++;
+ if(S.idx!==roadIdx){roadIdx=S.idx;for(let k=0;k<6;k++){const i=(S.idx+k)%N;for(let w=-HW;w<=HW;w+=1.75)addPt(P[i].x+Lv[i].x*w,0,P[i].z+Lv[i].z*w,0)}}}
+// ---------- computer vision overlay ----------
+const tmp=new THREE.Vector3();
+function vision(){const W=ov.width,H=ov.height,dpr=ov.width/ov.clientWidth||1;ox.clearRect(0,0,W,H);const dets=[],f=new THREE.Vector3(Math.sin(S.h),0,Math.cos(S.h));
+ const proj=(x,y,z)=>{tmp.set(x,y,z).project(cam);return tmp.z<1&&tmp.z>-1?[(tmp.x+1)/2*W,(1-tmp.y)/2*H]:null};
+ cones.forEach(k=>{const p=k.m.position,dx=p.x-S.x,dz=p.z-S.z,dist=Math.hypot(dx,dz);if(dist>80)return;if((dx*f.x+dz*f.z)/dist<.2)return;
+  const a=proj(p.x,0,p.z),b=proj(p.x,.75,p.z);if(!a||!b)return;const h=Math.abs(a[1]-b[1]),w=h*.75;if(h<4)return;
+  const conf=Math.max(.35,Math.min(.99,1.02-dist/120-(k.hit?.1:0))),bear=Math.atan2(dx*Math.cos(S.h)-dz*Math.sin(S.h),dx*f.x+dz*f.z)*-57.3;dets.push({cls:k.hit?'cone (knocked)':'traffic cone',dist,conf,bear,box:[a[0]-w/2,b[1],w,h]})});
+ dets.sort((p,q)=>p.dist-q.dist);LAB.vision.dets=dets;let lanes=0;
+ if(LAB.overlay&&LAB.view==='drive'){ox.lineWidth=2*dpr;ox.font=`${12*dpr}px var(--text)`;
+  for(const sd of[1,-1]){ox.strokeStyle='rgba(64,220,255,.85)';ox.beginPath();let n=0;for(let k=2;k<70;k++){const i=(S.idx+k)%N,w=sd*HW,q=proj(P[i].x+Lv[i].x*w,.05,P[i].z+Lv[i].z*w);if(!q)continue;n++?ox.lineTo(q[0],q[1]):ox.moveTo(q[0],q[1])}ox.stroke();if(n>5)lanes++}
+  dets.forEach(o=>{const[x,y,w,h]=o.box;ox.strokeStyle='#ffd166';ox.strokeRect(x,y,w,h);const t=`${o.cls} ${(o.conf*100).toFixed(0)}% ${o.dist.toFixed(0)}m`,tw=ox.measureText(t).width+8*dpr;ox.fillStyle='rgba(10,18,28,.8)';ox.fillRect(x,y-16*dpr,tw,15*dpr);ox.fillStyle='#ffd166';ox.fillText(t,x+4*dpr,y-4*dpr)});
+  if(W/dpr>=600&&ox.canvas.height/dpr>=480){ox.fillStyle='rgba(10,18,28,.7)';ox.fillRect(W/2-120*dpr,8*dpr,240*dpr,20*dpr);ox.fillStyle='#fff';ox.textAlign='center';ox.fillText(`Vision ${LAB.gpu().visFps.toFixed(0)} fps · ${dets.length} objects · lanes ${lanes}`,W/2,22*dpr)}ox.textAlign='start'}
+ else{for(let k=2;k<70;k+=30)lanes=2}LAB.vision.lanes=lanes}
+// ---------- cameras ----------
+const CAMS=['chase','cockpit','orbit','top'];let camMode=0,orb={a:.6,e:.35,d:9},drag=null;const camPos=new THREE.Vector3(0,5,-12);
+function cycleCam(){camMode=(camMode+1)%CAMS.length;$('cam').textContent='Camera: '+CAMS[camMode]}
+$('cam').onclick=cycleCam;$('rst').onclick=reset;document.querySelectorAll('[data-car]').forEach(b=>b.onclick=()=>loadCar(b.dataset.car));
+R.domElement.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY]});addEventListener('pointerup',()=>drag=null);
+addEventListener('pointermove',e=>{if(!drag||CAMS[camMode]!=='orbit')return;orb.a-=(e.clientX-drag[0])*.006;orb.e=Math.max(.05,Math.min(1.4,orb.e+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]});
+R.domElement.addEventListener('wheel',e=>{if(CAMS[camMode]==='orbit'){orb.d=Math.max(4,Math.min(30,orb.d*(1+Math.sign(e.deltaY)*.1)));e.preventDefault()}},{passive:false});
+// ---------- loop ----------
+const fmtT=t=>t===null?'–':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=Math.min(devicePixelRatio,2);ov.width=w*d;ov.height=h*d}
+new ResizeObserver(resize).observe(stage);addEventListener('labresize',resize);
+let last=performance.now(),histT=0;reset();
+R.setAnimationLoop(now=>{const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;readInputs();
+ const n=Math.ceil(dt/(1/240));for(let i=0;i<n;i++)step(dt/n);
+ const gp=LAB.gpu();lidarT+=dt;if(lidarT>1/gp.mapHz){lidarT=0;scan()}trajT+=dt;if(trajT>.25){trajT=0;const tr=LAB.map.traj;tr.push([S.x,S.z]);if(tr.length>4000)tr.shift()}
+ histT+=dt;if(histT>.1){histT=0;const hh=LAB.tel.hist;hh.push(Math.abs(S.vx)*3.6);if(hh.length>300)hh.shift()}
+ if(LAB.view!=='drive')return;
+ carRoot.position.set(S.x,0,S.z);carRoot.rotation.y=S.h;const Pp=LAB.P,dmp=(3+Pp.damp/100*9)*(Pp.adaptive?1+Math.abs(S.vx)/30:1);
+ S.pitch+=((-S.axF*Pp.pitchG)-S.pitch)*Math.min(1,dmp*dt);S.roll+=((S.ayF*Pp.rollG)-S.roll)*Math.min(1,dmp*dt);
+ if(car){car.obj.rotation.x=S.pitch;car.obj.rotation.z=S.roll;for(const w of wheels){const q=new THREE.Quaternion().setFromAxisAngle(w.ax,S.spin);if(w.front)q.premultiply(new THREE.Quaternion().setFromAxisAngle(w.up,S.steer));w.w.quaternion.copy(q.multiply(w.q0))}}
+ const s=Math.sin(S.h),c=Math.cos(S.h),f=new THREE.Vector3(s,0,c),cp=new THREE.Vector3(S.x,0,S.z),mode=CAMS[camMode];let tgt;
+ if(mode==='chase'){camPos.lerp(cp.clone().addScaledVector(f,-8).setY(3),1-Math.exp(-5*dt));tgt=cp.clone().addScaledVector(f,3).setY(1.1)}
+ else if(mode==='cockpit'){camPos.copy(cp).addScaledVector(f,-.15).setY(1.45+LAB.cfg.rideH/1000);tgt=cp.clone().addScaledVector(f,20).setY(1.2)}
+ else if(mode==='orbit'){const a=S.h+orb.a;camPos.set(S.x-Math.sin(a)*orb.d*Math.cos(orb.e),orb.d*Math.sin(orb.e)+.8,S.z-Math.cos(a)*orb.d*Math.cos(orb.e));tgt=cp.clone().setY(.9)}
+ else{camPos.lerp(cp.clone().setY(60).addScaledVector(f,-.01),1-Math.exp(-4*dt));tgt=cp}
+ cam.position.copy(camPos);cam.lookAt(tgt);const kmh=Math.abs(S.vx)*3.6;cam.fov=58+Math.min(12,kmh/18);cam.updateProjectionMatrix();
+ sun.position.set(S.x+30,60,S.z+20);sun.target.position.set(S.x,0,S.z);
+ $('kmh').textContent=Math.round(kmh);$('gear').textContent=LAB.tel.gear;$('rpm').textContent=Math.round(LAB.tel.rpm||0).toLocaleString();$('asst').textContent=assist;
+ $('lap').textContent=S.lap;$('lt').textContent=S.t0===null?'0:00.00':fmtT((now-S.t0)/1000);$('ll').textContent=fmtT(S.last);$('lbst').textContent=fmtT(S.best);
+ if(eng&&LAB.audio.ctx){const on=LAB.audio.eng,rpm=LAB.tel.rpm||800,t=LAB.audio.ctx.currentTime;eng[0].o.frequency.setTargetAtTime(Math.max(30,rpm/60*(LAB.P.bev?.25:1.5)),t,.05);eng[1].o.frequency.setTargetAtTime(Math.max(20,rpm/60*(LAB.P.bev?.5:.75)),t,.05);
+  eng.forEach((e,i)=>e.g.gain.setTargetAtTime(on?(.05+.12*IN.thr)*(i?.6:1)*(LAB.P.bev?.35:1):0,t,.08))}
+ R.render(scene,cam);vision()});
+{const q=new URLSearchParams(location.search).get('car');if(q==='borealis'&&!localStorage.getItem('drivelab-borealis-seen')){try{localStorage.setItem('drivelab-borealis-seen','1')}catch(e){}document.querySelector('[data-pre=borealis]').click()}loadCar(CARS[q]?q:'particle')}
+}
+</script>
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. The Saguenay and the Borealis S1 are concepts; figures are concept values.</span><span><a href="borealis.html">Borealis S1 design</a></span></div></footer>
+</body>
+</html>

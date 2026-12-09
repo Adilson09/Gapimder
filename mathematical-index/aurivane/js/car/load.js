@@ -37,7 +37,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const GLB_URL = new URL('../../assets/saguenay.glb', import.meta.url).href;
 // In the artifact viewer the model is an uploaded asset (the host does not serve .glb files); elsewhere it is
 // the project file. Try the asset first, then the file (SPEC, Publishing). Locally the first try is a 404.
-const GLB_SOURCES = ['/_blob/79b5f42cbba17ca93ef319771c0a1a40', GLB_URL];
+const GLB_SOURCES = [GLB_URL];
 const PARTS_URL = new URL('../../data/parts.json', import.meta.url).href;
 const REGISTER_URL = new URL('../../data/register.json', import.meta.url).href;
 const GLB_BYTES = 6015712;

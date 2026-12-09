@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPU theory index · NandtoTetris</title>
+<link rel="stylesheet" href="../type.css">
+<style>
+:root{--ink:#151a24;--muted:#56606e;--brass:#1f3a8a;--copper:#2a4fa8;--cobalt:#1f3fbf;--ruby:#c2384d;--line:rgba(31,58,138,.3);--plate:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fc;color:var(--ink);font:16.5px/1.6 var(--sans)}
+a{color:var(--cobalt);text-underline-offset:4px}
+nav{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding:12px max(16px,5vw);border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+nav a{color:var(--ink);text-decoration:none;font-size:14.5px} nav a:hover{color:var(--brass)}
+nav .brand{font:600 23px/1 var(--serif);margin-right:auto}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:22px}
+main>*{min-width:0} p,li{overflow-wrap:anywhere}
+main>section{background:var(--plate);border:1px solid var(--line);border-radius:5px;padding:clamp(18px,3.4vw,40px);box-shadow:0 10px 34px rgba(30,40,80,.06)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0 0 .4em;line-height:1.1}
+h1{font-size:clamp(38px,6vw,64px)} h2{font-size:clamp(28px,4vw,44px)} h3{font-size:26px;margin-top:1em}
+p{max-width:72ch;margin:0 0 .9em}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.lede{font-size:19px;color:var(--muted)} .muted{color:var(--muted)} .small{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(31,58,138,.15);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+thead th{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+img{max-width:100%;height:auto;border:1px solid rgba(31,58,138,.15);border-radius:4px;background:#f8fafc}
+.cta{font:600 15px/1.3 var(--sans);border:1px solid var(--brass);background:linear-gradient(180deg,#3454b4,#1f3a8a);color:#fff;padding:10px 16px;border-radius:3px;text-decoration:none;display:inline-block;margin:0 8px 8px 0}
+.cta.ghost{background:#fff;color:var(--brass)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 20px}
+.cards a{border-top:3px solid var(--brass);padding:12px 0 4px;text-decoration:none;color:inherit}
+.cards b{display:block;font:600 24px/1.1 var(--serif);margin-bottom:4px} .cards span{display:block;color:var(--muted);font-size:15px}
+button,select,input{font:500 14px/1.3 var(--sans)}
+button.bit{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:#fff;font:600 18px var(--mono);cursor:pointer}
+button.bit[aria-pressed=true]{background:var(--brass);color:#fff}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.gates div{border:1px solid var(--line);border-radius:4px;padding:8px 10px} .gates b{font:600 22px var(--mono);float:right}
+.gates small{display:block;color:var(--muted);font:12px/1.4 var(--mono)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px}
+.calc label{display:grid;font-size:13px;color:var(--muted);gap:2px} .calc input{padding:6px 8px;border:1px solid var(--line);border-radius:3px;width:100%}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.score div{border-left:3px solid var(--brass);padding:4px 10px;font-size:13px;color:var(--muted)} .score b{display:block;font:600 24px var(--mono);color:var(--ink)}
+.note{border-left:3px solid var(--ruby);padding:6px 12px;background:rgba(194,56,77,.05)}
+iframe.game{width:100%;height:min(86vh,900px);border:1px solid var(--line);border-radius:4px;background:#0b1626}
+code{font-family:var(--mono);font-size:.92em}
+:focus-visible{outline:2px solid #2a6a92;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav aria-label="NandtoTetris">
+<a class="brand" href="index.html">NandtoTetris</a>
+<a href="../index.html#nandtotetris">← Mathematical Index</a>
+<a href="index.html#nand">NAND</a><a href="theory.html">Theory index</a><a href="index.html#engineering">Engineering</a>
+<a href="index.html#gpgpusim">gpgpu-sim</a><a href="index.html#game">The game</a><a href="index.html#meta">Supplying Meta</a>
+</nav>
+<main>
+<section><p class="eyebrow">NandtoTetris · Reading</p>
+<p class="lede">Three documents in one: a chronological index of GPU theory, the ADAPT research proposal, and NAND to GPU, the conventional reference architecture (CGPU) that serves as ADAPT's control. Reproduced from the uploaded working document. Its own caveats stand: the one-line statements are orientation, not quotations, and the search links are for finding a work rather than verified publisher records.</p></section>
+<section><h1>GPU theory — chronological pigeonhole index</h1>
+<p>Each statement is an original one-sentence orientation, not a quotation or a verified full-text abstract. Most entries use established background knowledge; only the Owens 2007/2008 and Dally 2021 abstracts were checked directly in this pass. Search links are discovery links, not verified publisher records. Dates are year-level and some titles are abbreviated. Recent entries marked unverified are title-based hypotheses, not findings.</p>
+<p><img alt="Conceptual GPU computation pipeline" src="gpu_pipeline.svg" /></p>
+<p><a href="https://www.nand2tetris.org/">Nand to Tetris</a> — building a computer from logic gates through software.</p>
+<h2>1930s</h2>
+<ul>
+<li><strong>1936 · Turing — <a href="https://scholar.google.com/scholar?q=Turing+On+Computable+Numbers">On Computable Numbers</a></strong><br />
+<em>Computability.</em> A finite rule-governed machine formalizes effective computation and exposes undecidable problems.</li>
+</ul>
+<h2>1940s</h2>
+<ul>
+<li>
+<p><strong>1943 · McCulloch &amp; Pitts — <a href="https://scholar.google.com/scholar?q=McCulloch+%26+Pitts+A+Logical+Calculus+of+the+Ideas+Immanent+in+Nervous+Activity">A Logical Calculus of the Ideas Immanent in Nervous Activity</a></strong><br />
+<em>Logic.</em> Networks of idealized neurons can implement logical operations.</p>
+</li>
+<li>
+<p><strong>1945 · von Neumann — <a href="https://scholar.google.com/scholar?q=von+Neumann+First+Draft+of+a+Report+on+the+EDVAC">First Draft of a Report on the EDVAC</a></strong><br />
+<em>Architecture.</em> Instructions and data can reside in a common stored-program memory.</p>
+</li>
+<li>
+<p><strong>1948 · Shannon — <a href="https://scholar.google.com/scholar?q=Shannon+A+Mathematical+Theory+of+Communication">A Mathematical Theory of Communication</a></strong><br />
+<em>Information.</em> Information and channel capacity admit quantitative mathematical definitions.</p>
+</li>
+<li>
+<p><strong>1949 · Metropolis &amp; Ulam — <a href="https://scholar.google.com/scholar?q=Metropolis+%26+Ulam+The+Monte+Carlo+Method">The Monte Carlo Method</a></strong><br />
+<em>Numerics.</em> Random sampling approximates otherwise difficult numerical quantities.</p>
+</li>
+</ul>
+<h2>1950s</h2>
+<ul>
+<li>
+<p><strong>1950 · Turing — <a href="https://scholar.google.com/scholar?q=Turing+Computing+Machinery+and+Intelligence">Computing Machinery and Intelligence</a></strong><br />
+<em>AI.</em> Machine intelligence can be investigated through observable conversational behavior.</p>
+</li>
+<li>
+<p><strong>1952 · Young — <a href="https://scholar.google.com/scholar?q=Young+Iterative+Methods+for+Solving+Partial+Difference+Equations+of+Elliptic+Type">Iterative Methods for Solving Partial Difference Equations of Elliptic Type</a></strong><br />
+<em>Numerics.</em> Relaxation accelerates iterative solutions of discretized elliptic equations.</p>
+</li>
+<li>
+<p><strong>1954 · Householder — <a href="https://scholar.google.com/scholar?q=Householder+Principles+of+Numerical+Analysis">Principles of Numerical Analysis</a></strong><br />
+<em>Numerics.</em> Numerical algorithms require systematic analysis of approximation and error.</p>
+</li>
+<li>
+<p><strong>1954 · Fitts — <a href="https://scholar.google.com/scholar?q=Fitts+The+Information+Capacity+of+the+Human+Motor+System+in+Controlling+the+Amplitude+of+Movement">The Information Capacity of the Human Motor System in Controlling the Amplitude of Movement</a></strong><br />
+<em>Interaction.</em> Movement time depends on target distance and tolerance.</p>
+</li>
+<li>
+<p><strong>1957 · Bellman — <a href="https://scholar.google.com/scholar?q=Bellman+Dynamic+Programming">Dynamic Programming</a></strong><br />
+<em>Optimization.</em> Sequential optimization decomposes into recursively related subproblems.</p>
+</li>
+<li>
+<p><strong>1958 · von Neumann — <a href="https://scholar.google.com/scholar?q=von+Neumann+The+Computer+and+the+Brain">The Computer and the Brain</a></strong><br />
+<em>Architecture.</em> Biological and digital computation differ in organization, precision and signaling.</p>
+</li>
+<li>
+<p><strong>1959 · Dijkstra — <a href="https://scholar.google.com/scholar?q=Dijkstra+A+Note+on+Two+Problems+in+Connexion+with+Graphs">A Note on Two Problems in Connexion with Graphs</a></strong><br />
+<em>Graphs.</em> Greedy graph procedures solve shortest paths and minimum spanning trees under suitable conditions.</p>
+</li>
+</ul>
+<h2>1960s</h2>
+<ul>
+<li>
+<p><strong>1960 · Kalman — <a href="https://scholar.google.com/scholar?q=Kalman+A+New+Approach+to+Linear+Filtering+and+Prediction+Problems">A New Approach to Linear Filtering and Prediction Problems</a></strong><br />
+<em>Estimation.</em> Recursive state estimation combines model predictions with noisy observations.</p>
+</li>
+<li>
+<p><strong>1963 · Sutherland — <a href="https://scholar.google.com/scholar?q=Sutherland+Sketchpad%3A+A+Man-Machine+Graphical+Communication+System">Sketchpad: A Man-Machine Graphical Communication System</a></strong><br />
+<em>Graphics.</em> Interactive geometric constraints enable direct manipulation of computer drawings.</p>
+</li>
+<li>
+<p><strong>1965 · Cooley &amp; Tukey — <a href="https://scholar.google.com/scholar?q=Cooley+%26+Tukey+An+Algorithm+for+the+Machine+Calculation+of+Complex+Fourier+Series">An Algorithm for the Machine Calculation of Complex Fourier Series</a></strong><br />
+<em>Algorithms.</em> Factorization reduces Fourier transform computation to smaller transforms.</p>
+</li>
+<li>
+<p><strong>1966 · Flynn — <a href="https://scholar.google.com/scholar?q=Flynn+Very+High-Speed+Computing+Systems">Very High-Speed Computing Systems</a></strong><br />
+<em>Architecture.</em> Instruction and data streams distinguish forms of concurrent computation.</p>
+</li>
+<li>
+<p><strong>1967 · Amdahl — <a href="https://doi.org/10.1145/1465482.1465560">Validity of the Single Processor Approach to Achieving Large Scale Computing Capabilities</a></strong><br />
+<em>Parallelism.</em> Serial work limits the speedup of fixed-size parallel workloads.</p>
+</li>
+<li>
+<p><strong>1968 · Knuth — <a href="https://scholar.google.com/scholar?q=Knuth+The+Art+of+Computer+Programming+Volume+1">The Art of Computer Programming Volume 1</a></strong><br />
+<em>Algorithms.</em> Fundamental algorithms can be systematically analyzed for correctness and cost.</p>
+</li>
+<li>
+<p><strong>1968 · Miller — <a href="https://scholar.google.com/scholar?q=Miller+Response+Time+in+Man-Computer+Conversational+Transactions">Response Time in Man-Computer Conversational Transactions</a></strong><br />
+<em>Interaction.</em> Acceptable response delays depend on the nature of interactive tasks.</p>
+</li>
+<li>
+<p><strong>1969 · Naur &amp; Randell — <a href="https://scholar.google.com/scholar?q=Naur+%26+Randell+Software+Engineering+NATO+Conference+Report">Software Engineering NATO Conference Report</a></strong><br />
+<em>Engineering.</em> Large software systems demand disciplined design and production methods.</p>
+</li>
+<li>
+<p><strong>1969 · Warnock — <a href="https://scholar.google.com/scholar?q=Warnock+A+Hidden+Surface+Algorithm+for+Computer+Generated+Halftone+Pictures">A Hidden Surface Algorithm for Computer Generated Halftone Pictures</a></strong><br />
+<em>Graphics.</em> Recursive screen subdivision resolves visibility in complex scenes.</p>
+</li>
+</ul>
+<h2>1970s</h2>
+<ul>
+<li>
+<p><strong>1970 · Conway / Gardner — <a href="https://scholar.google.com/scholar?q=Conway+%2F+Gardner+The+Game+of+Life">The Game of Life</a></strong><br />
+<em>Simulation.</em> Simple local cellular rules generate complex emergent patterns.</p>
+</li>
+<li>
+<p><strong>1971 · Cook — <a href="https://scholar.google.com/scholar?q=Cook+The+Complexity+of+Theorem-Proving+Procedures">The Complexity of Theorem-Proving Procedures</a></strong><br />
+<em>Complexity.</em> Boolean satisfiability captures the difficulty of nondeterministic polynomial-time computation.</p>
+</li>
+<li>
+<p><strong>1972 · Flynn — <a href="https://scholar.google.com/scholar?q=Flynn+Some+Computer+Organizations+and+Their+Effectiveness">Some Computer Organizations and Their Effectiveness</a></strong><br />
+<em>Architecture.</em> SISD, SIMD, MISD and MIMD classify instruction and data stream organization.</p>
+</li>
+<li>
+<p><strong>1972 · Karp — <a href="https://scholar.google.com/scholar?q=Karp+Reducibility+Among+Combinatorial+Problems">Reducibility Among Combinatorial Problems</a></strong><br />
+<em>Complexity.</em> Polynomial reductions connect the difficulty of diverse combinatorial problems.</p>
+</li>
+<li>
+<p><strong>1973 · Knuth — <a href="https://scholar.google.com/scholar?q=Knuth+The+Art+of+Computer+Programming+Volume+3+Sorting+and+Searching">The Art of Computer Programming Volume 3 Sorting and Searching</a></strong><br />
+<em>Algorithms.</em> Sorting and searching admit comparative mathematical cost analysis.</p>
+</li>
+<li>
+<p><strong>1974 · Brent — <a href="https://scholar.google.com/scholar?q=Brent+The+Parallel+Evaluation+of+General+Arithmetic+Expressions">The Parallel Evaluation of General Arithmetic Expressions</a></strong><br />
+<em>Parallelism.</em> Arithmetic expressions can be reorganized to exploit parallel evaluation.</p>
+</li>
+<li>
+<p><strong>1974 · Catmull — <a href="https://scholar.google.com/scholar?q=Catmull+A+Subdivision+Algorithm+for+Computer+Display+of+Curved+Surfaces">A Subdivision Algorithm for Computer Display of Curved Surfaces</a></strong><br />
+<em>Geometry.</em> Subdivision supports rendering of curved surfaces.</p>
+</li>
+<li>
+<p><strong>1975 · Phong — <a href="https://scholar.google.com/scholar?q=Phong+Illumination+for+Computer+Generated+Pictures">Illumination for Computer Generated Pictures</a></strong><br />
+<em>Rendering.</em> Interpolated normals and empirical reflection models produce smooth shading.</p>
+</li>
+<li>
+<p><strong>1975 · Bentley — <a href="https://scholar.google.com/scholar?q=Bentley+Multidimensional+Binary+Search+Trees+Used+for+Associative+Searching">Multidimensional Binary Search Trees Used for Associative Searching</a></strong><br />
+<em>Geometry.</em> k-d trees organize multidimensional points for efficient spatial queries.</p>
+</li>
+<li>
+<p><strong>1976 · Diffie &amp; Hellman — <a href="https://scholar.google.com/scholar?q=Diffie+%26+Hellman+New+Directions+in+Cryptography">New Directions in Cryptography</a></strong><br />
+<em>Cryptography.</em> Public-key techniques permit secure key establishment without a prior shared secret.</p>
+</li>
+<li>
+<p><strong>1977 · Blinn — <a href="https://scholar.google.com/scholar?q=Blinn+Models+of+Light+Reflection+for+Computer+Synthesized+Pictures">Models of Light Reflection for Computer Synthesized Pictures</a></strong><br />
+<em>Rendering.</em> Microfacet-inspired reflection improves modeling of specular surfaces.</p>
+</li>
+<li>
+<p><strong>1978 · Catmull &amp; Clark — <a href="https://scholar.google.com/scholar?q=Catmull+%26+Clark+Recursively+Generated+B-Spline+Surfaces+on+Arbitrary+Topological+Meshes">Recursively Generated B-Spline Surfaces on Arbitrary Topological Meshes</a></strong><br />
+<em>Geometry.</em> Repeated subdivision constructs smooth surfaces from general meshes.</p>
+</li>
+<li>
+<p><strong>1978 · Lamport — <a href="https://scholar.google.com/scholar?q=Lamport+Time%2C+Clocks%2C+and+the+Ordering+of+Events+in+a+Distributed+System">Time, Clocks, and the Ordering of Events in a Distributed System</a></strong><br />
+<em>Concurrency.</em> Causal ordering can be represented by logical clocks without synchronized physical time.</p>
+</li>
+</ul>
+<h2>1980s</h2>
+<ul>
+<li>
+<p><strong>1980 · Whitted — <a href="https://scholar.google.com/scholar?q=Whitted+An+Improved+Illumination+Model+for+Shaded+Display">An Improved Illumination Model for Shaded Display</a></strong><br />
+<em>Rendering.</em> Recursive ray tracing models shadows, reflections and refractions.</p>
+</li>
+<li>
+<p><strong>1980 · Patterson &amp; Ditzel — <a href="https://scholar.google.com/scholar?q=Patterson+%26+Ditzel+The+Case+for+the+Reduced+Instruction+Set+Computer">The Case for the Reduced Instruction Set Computer</a></strong><br />
+<em>Architecture.</em> Simpler instruction sets can improve implementation efficiency.</p>
+</li>
+<li>
+<p><strong>1981 · Kung &amp; Leiserson — <a href="https://scholar.google.com/scholar?q=Kung+%26+Leiserson+Systolic+Arrays+for+VLSI">Systolic Arrays for VLSI</a></strong><br />
+<em>Architecture.</em> Regular processing arrays exploit rhythmic local data movement.</p>
+</li>
+<li>
+<p><strong>1982 · Feynman — <a href="https://scholar.google.com/scholar?q=Feynman+Simulating+Physics+with+Computers">Simulating Physics with Computers</a></strong><br />
+<em>Simulation.</em> Quantum systems motivate computation beyond straightforward classical simulation.</p>
+</li>
+<li>
+<p><strong>1982 · Kung — <a href="https://scholar.google.com/scholar?q=Kung+Why+Systolic+Architectures%3F">Why Systolic Architectures?</a></strong><br />
+<em>Architecture.</em> Local communication and pipelining support high-throughput numerical hardware.</p>
+</li>
+<li>
+<p><strong>1982 · Cook &amp; Torrance — <a href="https://scholar.google.com/scholar?q=Cook+%26+Torrance+A+Reflectance+Model+for+Computer+Graphics">A Reflectance Model for Computer Graphics</a></strong><br />
+<em>Rendering.</em> Microfacet reflectance models connect material appearance to physical parameters.</p>
+</li>
+<li>
+<p><strong>1983 · Reeves — <a href="https://scholar.google.com/scholar?q=Reeves+Particle+Systems">Particle Systems</a></strong><br />
+<em>Simulation.</em> Collections of evolving particles represent fuzzy and irregular phenomena.</p>
+</li>
+<li>
+<p><strong>1983 · Card, Moran &amp; Newell — <a href="https://scholar.google.com/scholar?q=Card%2C+Moran+%26+Newell+The+Psychology+of+Human-Computer+Interaction">The Psychology of Human-Computer Interaction</a></strong><br />
+<em>Interaction.</em> Human task performance can be modeled through cognitive and motor operations.</p>
+</li>
+<li>
+<p><strong>1984 · Goral et al. — <a href="https://scholar.google.com/scholar?q=Goral+et+al.+Modeling+the+Interaction+of+Light+Between+Diffuse+Surfaces">Modeling the Interaction of Light Between Diffuse Surfaces</a></strong><br />
+<em>Rendering.</em> Radiosity models diffuse interreflection through energy exchange.</p>
+</li>
+<li>
+<p><strong>1985 · Dally &amp; Seitz — <a href="https://scholar.google.com/scholar?q=Dally+%26+Seitz+The+Torus+Routing+Chip">The Torus Routing Chip</a></strong><br />
+<em>Interconnect.</em> Hardware routing supports communication across toroidal processor networks.</p>
+</li>
+<li>
+<p><strong>1986 · Kajiya — <a href="https://doi.org/10.1145/15886.15902">The Rendering Equation</a></strong><br />
+<em>Rendering.</em> Light transport is formulated as an integral equation.</p>
+</li>
+<li>
+<p><strong>1987 · Lorensen &amp; Cline — <a href="https://scholar.google.com/scholar?q=Lorensen+%26+Cline+Marching+Cubes">Marching Cubes</a></strong><br />
+<em>Geometry.</em> Local cell configurations reconstruct polygonal isosurfaces from volumetric samples.</p>
+</li>
+<li>
+<p><strong>1987 · Reynolds — <a href="https://scholar.google.com/scholar?q=Reynolds+Flocks%2C+Herds%2C+and+Schools">Flocks, Herds, and Schools</a></strong><br />
+<em>Simulation.</em> Local steering rules produce coordinated collective motion.</p>
+</li>
+<li>
+<p><strong>1987 · Terzopoulos et al. — <a href="https://scholar.google.com/scholar?q=Terzopoulos+et+al.+Elastically+Deformable+Models">Elastically Deformable Models</a></strong><br />
+<em>Physics.</em> Elastic energy and dynamics govern deformable graphical objects.</p>
+</li>
+<li>
+<p><strong>1988 · Gustafson — <a href="https://doi.org/10.1145/42411.42415">Reevaluating Amdahl's Law</a></strong><br />
+<em>Parallelism.</em> Scaling problem size changes the interpretation of parallel speedup.</p>
+</li>
+<li>
+<p><strong>1988 · Pineda — <a href="https://scholar.google.com/scholar?q=Pineda+A+Parallel+Algorithm+for+Polygon+Rasterization">A Parallel Algorithm for Polygon Rasterization</a></strong><br />
+<em>Rendering.</em> Edge functions enable parallel evaluation of polygon coverage.</p>
+</li>
+</ul>
+<h2>1990s</h2>
+<ul>
+<li>
+<p><strong>1990 · Valiant — <a href="https://scholar.google.com/scholar?q=Valiant+A+Bridging+Model+for+Parallel+Computation">A Bridging Model for Parallel Computation</a></strong><br />
+<em>Parallelism.</em> Bulk synchronous phases abstract computation, communication and synchronization.</p>
+</li>
+<li>
+<p><strong>1990 · Hennessy &amp; Patterson — <a href="https://scholar.google.com/scholar?q=Hennessy+%26+Patterson+Computer+Architecture%3A+A+Quantitative+Approach">Computer Architecture: A Quantitative Approach</a></strong><br />
+<em>Architecture.</em> Measured workload performance guides architectural tradeoffs.</p>
+</li>
+<li>
+<p><strong>1990 · Foley et al. — <a href="https://scholar.google.com/scholar?q=Foley+et+al.+Computer+Graphics%3A+Principles+and+Practice">Computer Graphics: Principles and Practice</a></strong><br />
+<em>Graphics.</em> A systematic treatment unifies geometric representation and image synthesis.</p>
+</li>
+<li>
+<p><strong>1990 · Blelloch — <a href="https://scholar.google.com/scholar?q=Blelloch+Prefix+Sums+and+Their+Applications">Prefix Sums and Their Applications</a></strong><br />
+<em>Parallelism.</em> Parallel scan provides a reusable primitive for many data-parallel algorithms.</p>
+</li>
+<li>
+<p><strong>1992 · Dally — <a href="https://scholar.google.com/scholar?q=Dally+Virtual-Channel+Flow+Control">Virtual-Channel Flow Control</a></strong><br />
+<em>Interconnect.</em> Logical channels share physical links while reducing blocking.</p>
+</li>
+<li>
+<p><strong>1992 · Baraff &amp; Witkin — <a href="https://scholar.google.com/scholar?q=Baraff+%26+Witkin+Dynamic+Simulation+of+Non-Penetrating+Flexible+Bodies">Dynamic Simulation of Non-Penetrating Flexible Bodies</a></strong><br />
+<em>Physics.</em> Contact constraints prevent penetration during flexible-body simulation.</p>
+</li>
+<li>
+<p><strong>1992 · Leiserson et al. — <a href="https://scholar.google.com/scholar?q=Leiserson+et+al.+The+Network+Architecture+of+the+Connection+Machine+CM-5">The Network Architecture of the Connection Machine CM-5</a></strong><br />
+<em>Interconnect.</em> Scalable networks support communication in massively parallel machines.</p>
+</li>
+<li>
+<p><strong>1993 · Hanrahan &amp; Krueger — <a href="https://scholar.google.com/scholar?q=Hanrahan+%26+Krueger+Reflection+from+Layered+Surfaces+Due+to+Subsurface+Scattering">Reflection from Layered Surfaces Due to Subsurface Scattering</a></strong><br />
+<em>Rendering.</em> Layered scattering models explain material reflectance beyond surface-only interactions.</p>
+</li>
+<li>
+<p><strong>1993 · MacKenzie &amp; Ware — <a href="https://scholar.google.com/scholar?q=MacKenzie+%26+Ware+Lag+as+a+Determinant+of+Human+Performance+in+Interactive+Systems">Lag as a Determinant of Human Performance in Interactive Systems</a></strong><br />
+<em>Interaction.</em> Input-output delay degrades interactive pointing performance.</p>
+</li>
+<li>
+<p><strong>1994 · MPI Forum — <a href="https://scholar.google.com/scholar?q=MPI+Forum+MPI+1.0+Standard">MPI 1.0 Standard</a></strong><br />
+<em>Parallelism.</em> A portable message-passing interface standardizes distributed computation.</p>
+</li>
+<li>
+<p><strong>1994 · Veach &amp; Guibas — <a href="https://scholar.google.com/scholar?q=Veach+%26+Guibas+Bidirectional+Estimators+for+Light+Transport">Bidirectional Estimators for Light Transport</a></strong><br />
+<em>Rendering.</em> Paths sampled from both light and camera improve light transport estimation.</p>
+</li>
+<li>
+<p><strong>1994 · Ware &amp; Balakrishnan — <a href="https://scholar.google.com/scholar?q=Ware+%26+Balakrishnan+Reaching+for+Objects+in+VR+Displays%3A+Lag+and+Frame+Rate">Reaching for Objects in VR Displays: Lag and Frame Rate</a></strong><br />
+<em>Interaction.</em> Display lag and update frequency affect virtual reaching performance.</p>
+</li>
+<li>
+<p><strong>1995 · Veach &amp; Guibas — <a href="https://scholar.google.com/scholar?q=Veach+%26+Guibas+Optimally+Combining+Sampling+Techniques+for+Monte+Carlo+Rendering">Optimally Combining Sampling Techniques for Monte Carlo Rendering</a></strong><br />
+<em>Rendering.</em> Multiple importance sampling combines estimators to reduce variance.</p>
+</li>
+<li>
+<p><strong>1996 · Levoy &amp; Hanrahan — <a href="https://scholar.google.com/scholar?q=Levoy+%26+Hanrahan+Light+Field+Rendering">Light Field Rendering</a></strong><br />
+<em>Rendering.</em> Sampled rays enable image synthesis from novel viewpoints.</p>
+</li>
+<li>
+<p><strong>1997 · Segal &amp; Akeley — <a href="https://scholar.google.com/scholar?q=Segal+%26+Akeley+OpenGL+Graphics+System+Specification+Version+1.1">OpenGL Graphics System Specification Version 1.1</a></strong><br />
+<em>Graphics API.</em> A standardized graphics interface defines rendering operations and state.</p>
+</li>
+<li>
+<p><strong>1997 · Veach — <a href="https://scholar.google.com/scholar?q=Veach+Robust+Monte+Carlo+Methods+for+Light+Transport+Simulation">Robust Monte Carlo Methods for Light Transport Simulation</a></strong><br />
+<em>Rendering.</em> Path-space analysis provides principled estimators for light transport.</p>
+</li>
+<li>
+<p><strong>1997 · Möller &amp; Trumbore — <a href="https://scholar.google.com/scholar?q=M%C3%B6ller+%26+Trumbore+Fast%2C+Minimum+Storage+Ray-Triangle+Intersection">Fast, Minimum Storage Ray-Triangle Intersection</a></strong><br />
+<em>Geometry.</em> Ray-triangle intersection can be evaluated efficiently without storing plane equations.</p>
+</li>
+<li>
+<p><strong>1997 · Watson et al. — <a href="https://scholar.google.com/scholar?q=Watson+et+al.+Effects+of+Variation+in+System+Responsiveness+on+User+Performance+in+Virtual+Environments">Effects of Variation in System Responsiveness on User Performance in Virtual Environments</a></strong><br />
+<em>Interaction.</em> Responsiveness variability affects performance in virtual tasks.</p>
+</li>
+<li>
+<p><strong>1998 · Baraff &amp; Witkin — <a href="https://scholar.google.com/scholar?q=Baraff+%26+Witkin+Large+Steps+in+Cloth+Simulation">Large Steps in Cloth Simulation</a></strong><br />
+<em>Physics.</em> Implicit integration permits larger stable cloth simulation steps.</p>
+</li>
+<li>
+<p><strong>1998 · DeRose, Kass &amp; Truong — <a href="https://scholar.google.com/scholar?q=DeRose%2C+Kass+%26+Truong+Subdivision+Surfaces+in+Character+Animation">Subdivision Surfaces in Character Animation</a></strong><br />
+<em>Geometry.</em> Subdivision surfaces support smooth animated production characters.</p>
+</li>
+<li>
+<p><strong>1999 · Möller &amp; Haines — <a href="https://scholar.google.com/scholar?q=M%C3%B6ller+%26+Haines+Real-Time+Rendering">Real-Time Rendering</a></strong><br />
+<em>Rendering.</em> Rendering algorithms are organized around interactive performance constraints.</p>
+</li>
+<li>
+<p><strong>1999 · Stam — <a href="https://scholar.google.com/scholar?q=Stam+Stable+Fluids">Stable Fluids</a></strong><br />
+<em>Physics.</em> Stable numerical advection enables interactive fluid simulation.</p>
+</li>
+<li>
+<p><strong>1999 · O'Brien &amp; Hodgins — <a href="https://scholar.google.com/scholar?q=O%27Brien+%26+Hodgins+Graphical+Modeling+and+Animation+of+Brittle+Fracture">Graphical Modeling and Animation of Brittle Fracture</a></strong><br />
+<em>Physics.</em> Stress-driven fracture creates physically motivated fragmentation.</p>
+</li>
+</ul>
+<h2>2000s</h2>
+<ul>
+<li>
+<p><strong>2000 · Lewis, Cordner &amp; Fong — <a href="https://scholar.google.com/scholar?q=Lewis%2C+Cordner+%26+Fong+Pose+Space+Deformation">Pose Space Deformation</a></strong><br />
+<em>Animation.</em> Pose-dependent interpolation corrects skeletal deformation.</p>
+</li>
+<li>
+<p><strong>2001 · Akenine-Möller — <a href="https://scholar.google.com/scholar?q=Akenine-M%C3%B6ller+Fast+3D+Triangle-Box+Overlap+Testing">Fast 3D Triangle-Box Overlap Testing</a></strong><br />
+<em>Geometry.</em> Separating-axis tests efficiently detect triangle-box overlap.</p>
+</li>
+<li>
+<p><strong>2001 · Lindstrom &amp; Pascucci — <a href="https://scholar.google.com/scholar?q=Lindstrom+%26+Pascucci+Visualization+of+Large+Terrains+Made+Easy">Visualization of Large Terrains Made Easy</a></strong><br />
+<em>Geometry.</em> Adaptive terrain representation enables scalable visualization.</p>
+</li>
+<li>
+<p><strong>2002 · Purcell et al. — <a href="https://scholar.google.com/scholar?q=Purcell+et+al.+Ray+Tracing+on+Programmable+Graphics+Hardware">Ray Tracing on Programmable Graphics Hardware</a></strong><br />
+<em>GPU.</em> Programmable graphics stages can execute ray-tracing computations.</p>
+</li>
+<li>
+<p><strong>2002 · Bridson, Fedkiw &amp; Anderson — <a href="https://scholar.google.com/scholar?q=Bridson%2C+Fedkiw+%26+Anderson+Robust+Treatment+of+Collisions%2C+Contact+and+Friction+for+Cloth+Animation">Robust Treatment of Collisions, Contact and Friction for Cloth Animation</a></strong><br />
+<em>Physics.</em> Collision and friction handling improve cloth robustness.</p>
+</li>
+<li>
+<p><strong>2003 · Krüger &amp; Westermann — <a href="https://scholar.google.com/scholar?q=Kr%C3%BCger+%26+Westermann+Linear+Algebra+Operators+for+GPU+Implementation+of+Numerical+Algorithms">Linear Algebra Operators for GPU Implementation of Numerical Algorithms</a></strong><br />
+<em>GPU.</em> Graphics hardware can implement reusable numerical linear algebra operations.</p>
+</li>
+<li>
+<p><strong>2003 · Harris et al. — <a href="https://scholar.google.com/scholar?q=Harris+et+al.+Simulation+of+Cloud+Dynamics+on+Graphics+Hardware">Simulation of Cloud Dynamics on Graphics Hardware</a></strong><br />
+<em>Physics.</em> GPU computation accelerates visually plausible cloud dynamics.</p>
+</li>
+<li>
+<p><strong>2003 · Bolz et al. — <a href="https://scholar.google.com/scholar?q=Bolz+et+al.+Sparse+Matrix+Solvers+on+the+GPU">Sparse Matrix Solvers on the GPU</a></strong><br />
+<em>Numerics.</em> Sparse iterative solvers can exploit graphics hardware parallelism.</p>
+</li>
+<li>
+<p><strong>2003 · Müller et al. — <a href="https://scholar.google.com/scholar?q=M%C3%BCller+et+al.+Particle-Based+Fluid+Simulation+for+Interactive+Applications">Particle-Based Fluid Simulation for Interactive Applications</a></strong><br />
+<em>Physics.</em> Smoothed particle hydrodynamics supports interactive fluid animation.</p>
+</li>
+<li>
+<p><strong>2003 · van den Bergen — <a href="https://scholar.google.com/scholar?q=van+den+Bergen+Collision+Detection+in+Interactive+3D+Environments">Collision Detection in Interactive 3D Environments</a></strong><br />
+<em>Geometry.</em> Geometric algorithms enable efficient collision queries for interactive scenes.</p>
+</li>
+<li>
+<p><strong>2004 · Fernando — <a href="https://scholar.google.com/scholar?q=Fernando+GPU+Gems">GPU Gems</a></strong><br />
+<em>GPU.</em> Practical graphics algorithms exploit programmable GPU hardware.</p>
+</li>
+<li>
+<p><strong>2004 · Buck et al. — <a href="https://scholar.google.com/scholar?q=Buck+et+al.+Brook+for+GPUs%3A+Stream+Computing+on+Graphics+Hardware">Brook for GPUs: Stream Computing on Graphics Hardware</a></strong><br />
+<em>GPU.</em> Stream programming abstracts general-purpose computations on graphics processors.</p>
+</li>
+<li>
+<p><strong>2004 · Pharr &amp; Humphreys — <a href="https://scholar.google.com/scholar?q=Pharr+%26+Humphreys+Physically+Based+Rendering%3A+From+Theory+to+Implementation">Physically Based Rendering: From Theory to Implementation</a></strong><br />
+<em>Rendering.</em> Executable rendering algorithms connect physical models to numerical estimators.</p>
+</li>
+<li>
+<p><strong>2004 · James &amp; Pai — <a href="https://scholar.google.com/scholar?q=James+%26+Pai+BD-Tree%3A+Output-Sensitive+Collision+Detection+for+Reduced+Deformable+Models">BD-Tree: Output-Sensitive Collision Detection for Reduced Deformable Models</a></strong><br />
+<em>Geometry.</em> Reduced deformation models support efficient hierarchical collision bounds.</p>
+</li>
+<li>
+<p><strong>2005 · Pharr — <a href="https://scholar.google.com/scholar?q=Pharr+GPU+Gems+2">GPU Gems 2</a></strong><br />
+<em>GPU.</em> Programmable GPU techniques extend rendering and general-purpose computation.</p>
+</li>
+<li>
+<p><strong>2005 · Müller et al. — <a href="https://scholar.google.com/scholar?q=M%C3%BCller+et+al.+Meshless+Deformations+Based+on+Shape+Matching">Meshless Deformations Based on Shape Matching</a></strong><br />
+<em>Physics.</em> Matching local particle configurations to rest shapes produces stable deformation.</p>
+</li>
+<li>
+<p><strong>2006 · Govindaraju et al. — <a href="https://scholar.google.com/scholar?q=Govindaraju+et+al.+GPUTeraSort">GPUTeraSort</a></strong><br />
+<em>GPU.</em> Graphics processors accelerate large-scale sorting through parallel data processing.</p>
+</li>
+<li>
+<p><strong>2006 · Claypool, Claypool &amp; Damaa — <a href="https://scholar.google.com/scholar?q=Claypool%2C+Claypool+%26+Damaa+The+Effects+of+Frame+Rate+and+Resolution+on+Users+Playing+First+Person+Shooter+Games">The Effects of Frame Rate and Resolution on Users Playing First Person Shooter Games</a></strong><br />
+<em>Interaction.</em> Frame rate and resolution influence shooter performance and experience.</p>
+</li>
+<li>
+<p><strong>2007 · Owens et al. — <a href="https://doi.org/10.1111/j.1467-8659.2007.01012.x">A Survey of General-Purpose Computation on Graphics Hardware</a></strong><br />
+<em>GPU.</em> Programmable graphics processors support diverse non-graphics workloads through data-parallel mappings.</p>
+</li>
+<li>
+<p><strong>2007 · Nguyen — <a href="https://scholar.google.com/scholar?q=Nguyen+GPU+Gems+3">GPU Gems 3</a></strong><br />
+<em>GPU.</em> Practical parallel graphics and simulation methods exploit modern programmable GPUs.</p>
+</li>
+<li>
+<p><strong>2007 · Müller et al. — <a href="https://scholar.google.com/scholar?q=M%C3%BCller+et+al.+Position+Based+Dynamics">Position Based Dynamics</a></strong><br />
+<em>Physics.</em> Direct position corrections enforce constraints for interactive simulation.</p>
+</li>
+<li>
+<p><strong>2007 · NVIDIA — <a href="https://docs.nvidia.com/cuda/cuda-c-programming-guide/">CUDA Programming Guide</a></strong><br />
+<em>GPU.</em> Thread blocks, grids and explicit memory spaces define a scalable GPU programming model.</p>
+</li>
+<li>
+<p><strong>2007 · Fung et al. — <a href="https://scholar.google.com/scholar?q=Fung+et+al.+Dynamic+Warp+Formation+and+Scheduling+for+Efficient+GPU+Control+Flow">Dynamic Warp Formation and Scheduling for Efficient GPU Control Flow</a></strong><br />
+<em>GPU.</em> Regrouping threads can mitigate execution inefficiency from divergent branches.</p>
+</li>
+<li>
+<p><strong>2007 · Claypool &amp; Claypool — <a href="https://scholar.google.com/scholar?q=Claypool+%26+Claypool+On+Frame+Rate+and+Player+Performance+in+First+Person+Shooter+Games">On Frame Rate and Player Performance in First Person Shooter Games</a></strong><br />
+<em>Interaction.</em> Player performance depends on frame rate and task characteristics.</p>
+</li>
+<li>
+<p><strong>2008 · Lindholm et al. — <a href="https://scholar.google.com/scholar?q=Lindholm+et+al.+NVIDIA+Tesla%3A+A+Unified+Graphics+and+Computing+Architecture">NVIDIA Tesla: A Unified Graphics and Computing Architecture</a></strong><br />
+<em>GPU.</em> Unified programmable processors support graphics and general computation.</p>
+</li>
+<li>
+<p><strong>2008 · Nickolls et al. — <a href="https://scholar.google.com/scholar?q=Nickolls+et+al.+Scalable+Parallel+Programming+with+CUDA">Scalable Parallel Programming with CUDA</a></strong><br />
+<em>GPU.</em> Hierarchical thread organization enables scalable parallel programs.</p>
+</li>
+<li>
+<p><strong>2008 · Owens et al. — <a href="https://escholarship.org/uc/item/0cv1p1nc">GPU Computing</a></strong><br />
+<em>GPU.</em> Programmable GPUs provide high-throughput computation beyond graphics.</p>
+</li>
+<li>
+<p><strong>2008 · Garland et al. — <a href="https://scholar.google.com/scholar?q=Garland+et+al.+Parallel+Computing+Experiences+with+CUDA">Parallel Computing Experiences with CUDA</a></strong><br />
+<em>GPU.</em> Practical workloads demonstrate the opportunities and constraints of CUDA parallelization.</p>
+</li>
+<li>
+<p><strong>2008 · Bell &amp; Garland — <a href="https://scholar.google.com/scholar?q=Bell+%26+Garland+Efficient+Sparse+Matrix-Vector+Multiplication+on+CUDA">Efficient Sparse Matrix-Vector Multiplication on CUDA</a></strong><br />
+<em>Numerics.</em> Sparse storage formats and memory access patterns govern GPU SpMV performance.</p>
+</li>
+<li>
+<p><strong>2009 · Williams, Waterman &amp; Patterson — <a href="https://doi.org/10.1145/1498765.1498785">Roofline: An Insightful Visual Performance Model for Multicore Architectures</a></strong><br />
+<em>Performance.</em> Arithmetic intensity and bandwidth bound attainable computational throughput.</p>
+</li>
+<li>
+<p><strong>2009 · Aila &amp; Laine — <a href="https://scholar.google.com/scholar?q=Aila+%26+Laine+Understanding+the+Efficiency+of+Ray+Traversal+on+GPUs">Understanding the Efficiency of Ray Traversal on GPUs</a></strong><br />
+<em>Rendering.</em> Ray traversal performance depends on execution efficiency as well as memory behavior.</p>
+</li>
+<li>
+<p><strong>2009 · Lauterbach et al. — <a href="https://scholar.google.com/scholar?q=Lauterbach+et+al.+Fast+BVH+Construction+on+GPUs">Fast BVH Construction on GPUs</a></strong><br />
+<em>Geometry.</em> Parallel hierarchy construction enables faster spatial acceleration structure updates.</p>
+</li>
+<li>
+<p><strong>2009 · Bakhoda et al. — <a href="https://scholar.google.com/scholar?q=Bakhoda+et+al.+Analyzing+CUDA+Workloads+Using+a+Detailed+GPU+Simulator">Analyzing CUDA Workloads Using a Detailed GPU Simulator</a></strong><br />
+<em>GPU.</em> Microarchitectural simulation exposes workload-specific GPU bottlenecks.</p>
+</li>
+<li>
+<p><strong>2009 · Satish, Harris &amp; Garland — <a href="https://scholar.google.com/scholar?q=Satish%2C+Harris+%26+Garland+Designing+Efficient+Sorting+Algorithms+for+Manycore+GPUs">Designing Efficient Sorting Algorithms for Manycore GPUs</a></strong><br />
+<em>Algorithms.</em> Parallel sorting benefits from locality and efficient data movement.</p>
+</li>
+</ul>
+<h2>2010s</h2>
+<ul>
+<li>
+<p><strong>2010 · Kirk &amp; Hwu — <a href="https://scholar.google.com/scholar?q=Kirk+%26+Hwu+Programming+Massively+Parallel+Processors">Programming Massively Parallel Processors</a></strong><br />
+<em>GPU.</em> GPU algorithms require coordinated thread organization and memory optimization.</p>
+</li>
+<li>
+<p><strong>2010 · Nickolls &amp; Dally — <a href="https://scholar.google.com/scholar?q=Nickolls+%26+Dally+The+GPU+Computing+Era">The GPU Computing Era</a></strong><br />
+<em>GPU.</em> Throughput-oriented programmable processors broaden accelerated computing.</p>
+</li>
+<li>
+<p><strong>2010 · Laine &amp; Karras — <a href="https://scholar.google.com/scholar?q=Laine+%26+Karras+Efficient+Sparse+Voxel+Octrees">Efficient Sparse Voxel Octrees</a></strong><br />
+<em>Geometry.</em> Hierarchical sparse voxels compactly represent geometry for ray traversal.</p>
+</li>
+<li>
+<p><strong>2011 · Keckler et al. — <a href="https://scholar.google.com/scholar?q=Keckler+et+al.+GPUs+and+the+Future+of+Parallel+Computing">GPUs and the Future of Parallel Computing</a></strong><br />
+<em>GPU.</em> Energy efficiency and parallelism motivate throughput-oriented architectures.</p>
+</li>
+<li>
+<p><strong>2012 · Karras — <a href="https://scholar.google.com/scholar?q=Karras+Maximizing+Parallelism+in+the+Construction+of+BVHs%2C+Octrees%2C+and+k-d+Trees">Maximizing Parallelism in the Construction of BVHs, Octrees, and k-d Trees</a></strong><br />
+<em>Geometry.</em> Parallel radix-tree construction accelerates spatial hierarchy building.</p>
+</li>
+<li>
+<p><strong>2012 · Rogers, O'Connor &amp; Aamodt — <a href="https://scholar.google.com/scholar?q=Rogers%2C+O%27Connor+%26+Aamodt+Cache-Conscious+Wavefront+Scheduling">Cache-Conscious Wavefront Scheduling</a></strong><br />
+<em>GPU.</em> Scheduling can limit cache contention among concurrent wavefronts.</p>
+</li>
+<li>
+<p><strong>2012 · Krizhevsky, Sutskever &amp; Hinton — <a href="https://scholar.google.com/scholar?q=Krizhevsky%2C+Sutskever+%26+Hinton+ImageNet+Classification+with+Deep+Convolutional+Neural+Networks">ImageNet Classification with Deep Convolutional Neural Networks</a></strong><br />
+<em>AI.</em> GPU-trained deep convolutional networks substantially improve image classification.</p>
+</li>
+<li>
+<p><strong>2012 · McGuire et al. — <a href="https://scholar.google.com/scholar?q=McGuire+et+al.+A+Reconstruction+Filter+for+Plausible+Motion+Blur">A Reconstruction Filter for Plausible Motion Blur</a></strong><br />
+<em>Rendering.</em> Screen-space reconstruction approximates motion blur from velocity information.</p>
+</li>
+<li>
+<p><strong>2012 · Ng et al. — <a href="https://scholar.google.com/scholar?q=Ng+et+al.+Designing+for+Low-Latency+Direct-Touch+Input">Designing for Low-Latency Direct-Touch Input</a></strong><br />
+<em>Interaction.</em> Reducing touch response latency improves direct manipulation.</p>
+</li>
+<li>
+<p><strong>2013 · Karras &amp; Aila — <a href="https://scholar.google.com/scholar?q=Karras+%26+Aila+Fast+Parallel+Construction+of+High-Quality+Bounding+Volume+Hierarchies">Fast Parallel Construction of High-Quality Bounding Volume Hierarchies</a></strong><br />
+<em>Geometry.</em> Parallel construction and refinement balance BVH quality and build cost.</p>
+</li>
+<li>
+<p><strong>2013 · Rogers et al. — <a href="https://scholar.google.com/scholar?q=Rogers+et+al.+Divergence-Aware+Warp+Scheduling">Divergence-Aware Warp Scheduling</a></strong><br />
+<em>GPU.</em> Scheduling informed by divergence improves execution and memory behavior.</p>
+</li>
+<li>
+<p><strong>2013 · Liu et al. — <a href="https://scholar.google.com/scholar?q=Liu+et+al.+Fast+Simulation+of+Mass-Spring+Systems">Fast Simulation of Mass-Spring Systems</a></strong><br />
+<em>Physics.</em> Alternating optimization accelerates implicit mass-spring simulation.</p>
+</li>
+<li>
+<p><strong>2013 · Jota et al. — <a href="https://scholar.google.com/scholar?q=Jota+et+al.+How+Fast+Is+Fast+Enough%3F">How Fast Is Fast Enough?</a></strong><br />
+<em>Interaction.</em> Direct-touch pointing performance changes with system latency.</p>
+</li>
+<li>
+<p><strong>2014 · Bouaziz et al. — <a href="https://scholar.google.com/scholar?q=Bouaziz+et+al.+Projective+Dynamics">Projective Dynamics</a></strong><br />
+<em>Physics.</em> Local constraint projections and a global solve enable efficient implicit simulation.</p>
+</li>
+<li>
+<p><strong>2014 · Macklin et al. — <a href="https://scholar.google.com/scholar?q=Macklin+et+al.+Unified+Particle+Physics+for+Real-Time+Applications">Unified Particle Physics for Real-Time Applications</a></strong><br />
+<em>Physics.</em> A common particle constraint framework couples multiple material behaviors.</p>
+</li>
+<li>
+<p><strong>2014 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Maxwell+GPU+Architecture+Whitepaper">Maxwell GPU Architecture Whitepaper</a></strong><br />
+<em>GPU.</em> Architectural changes emphasize improved throughput per watt.</p>
+</li>
+<li>
+<p><strong>2015 · Jiang et al. — <a href="https://scholar.google.com/scholar?q=Jiang+et+al.+The+Affine+Particle-in-Cell+Method">The Affine Particle-in-Cell Method</a></strong><br />
+<em>Physics.</em> Affine particle velocity representations improve transfers between particles and grids.</p>
+</li>
+<li>
+<p><strong>2015 · Deber et al. — <a href="https://scholar.google.com/scholar?q=Deber+et+al.+How+Much+Faster+Is+Fast+Enough%3F">How Much Faster Is Fast Enough?</a></strong><br />
+<em>Interaction.</em> Perceptibility of latency improvements depends on interaction conditions.</p>
+</li>
+<li>
+<p><strong>2016 · He et al. — <a href="https://scholar.google.com/scholar?q=He+et+al.+Deep+Residual+Learning+for+Image+Recognition">Deep Residual Learning for Image Recognition</a></strong><br />
+<em>AI.</em> Residual connections facilitate optimization of deeper neural networks.</p>
+</li>
+<li>
+<p><strong>2016 · Macklin, Müller &amp; Chentanez — <a href="https://scholar.google.com/scholar?q=Macklin%2C+M%C3%BCller+%26+Chentanez+XPBD">XPBD</a></strong><br />
+<em>Physics.</em> Compliance makes position-based constraints less dependent on timestep and iteration count.</p>
+</li>
+<li>
+<p><strong>2016 · Villa et al. — <a href="https://scholar.google.com/scholar?q=Villa+et+al.+Scaling+the+Power+Wall%3A+A+Path+to+Exascale">Scaling the Power Wall: A Path to Exascale</a></strong><br />
+<em>HPC.</em> Energy and data movement constrain exascale architecture design.</p>
+</li>
+<li>
+<p><strong>2016 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Pascal+Architecture+Whitepaper">Pascal Architecture Whitepaper</a></strong><br />
+<em>GPU.</em> Architecture and memory advances support high-throughput scientific and graphics workloads.</p>
+</li>
+<li>
+<p><strong>2017 · Bender, Müller &amp; Macklin — <a href="https://scholar.google.com/scholar?q=Bender%2C+M%C3%BCller+%26+Macklin+A+Survey+on+Position+Based+Dynamics">A Survey on Position Based Dynamics</a></strong><br />
+<em>Physics.</em> Position-level constraint methods unify many interactive simulation techniques.</p>
+</li>
+<li>
+<p><strong>2017 · Jouppi et al. — <a href="https://scholar.google.com/scholar?q=Jouppi+et+al.+In-Datacenter+Performance+Analysis+of+a+Tensor+Processing+Unit">In-Datacenter Performance Analysis of a Tensor Processing Unit</a></strong><br />
+<em>AI.</em> Domain-specific matrix acceleration improves inference efficiency for selected workloads.</p>
+</li>
+<li>
+<p><strong>2017 · Vaswani et al. — <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a></strong><br />
+<em>AI.</em> Attention-based sequence processing removes the need for recurrent layers in the proposed model.</p>
+</li>
+<li>
+<p><strong>2017 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Volta+Architecture+Whitepaper">Volta Architecture Whitepaper</a></strong><br />
+<em>GPU.</em> Tensor cores and revised thread scheduling expand accelerated computation.</p>
+</li>
+<li>
+<p><strong>2017 · Schied et al. — <a href="https://scholar.google.com/scholar?q=Schied+et+al.+Spatiotemporal+Variance-Guided+Filtering">Spatiotemporal Variance-Guided Filtering</a></strong><br />
+<em>Rendering.</em> Temporal accumulation and variance-aware filtering denoise sparse ray-traced samples.</p>
+</li>
+<li>
+<p><strong>2018 · Aamodt, Fung &amp; Rogers — <a href="https://scholar.google.com/scholar?q=Aamodt%2C+Fung+%26+Rogers+General-Purpose+Graphics+Processor+Architectures">General-Purpose Graphics Processor Architectures</a></strong><br />
+<em>GPU.</em> GPU microarchitecture can be understood through execution, scheduling and memory subsystems.</p>
+</li>
+<li>
+<p><strong>2018 · Hu et al. — <a href="https://scholar.google.com/scholar?q=Hu+et+al.+A+Moving+Least+Squares+Material+Point+Method+with+Displacement+Discontinuity+and+Two-Way+Rigid+Body+Coupling">A Moving Least Squares Material Point Method with Displacement Discontinuity and Two-Way Rigid Body Coupling</a></strong><br />
+<em>Physics.</em> MLS-MPM supports material discontinuities and coupled rigid-body interaction.</p>
+</li>
+<li>
+<p><strong>2018 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Turing+Architecture+Whitepaper">Turing Architecture Whitepaper</a></strong><br />
+<em>GPU.</em> Dedicated ray-tracing and tensor hardware augment programmable graphics execution.</p>
+</li>
+<li>
+<p><strong>2018 · Akenine-Möller et al. — <a href="https://scholar.google.com/scholar?q=Akenine-M%C3%B6ller+et+al.+Real-Time+Rendering+4th+edition">Real-Time Rendering 4th edition</a></strong><br />
+<em>Rendering.</em> Modern interactive rendering integrates visibility, shading and acceleration methods.</p>
+</li>
+<li>
+<p><strong>2019 · Macklin et al. — <a href="https://scholar.google.com/scholar?q=Macklin+et+al.+Small+Steps+in+Physics+Simulation">Small Steps in Physics Simulation</a></strong><br />
+<em>Physics.</em> Smaller substeps can improve constraint simulation quality at comparable iteration budgets.</p>
+</li>
+<li>
+<p><strong>2019 · Cetinaslan — <a href="https://scholar.google.com/scholar?q=Cetinaslan+Position-Based+Simulation+of+Elastic+Models+on+the+GPU+with+Energy+Aware+Gauss-Seidel+Algorithm">Position-Based Simulation of Elastic Models on the GPU with Energy Aware Gauss-Seidel Algorithm</a></strong><br />
+<em>Physics.</em> GPU-oriented constraint solving targets efficient elastic simulation.</p>
+</li>
+<li>
+<p><strong>2019 · Hu et al. — <a href="https://scholar.google.com/scholar?q=Hu+et+al.+Taichi%3A+A+Language+for+High-Performance+Computation+on+Spatially+Sparse+Data+Structures">Taichi: A Language for High-Performance Computation on Spatially Sparse Data Structures</a></strong><br />
+<em>GPU.</em> Separating computation from sparse data layout enables efficient generated kernels.</p>
+</li>
+<li>
+<p><strong>2019 · Haines &amp; Akenine-Möller (eds.) — <a href="https://scholar.google.com/scholar?q=Haines+%26+Akenine-M%C3%B6ller+%28eds.%29+Ray+Tracing+Gems">Ray Tracing Gems</a></strong><br />
+<em>Rendering.</em> Practical techniques connect ray-tracing theory to production implementations.</p>
+</li>
+<li>
+<p><strong>2019 · Spjut et al. — <a href="https://scholar.google.com/scholar?q=Spjut+et+al.+Latency+of+30+ms+Benefits+First+Person+Targeting+Tasks+More+Than+Refresh+Rate+Above+60+Hz">Latency of 30 ms Benefits First Person Targeting Tasks More Than Refresh Rate Above 60 Hz</a></strong><br />
+<em>Interaction.</em> In the tested targeting conditions, latency reduction mattered more than further refresh-rate increases.</p>
+</li>
+</ul>
+<h2>2020s</h2>
+<ul>
+<li>
+<p><strong>2020 · Bitterli et al. — <a href="https://scholar.google.com/scholar?q=Bitterli+et+al.+Spatiotemporal+Reservoir+Resampling+for+Real-Time+Ray+Tracing+with+Dynamic+Direct+Lighting">Spatiotemporal Reservoir Resampling for Real-Time Ray Tracing with Dynamic Direct Lighting</a></strong><br />
+<em>Rendering.</em> Reservoir resampling reuses candidate light samples across space and time.</p>
+</li>
+<li>
+<p><strong>2020 · Mildenhall et al. — <a href="https://arxiv.org/abs/2003.08934">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a></strong><br />
+<em>Rendering.</em> A learned continuous radiance field enables novel-view synthesis.</p>
+</li>
+<li>
+<p><strong>2020 · Li et al. — <a href="https://scholar.google.com/scholar?q=Li+et+al.+Incremental+Potential+Contact">Incremental Potential Contact</a></strong><br />
+<em>Physics.</em> Barrier-based contact optimization targets intersection-free large-deformation dynamics.</p>
+</li>
+<li>
+<p><strong>2020 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Ampere+Architecture+Whitepaper">Ampere Architecture Whitepaper</a></strong><br />
+<em>GPU.</em> Updated execution and specialized units expand graphics and AI throughput.</p>
+</li>
+<li>
+<p><strong>2020 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Reflex+latency+measurement+and+optimization">Reflex latency measurement and optimization</a></strong><br />
+<em>Interaction.</em> Reducing render queue delays can improve input-to-display responsiveness.</p>
+</li>
+<li>
+<p><strong>2021 · Dally, Keckler &amp; Kirk — <a href="https://research.nvidia.com/publication/2021-12_evolution-graphics-processing-unit-gpu">Evolution of the Graphics Processing Unit (GPU)</a></strong><br />
+<em>GPU.</em> GPU design evolved from graphics specialization toward programmable scientific and AI acceleration.</p>
+</li>
+<li>
+<p><strong>2021 · Karis et al. — <a href="https://scholar.google.com/scholar?q=Karis+et+al.+Nanite%3A+A+Deep+Dive">Nanite: A Deep Dive</a></strong><br />
+<em>Geometry.</em> Virtualized geometry manages detailed meshes through hierarchical visibility and streaming.</p>
+</li>
+<li>
+<p><strong>2021 · Marrs et al. — <a href="https://scholar.google.com/scholar?q=Marrs+et+al.+Ray+Tracing+Gems+II">Ray Tracing Gems II</a></strong><br />
+<em>Rendering.</em> Production-oriented ray tracing techniques address sampling, geometry and denoising.</p>
+</li>
+<li>
+<p><strong>2021 · Müller et al. — <a href="https://scholar.google.com/scholar?q=M%C3%BCller+et+al.+Real-Time+Neural+Radiance+Caching+for+Path+Tracing">Real-Time Neural Radiance Caching for Path Tracing</a></strong><br />
+<em>Rendering.</em> Learned radiance estimates reduce the cost of indirect illumination.</p>
+</li>
+<li>
+<p><strong>2022 · Müller et al. — <a href="https://scholar.google.com/scholar?q=M%C3%BCller+et+al.+Instant+Neural+Graphics+Primitives+with+a+Multiresolution+Hash+Encoding">Instant Neural Graphics Primitives with a Multiresolution Hash Encoding</a></strong><br />
+<em>AI.</em> Multiresolution hashed features accelerate neural field training and evaluation.</p>
+</li>
+<li>
+<p><strong>2022 · Dao et al. — <a href="https://arxiv.org/abs/2205.14135">FlashAttention</a></strong><br />
+<em>AI.</em> Tiling reduces expensive memory traffic in exact attention computation.</p>
+</li>
+<li>
+<p><strong>2022 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Hopper+Architecture+Whitepaper">Hopper Architecture Whitepaper</a></strong><br />
+<em>GPU.</em> Specialized tensor and asynchronous data movement features target AI and HPC.</p>
+</li>
+<li>
+<p><strong>2022 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Ada+Lovelace+Architecture+Whitepaper">Ada Lovelace Architecture Whitepaper</a></strong><br />
+<em>GPU.</em> Graphics and neural acceleration features improve rendering throughput.</p>
+</li>
+<li>
+<p><strong>2022 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+DLSS+3+frame+generation">DLSS 3 frame generation</a></strong><br />
+<em>Rendering.</em> Synthesized intermediate images raise presentation frequency without equivalent simulation updates.</p>
+</li>
+<li>
+<p><strong>2023 · Kerbl et al. — <a href="https://arxiv.org/abs/2308.04079">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a></strong><br />
+<em>Rendering.</em> Optimized anisotropic Gaussian primitives enable efficient novel-view rendering.</p>
+</li>
+<li>
+<p><strong>2023 · Li et al. — <a href="https://scholar.google.com/scholar?q=Li+et+al.+Subspace-Preconditioned+GPU+Projective+Dynamics+with+Contact+for+Cloth+Simulation">Subspace-Preconditioned GPU Projective Dynamics with Contact for Cloth Simulation</a></strong><br />
+<em>Physics.</em> Subspace preconditioning accelerates GPU cloth constraint solving with contact.</p>
+</li>
+<li>
+<p><strong>2023 · Peddie — <a href="https://scholar.google.com/scholar?q=Peddie+The+History+of+the+GPU%3A+Steps+to+Invention">The History of the GPU: Steps to Invention</a></strong><br />
+<em>History.</em> Historical engineering developments explain the emergence of graphics processors.</p>
+</li>
+<li>
+<p><strong>2023 · Dao — <a href="https://scholar.google.com/scholar?q=Dao+FlashAttention-2">FlashAttention-2</a></strong><br />
+<em>AI.</em> Improved work partitioning increases GPU utilization for attention.</p>
+</li>
+<li>
+<p><strong>2024 · Shah et al. — <a href="https://scholar.google.com/scholar?q=Shah+et+al.+FlashAttention-3">FlashAttention-3</a></strong><br />
+<em>AI.</em> Asynchronous execution and low precision exploit newer GPU capabilities for attention.</p>
+</li>
+<li>
+<p><strong>2024 · NVIDIA — <a href="https://scholar.google.com/scholar?q=NVIDIA+Blackwell+Architecture+technical+literature">Blackwell Architecture technical literature</a></strong><br />
+<em>GPU.</em> New accelerator designs target large-scale AI and high-throughput computation.</p>
+</li>
+<li>
+<p><strong>2025 · Various — <a href="https://scholar.google.com/scholar?q=Various+Algorithmic+Techniques+for+GPU+Scheduling%3A+A+Comprehensive+Survey">Algorithmic Techniques for GPU Scheduling: A Comprehensive Survey</a></strong><br />
+<em>GPU.</em> Scheduling methods are surveyed as mechanisms for allocating GPU execution resources.</p>
+</li>
+<li>
+<p><strong>2025 · Various — <a href="https://scholar.google.com/scholar?q=Various+Real-Time+Procedural+Resurfacing+Using+GPU+Mesh+Shader">Real-Time Procedural Resurfacing Using GPU Mesh Shader</a></strong><br />
+<em>Geometry.</em> Title suggests procedural surface generation using mesh shaders; contribution requires source verification.</p>
+</li>
+<li>
+<p><strong>2026 · Wang et al. — <a href="https://scholar.google.com/scholar?q=Wang+et+al.+Gradient-Domain+ReSTIR+Path+Tracing">Gradient-Domain ReSTIR Path Tracing</a></strong><br />
+<em>Rendering.</em> Title suggests combining gradient-domain estimation with reservoir reuse; results unverified.</p>
+</li>
+<li>
+<p><strong>2026 · Junkins et al. — <a href="https://scholar.google.com/scholar?q=Junkins+et+al.+Compatibility-Guided+Neighbor+Selection+for+ReSTIR">Compatibility-Guided Neighbor Selection for ReSTIR</a></strong><br />
+<em>Rendering.</em> Title suggests selecting compatible neighbors for reservoir reuse; results unverified.</p>
+</li>
+<li>
+<p><strong>2026 · Hong et al. — <a href="https://scholar.google.com/scholar?q=Hong+et+al.+Multi-Layer+Reservoir+Splatting+for+Temporal+Reuse+under+Disocclusion">Multi-Layer Reservoir Splatting for Temporal Reuse under Disocclusion</a></strong><br />
+<em>Rendering.</em> Title suggests retaining layered samples to address disocclusion; results unverified.</p>
+</li>
+<li>
+<p><strong>2026 · Wang et al. — <a href="https://scholar.google.com/scholar?q=Wang+et+al.+Real-Time+Level-of-Detail+Rendering+with+ReSTIR">Real-Time Level-of-Detail Rendering with ReSTIR</a></strong><br />
+<em>Rendering.</em> Title suggests integrating level-of-detail rendering and reservoir sampling; results unverified.</p>
+</li>
+<li>
+<p><strong>2026 · Ahmed, Pharr &amp; Huang — <a href="https://scholar.google.com/scholar?q=Ahmed%2C+Pharr+%26+Huang+Z%2B%2B%3A+Temporal%2C+Non-Uniform%2C+and+3D+Z+Sampling">Z++: Temporal, Non-Uniform, and 3D Z Sampling</a></strong><br />
+<em>Rendering.</em> Title suggests extensions to sampling across time and space; results unverified.</p>
+</li>
+</ul>
+<h2>Unresolved references from the earlier bibliography</h2>
+<p>These were not identifiable as unique publications from the supplied descriptions; no paper-specific finding is asserted.</p>
+<ul>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=1962+Licklider+%E2%80%94+On-Line+Man-Computer+Communication">1962 Licklider — On-Line Man-Computer Communication</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=1996+Lengyel+%E2%80%94+early+real-time+graphics+literature">1996 Lengyel — early real-time graphics literature</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=2002+Claypool+%E2%80%94+network+latency+and+interactive+gaming+research">2002 Claypool — network latency and interactive gaming research</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=2006+Green+%E2%80%94+sparse+voxel+octree+related+literature">2006 Green — sparse voxel octree related literature</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=2010+Kenzel+%E2%80%94+GPU-driven+rendering+research">2010 Kenzel — GPU-driven rendering research</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=2011+Venkatasubramanian+%E2%80%94+GPU+architecture+and+memory-system+research">2011 Venkatasubramanian — GPU architecture and memory-system research</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=2012+Purcell+%E2%80%94+GPU+ray-tracing+research">2012 Purcell — GPU ray-tracing research</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=2013+Harris+%E2%80%94+warp-aggregated+atomics+technical+article+%28date+uncertain%29">2013 Harris — warp-aggregated atomics technical article (date uncertain)</a> — unresolved citation; identify exact record before summarizing.</p>
+</li>
+</ul>
+<h2>Additional textbooks</h2>
+<ul>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=Grama+Introduction+to+Parallel+Computing">Introduction to Parallel Computing — Grama et al.</a> — Parallel algorithm design requires analysis of communication, work and scalability.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=Robert+Bridson+Fluid+Simulation+for+Computer+Graphics">Fluid Simulation for Computer Graphics — Bridson</a> — Discretized fluid equations enable physically motivated animation.</p>
+</li>
+<li>
+<p><a href="https://scholar.google.com/scholar?q=Jason+Gregory+Game+Engine+Architecture">Game Engine Architecture — Gregory</a> — Real-time engines integrate specialized subsystems under shared resource and timing constraints.</p>
+</li>
+</ul>
+<h2>Frame-time illustration</h2>
+<p><img alt="Frame intervals at different rendering rates" src="gpu_frame_times.svg" /></p>
+<h2>Research repositories</h2>
+<ul>
+<li>
+<p><a href="https://pages.cs.wisc.edu/~sinclair/sinclair.gpu.html">Wisconsin GPU paper bibliography</a></p>
+</li>
+<li>
+<p><a href="https://dl.acm.org/">ACM Digital Library</a> · <a href="https://ieeexplore.ieee.org/">IEEE Xplore</a> · <a href="https://diglib.eg.org/">Eurographics</a> · <a href="https://dblp.org/">DBLP</a> · <a href="https://search.crossref.org/">Crossref</a> · <a href="https://openalex.org/">OpenAlex</a> · <a href="https://arxiv.org/">arXiv</a></p>
+</li>
+</ul>
+<h2>- <a href="https://pbr-book.org/">Physically Based Rendering</a> · <a href="https://www.realtimerendering.com/">Real-Time Rendering</a> · <a href="https://research.nvidia.com/">NVIDIA Research</a> · <a href="https://gpuopen.com/">AMD GPUOpen</a></h2>
+</section>
+<section><h1>ADAPT — Adaptive Dataflow and Parallel Topology</h1>
+<h2>Research proposition</h2>
+<p>For heterogeneous computational workloads, a processor whose execution topology adapts to mathematical dependencies, data locality and temporal requirements may achieve greater effective computational throughput than a predominantly uniform parallel processor under equivalent physical resource constraints. ADAPT is a proposed synthesis, not a validated invention.</p>
+<h2>1. Limitations of conventional GPUs</h2>
+<p>Thread divergence reduces lane utilization; bandwidth limits arithmetic throughput; synchronization delays dependent work; data movement consumes energy; and fixed execution resources may be poorly matched to irregular workloads. Modern GPUs already use distributed scheduling, local memory and specialized accelerators, so the comparison must account for those capabilities.</p>
+<h2>2. Derivation from theory</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Theory</th>
+<th>Architectural implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>von Neumann</td>
+<td>Preserve programmability while reducing instruction and data movement.</td>
+</tr>
+<tr>
+<td>Shannon</td>
+<td>Minimize communication volume.</td>
+</tr>
+<tr>
+<td>Flynn</td>
+<td>Support multiple execution models.</td>
+</tr>
+<tr>
+<td>Amdahl</td>
+<td>Accelerate serial bottlenecks and critical paths.</td>
+</tr>
+<tr>
+<td>Brent</td>
+<td>Allocate resources according to dependency structure.</td>
+</tr>
+<tr>
+<td>Kung</td>
+<td>Route intermediate results directly between neighboring units.</td>
+</tr>
+<tr>
+<td>Gustafson</td>
+<td>Scale problem size with available resources.</td>
+</tr>
+<tr>
+<td>Valiant</td>
+<td>Account for communication and synchronization costs.</td>
+</tr>
+<tr>
+<td>Williams et al.</td>
+<td>Balance arithmetic throughput and memory bandwidth.</td>
+</tr>
+<tr>
+<td>Macklin et al.</td>
+<td>Exploit independent constraints and controlled iterative approximation.</td>
+</tr>
+<tr>
+<td>Dao et al.</td>
+<td>Reorganize operations to reduce expensive memory transfers.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Processor topology</h2>
+<p><img alt="Proposed ADAPT heterogeneous tile architecture" src="adapt_topology.svg" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Tile</th>
+<th>Specialization</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vector</td>
+<td>Shading, transformations and parallel arithmetic</td>
+</tr>
+<tr>
+<td>Tensor</td>
+<td>Matrix operations and neural inference</td>
+</tr>
+<tr>
+<td>Scalar</td>
+<td>Branching and irregular control</td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td>Intersection, visibility and spatial queries</td>
+</tr>
+<tr>
+<td>Dataflow</td>
+<td>Configurable pipelines and constraint solving</td>
+</tr>
+<tr>
+<td>Sparse</td>
+<td>Graph traversal and sparse matrices</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Address generation, gather/scatter and data movement</td>
+</tr>
+</tbody>
+</table></div>
+<p>A graph compiler decomposes operations, places them on tiles and routes dependencies. Distributed schedulers execute ready operations; local SRAM retains intermediate data. A network-on-chip connects tiles and distributed memory controllers. The tile mix, physical floorplan and memory capacities are open design variables.</p>
+<h2>4. Dependency-centric execution</h2>
+<p>For $z=(ab+cd)(e+f)$, the two multiplications and independent addition execute concurrently, followed by the dependent addition and final multiplication. Recurring graphs can be mapped to configurable arithmetic pipelines, reducing intermediate shared-memory transfers.</p>
+<p><img alt="Dependency graph" src="adapt_dag.svg" /></p>
+<h2>5. Mathematical optimization</h2>
+<p>Represent the workload as $G=(V,E)$, with operations $V$ and dependencies $E$. Represent the hardware as $H=(P,L)$, with processing units $P$ and communication links $L$. Find a placement $\phi:V\rightarrow P$ and schedule minimizing</p>
+<p>$$J=\alpha T+\beta E_{energy}+\gamma D+\delta A.$$</p>
+<p>Here $T$ is execution time, $E_{energy}$ energy, $D$ data movement cost, and $A$ silicon area. Weights must normalize unlike units. Constraints include correctness, precision, capacity, bandwidth, thermal limits and dependencies. Area is a hardware design variable rather than a placement variable when hardware is fixed.</p>
+<p>A lower bound on execution time is $T\geq\max(W/P_{eff},S,Q/B)$, where $W$ is arithmetic work, $P_{eff}$ effective throughput, $S$ critical-path time, $Q$ external bytes and $B$ bandwidth. This bound omits contention and overhead.</p>
+<h2>6. Memory locality</h2>
+<p>Prioritize registers, tile-local SRAM, neighboring tiles, regional shared memory and finally external high-bandwidth memory. The Roofline model gives $P=\min(P_{peak},BI)$. At 100 TFLOPS peak, 2 TB/s bandwidth and 8 FLOP/byte, the ideal bound is 16 TFLOPS. Fourfold effective reuse raises the bound to 64 TFLOPS, a theoretical 4× improvement, not a measured speedup. Scheduling and routing costs may reduce or eliminate the gain.</p>
+<h2>7. Temporal adaptivity</h2>
+<p>Select update intervals subject to estimated numerical error and deadlines: $\Delta t_i=\max{\Delta t:\widehat\epsilon_i(\Delta t)\leq\epsilon_i^{max}}$. Stability, contact coupling and synchronization also constrain the interval.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th style="text-align: right;">Illustrative frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rendering</td>
+<td style="text-align: right;">1020 Hz</td>
+</tr>
+<tr>
+<td>Critical contact solver</td>
+<td style="text-align: right;">500 Hz</td>
+</tr>
+<tr>
+<td>Animation</td>
+<td style="text-align: right;">120 Hz</td>
+</tr>
+<tr>
+<td>General physics</td>
+<td style="text-align: right;">120 Hz</td>
+</tr>
+<tr>
+<td>Crowd behavior</td>
+<td style="text-align: right;">30 Hz</td>
+</tr>
+<tr>
+<td>Strategic simulation</td>
+<td style="text-align: right;">10 Hz</td>
+</tr>
+<tr>
+<td>Distant environment</td>
+<td style="text-align: right;">1 Hz</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are proposed targets, not validated measurements. Rendering frequency is distinct from simulation frequency and display refresh.</p>
+<h2>8. Alternative architectures</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Strength</th>
+<th>Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conventional GPU</td>
+<td>General parallel throughput</td>
+<td>Divergence and data movement</td>
+</tr>
+<tr>
+<td>Systolic array</td>
+<td>Dense arithmetic</td>
+<td>Restricted patterns</td>
+</tr>
+<tr>
+<td>FPGA</td>
+<td>Hardware flexibility</td>
+<td>Routing and clock overhead</td>
+</tr>
+<tr>
+<td>CGRA</td>
+<td>Configurable arithmetic pipelines</td>
+<td>Mapping complexity</td>
+</tr>
+<tr>
+<td>Wafer-scale</td>
+<td>Large computational fabric</td>
+<td>Power and manufacturing complexity</td>
+</tr>
+<tr>
+<td>Processing-in-memory</td>
+<td>Reduced external transfers</td>
+<td>Integration and operation restrictions</td>
+</tr>
+<tr>
+<td>ADAPT</td>
+<td>Adaptive heterogeneous execution</td>
+<td>Unverified performance and compiler complexity</td>
+</tr>
+</tbody>
+</table></div>
+<h2>9. Supporting literature — chronological pigeonhole statements</h2>
+<ul>
+<li><strong>1975 — Dennis &amp; Misunas, <a href="https://scholar.google.com/scholar?q=Dennis+Misunas+A+Preliminary+Architecture+for+a+Basic+Data+Flow+Processor">A Preliminary Architecture for a Basic Data-Flow Processor</a>.</strong> Data availability can govern instruction execution.</li>
+<li><strong>1982 — Kung, <a href="https://scholar.google.com/scholar?q=Kung+Why+Systolic+Architectures">Why Systolic Architectures?</a>.</strong> Local communication enables efficient arithmetic pipelines.</li>
+<li><strong>2016 — Chen et al., <a href="https://research.nvidia.com/publication/2016-06_eyeriss-spatial-architecture-energy-efficient-dataflow-convolutional-neural">Eyeriss</a>.</strong> Spatial dataflow determines reuse and energy efficiency.</li>
+<li><strong>2017 — Prabhakar et al., <a href="https://csl.stanford.edu/~christos/publications/2017.plasticine.isca.pdf">Plasticine</a>.</strong> Reconfigurable computational patterns can be implemented in spatial hardware.</li>
+<li><strong>2017 — <a href="https://polyarch.cs.ucla.edu/papers/isca2017-stream-dataflow.pdf">Stream-Dataflow Acceleration</a>.</strong> Separating data access from execution exposes locality and parallelism.</li>
+<li><strong>2021 — <a href="https://scholar.google.com/scholar?q=SARA+Scaling+a+Reconfigurable+Dataflow+Accelerator">SARA</a>.</strong> Compiler-directed placement can scale heterogeneous dataflow resources.</li>
+<li><strong>2022 — <a href="https://doi.org/10.1016/j.sysarc.2022.102561">A Survey on Hardware Accelerators</a>.</strong> Specialization can be classified by computation and memory-access characteristics.</li>
+<li><strong>2024 — <a href="https://horizon-lab.org/pubs/iccad24-daa.pdf">Dataflow Accelerator Architecture for Autonomous Machine Computing</a>.</strong> Direct accelerator communication may reduce centralized coordination.</li>
+<li><strong>2025 — <a href="https://doi.org/10.1145/3695053.3731061">NUPEA</a>.</strong> Instruction placement can prioritize critical memory accesses.</li>
+<li><strong>2025 — <a href="https://arxiv.org/abs/2511.09447">SPADA</a>.</strong> Spatial dataflow requires rigorous asynchronous communication semantics.</li>
+</ul>
+<p>These references and annotations are carried forward from the preceding proposal; they have not been independently reverified in this revision. The earlier reported SARA comparison (1.9× geometric-mean speedup against V100 at estimated 12% area on selected workloads) requires original-paper verification and cannot establish gaming performance.</p>
+<h2>10. Prototype roadmap</h2>
+<ol>
+<li>Mathematical simulator in Python/C++: dependency graphs, tiles, memory costs, routing and contention.</li>
+<li>Compiler IR using LLVM/MLIR: graph decomposition, placement and scheduling.</li>
+<li>RTL in SystemVerilog or Chisel: arithmetic units, SRAM controllers, routers and dependency scheduling.</li>
+<li>FPGA prototype: correctness, timing, utilization and communication validation.</li>
+<li>Comparative benchmarks: optimized SIMT baselines at equivalent numerical accuracy and normalized resources.</li>
+<li>ASIC feasibility: synthesis, placement, routing, power, thermal and manufacturing analysis.</li>
+</ol>
+<p>Resources: <a href="https://www.nand2tetris.org/">Nand to Tetris</a>, <a href="https://www.gem5.org/">gem5</a>, <a href="https://accel-sim.github.io/">Accel-Sim</a>, <a href="https://mlir.llvm.org/">MLIR</a>, <a href="https://www.chisel-lang.org/">Chisel</a>, <a href="https://verilator.org/">Verilator</a>, <a href="https://theopenroadproject.org/">OpenROAD</a>.</p>
+<h2>11. Experimental benchmarks</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Computational problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2,000 animated characters</td>
+<td>Skeletal deformation</td>
+</tr>
+<tr>
+<td>Cloth</td>
+<td>Sparse iterative constraints</td>
+</tr>
+<tr>
+<td>Environmental destruction</td>
+<td>Dynamic topology and collision</td>
+</tr>
+<tr>
+<td>8 × 8 km environment</td>
+<td>Spatial partitioning and locality</td>
+</tr>
+<tr>
+<td>Crowd behavior</td>
+<td>Irregular control and graph traversal</td>
+</tr>
+<tr>
+<td>Ray-traced lighting</td>
+<td>Spatial queries and Monte Carlo integration</td>
+</tr>
+<tr>
+<td>1,020 FPS rendering</td>
+<td>Critical-path scheduling and latency</td>
+</tr>
+</tbody>
+</table></div>
+<p>Measure performance per watt and per square millimeter, external memory traffic, numerical error, median and tail frame times, and end-to-end latency. Compare at equivalent accuracy, silicon technology, area and power budgets; report assumptions and sensitivity analyses.</p>
+<h2>12. Research paper and next milestone</h2>
+<p><strong>Beyond SIMT: A Mathematical Theory of Adaptive Spatial Dataflow Architecture for Ultra-High-Frequency Real-Time Simulation</strong></p>
+<p>First milestone: a simulated 16-tile ADAPT processor compared with a conventional SIMT model on identical mathematical workloads. No physical processor has been built, no benchmark superiority established, and novelty requires prior-art review.</p>
+
+</section>
+<section><h1>NAND to GPU — Conventional NVIDIA and AMD architecture (CGPU)</h1>
+<p>CGPU is an independent, parameterized conventional reference architecture and experimental control for ADAPT. Public documentation supports functional reconstruction, not exact reproduction of proprietary RTL, firmware, circuit layouts or manufacturing libraries.</p>
+<h2>1. Construction hierarchy</h2>
+<p><img alt="Conventional GPU construction hierarchy" src="cgpu_layers.svg" /></p>
+<p>From semiconductor physics to complete GPU: CMOS transistors → Boolean gates → combinational logic → sequential logic → arithmetic circuits → programmable execution units → processing clusters → complete graphics processor.</p>
+<h2>2. From NAND to GPU</h2>
+<p>NAND(A,B) = NOT(A AND B). NAND is functionally complete. Construct NOT, AND, OR and XOR, then half/full adders, multiplexers, decoders, flip-flops, registers, ALUs, FPUs, fused multiply-add (FMA), SIMD lanes, schedulers, register files and processing clusters. Industrial designs use optimized CMOS cells and custom circuits rather than NAND gates exclusively.</p>
+<p><a href="https://www.nand2tetris.org/">Nand to Tetris</a></p>
+<h2>3. NVIDIA versus AMD</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>NVIDIA</th>
+<th>AMD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Processing cluster</td>
+<td>SM</td>
+<td>CU</td>
+</tr>
+<tr>
+<td>Higher-level grouping</td>
+<td>TPC / GPC</td>
+<td>WGP / Shader Engine</td>
+</tr>
+<tr>
+<td>Execution group</td>
+<td>Warp</td>
+<td>Wavefront</td>
+</tr>
+<tr>
+<td>Group size</td>
+<td>32</td>
+<td>32 or 64, architecture-dependent</td>
+</tr>
+<tr>
+<td>Arithmetic lanes</td>
+<td>CUDA cores</td>
+<td>Stream processors</td>
+</tr>
+<tr>
+<td>Matrix acceleration</td>
+<td>Tensor cores</td>
+<td>Matrix accelerators</td>
+</tr>
+<tr>
+<td>Ray tracing</td>
+<td>RT cores</td>
+<td>Ray accelerators</td>
+</tr>
+<tr>
+<td>Local programmable memory</td>
+<td>Shared memory</td>
+<td>Local Data Share</td>
+</tr>
+<tr>
+<td>External memory</td>
+<td>GDDR / HBM</td>
+<td>GDDR / HBM</td>
+</tr>
+<tr>
+<td>Compute programming</td>
+<td>CUDA</td>
+<td>HIP / ROCm</td>
+</tr>
+<tr>
+<td>Instruction representation</td>
+<td>PTX / SASS</td>
+<td>AMD GPU ISA</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are approximate functional correspondences, not identical implementations.</p>
+<h2>4. NVIDIA architectural lineage</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Architecture</th>
+<th>Construction principle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1995</td>
+<td>NV1 (early graphics)</td>
+<td>Dedicated graphics acceleration</td>
+</tr>
+<tr>
+<td>1999</td>
+<td>Celsius</td>
+<td>Hardware transformation and lighting</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>Kelvin</td>
+<td>Programmable shaders</td>
+</tr>
+<tr>
+<td>2003</td>
+<td>Rankine</td>
+<td>Expanded shader programmability</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>Curie</td>
+<td>Expanded programmable pipelines</td>
+</tr>
+<tr>
+<td>2006</td>
+<td>Tesla</td>
+<td>Unified programmable shaders</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>Fermi</td>
+<td>General computation and cache hierarchy</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>Kepler</td>
+<td>Wider parallel execution and scheduling</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>Maxwell</td>
+<td>Partitioned execution and efficiency</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>Pascal</td>
+<td>HBM and interconnect improvements in compute variants</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Volta</td>
+<td>Matrix arithmetic and independent thread scheduling</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>Turing</td>
+<td>Hardware ray tracing</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>Ampere</td>
+<td>Arithmetic and matrix throughput</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Ada Lovelace</td>
+<td>Rendering, ray tracing and cache improvements</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>Hopper</td>
+<td>Asynchronous data movement and thread-block clusters</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Blackwell</td>
+<td>Low-precision arithmetic and multi-die data-center scaling</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://www.nvidia.com/en-us/technologies/">NVIDIA architecture catalogue</a></p>
+<h2>5. ATI / AMD architectural lineage</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Family</th>
+<th>Construction principle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1996</td>
+<td>Rage</td>
+<td>Integrated 2D/3D acceleration</td>
+</tr>
+<tr>
+<td>2000</td>
+<td>R100</td>
+<td>Hardware transformation and lighting</td>
+</tr>
+<tr>
+<td>2001</td>
+<td>R200</td>
+<td>Programmable shaders</td>
+</tr>
+<tr>
+<td>2002</td>
+<td>R300</td>
+<td>DirectX 9 programmable graphics</td>
+</tr>
+<tr>
+<td>2004</td>
+<td>R400</td>
+<td>Expanded graphics pipelines</td>
+</tr>
+<tr>
+<td>2005</td>
+<td>R500</td>
+<td>Shader execution and scheduling</td>
+</tr>
+<tr>
+<td>2007</td>
+<td>R600</td>
+<td>Unified VLIW shaders</td>
+</tr>
+<tr>
+<td>2008</td>
+<td>R700</td>
+<td>Expanded VLIW execution</td>
+</tr>
+<tr>
+<td>2009</td>
+<td>Evergreen</td>
+<td>DirectX 11 and compute</td>
+</tr>
+<tr>
+<td>2010</td>
+<td>Northern Islands</td>
+<td>VLIW4 in selected designs</td>
+</tr>
+<tr>
+<td>2012</td>
+<td>GCN 1</td>
+<td>Compute-oriented SIMD</td>
+</tr>
+<tr>
+<td>2013</td>
+<td>GCN 2</td>
+<td>Heterogeneous computation</td>
+</tr>
+<tr>
+<td>2014</td>
+<td>GCN 3</td>
+<td>Geometry, memory and execution</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>Polaris</td>
+<td>Efficiency and graphics pipeline</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>Vega</td>
+<td>Packed arithmetic and memory</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>RDNA</td>
+<td>Graphics-oriented execution</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>RDNA 2</td>
+<td>Ray acceleration and large last-level cache</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>CDNA</td>
+<td>HPC and matrix computation</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>CDNA 2</td>
+<td>Matrix and multi-die computation</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>RDNA 3</td>
+<td>Chiplets and dual issue</td>
+</tr>
+<tr>
+<td>2023</td>
+<td>CDNA 3</td>
+<td>Accelerator chiplet integration</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>RDNA 3.5</td>
+<td>Refined graphics architecture</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>RDNA 4</td>
+<td>Ray tracing and machine learning</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>CDNA 4</td>
+<td>AI and HPC capabilities</td>
+</tr>
+<tr>
+<td>Subsequent generation</td>
+<td>CDNA 5</td>
+<td>Further compute architecture; status requires verification</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://gpuopen.com/amd-gpu-architecture-programming-documentation/">AMD ISA documentation</a> · <a href="https://rocm.docs.amd.com/en/latest/reference/gpu-arch/index.html">ROCm architecture documentation</a></p>
+<h2>6. Modular CGPU reference architecture</h2>
+<p><img alt="CGPU functional topology" src="cgpu_topology.svg" /></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command processor</td>
+<td>Interpret workloads</td>
+</tr>
+<tr>
+<td>Instruction decoder</td>
+<td>Decode instructions</td>
+</tr>
+<tr>
+<td>Warp scheduler</td>
+<td>Select executable groups</td>
+</tr>
+<tr>
+<td>Scoreboard</td>
+<td>Track dependencies</td>
+</tr>
+<tr>
+<td>SIMD unit</td>
+<td>Parallel arithmetic</td>
+</tr>
+<tr>
+<td>Branch controller</td>
+<td>Divergence management</td>
+</tr>
+<tr>
+<td>Register file</td>
+<td>Thread-local operands</td>
+</tr>
+<tr>
+<td>Load/store unit</td>
+<td>Data transfer</td>
+</tr>
+<tr>
+<td>Memory coalescer</td>
+<td>Combine compatible requests</td>
+</tr>
+<tr>
+<td>FPU</td>
+<td>Numerical arithmetic</td>
+</tr>
+<tr>
+<td>Matrix unit</td>
+<td>Matrix operations</td>
+</tr>
+<tr>
+<td>Special-function unit</td>
+<td>Reciprocal, square root, transcendental operations</td>
+</tr>
+<tr>
+<td>Texture sampler</td>
+<td>Texture sampling and filtering</td>
+</tr>
+<tr>
+<td>Rasterizer</td>
+<td>Primitive-to-fragment conversion</td>
+</tr>
+<tr>
+<td>Depth/stencil unit</td>
+<td>Visibility</td>
+</tr>
+<tr>
+<td>Render output unit</td>
+<td>Blending and framebuffer operations</td>
+</tr>
+<tr>
+<td>Ray intersection unit</td>
+<td>Geometric intersection</td>
+</tr>
+<tr>
+<td>Cache controller</td>
+<td>Memory locality</td>
+</tr>
+<tr>
+<td>Network-on-chip</td>
+<td>Intermodule routing</td>
+</tr>
+<tr>
+<td>Memory controller</td>
+<td>External memory interface</td>
+</tr>
+<tr>
+<td>MMU</td>
+<td>Virtual address translation</td>
+</tr>
+<tr>
+<td>DMA</td>
+<td>Asynchronous transfers</td>
+</tr>
+<tr>
+<td>Power controller</td>
+<td>Clock, voltage and power management</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7. Mathematical model</h2>
+<p>For one FP32 FMA per lane per cycle, peak throughput is $P=2N_cN_lf$, where $N_c$ is cluster count, $N_l$ is lanes per cluster and $f$ is frequency in Hz. Memory bandwidth in GB/s is bus width in bits times per-pin data rate in Gbps divided by eight. Roofline ridge point is peak FLOP/s divided by bandwidth in bytes/s.</p>
+<p>Illustrative configuration: 128 clusters × 128 lanes × 2.5 GHz gives 81.92 TFLOPS peak; 80% assumed utilization gives 65.536 TFLOPS. A 384-bit bus at 24 Gbps gives 1.152 TB/s, a ridge point of 71.11 FLOP/byte, and an arithmetic budget of approximately 64.25 GFLOP/frame at 1,020 FPS under the assumed utilization. These are theoretical calculations, not performance predictions.</p>
+<h2>8. Parameterized RTL hierarchy</h2>
+<p><code>systemverilog
+module conventional_gpu #(
+    parameter NUM_CLUSTERS = 4,
+    parameter SIMD_LANES = 32,
+    parameter WAVE_SIZE = 32,
+    parameter DATA_WIDTH = 32,
+    parameter ENABLE_MATRIX = 0,
+    parameter ENABLE_RT = 0
+)(input logic clk, input logic reset);
+    genvar i;
+    generate
+        for (i = 0; i &lt; NUM_CLUSTERS; i++) begin : clusters
+            compute_cluster #(
+                .LANES(SIMD_LANES), .WAVE_SIZE(WAVE_SIZE),
+                .DATA_WIDTH(DATA_WIDTH), .MATRIX_ENABLED(ENABLE_MATRIX),
+                .RT_ENABLED(ENABLE_RT)
+            ) cluster (.clk(clk), .reset(reset));
+        end
+    endgenerate
+endmodule</code></p>
+<p>Illustrative only: compute_cluster, ISA, interconnect, memory interfaces and verification are not implemented.</p>
+<h2>9. Physical manufacturing</h2>
+<p>Architecture specification → ISA → microarchitecture → RTL → functional verification → synthesis → floorplanning → clock-tree synthesis → placement and routing → timing/power analysis → DRC/LVS → tape-out → wafer fabrication → packaging → binning/testing → PCB/system integration → firmware/driver validation. This is a general ASIC workflow, not a proprietary vendor process.</p>
+<h2>10. Open-source engineering resources</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.nand2tetris.org/">Nand to Tetris</a></td>
+<td>Logic and computer construction</td>
+</tr>
+<tr>
+<td><a href="https://github.com/vortexgpgpu/vortex">Vortex</a></td>
+<td>RISC-V SIMT GPU</td>
+</tr>
+<tr>
+<td><a href="https://github.com/VerticalResearchGroup/miaow">MIAOW</a></td>
+<td>AMD Southern Islands-inspired implementation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/jbush001/NyuziProcessor">Nyuzi</a></td>
+<td>Parallel vector processor</td>
+</tr>
+<tr>
+<td><a href="https://accel-sim.github.io/">Accel-Sim</a></td>
+<td>GPU simulation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gpgpu-sim/gpgpu-sim_distribution">GPGPU-Sim</a></td>
+<td>Detailed GPU simulation</td>
+</tr>
+<tr>
+<td><a href="https://www.gem5.org/">gem5</a></td>
+<td>Architecture modeling</td>
+</tr>
+<tr>
+<td><a href="https://verilator.org/">Verilator</a></td>
+<td>RTL simulation</td>
+</tr>
+<tr>
+<td><a href="https://www.chisel-lang.org/">Chisel</a></td>
+<td>Hardware construction</td>
+</tr>
+<tr>
+<td><a href="https://yosyshq.net/yosys/">Yosys</a></td>
+<td>RTL synthesis</td>
+</tr>
+<tr>
+<td><a href="https://theopenroadproject.org/">OpenROAD</a></td>
+<td>Physical design</td>
+</tr>
+<tr>
+<td><a href="https://github.com/google/skywater-pdk">SkyWater PDK</a></td>
+<td>Open process design kit</td>
+</tr>
+<tr>
+<td><a href="https://llvm.org/">LLVM</a></td>
+<td>Compiler infrastructure</td>
+</tr>
+<tr>
+<td><a href="https://mlir.llvm.org/">MLIR</a></td>
+<td>Intermediate representations</td>
+</tr>
+<tr>
+<td><a href="https://mesa3d.org/">Mesa</a></td>
+<td>Graphics drivers</td>
+</tr>
+<tr>
+<td><a href="https://www.vulkan.org/">Vulkan</a></td>
+<td>Graphics and compute API</td>
+</tr>
+</tbody>
+</table></div>
+<h2>11. Foundational engineering textbooks</h2>
+<ul>
+<li>Nisan &amp; Schocken — <a href="https://www.nand2tetris.org/">The Elements of Computing Systems</a>: construct a computer from Boolean logic.</li>
+<li>Harris &amp; Harris — <a href="https://scholar.google.com/scholar?q=Harris+Harris+Digital+Design+and+Computer+Architecture">Digital Design and Computer Architecture</a>: digital circuits and processor datapaths.</li>
+<li>Weste &amp; Harris — <a href="https://scholar.google.com/scholar?q=Weste+Harris+CMOS+VLSI+Design">CMOS VLSI Design</a>: transistor-level integrated circuits.</li>
+<li>Aamodt, Fung &amp; Rogers — <a href="https://scholar.google.com/scholar?q=Aamodt+Fung+Rogers+General+Purpose+Graphics+Processor+Architectures">General-Purpose Graphics Processor Architectures</a>: GPU microarchitecture.</li>
+<li>Hennessy &amp; Patterson — <a href="https://scholar.google.com/scholar?q=Hennessy+Patterson+Computer+Architecture+A+Quantitative+Approach">Computer Architecture: A Quantitative Approach</a>: quantitative architecture evaluation.</li>
+</ul>
+<h2>12. CGPU as the control for ADAPT</h2>
+<p>CGPU uses replicated SIMT/SIMD clusters and a conventional memory hierarchy. ADAPT uses heterogeneous tiles, spatial dataflow and dependency-aware execution. Compare identical workloads and equivalent precision, area, power, memory bandwidth and process assumptions. Measure arithmetic throughput, area, energy per operation, memory traffic, latency, numerical accuracy and rendering performance. All measurements remain pending.</p>
+<h2>13. NAND to GPU engineering programme</h2>
+<ol>
+<li>Boolean logic</li>
+<li>Binary arithmetic</li>
+<li>Sequential circuits</li>
+<li>Floating-point computation</li>
+<li>Single programmable processor</li>
+<li>SIMD processor</li>
+<li>SIMT processor</li>
+<li>Warp and wavefront scheduler</li>
+<li>Streaming multiprocessor</li>
+<li>Compute unit</li>
+<li>Cache and memory hierarchy</li>
+<li>Parallel interconnect</li>
+<li>Programmable shader processor</li>
+<li>Rasterization pipeline</li>
+<li>Ray-tracing accelerator</li>
+<li>Tensor and matrix accelerator</li>
+<li>Multi-cluster GPU</li>
+<li>Chiplet GPU</li>
+<li>Compiler and driver</li>
+<li>FPGA implementation</li>
+<li>ASIC physical design</li>
+<li>Conventional GPU benchmarking</li>
+<li>ADAPT experimental architecture</li>
+<li>Comparative mathematical analysis</li>
+</ol>
+<p>Begin with Vortex and MIAOW, then construct a minimal programmable 32-thread SIMT processor. The catalogue covers principal families, not every SKU. No RTL implementation, physical chip or benchmark has been completed. This chapter adapts the preceding discussion into portable Markdown; interactive controls are replaced by a worked example and original diagrams. Historical dates and vendor claims are not independently reverified in this update. The earlier 1995 Fahrenheit label is replaced by NV1 to avoid conflating distinct historical names.</p></section>
+</main>
+</body>
+</html>

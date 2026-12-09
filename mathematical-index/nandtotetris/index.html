@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NandtoTetris · Mathematical Index</title>
+<link rel="stylesheet" href="../type.css">
+<style>
+:root{--ink:#151a24;--muted:#56606e;--brass:#1f3a8a;--copper:#2a4fa8;--cobalt:#1f3fbf;--ruby:#c2384d;--line:rgba(31,58,138,.3);--plate:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fc;color:var(--ink);font:16.5px/1.6 var(--sans)}
+a{color:var(--cobalt);text-underline-offset:4px}
+nav{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding:12px max(16px,5vw);border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+nav a{color:var(--ink);text-decoration:none;font-size:14.5px} nav a:hover{color:var(--brass)}
+nav .brand{font:600 23px/1 var(--serif);margin-right:auto}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:22px}
+main>*{min-width:0} p,li{overflow-wrap:anywhere}
+main>section{background:var(--plate);border:1px solid var(--line);border-radius:5px;padding:clamp(18px,3.4vw,40px);box-shadow:0 10px 34px rgba(30,40,80,.06)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0 0 .4em;line-height:1.1}
+h1{font-size:clamp(38px,6vw,64px)} h2{font-size:clamp(28px,4vw,44px)} h3{font-size:26px;margin-top:1em}
+p{max-width:72ch;margin:0 0 .9em}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.lede{font-size:19px;color:var(--muted)} .muted{color:var(--muted)} .small{font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:8px 0 14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(31,58,138,.15);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+thead th{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+img{max-width:100%;height:auto;border:1px solid rgba(31,58,138,.15);border-radius:4px;background:#f8fafc}
+.cta{font:600 15px/1.3 var(--sans);border:1px solid var(--brass);background:linear-gradient(180deg,#3454b4,#1f3a8a);color:#fff;padding:10px 16px;border-radius:3px;text-decoration:none;display:inline-block;margin:0 8px 8px 0}
+.cta.ghost{background:#fff;color:var(--brass)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px 20px}
+.cards a{border-top:3px solid var(--brass);padding:12px 0 4px;text-decoration:none;color:inherit}
+.cards b{display:block;font:600 24px/1.1 var(--serif);margin-bottom:4px} .cards span{display:block;color:var(--muted);font-size:15px}
+button,select,input{font:500 14px/1.3 var(--sans)}
+button.bit{width:44px;height:44px;border:1px solid var(--line);border-radius:4px;background:#fff;font:600 18px var(--mono);cursor:pointer}
+button.bit[aria-pressed=true]{background:var(--brass);color:#fff}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.gates div{border:1px solid var(--line);border-radius:4px;padding:8px 10px} .gates b{font:600 22px var(--mono);float:right}
+.gates small{display:block;color:var(--muted);font:12px/1.4 var(--mono)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px 16px}
+.calc label{display:grid;font-size:13px;color:var(--muted);gap:2px} .calc input{padding:6px 8px;border:1px solid var(--line);border-radius:3px;width:100%}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.score div{border-left:3px solid var(--brass);padding:4px 10px;font-size:13px;color:var(--muted)} .score b{display:block;font:600 24px var(--mono);color:var(--ink)}
+.note{border-left:3px solid var(--ruby);padding:6px 12px;background:rgba(194,56,77,.05)}
+iframe.game{width:100%;height:min(86vh,900px);border:1px solid var(--line);border-radius:4px;background:#0b1626}
+code{font-family:var(--mono);font-size:.92em}
+:focus-visible{outline:2px solid #2a6a92;outline-offset:2px}
+</style>
+</head>
+<body>
+<nav aria-label="NandtoTetris">
+<a class="brand" href="index.html">NandtoTetris</a>
+<a href="../index.html#nandtotetris">← Mathematical Index</a>
+<a href="index.html#nand">NAND</a><a href="theory.html">Theory index</a><a href="index.html#engineering">Engineering</a>
+<a href="index.html#gpgpusim">gpgpu-sim</a><a href="index.html#game">The game</a><a href="index.html#meta">Supplying Meta</a><a href="capitalization.html">Capitalization</a>
+</nav>
+<main>
+
+<section id="top">
+<p class="eyebrow">Mathematical Index · Computer architecture · Business</p>
+<h1>NandtoTetris</h1>
+<p class="lede">From one gate to a graphics processor, and from the processor to the company that sells it. The section brings together the GPU theory index, the Universal GPU Engineering baseline, the gpgpu-sim runs of our designs, and Index Manufacturing, the game, with a business scenario: supplying Meta with our GPUs.</p>
+<p>The name follows Nisan and Schocken's course <a href="https://www.nand2tetris.org/">Nand to Tetris</a>, which builds a working computer from NAND gates up through an assembler, a compiler and an operating system. Here the same climb ends at a GPU.</p>
+<p><a class="cta" href="#game">Play the game</a><a class="cta ghost" href="game/game.html?scenario=meta">Supplying Meta (full screen)</a><a class="cta ghost" href="theory.html">Read the theory index</a></p>
+<div class="cards">
+<a href="#nand"><b>NAND</b><span>Every gate from one: try the inputs.</span></a>
+<a href="theory.html"><b>Theory index</b><span>GPU theory decade by decade, ADAPT, and NAND to GPU (CGPU).</span></a>
+<a href="#engineering"><b>Engineering</b><span>The baseline models and the thirty-document register, with a calculator.</span></a>
+<a href="#gpgpusim"><b>gpgpu-sim</b><span>Our designs run on a cycle-level GPU simulator against real GPUs.</span></a>
+<a href="#game"><b>The game</b><span>Run a GPU company month by month, with full financial statements.</span></a>
+<a href="#meta"><b>Supplying Meta</b><span>A hypothetical anchor customer and the depreciation question in the Harvard case.</span></a>
+</div>
+</section>
+
+<section id="nand">
+<p class="eyebrow">Step 1 · Logic</p>
+<h2>Everything from NAND</h2>
+<p>NAND(A, B) = NOT(A AND B). It is functionally complete: NOT(A) = NAND(A, A), AND is a NAND followed by a NOT, OR(A, B) = NAND(NOT A, NOT B). Chain them into a half adder and a full adder, and you have the first piece of an arithmetic unit. A GPU lane is a much larger circuit of the same kind. Industrial chips use optimised CMOS cells rather than NAND gates alone, but the logic is the same.</p>
+<p>
+<button class="bit" type="button" id="bA" aria-pressed="false" aria-label="Input A">0</button>
+<button class="bit" type="button" id="bB" aria-pressed="false" aria-label="Input B">0</button>
+<button class="bit" type="button" id="bC" aria-pressed="false" aria-label="Carry in">0</button>
+<span class="muted small">&nbsp; A, B and carry-in: click to toggle</span></p>
+<div class="gates" id="gates" aria-live="polite"></div>
+<img src="cgpu_layers.svg" alt="Construction hierarchy from CMOS transistors through gates, arithmetic, execution units and clusters to the complete graphics processor" width="700" height="460">
+<p class="muted small">From the NAND to GPU document. Logical completeness does not establish physical performance.</p>
+</section>
+
+<section id="engineering">
+<p class="eyebrow">Step 2 · Engineering</p>
+<h2>Universal GPU Engineering</h2>
+<p>A baseline specification for the NVIDIA and AMD architecture families: an independent reconstruction, not original proprietary documentation. Host → command processor → compute clusters → on-chip interconnect → L2 → memory controllers → GDDR or HBM. Each cluster holds scheduling, registers, vector ALUs, matrix units, load/store and local memory.</p>
+<h3>The models, live</h3>
+<div class="calc">
+<label>Clusters<input id="c-cl" type="number" value="128" min="1"></label>
+<label>Lanes per cluster<input id="c-ln" type="number" value="128" min="1"></label>
+<label>Clock, GHz<input id="c-gh" type="number" value="2.5" step="0.1" min="0.01"></label>
+<label>Memory bus, bits<input id="c-bus" type="number" value="512" min="8"></label>
+<label>Gb/s per pin<input id="c-rate" type="number" value="28" step="0.5"></label>
+<label>Board power, W<input id="c-w" type="number" value="450"></label>
+<label>Wafer cost, USD<input id="c-wafer" type="number" value="18000"></label>
+<label>Die area, mm²<input id="c-area" type="number" value="600"></label>
+<label>Yield<input id="c-y" type="number" value="0.7" step="0.05" min="0.01" max="1"></label>
+<label>Package + board, USD<input id="c-pb" type="number" value="450"></label>
+</div>
+<div class="score" id="calcOut" aria-live="polite"></div>
+<p class="muted small">Peak FP32 TFLOPS = 2 × clusters × lanes × GHz / 1000 (one FMA per lane per cycle). Bandwidth GB/s = bus bits × Gb/s per pin / 8. Gross dies on a 300 mm wafer ≈ π(D/2)²/A − πD/√(2A); silicon cost = wafer cost / good dies. All cost inputs are hypothetical; R&amp;D, masks, licensing, logistics and warranty are excluded.</p>
+<h3>Manufacturing sequence</h3>
+<p>Wafer preparation; front-end transistor formation; middle-of-line contacts; back-end interconnect; wafer probe; dicing; packaging; board assembly; qualification and binning. No foundry recipes, masks, netlists or PDKs are supplied, and no fabrication readiness is claimed.</p>
+<h3>The document register</h3>
+<p>The baseline lists thirty documents a GPU programme needs, GPU-001 product requirements to GPU-030 production economics. All thirty now exist as first drafts in the Gapimder specifications, written for the ATC-1 test chip and the CGPU reference: <a href="game/specs.html">open the specification volumes</a>. Drafts, not sign-off: the physical-design, mask and fabrication volumes describe the flow and its checks, not a tape-out.</p>
+<p><a class="cta ghost" href="game/index.html">ATC-1 blueprint assembly (WebGPU)</a><a class="cta ghost" href="game/fab.html">The automated fab</a></p>
+</section>
+
+<section id="gpgpusim">
+<p class="eyebrow">Step 3 · Simulation</p>
+<h2>Our designs in gpgpu-sim</h2>
+<p><a href="https://github.com/gpgpu-sim/gpgpu-sim_distribution">gpgpu-sim</a> is the cycle-level GPU simulator from the University of British Columbia. Each of our nine designs was written as a gpgpu-sim configuration (clusters, clocks, memory channels and caches from its specification) and ran three CUDA kernels, every result checked against the CPU: a stream triad (memory bound), a tiled 16 × 16 matrix multiply (compute bound) and a shared-memory reduction. The same kernels ran on the simulator's own tested configurations of real GPUs as baselines.</p>
+<div class="scroll"><table>
+<thead><tr><th scope=col>Design</th><th scope=col class=n>Peak FP32, GFLOP/s</th><th scope=col class=n>Peak DRAM, GB/s</th><th scope=col class=n>Triad, GB/s</th><th scope=col class=n>Triad, % of peak</th><th scope=col class=n>SGEMM, GFLOP/s</th><th scope=col class=n>Reduce, GB/s</th></tr></thead>
+<tbody>
+<tr><th scope=row>ATC-1 CGPU rev A (4 × 8 lanes, 50 MHz)</th><td class=n>3</td><td class=n>0.1</td><td class=n>0.24</td><td class=n>–</td><td class=n>0.6</td><td class=n>0.10</td></tr>
+<tr><th scope=row>ATC-1C CGPU-2 rev B (2 × 8 lanes, 50 MHz)</th><td class=n>2</td><td class=n>0.1</td><td class=n>0.19</td><td class=n>–</td><td class=n>0.4</td><td class=n>0.08</td></tr>
+<tr><th scope=row>CGPU §7 reference (128 × 128 lanes, 2.5 GHz)</th><td class=n>81,920</td><td class=n>1,152.0</td><td class=n>1,109.45</td><td class=n>96 %</td><td class=n>3,625.3</td><td class=n>934.29</td></tr>
+<tr><th scope=row>Game: Index G1 (N7, GDDR6)</th><td class=n>25,805</td><td class=n>576.0</td><td class=n>527.44</td><td class=n>92 %</td><td class=n>1,818.1</td><td class=n>487.80</td></tr>
+<tr><th scope=row>Game: gaming mid-range (N5, GDDR7)</th><td class=n>53,760</td><td class=n>960.0</td><td class=n>851.20</td><td class=n>89 %</td><td class=n>3,299.9</td><td class=n>804.57</td></tr>
+<tr><th scope=row>Game: gaming flagship (N3, GDDR7)</th><td class=n>103,680</td><td class=n>1,440.0</td><td class=n>1,351.24</td><td class=n>94 %</td><td class=n>3,941.1</td><td class=n>1,123.14</td></tr>
+<tr><th scope=row>Game: workstation (N5, GDDR7)</th><td class=n>70,656</td><td class=n>1,440.0</td><td class=n>1,335.24</td><td class=n>93 %</td><td class=n>3,352.5</td><td class=n>1,070.84</td></tr>
+<tr><th scope=row>Game: data-centre accelerator (N3, HBM3E)</th><td class=n>162,202</td><td class=n>9,600.0</td><td class=n>10,132.65</td><td class=n>106 %*</td><td class=n>7,822.2</td><td class=n>2,968.70</td></tr>
+<tr><th scope=row>Game: edge module (N7, GDDR6)</th><td class=n>6,144</td><td class=n>288.0</td><td class=n>240.69</td><td class=n>84 %</td><td class=n>444.0</td><td class=n>166.75</td></tr>
+<tr><th scope=row>Reference: SM2 GTX480</th><td class=n>–</td><td class=n>–</td><td class=n>88.96</td><td class=n>–</td><td class=n>201.6</td><td class=n>84.94</td></tr>
+<tr><th scope=row>Reference: SM3 KEPLER TITAN</th><td class=n>–</td><td class=n>–</td><td class=n>235.83</td><td class=n>–</td><td class=n>248.6</td><td class=n>156.31</td></tr>
+<tr><th scope=row>Reference: SM6 TITANX</th><td class=n>–</td><td class=n>–</td><td class=n>366.53</td><td class=n>–</td><td class=n>914.4</td><td class=n>401.13</td></tr>
+<tr><th scope=row>Reference: SM75 RTX2060</th><td class=n>–</td><td class=n>–</td><td class=n>308.65</td><td class=n>–</td><td class=n>702.4</td><td class=n>282.53</td></tr>
+<tr><th scope=row>Reference: SM75 RTX2060 S</th><td class=n>–</td><td class=n>–</td><td class=n>429.87</td><td class=n>–</td><td class=n>1,231.9</td><td class=n>387.14</td></tr>
+<tr><th scope=row>Reference: SM7 GV100</th><td class=n>–</td><td class=n>–</td><td class=n>722.27</td><td class=n>–</td><td class=n>2,135.5</td><td class=n>699.27</td></tr>
+<tr><th scope=row>Reference: SM7 QV100</th><td class=n>–</td><td class=n>–</td><td class=n>710.63</td><td class=n>–</td><td class=n>1,670.6</td><td class=n>658.39</td></tr>
+<tr><th scope=row>Reference: SM7 TITANV</th><td class=n>–</td><td class=n>–</td><td class=n>362.74</td><td class=n>–</td><td class=n>1,771.5</td><td class=n>403.05</td></tr>
+<tr><th scope=row>Reference: SM80 A100</th><td class=n>–</td><td class=n>–</td><td class=n>1,951.91</td><td class=n>–</td><td class=n>1,976.8</td><td class=n>1,301.35</td></tr>
+<tr><th scope=row>Reference: SM86 RTX3070</th><td class=n>–</td><td class=n>–</td><td class=n>397.71</td><td class=n>–</td><td class=n>977.5</td><td class=n>335.50</td></tr>
+<tr><th scope=row>Reference: SM90 H100</th><td class=n>–</td><td class=n>–</td><td class=n>3,815.92</td><td class=n>–</td><td class=n>5,573.7</td><td class=n>1,586.38</td></tr>
+<tr><th scope=row>Reference: SM90 H200</th><td class=n>–</td><td class=n>–</td><td class=n>4,317.13</td><td class=n>–</td><td class=n>5,565.8</td><td class=n>1,590.87</td></tr>
+</tbody></table></div>
+<p class="muted small">Large sizes: triad 4 M elements, SGEMM 512 × 512, reduction 4 M; the 50 MHz ATC-1 test chips ran small sizes (8 K, 64 × 64, 8 K). The naive tiled SGEMM is far from vendor-library speed on every GPU, ours and the references alike: compare designs with each other, not with peak. All 63 runs completed. *The data-centre design's triad touches about 50 MB, less than its 80 MB L2, so the figure above its HBM peak most likely reflects cache rather than HBM bandwidth. The two 50 MHz test chips report more triad bandwidth than their modelled 0.1 GB/s SDR memory; the cause (caching in the small run or the memory model) is not yet resolved, so no efficiency is shown for them. ADAPT is a dataflow machine, not SIMT, so gpgpu-sim cannot model it.</p>
+</section>
+
+<section id="game">
+<p class="eyebrow">Step 4 · The company</p>
+<h2>Index Manufacturing: the game</h2>
+<p>You run a GPU maker month by month: design chips, load the fab, buy foundry wafers, price products, sign OEM contracts, build data centres, borrow and raise equity. Every decision is a balanced journal entry, and you are judged by the income statement, balance sheet and cash flow statement, benchmarked against NVIDIA's and AMD's reported results. The game saves itself in your browser.</p>
+<p><a class="cta" href="game/game.html">Open the game full screen</a><a class="cta ghost" href="game/game.html?scenario=meta">Start the Meta scenario</a></p>
+<iframe class="game" title="Index Manufacturing game, Supplying Meta scenario" src="game/game.html?scenario=meta#briefing" loading="lazy"></iframe>
+</section>
+
+<section id="meta">
+<p class="eyebrow">Business scenario · Hypothetical</p>
+<h2>Supplying Meta with our GPUs</h2>
+<p class="note"><b>A teaching scenario, not a real agreement.</b> Meta's figures are its reported results (Form 10-K, fiscal year 2025). The offer, its terms, our company and everything that follows are invented.</p>
+<p>The scenario is built on Harvard Business School case 126-034, <i>Meta: Accounting for AI Data Center Depreciation</i>. The case asks how long the servers and GPUs in an AI data centre really last, and what the answer does to reported earnings. Meta lengthened the estimated useful life of its servers and network assets from 4.5 to 5.5 years in January 2025 and estimated that this would lower 2025 depreciation by about $2.9 billion. Critics say AI accelerators become obsolete much faster than that.</p>
+<div class="score">
+<div><b>$201.0 B</b>2025 revenue</div><div><b>$83.3 B</b>operating income</div><div><b>$69.7 B</b>purchases of property and equipment</div><div><b>$18.6 B</b>depreciation and amortization</div><div><b>4.5 → 5.5 yr</b>server life</div>
+</div>
+<h3>What you do</h3>
+<p>At the start Meta offers 2,000 data-centre accelerators a month for 36 months at $36,000 each, once you have a shipping product with performance of at least 4,000. On signing it pays a $500 M deposit. You hold that cash as a liability, customer deposits (a contract liability under ASC 606), and it settles half of each invoice until it is used up; anything unused is refunded at the end. Miss a month's delivery and you pay a 15 % penalty on the missing units. If your best accelerator is still within 30 % of the rival product when the contract ends, Meta offers a renewal.</p>
+<h3>What it teaches</h3>
+<p>Your revenue is the same whatever Meta does with the chips. Meta's earnings are not: the Meta panel in the game spreads your deliveries over 2, 3, 4.5, 5.5 and 6 years and shows the depreciation each life produces, year by year. It also sets an economic life beside the accounting life: the years until your accelerator falls to half the performance of the rival product, which improves 60 % a year in the game. When the economic life is shorter than the accounting life, depreciation understates what the asset loses each year, and an impairment test may follow.</p>
+<h3>Questions to work through</h3>
+<p>1. On Meta's books, how much more depreciation would your deliveries produce in their second year at a 3-year life than at 5.5 years? 2. Should a seller care about its customer's depreciation policy? Think about renewals and about the price Meta will pay next time. 3. Does the deposit improve your operating cash flow, your revenue, or both? Check the cash flow statement in the month you sign. 4. Compare the economic life of your accelerator with 5.5 years. Which useful life would you defend to an auditor?</p>
+<p class="muted small">Sources: Meta Platforms, Inc., Form 10-K for the year ended 31 December 2025; Harvard Business School case 126-034 (the case itself is not reproduced here).</p>
+</section>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const nand = (a, b) => (a & b) ? 0 : 1;
+const bits = { A: 0, B: 0, C: 0 };
+function gates() {
+  const { A, B, C } = bits;
+  const not = (x) => nand(x, x), and = (x, y) => not(nand(x, y)), or = (x, y) => nand(not(x), not(y));
+  const xor = (x, y) => { const n = nand(x, y); return nand(nand(x, n), nand(y, n)); };
+  const s1 = xor(A, B), sum = xor(s1, C), carry = or(and(A, B), and(s1, C));
+  const g = [['NAND(A,B)', nand(A, B), '1 gate'], ['NOT A', not(A), 'NAND(A,A)'], ['A AND B', and(A, B), '2 NANDs'], ['A OR B', or(A, B), '3 NANDs'],
+    ['A XOR B', xor(A, B), '4 NANDs'], ['Half adder: sum', s1, 'XOR'], ['Half adder: carry', and(A, B), 'AND'], ['Full adder: sum', sum, 'A ⊕ B ⊕ Cin, 8 NANDs'], ['Full adder: carry', carry, '(A·B) + (Cin·(A⊕B))']];
+  $('gates').innerHTML = g.map(([n, v, h]) => `<div><b>${v}</b>${n}<small>${h}</small></div>`).join('');
+}
+for (const k of ['A', 'B', 'C']) $('b' + k).addEventListener('click', (e) => { bits[k] ^= 1; e.currentTarget.textContent = bits[k]; e.currentTarget.setAttribute('aria-pressed', bits[k] ? 'true' : 'false'); gates(); });
+gates();
+function calc() {
+  const v = (id) => parseFloat($(id).value) || 0;
+  const t = 2 * v('c-cl') * v('c-ln') * v('c-gh') / 1000, bw = v('c-bus') * v('c-rate') / 8;
+  const A = Math.max(1, v('c-area')), gross = Math.max(0, Math.floor(Math.PI * 150 * 150 / A - Math.PI * 300 / Math.sqrt(2 * A)));
+  const good = gross * Math.min(1, Math.max(0.01, v('c-y'))), die = good ? v('c-wafer') / good : NaN;
+  const f = (x, d = 0) => Number.isFinite(x) ? x.toLocaleString('en-US', { maximumFractionDigits: d, minimumFractionDigits: d }) : '–';
+  $('calcOut').innerHTML = [[f(t, 1) + ' TFLOPS', 'peak FP32'], [f(bw) + ' GB/s', 'memory bandwidth'], [f(t * 1000 / Math.max(1, v('c-w')), 1), 'GFLOPS per watt'], [f(t * 1000 / Math.max(1, bw), 1), 'FLOP per byte (roofline ridge)'],
+    [f(gross), 'gross dies per wafer'], [f(good, 1), 'good dies'], ['$' + f(die), 'silicon cost per die'], ['$' + f(die + v('c-pb')), 'finished cost']].map(([b, s]) => `<div><b>${b}</b>${s}</div>`).join('');
+}
+document.querySelectorAll('.calc input').forEach((i) => i.addEventListener('input', calc)); calc();
+</script>
+
+</main>
+</body>
+</html>

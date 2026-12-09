@@ -1,0 +1,3749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATC-1 Specifications</title>
+<meta name="claude:search" content="The full Revision A engineering specification set for the ATC-1 twin-core GPU test chip and its production reference: research audit and alternatives, requirements, architecture, ISA, RTL, arithmetic, clocks, power, physical design, timing, packaging, PCB, bill of materials, thermal, firmware, verification, test, yield, reliability and economics, set as one long technical document with a contents list.">
+<link rel="stylesheet" href="vendor/fonts/archivo.css">
+<link rel="stylesheet" href="css/blueprint.css">
+<style>
+.doc { max-width: 1000px; margin: 0 auto; padding: 24px var(--gutter) 64px; }
+.doc h1 { margin-top: 1.4em; padding-top: 0.6em; border-top: 3px solid var(--red); font-size: clamp(26px, 3.4vw, 38px); }
+.doc h2 { margin-top: 1.4em; font-size: clamp(20px, 2.4vw, 26px); }
+.doc h3 { margin-top: 1.2em; }
+.doc table.reg { font-size: 14px; margin: 0.6em 0 1.2em; }
+.doc table.reg td:first-child { white-space: normal; font-weight: 500; }
+.doc code { font-size: 0.92em; background: color-mix(in srgb, var(--ink) 7%, transparent); padding: 1px 4px; border-radius: 3px; overflow-wrap: anywhere; }
+.doc pre { background: #0e3a66; color: #eaf3ff; padding: 14px; border-radius: 6px; overflow-x: auto; font-size: 13px; line-height: 1.45; }
+.doc pre code { background: none; padding: 0; }
+.doc li { margin: 0.2em 0; }
+.toc { columns: 2 300px; padding-left: 1.2em; }
+.top { font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="2" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8 8h4v4H8zM14 8h4v4h-4zM8 14h4v4H8zM14 14h4v4h-4z" fill="currentColor"/></svg>ATC-1</a>
+  <nav aria-label="Site"><a href="index.html">Assembly</a><a href="index.html#configurator">Configurator</a><a href="fab.html">The fab</a><a href="game.html">Run the company</a><a href="specs.html" aria-current="page">Specifications</a><a href="index.html#register">Register</a><a href="https://mathematical-index.ample.run/" class="mi">Mathematical Index ↗</a></nav>
+</header>
+<main class="doc">
+  <h2 id="toc" style="margin-top:0.6em">Contents</h2>
+  <ol class="toc" start="0"><li><a href="#vol-00">ADAPT / CGPU engineering specification package — Revision B</a></li><li><a href="#vol-01">01 — Research review, proposition audit and alternatives</a></li><li><a href="#vol-02">02 — Product requirements and system architecture</a></li><li><a href="#vol-03">03 — ISA, logic design, RTL and arithmetic</a></li><li><a href="#vol-04">04 — Clock, power and transistor-level design</a></li><li><a href="#vol-05">05 — Physical design, timing, PDK and mask layout</a></li><li><a href="#vol-06">06 — Fabrication and packaging</a></li><li><a href="#vol-07">07 — PCB engineering, bill of materials and thermal engineering</a></li><li><a href="#vol-08">08 — Firmware, driver and compiler architecture</a></li><li><a href="#vol-09">09 — Verification, manufacturing test, yield and reliability</a></li><li><a href="#vol-10">10 — Production economics</a></li><li><a href="#vol-11">11 — Revision B: tape-out route correction and engineering-audit response</a></li></ol>
+  <section class="vol" id="vol-00"><h1>ADAPT / CGPU engineering specification package — Revision B</h1>
+<blockquote>
+<p><strong>Revision B (2026-12-08)</strong> — volume 11 governs where it conflicts with volumes 01–10. The Revision A die does not fit the shared-run slot, so ATC-1 is taped out as two dies (ATC-1A, ATC-1C) on one run; the independent engineering audit (<code>ENGINEERING_AUDIT.md</code>, repository root) is answered item by item. Status: <strong>specified for design</strong>, fabrication gated by the release manifests of volume 11 §1.</p>
+</blockquote>
+<p>2026-12-08 · Built from the supplied <em>GPU Theory Index</em> (ADAPT and CGPU chapters) and <em>Universal GPU Engineering</em> baseline. Start with volume 01: it audits every proposition in those sources and records the alternatives considered before each decision.</p>
+<h2>The decision in one paragraph</h2>
+<p>ADAPT is an unvalidated research proposition; CGPU is its control. The engineering answer is to <strong>manufacture one twin-core test chip, ATC-1</strong>, carrying ADAPT-16 (a 4 × 4 heterogeneous dataflow mesh) and CGPU-4 (four SIMT clusters) on the same GF180MCU die, with identical arithmetic hardware (32 BF16 FMA lanes, 32 systolic MACs, 2 intersection pipes), identical SRAM (24 KiB data + 6 KiB instruction), separate measured supply rails, a shared clock and a shared external-memory port. A socketed measurement board (ATB-1) and FPGA prototypes (AFP-1) complete the experiment. Production-class designs (CGPU-P / ADAPT-P, 600 mm², GDDR7, 350 W) are specified as references and are <strong>gated</strong> on falsifiable ATC-1 results (volume 01 §5).</p>
+<h2>Volumes</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Vol</th>
+<th>File</th>
+<th>Register items</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="#vol-01">Research review, proposition audit, alternatives</a></td>
+<td>front matter</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="#vol-02">Requirements and architecture</a></td>
+<td>GPU-001, 002, 004, 008, 009, 010, 011</td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="#vol-03">ISA, logic, RTL, arithmetic</a></td>
+<td>GPU-003, 005, 006, 007</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="#vol-04">Clock, power, transistor level</a></td>
+<td>GPU-012, 013, 014</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="#vol-05">Physical design, timing, PDK, masks</a></td>
+<td>GPU-015, 016, 017, 018</td>
+</tr>
+<tr>
+<td>06</td>
+<td><a href="#vol-06">Fabrication and packaging</a></td>
+<td>GPU-019, 020</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="#vol-07">PCB, BOM, thermal</a></td>
+<td>GPU-021, 022, 023</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="#vol-08">Firmware, drivers, compiler</a></td>
+<td>GPU-024, 025</td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="#vol-09">Verification, test, yield, reliability</a></td>
+<td>GPU-026, 027, 028, 029</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="#vol-10">Production economics</a></td>
+<td>GPU-030</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="#vol-11">Revision B: tape-out route correction and audit response</a></td>
+<td>changes to GPU-001…030; <a href="data/pinmap_atc1_revB.csv">pin map</a>, <a href="data/atb1_netlist_revB.csv">ATB-1 netlist</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Register with locations: <a href="index.html#register">document_register.csv</a>. Model and checks: <code>models/gpu_model.py</code> (repository), <code>models/test_gpu_model.py</code> (repository).</p>
+<h2>Key figures</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th></th>
+<th>ATC-1 Revision B: ATC-1A (ADAPT-8) and ATC-1C (CGPU-2), one die each</th>
+<th>CGPU-P reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>GF180MCU (open PDK)</td>
+<td>N3-class</td>
+</tr>
+<tr>
+<td>Die</td>
+<td>3.93 × 5.12 mm each (wafer.space 1×1 slot), 63 % / 50 % core fill</td>
+<td>24.49 × 24.49 mm (600 mm²), 144 clusters (128 enabled)</td>
+</tr>
+<tr>
+<td>Clock</td>
+<td>50 MHz (40 MHz SS sign-off)</td>
+<td>2.5 GHz boost</td>
+</tr>
+<tr>
+<td>Peak</td>
+<td>1.6 GFLOP/s vector + 1.6 GFLOP/s tensor per die (3.2 combined only if both saturate)</td>
+<td>81.92 TFLOPS FP32</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>16-bit SDR, 100 MB/s raw, 88.89 MB/s payload (16-word burst), emulated</td>
+<td>384-bit GDDR7 28 Gb/s, 1,344 GB/s</td>
+</tr>
+<tr>
+<td>Ridge (vector, payload)</td>
+<td>18 FLOP/B (sweepable)</td>
+<td>61 FLOP/B</td>
+</tr>
+<tr>
+<td>Package</td>
+<td>QFN-88 10 × 10 mm</td>
+<td>FCBGA ≈ 50 × 50 mm</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>&lt; 0.5 W</td>
+<td>350 W board</td>
+</tr>
+<tr>
+<td>Yield (model)</td>
+<td>0.96 at D₀ 0.2 cm⁻²</td>
+<td>0.80 with harvesting at D₀ 0.1 cm⁻² (assumption-dependent)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>≈ USD 1.30 M programme; slots 14–16 k USD</td>
+<td>p10 739 / p50 784 / p90 833 USD per card (Monte Carlo), ≈ USD 300 M NRE</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What this package is and is not</h2>
+<ul>
+<li>It is a design specification set for <strong>ATC-1 and ATB-1</strong> through open-PDK shared runs, covering every item of the 30-document register. It is <strong>not yet a manufacturing release</strong>: RTL, GDS, PCB CAD and sign-off evidence are gated deliverables (volume 11 §1).</li>
+<li>It does not contain RTL, GDS or foundry recipes; those are programme deliverables produced from these specifications. Production-node items are reference envelopes, because N3-class PDKs, masks and recipes are proprietary.</li>
+<li>Values marked <em>planning</em> or <em>assumption</em> must be replaced by synthesis results or written quotes; volume 01 §6 lists the open items.</li>
+</ul><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-01"><h1>01 — Research review, proposition audit and alternatives</h1>
+<p>Document: GPU-000 (front matter to the register) · Revision A · 2026-12-08
+Scope: every proposition in the supplied material, checked before any specification was written.</p>
+<h2>1. Source inventory</h2>
+<p>Seven uploads reduce to three unique documents (checked by MD5):</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Upload(s)</th>
+<th>Unique content</th>
+<th style="text-align: right;">Lines</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GPU_Theory_Index_ADAPT.md</code>, <code>GPU_Theory_Index_ADAPT.zip</code>, <code>GPU_Theory_Index_ADAPT_2.zip</code></td>
+<td>Chronological GPU-theory index (1936–2026) + <strong>ADAPT</strong> proposal, 4 SVG figures</td>
+<td style="text-align: right;">714</td>
+</tr>
+<tr>
+<td><code>GPU_Theory_Index_ADAPT_CGPU.md</code>, <code>GPU_Theory_Index_ADAPT_CGPU.zip</code></td>
+<td>The same + <strong>CGPU</strong> chapter (NAND→GPU conventional reference), 2 more SVG figures</td>
+<td style="text-align: right;">934</td>
+</tr>
+<tr>
+<td><code>Universal_GPU_Engineering.zip</code>, <code>Universal_GPU_Engineering_2.zip</code></td>
+<td>README baseline spec, <code>calculator.py</code>, 30-item <code>document_register.csv</code> (all "Required; not completed")</td>
+<td style="text-align: right;">74</td>
+</tr>
+</tbody>
+</table></div>
+<p>The CGPU file is a strict superset of the ADAPT file (diff adds lines 715–934 only). The two engineering zips are byte-identical.</p>
+<h2>2. What the material actually asks for</h2>
+<ol>
+<li><strong>ADAPT</strong> — a research proposition: a heterogeneous, dependency-driven spatial-dataflow processor (7 tile types, graph compiler, NoC, distributed memory) <em>may</em> beat a uniform SIMT GPU on heterogeneous real-time workloads at equal resources. Explicitly "not a validated invention".</li>
+<li><strong>CGPU</strong> — a conventional, parameterised SIMT reference GPU, built up from NAND, used as the <strong>experimental control</strong> for ADAPT.</li>
+<li><strong>Universal GPU Engineering</strong> — a manufacturing document register (GPU-001…030) that is entirely empty, plus first-order models.</li>
+</ol>
+<p>So the engineering problem is: <em>specify hardware that can actually be manufactured and that tests the ADAPT proposition against the CGPU control under equal physical resources.</em> That reframing drives every decision below.</p>
+<h2>3. Proposition audit</h2>
+<p>Status key: <strong>✔ verified</strong> (arithmetic recomputed in <code>models/</code> or checked against a primary/secondary source) · <strong>△ qualified</strong> (true with a caveat that changes how it is used) · <strong>✘ corrected</strong> · <strong>? unverified</strong> (kept out of normative specs).</p>
+<h3>3.1 Quantitative claims</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>#</th>
+<th>Claim (source)</th>
+<th>Status</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q1</td>
+<td>128 clusters × 128 lanes × 2.5 GHz = 81.92 TFLOPS; 80 % → 65.536 (CGPU §7)</td>
+<td>✔</td>
+<td>Recomputed. This is the public configuration class of current flagship consumer GPUs (128 enabled SMs × 128 FP32 lanes), so it is a realistic, not speculative, control point.</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>384-bit × 24 Gb/s = 1.152 TB/s; ridge 71.11 FLOP/B; 64.25 GFLOP/frame at 1,020 FPS (CGPU §7)</td>
+<td>✔</td>
+<td>All recomputed exactly.</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>Roofline 100 TFLOPS, 2 TB/s, I = 8 → 16 TFLOPS; 4× reuse → 64 TFLOPS (ADAPT §6)</td>
+<td>✔</td>
+<td>Recomputed. Correctly labelled theoretical.</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>Frame interval = 1000/FPS (frame-time SVG)</td>
+<td>✔</td>
+<td>All six values reproduce to 3 d.p.</td>
+</tr>
+<tr>
+<td>Q5</td>
+<td><code>calculator.py</code> defaults: 512-bit × 28 Gb/s</td>
+<td>△</td>
+<td>Gives 1,792 GB/s, <strong>inconsistent with CGPU §7 (384-bit × 24 Gb/s)</strong>. The specs use one reference (§4 of volume 02) and the calculator is superseded by <code>models/gpu_model.py</code>.</td>
+</tr>
+<tr>
+<td>Q6</td>
+<td>Gross dies ≈ π(D/2)²/A − πD/√(2A)</td>
+<td>△</td>
+<td>Standard approximation, no edge exclusion or scribe. For 24.5 × 24.5 mm it gives 90; an exact placement with 3 mm edge exclusion and 0.1 mm scribe gives 93 (<code>die_grid</code>). Use the exact count for costing.</td>
+</tr>
+<tr>
+<td>Q7</td>
+<td>Yield 0.7 for a 600 mm² die</td>
+<td>✘</td>
+<td>At an assumed mature-node D₀ = 0.1 cm⁻² a monolithic 600 mm² die yields 0.55 (Poisson) – 0.58 (negative binomial, α = 3). <strong>0.7 is only reachable with redundancy</strong>: harvesting 128 good of 144 physical clusters gives ≈ 0.80. The production reference therefore <em>specifies</em> redundant clusters (volume 02 §4).</td>
+</tr>
+<tr>
+<td>Q8</td>
+<td>Dynamic power ≈ αCV²f</td>
+<td>✔</td>
+<td>Standard; leakage must be added (volume 04).</td>
+</tr>
+<tr>
+<td>Q9</td>
+<td>Silicon cost = wafer cost / functional dies</td>
+<td>△</td>
+<td>Correct but omits wafer-sort test cost, package yield loss, NRE (mask set, IP, EDA). Volume 10 adds them.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 Architectural and historical claims</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>#</th>
+<th>Claim</th>
+<th>Status</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>NAND is functionally complete; industrial designs use optimised standard cells</td>
+<td>✔</td>
+<td>Textbook. Specs use standard-cell libraries; NAND construction is kept as a verification exercise (volume 03 §2).</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>NVIDIA lineage NV1 (1995) … Blackwell (2024)</td>
+<td>✔/△</td>
+<td>Years consistent with public record. <strong>Add Rubin</strong>: in production in 2026, 288 GB HBM4 in 8 stacks; shipping bandwidth revised to 19.2 TB/s (≈ 9.4 Gb/s/pin). "RIVA" in the README is a product line, not an architecture.</td>
+</tr>
+<tr>
+<td>A3</td>
+<td>ATI/AMD lineage Rage (1996) … RDNA 4 / CDNA 4 (2025)</td>
+<td>✔/?</td>
+<td>Consistent with public record. CDNA 5 status could not be confirmed — kept as "requires verification".</td>
+</tr>
+<tr>
+<td>A4</td>
+<td>NVIDIA ↔ AMD correspondence table (SM↔CU, warp 32 ↔ wave 32/64 …)</td>
+<td>✔</td>
+<td>Correct as approximate functional mapping.</td>
+</tr>
+<tr>
+<td>A5</td>
+<td>ADAPT tile set (vector, tensor, scalar, geometry, dataflow, sparse, memory)</td>
+<td>△</td>
+<td>Sound decomposition, but <strong>not novel as a class</strong>: heterogeneous tiled spatial machines already exist (CGRAs such as Plasticine/SambaNova, Cerebras WSE, Tenstorrent Tensix tile + NoC, AMD Versal AI Engines, Graphcore IPU; research: TRIPS, WaveScalar). The defensible novelty is narrower: <em>graphics-specific tiles (geometry/RT) + dataflow + error-bounded temporal scheduling for real-time simulation</em>. A formal prior-art search is a gate before any patent filing (volume 01 §6).</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>Placement objective J = αT + βE + γD + δA</td>
+<td>△</td>
+<td>Correct form; δA is a design-time term only. The compiler spec (volume 08) uses J without A at run time and A at architecture exploration time, as the source itself notes.</td>
+</tr>
+<tr>
+<td>A7</td>
+<td>Temporal adaptivity Δtᵢ = max{Δt : ε̂ᵢ(Δt) ≤ εᵢᵐᵃˣ}</td>
+<td>△</td>
+<td>Needs stability (CFL-type) and coupling constraints, which the source mentions; formalised in volume 08 §5.</td>
+</tr>
+<tr>
+<td>A8</td>
+<td>Rendering at 1,020 Hz</td>
+<td>△</td>
+<td>Native 1,000 Hz 1080p monitors began shipping in 2026 (e.g. LG UltraGear 25G590B). 1,020 Hz is above any shipping display; <strong>the spec targets 1,000 Hz</strong> (1.000 ms frame) and keeps 1,020 Hz as a stretch case.</td>
+</tr>
+<tr>
+<td>A9</td>
+<td>Manufacturing sequence wafer → FEOL → MOL → BEOL → probe → dice → package → board → qualify</td>
+<td>✔</td>
+<td>Standard; expanded in volume 06.</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Public open-silicon path (SKY130 link, implied Efabless shuttle)</td>
+<td>✘</td>
+<td><strong>Efabless shut down (≈ March 2025).</strong> Current routes: ChipFoundry (continues Caravel/MPW programmes), wafer.space GF180MCU runs (Run 1 wafers delivered 2026; Tiny Tapeout confirmed a functional design), IHP open 130 nm PDK shuttles, SkyWater direct. Volume 06 is written against these.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Literature cited by ADAPT §9</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Reference</th>
+<th>Status</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dennis &amp; Misunas 1975, basic data-flow processor</td>
+<td>✔ (well established, ISCA 2)</td>
+<td>Foundation of dataflow firing rule used by the dependency scheduler.</td>
+</tr>
+<tr>
+<td>Kung 1982, <em>Why systolic architectures?</em></td>
+<td>✔</td>
+<td>Basis of the tensor tile.</td>
+</tr>
+<tr>
+<td>Chen, Emer &amp; Sze 2016, <em>Eyeriss</em> (ISCA 43)</td>
+<td>✔</td>
+<td>Row-stationary dataflow; the hosting link in the source is NVIDIA Research's page, authors are MIT/NVIDIA.</td>
+</tr>
+<tr>
+<td>Prabhakar et al. 2017, <em>Plasticine</em></td>
+<td>✔</td>
+<td>Reconfigurable pattern-based fabric.</td>
+</tr>
+<tr>
+<td>Zhang et al. 2021, <em>SARA</em> (ISCA 48)</td>
+<td>✔</td>
+<td>Abstract: 1.9× geo-mean speedup over V100 at 12 % of the area on deep-learning, graph and streaming apps (Plasticine target). <strong>Not graphics/gaming workloads</strong> — cannot be used to forecast ADAPT rendering performance. Do not confuse with "Self-Adaptive Reconfigurable Arrays (SARA)", DAC 2022.</td>
+</tr>
+<tr>
+<td>SPADA (arXiv 2511.09447)</td>
+<td>✔</td>
+<td>Gianinazzi, Ben-Nun &amp; Hoefler, Nov 2025: a <em>programming language</em> for spatial dataflow (targets Cerebras CSL) with formal routing-correctness semantics. Useful for the ADAPT compiler's routing semantics.</td>
+</tr>
+<tr>
+<td>NUPEA (DOI 10.1145/3695053.3731061)</td>
+<td>?</td>
+<td>Could not be located by title or DOI. Excluded from normative text until confirmed.</td>
+</tr>
+<tr>
+<td>Stream-Dataflow (ISCA 2017), DAA (ICCAD 2024), Hardware-accelerator survey (JSA 2022)</td>
+<td>?</td>
+<td>Plausible; not reverified here. Informative only.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Alternatives considered before committing</h2>
+<p>Each decision is scored 1–5 on the criteria shown (higher is better); weights in brackets. The chosen option is in <strong>bold</strong>.</p>
+<h3>D1 — What to manufacture first to test ADAPT</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Option</th>
+<th>Answers ADAPT vs CGPU at equal resources [5]</th>
+<th>Cost/risk [4]</th>
+<th>Time [3]</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simulator only (gem5/Accel-Sim + custom)</td>
+<td>2</td>
+<td>5</td>
+<td>5</td>
+<td>45</td>
+</tr>
+<tr>
+<td>FPGA only</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>43</td>
+</tr>
+<tr>
+<td>Two separate test chips</td>
+<td>4</td>
+<td>2</td>
+<td>2</td>
+<td>34</td>
+</tr>
+<tr>
+<td><strong>One twin-core die (ADAPT-16 + CGPU-4) + FPGA first</strong></td>
+<td><strong>5</strong></td>
+<td><strong>3</strong></td>
+<td><strong>3</strong></td>
+<td><strong>46</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Rationale: a twin-core die makes "equal process, equal area, equal pads, equal memory interface, equal clock" true by construction — the control that ADAPT §11 and CGPU §12 demand. The FPGA stage de-risks RTL first. Product name <strong>ATC-1</strong> (ADAPT/CGPU Twin test Chip).</p>
+<h3>D2 — Process for first silicon</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Option</th>
+<th>2026 availability</th>
+<th>Open PDK &amp; SRAM</th>
+<th>Speed</th>
+<th>Cost</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SKY130 via ChipFoundry / SkyWater</td>
+<td>yes (Caravel harness)</td>
+<td>yes / OpenRAM</td>
+<td>~100 MHz class</td>
+<td>low</td>
+<td><strong>Secondary</strong></td>
+</tr>
+<tr>
+<td><strong>GF180MCU via wafer.space shared run</strong></td>
+<td>yes (Run 1 delivered, Run 2 open)</td>
+<td>yes / foundry SRAM macros</td>
+<td>~50–80 MHz class</td>
+<td>lowest per die</td>
+<td><strong>Primary</strong></td>
+</tr>
+<tr>
+<td>IHP SG13G2 / SG13CMOS (130 nm)</td>
+<td>shuttles via IHP / Tiny Tapeout</td>
+<td>yes</td>
+<td>~150 MHz class</td>
+<td>low</td>
+<td>Alternate</td>
+</tr>
+<tr>
+<td>Commercial 22–28 nm MPW (Europractice, MOSIS)</td>
+<td>yes</td>
+<td>NDA PDK</td>
+<td>500 MHz+</td>
+<td>10–50×</td>
+<td>ATC-2</td>
+</tr>
+</tbody>
+</table></div>
+<p>The experiment measures <em>ratios</em> (energy/op, traffic, latency in cycles, area) between two cores on the same die; absolute speed is irrelevant at this stage, so the cheapest available node wins.</p>
+<h3>D3 — RTL language</h3>
+<p>SystemVerilog (best commercial support, Yosys support partial → needs sv2v/slang), <strong>Chisel</strong> (parameter generators, emits Verilog that every open tool reads, used by the Plasticine/SARA lineage), SpinalHDL, Amaranth, HLS (poor control of dataflow micro-architecture). <strong>Chisel</strong> chosen for generators; hand-written SystemVerilog permitted for pad ring/clocking; cocotb + Verilator for verification.</p>
+<h3>D4 — CGPU control implementation</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Option</th>
+<th>Notes</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vortex (RISC-V SIMT)</strong></td>
+<td>Actively maintained, OpenCL toolchain, parameterised</td>
+<td><strong>Base for CGPU-4</strong> (licence to be confirmed by legal before tape-out)</td>
+</tr>
+<tr>
+<td>MIAOW (GCN Southern Islands)</td>
+<td>Older, partial ISA</td>
+<td>Reference only</td>
+</tr>
+<tr>
+<td>Nyuzi</td>
+<td>Vector, not SIMT</td>
+<td>Reference only</td>
+</tr>
+<tr>
+<td>From scratch</td>
+<td>Most control, longest</td>
+<td>Rejected</td>
+</tr>
+</tbody>
+</table></div>
+<h3>D5 — On-chip network</h3>
+<p>Bus (does not scale), ring (latency ∝ N), crossbar (area ∝ N²), torus (wrap-around wires hard to floorplan), <strong>2-D mesh with XY routing and 2 virtual channels</strong> (Dally 1992 VC flow control; deadlock-free under dimension-order routing). Mesh chosen.</p>
+<h3>D6 — Arithmetic format</h3>
+<p>FP32 FMA everywhere (≈ 4–5× BF16 multiplier area), FP16, INT8 only, posits (no ecosystem), <strong>BF16 × BF16 + FP32 accumulate</strong> for vector and tensor datapaths, INT32 for scalar/sparse/memory address paths. Same format in both cores so accuracy comparisons are fair.</p>
+<h3>D7 — Test-chip external memory</h3>
+<p>QSPI PSRAM (≤ 50 MB/s), HyperRAM (DDR, protocol overhead), SDRAM controller (area), <strong>16-bit SDR parallel bus to an FPGA-hosted memory emulator</strong> with programmable latency/bandwidth throttling. At 50 MHz the native ridge is 6.4 GFLOP/s ÷ 100 MB/s = 64 FLOP/B, already between the production ridges (61 FLOP/B for GDDR7 384-bit at 28 Gb/s, 71 FLOP/B for the source's 384-bit at 24 Gb/s); the emulator's throttle sweeps it from 16 to 256 FLOP/B.</p>
+<h3>D8 — Production memory (reference designs only)</h3>
+<p>GDDR7 (JESD239: PAM3, 32 Gb/s first generation, standard headroom to 48 Gb/s; on-die ECC) for the graphics card; HBM3E (1,024-bit, ≈ 9.6 Gb/s, ≈ 1.2 TB/s/stack) or HBM4 (JESD270-4: 2,048-bit, up to 8 Gb/s, ≈ 2 TB/s/stack) for a data-centre variant; LPDDR5X for mobile. <strong>GDDR7 384-bit for CGPU-P/ADAPT-P consumer board</strong>; HBM4 variant noted.</p>
+<h3>D9 — Production packaging</h3>
+<p>Monolithic FCBGA on organic substrate, chiplets + UCIe on organic, CoWoS-S/L or EMIB with HBM. <strong>Monolithic FCBGA</strong> for the consumer reference (GDDR7 needs no interposer); 2.5-D with HBM only for the data-centre variant.</p>
+<h3>D10 — Physical-design flow</h3>
+<p><strong>Open flow (Yosys → OpenROAD/LibreLane → Magic/KLayout DRC → Netgen LVS)</strong> for ATC-1 (works with the open PDKs and costs nothing); commercial sign-off flow mandatory for any advanced-node production die.</p>
+<h3>D11 — Thermal solution</h3>
+<p>Test chip: &lt; 1 W, no heatsink. Production 350 W: air with vapour chamber (θ ≤ 0.129 K/W needed), liquid AIO, or heat-pipe stack. <strong>Vapour chamber + fin stack + three axial fans</strong>, liquid as an option SKU.</p>
+<h2>5. Falsifiable success criteria for ADAPT (programme gate)</h2>
+<p>ADAPT advances past ATC-1 only if, on the same die, at the same clock, voltage, accuracy tolerance and external-bandwidth setting, it shows on at least <strong>4 of the 7</strong> benchmark kernels of volume 09 §2:</p>
+<ul>
+<li>≥ 1.3× throughput <strong>or</strong> ≥ 1.3× energy efficiency (pJ/FLOP measured at the core rail), and</li>
+<li>no more than 1.1× the CGPU's external memory traffic, and</li>
+<li>99th-percentile frame-equivalent latency no worse than CGPU.</li>
+</ul>
+<p>If not, the programme stops or pivots (e.g. ADAPT tiles become accelerators attached to a SIMT GPU). These thresholds are programme choices, not predictions.</p>
+<h2>6. Open items before any tape-out</h2>
+<ol>
+<li>Prior-art search on ADAPT claims (legal).</li>
+<li>Confirm NUPEA reference, CDNA 5 status.</li>
+<li>Confirm Vortex licence terms and wafer.space slot dimensions/pad rules for the run booked. <strong>Slot confirmed in Revision B: 3.93 × 5.12 mm, 74 pads — the 6.5 mm die does not fit; see volume 11 §2.</strong></li>
+<li>Replace every planning density and cost assumption with synthesis results and written quotes.</li>
+</ol>
+<h2>Sources used in this review</h2>
+<ul>
+<li><a href="https://www.hackster.io/news/open-source-silicon-project-tiny-tapeout-hits-trouble-as-efabless-shuts-its-doors-9ac7fab1649d">Efabless shutdown — Hackster.io</a> · <a href="https://www.eenewseurope.com/en/tiny-tapeout-hit-as-efabless-closes/">eeNews Europe</a></li>
+<li><a href="https://plus.tuni.fi/graderA/static/compce250-compce250-spring-2026/lec/survey/5-Caravel.pdf">Caravel / ChipFoundry continuation (course notes)</a></li>
+<li><a href="https://tinytapeout.com/news/wafer-space-gf180/">wafer.space GF180 — first functional tapeout</a> · <a href="https://www.crowdsupply.com/wafer-space/gf180mcu-run-1/updates">wafer.space Run 1 updates</a> · <a href="https://www.crowdsupply.com/wafer-space/gf180mcu-run-2/updates">Run 2</a> · <a href="https://tinytapeout.com/news/ihp-pdk-partnership/">Tiny Tapeout IHP</a></li>
+<li><a href="https://purl.stanford.edu/bq716kj6683">SARA, Stanford record</a> · <a href="https://semiengineering.com/sara-scaling-a-reconfigurable-dataflow-accelerator">SemiEngineering summary</a></li>
+<li><a href="https://arxiv.org/abs/2511.09447v1">SPADA, arXiv 2511.09447</a> · <a href="https://people.csail.mit.edu/emer/media/papers/2016.06.isca.eyeriss_architecture.pdf">Eyeriss paper</a></li>
+<li><a href="https://www.tomshardware.com/pc-components/ram/jedec-finalizes-hbm4-memory-standard-with-major-bandwidth-and-efficiency-upgrades">JEDEC HBM4 — Tom's Hardware</a> · <a href="https://www.allaboutcircuits.com/news/jedec-officially-releases-hbm4-memory-standard">All About Circuits</a></li>
+<li><a href="https://anandtech.com/show/21287">JEDEC GDDR7 — AnandTech</a> · <a href="https://en.wikipedia.org/wiki/GDDR7_SDRAM">GDDR7 (Wikipedia)</a></li>
+<li><a href="https://servethehome.com/nvidia-updates-rubin-gpu-specs-as-first-production-hardware-arrives">Rubin specs update — ServeTheHome</a></li>
+<li><a href="https://www.tomshardware.com/monitors/gaming-monitors/lg-unveils-worlds-first-native-1000-hz-refresh-rate-at-1080p-for-serious-competitive-gaming-ultragear-25g590b-to-launch-in-the-second-half-of-2026">LG 1,000 Hz monitor — Tom's Hardware</a></li>
+</ul><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-02"><h1>02 — Product requirements and system architecture</h1>
+<p>Covers register items <strong>GPU-001</strong> Product requirements · <strong>GPU-002</strong> System architecture · <strong>GPU-004</strong> Microarchitecture · <strong>GPU-008</strong> Memory architecture · <strong>GPU-009</strong> Graphics pipeline · <strong>GPU-010</strong> Ray-tracing architecture · <strong>GPU-011</strong> Interconnect design.
+Revision A · 2026-12-08 · Decisions trace to volume 01 §4 (D1–D11).</p>
+<p>Normative words: <strong>shall</strong> = requirement verified in volume 09; <strong>should</strong> = goal; <em>planning</em> = value to be replaced by synthesis or a quote.</p>
+<h2>1. Product family (GPU-001)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Product</th>
+<th>Purpose</th>
+<th>Form</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ATC-1</strong></td>
+<td>Twin-core test chip: ADAPT-16 and CGPU-4 on one die, equal resources</td>
+<td>GF180MCU die in QFN-88</td>
+<td>Specified for design; Revision B splits it into ATC-1A and ATC-1C (volume 11 §2)</td>
+</tr>
+<tr>
+<td><strong>ATB-1</strong></td>
+<td>Bring-up and measurement board for ATC-1</td>
+<td>4-layer PCB, socketed</td>
+<td>Specified for design (volume 07; netlist in volume 11 §7)</td>
+</tr>
+<tr>
+<td><strong>AFP-1</strong></td>
+<td>Pre-silicon FPGA prototype of ATC-1 RTL, and scale-up ADAPT-64/256</td>
+<td>Commercial FPGA boards</td>
+<td>Specified (volume 03 §6)</td>
+</tr>
+<tr>
+<td><strong>CGPU-P</strong></td>
+<td>Production-class conventional reference GPU (control)</td>
+<td>600 mm² die, FCBGA, GDDR7 card</td>
+<td>Reference design; gated</td>
+</tr>
+<tr>
+<td><strong>ADAPT-P</strong></td>
+<td>Production-class ADAPT GPU with identical area/power/memory to CGPU-P</td>
+<td>Same card</td>
+<td>Reference envelope; gated on ATC-1 result (volume 01 §5)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.1 ATC-1 requirements</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>The die <strong>shall</strong> contain two independent compute cores, ADAPT-16 and CGPU-4, sharing pad ring, clocking, uncore controller and external memory interface; only one core runs a measured workload at a time (MODE pins). <strong>Revision B: superseded by volume 11 §2.</strong></td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>Hardware-content parity: each core <strong>shall</strong> contain exactly 32 BF16×BF16+FP32 FMA lanes, 32 BF16 systolic MACs, 2 FP32 ray-intersection pipes, 24 KiB of data SRAM and 6 KiB of instruction/configuration storage. <strong>Revision B: superseded by volume 11 §3.</strong></td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>Each core <strong>shall</strong> have its own supply domain and pads (VDD_A, VDD_C) so energy is measured per core; the uncore has VDD_U.</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>Target clock 50 MHz at the typical corner, 3.3 V core; <strong>shall</strong> close timing at 40 MHz slow corner (SS, 3.0 V, 125 °C).</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>External bus: 16-bit SDR, 50 MHz, 100 MB/s, address multiplexed; latency and bandwidth emulated by the board FPGA.</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>Observability: per-core cycle, stall, FLOP, SRAM-access, NoC-flit and external-byte counters (64-bit) readable over JTAG and SPI.</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>Die 6.5 × 6.5 mm = 42.25 mm² on GF180MCU (area budget in volume 05 §2: 25.3 mm² of cells and SRAM in a 32.5 mm² core, 78 % fill). Fallback ADAPT-9 + CGPU-2 ≤ 20 mm² if the booked run's slot is smaller; at 130 nm (IHP, SKY130) the full design is ≈ 22 mm². <strong>Revision B: superseded by volume 11 §2.</strong></td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>88 pads (40 signal, 48 power/ground); package QFN-88, 10 × 10 mm, 0.4 mm pitch, exposed paddle ≥ 7 × 7 mm (<em>verify with packaging house</em>); ESD ≥ 2 kV HBM on all pads. <strong>Revision B: superseded by volume 11 §6.</strong></td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>Power &lt; 1 W total at 50 MHz (no heatsink).</td>
+</tr>
+<tr>
+<td>R-10</td>
+<td>Boot without external flash: program and configuration loaded over SPI or JTAG into SRAM.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.2 CGPU-P / ADAPT-P envelope (reference)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>N3-class FinFET (alternatives N4P, SF3, 18A)</td>
+<td>volume 05 §1</td>
+</tr>
+<tr>
+<td>Die area</td>
+<td>600 mm² monolithic (24.5 × 24.5 mm)</td>
+<td>source calculator</td>
+</tr>
+<tr>
+<td>CGPU-P clusters</td>
+<td>144 physical, 128 enabled × 128 lanes, 2.5 GHz boost</td>
+<td>source CGPU §7; harvesting per volume 01 Q7</td>
+</tr>
+<tr>
+<td>Peak FP32</td>
+<td>81.92 TFLOPS (enabled)</td>
+<td><code>peak_tflops(128,128,2.5)</code></td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>384-bit GDDR7, 28 Gb/s, 1,344 GB/s, 24 GB (12 × 16 Gb devices)</td>
+<td><code>bandwidth_gbs(384,28)</code></td>
+</tr>
+<tr>
+<td>Ridge point</td>
+<td>60.95 FLOP/B</td>
+<td>model</td>
+</tr>
+<tr>
+<td>Last-level cache</td>
+<td>96 MiB L2 (<em>planning</em>)</td>
+<td>locality budget</td>
+</tr>
+<tr>
+<td>Host</td>
+<td>PCIe 5.0 × 16 (CEM 5.0)</td>
+<td>volume 07</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>3 × DisplayPort 2.1 (UHBR20), 1 × HDMI 2.1</td>
+<td>volume 07</td>
+</tr>
+<tr>
+<td>Total board power</td>
+<td>350 W</td>
+<td>volume 04 §3</td>
+</tr>
+<tr>
+<td>ADAPT-P</td>
+<td>Same die area, memory, power and host; tile mix fixed only after the ATC-1 gate</td>
+<td>volume 01 §5</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. System architecture (GPU-002)</h2>
+<h3>2.1 ATC-1 block diagram</h3>
+<pre><code> CLK_IN ─► clock mux / dividers ─┬─────────────┬────────────────┐
+                                 │             │                │
+ JTAG ─► debug TAP ──┐     ┌─────▼─────┐ ┌─────▼─────┐   ┌──────▼──────┐
+ SPI  ─► SPI target ─┼───► │  UNCORE   │ │ ADAPT-16  │   │   CGPU-4    │
+                     │     │ Ibex RV32 │ │ 4×4 tile  │   │ 4 SIMT      │
+                     │     │ 4 KiB SRAM│ │ mesh      │   │ clusters    │
+                     │     │ perf ctrs │ │ VDD_A     │   │ VDD_C       │
+                     │     └─────┬─────┘ └─────┬─────┘   └──────┬──────┘
+                     │           └──── AXI-lite fabric ─────────┘
+                     │                        │
+                     └──────────────► XMB controller (16-bit SDR) ─► pads ─► board FPGA memory emulator
+</code></pre>
+<h3>2.2 ADAPT-16 floorplan (logical mesh, north edge faces the XMB controller)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th></th>
+<th>col 0</th>
+<th>col 1</th>
+<th>col 2</th>
+<th>col 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>row 0</strong></td>
+<td>Memory</td>
+<td>Vector</td>
+<td>Vector</td>
+<td>Memory</td>
+</tr>
+<tr>
+<td><strong>row 1</strong></td>
+<td>Tensor</td>
+<td>Dataflow</td>
+<td>Dataflow</td>
+<td>Tensor</td>
+</tr>
+<tr>
+<td><strong>row 2</strong></td>
+<td>Vector</td>
+<td>Dataflow</td>
+<td>Dataflow</td>
+<td>Vector</td>
+</tr>
+<tr>
+<td><strong>row 3</strong></td>
+<td>Geometry</td>
+<td>Scalar</td>
+<td>Sparse</td>
+<td>Geometry</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counts: Vector 4, Dataflow 4, Tensor 2, Memory 2, Geometry 2, Scalar 1, Sparse 1 = 16. Memory tiles sit at the edge next to the external interface; dataflow tiles occupy the centre where routes are shortest (Kung locality; ADAPT §2).</p>
+<h3>2.3 CGPU-4 organisation</h3>
+<p>Command processor (uncore) → work distributor → 4 SIMT clusters (2 pairs) → crossbar → shared L1/LDS banks → XMB. Each cluster pair shares one 4 × 4 matrix unit and one ray-intersection pipe.</p>
+<h2>3. Microarchitecture (GPU-004)</h2>
+<h3>3.1 Common ADAPT tile shell</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Element</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Router</td>
+<td>5-port (N, E, S, W, local), 2 virtual channels, 4-flit buffers per VC, 34-bit flit (32 data + 2 type), XY dimension-order routing, credit flow control, 1-cycle hop + 1-cycle link</td>
+</tr>
+<tr>
+<td>Scratchpad</td>
+<td>1 KiB (256 × 32 b), 1R1W, built from foundry SRAM macros (<em>planning</em>: 4 × 256×8)</td>
+</tr>
+<tr>
+<td>Configuration memory</td>
+<td>64 entries × 48 b (384 B) — dataflow instructions (volume 03 §3)</td>
+</tr>
+<tr>
+<td>Dependency scheduler</td>
+<td>16-entry operand buffer with ready bits; fires an instruction when all operands are present and an output credit exists (Dennis–Misunas firing rule)</td>
+</tr>
+<tr>
+<td>Counters</td>
+<td>cycles active, stalls (operand, credit), ops fired, SRAM reads/writes, flits in/out</td>
+</tr>
+<tr>
+<td>Clocking</td>
+<td>integrated clock gate per tile, enabled by scheduler activity</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 Tile types</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Tile</th>
+<th>Datapath</th>
+<th>Local storage</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vector</td>
+<td>4 lanes BF16 FMA, FP32 accumulate; 16 × 4 × 32 b register file</td>
+<td>shell</td>
+<td>shading, transforms</td>
+</tr>
+<tr>
+<td>Tensor</td>
+<td>4 × 4 output-stationary systolic array, BF16 in, FP32 accumulators (16 MAC)</td>
+<td>shell + 512 B operand FIFOs</td>
+<td>matrices, inference</td>
+</tr>
+<tr>
+<td>Scalar</td>
+<td>Ibex RV32IMC, 2-stage</td>
+<td>shell (instruction + data)</td>
+<td>branching, irregular control, tile orchestration</td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td>1 FP32 FMA pipe + comparators; micro-coded ray–box (slab, 12 cycles) and ray–triangle (Möller–Trumbore, 30 cycles)</td>
+<td>shell</td>
+<td>visibility, spatial queries</td>
+</tr>
+<tr>
+<td>Dataflow</td>
+<td>2 × 2 CGRA processing elements, each BF16 FMA / INT32 ALU, 8 stored configurations, single-cycle reconfiguration</td>
+<td>shell</td>
+<td>configurable pipelines, constraint solving (XPBD-style)</td>
+</tr>
+<tr>
+<td>Sparse</td>
+<td>CSR/COO walker, 32-bit compare-merge, 64-entry hash for frontier sets</td>
+<td>shell</td>
+<td>graph traversal, SpMV</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>4 affine address streams (3-D strides), gather/scatter, 4 KiB staging buffer, DMA master to XMB</td>
+<td>4 KiB + shell</td>
+<td>address generation, data movement</td>
+</tr>
+</tbody>
+</table></div>
+<p>Storage parity check (R-02): 16 tiles × 1 KiB scratchpad + 2 memory tiles × 4 KiB = 24 KiB data; 16 × 384 B = 6 KiB configuration. ✔</p>
+<h3>3.3 CGPU-4 cluster (Vortex-derived)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Element</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lanes</td>
+<td>8 BF16 FMA lanes (FP32 accumulate) + INT32 ALU</td>
+</tr>
+<tr>
+<td>Warp</td>
+<td>32 threads executed over 4 cycles on 8 lanes; 2 resident warps per cluster</td>
+</tr>
+<tr>
+<td>Register file</td>
+<td>2 warps × 32 threads × 16 regs × 32 b = 4 KiB, 4 banks</td>
+</tr>
+<tr>
+<td>Shared memory (LDS)</td>
+<td>2 KiB per cluster, 8 banks</td>
+</tr>
+<tr>
+<td>Scheduler + scoreboard</td>
+<td>round-robin over ready warps; per-register scoreboard</td>
+</tr>
+<tr>
+<td>Branch controller</td>
+<td>IPDOM reconvergence stack, depth 8</td>
+</tr>
+<tr>
+<td>Instruction cache</td>
+<td>1.5 KiB per cluster</td>
+</tr>
+<tr>
+<td>Shared per pair</td>
+<td>4 × 4 BF16 matrix unit (16 MAC), 1 ray-intersection pipe (same macro as ADAPT geometry tile)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Parity: 4 × (4 KiB RF + 2 KiB LDS) = 24 KiB data; 4 × 1.5 KiB = 6 KiB instruction. 4 × 8 = 32 FMA; 2 × 16 = 32 MAC; 2 intersection pipes. ✔</p>
+<h3>3.4 Derived figures (from <code>models/gpu_model.py: atc1_numbers</code>)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">ADAPT-16</th>
+<th style="text-align: right;">CGPU-4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FMA lanes / MACs</td>
+<td style="text-align: right;">32 / 32</td>
+<td style="text-align: right;">32 / 32</td>
+</tr>
+<tr>
+<td>Peak FLOP per cycle</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">128</td>
+</tr>
+<tr>
+<td>Peak at 50 MHz</td>
+<td style="text-align: right;">6.4 GFLOP/s (3.2 vector + 3.2 tensor, conditional on concurrent saturation; Revision B per die: 1.6 + 1.6)</td>
+<td style="text-align: right;">6.4 GFLOP/s (same note)</td>
+</tr>
+<tr>
+<td>External bandwidth</td>
+<td style="text-align: right;">100 MB/s raw, 88.89 MB/s payload (volume 11 §4)</td>
+<td style="text-align: right;">100 MB/s raw, 88.89 MB/s payload</td>
+</tr>
+<tr>
+<td>Native ridge point</td>
+<td style="text-align: right;">64 FLOP/B</td>
+<td style="text-align: right;">64 FLOP/B</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Memory architecture (GPU-008)</h2>
+<p>Hierarchy, nearest first (ADAPT §6): registers → tile scratchpad → neighbour tile (1 hop ≈ 2 cycles) → memory tile staging → external memory via XMB.</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Level</th>
+<th>ADAPT-16</th>
+<th>CGPU-4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Registers</td>
+<td>per-tile RF / PE latches</td>
+<td>4 KiB RF per cluster</td>
+</tr>
+<tr>
+<td>Local</td>
+<td>1 KiB scratchpad per tile</td>
+<td>2 KiB LDS per cluster</td>
+</tr>
+<tr>
+<td>Shared</td>
+<td>memory-tile staging 2 × 4 KiB</td>
+<td>— (L1 omitted at this scale; coalescer merges requests)</td>
+</tr>
+<tr>
+<td>External</td>
+<td>XMB 16-bit SDR, emulated DRAM on board</td>
+<td>same</td>
+</tr>
+<tr>
+<td>Address space</td>
+<td>32-bit physical; no MMU on ATC-1</td>
+<td>same</td>
+</tr>
+</tbody>
+</table></div>
+<p>XMB protocol: ALE cycle latches a 24-bit word address on DQ[15:0] + 8 upper bits on the second cycle; bursts of 1–16 half-words; XM_RDY inserts wait states (emulated latency 0–255 cycles). Production references use a 4 KiB-page MMU, L2 slices interleaved on 256 B, and ECC on GDDR7 (on-die) plus link CRC.</p>
+<h2>5. Graphics pipeline (GPU-009)</h2>
+<p>ATC-1 is compute-only (no display). Graphics workloads run as kernels so both cores execute <em>the same algorithm</em> in their native style:</p>
+<ol>
+<li>Vertex transform (vector tiles / SIMT lanes).</li>
+<li>Binning to 8 × 8-pixel tiles (sparse tile / atomics in LDS).</li>
+<li>Rasterisation with Pineda edge functions (dataflow tile pipelines / SIMT).</li>
+<li>Depth test and shade (vector tiles / SIMT).</li>
+<li>Write-out through memory tiles / coalescer to emulated framebuffer.</li>
+</ol>
+<p>Frame timing is measured in cycles; "1,000 Hz equivalent" is scaled by the production/test-chip throughput ratio and is reported as such, never as a measured display rate. CGPU-P/ADAPT-P add fixed-function raster, ROP, texture sampling, depth/stencil, display engine (3 × DP 2.1 + HDMI 2.1) and media blocks per CGPU §6.</p>
+<h2>6. Ray-tracing architecture (GPU-010)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Item</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceleration structure</td>
+<td>BVH2, 32-byte nodes (2 × AABB in FP32 → compressed in production), built on host (LBVH, Karras 2012)</td>
+</tr>
+<tr>
+<td>Traversal</td>
+<td>Short stack (8 entries) in scratchpad/LDS; geometry tile / RT pipe executes ray–box and ray–triangle tests</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>≤ 1 box test per 12 cycles, ≤ 1 triangle test per 30 cycles per pipe; 2 pipes per core</td>
+</tr>
+<tr>
+<td>Shading</td>
+<td>Vector tiles (ADAPT) / SIMT lanes (CGPU)</td>
+</tr>
+<tr>
+<td>Production</td>
+<td>Fixed-function traversal + intersection per cluster, BVH4/BVH6 compressed nodes, ReSTIR-friendly reservoir buffers in L2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>7. Interconnect (GPU-011)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Link</th>
+<th>Width</th>
+<th>Protocol</th>
+<th>Bandwidth at 50 MHz</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADAPT mesh link</td>
+<td>34 b per direction</td>
+<td>2-VC credit-based, XY</td>
+<td>200 MB/s per direction per link</td>
+</tr>
+<tr>
+<td>ADAPT bisection</td>
+<td>4 links × 2 directions</td>
+<td>—</td>
+<td>1.6 GB/s</td>
+</tr>
+<tr>
+<td>CGPU crossbar</td>
+<td>4 clusters × 4 LDS/XMB ports, 32 b</td>
+<td>arbitrated, 1-cycle</td>
+<td>800 MB/s aggregate</td>
+</tr>
+<tr>
+<td>Uncore fabric</td>
+<td>AXI4-Lite, 32 b</td>
+<td>memory-mapped config/counters</td>
+<td>200 MB/s</td>
+</tr>
+<tr>
+<td>XMB external</td>
+<td>16 b SDR</td>
+<td>§4</td>
+<td>100 MB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Deadlock freedom: XY routing on a mesh has no cyclic channel dependency; request and response classes use separate VCs to avoid protocol deadlock. Production: 2-D mesh of L2 slices + memory controllers, 512-bit links; PCIe 5.0 × 16 host link (≈ 64 GB/s per direction raw).</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-03"><h1>03 — ISA, logic design, RTL and arithmetic</h1>
+<p>Covers <strong>GPU-003</strong> ISA specification · <strong>GPU-005</strong> Logic design · <strong>GPU-006</strong> RTL source · <strong>GPU-007</strong> Arithmetic design, plus the AFP-1 FPGA prototype.
+Revision A · 2026-12-08</p>
+<h2>1. Address map (shared by both cores, uncore view)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Base</th>
+<th>Size</th>
+<th>Region</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x0000_0000</code></td>
+<td>4 KiB</td>
+<td>Uncore boot SRAM (Ibex instruction + data)</td>
+</tr>
+<tr>
+<td><code>0x1000_0000</code> + <em>t</em> · <code>0x1000</code></td>
+<td>4 KiB per tile, <em>t</em> = 0…15</td>
+<td>ADAPT tile <em>t</em>: <code>0x000–0x1FF</code> config memory (64 × 64-bit slots, upper 16 bits ignored); <code>0x800–0xBFF</code> scratchpad; <code>0xF00–0xF3F</code> tile counters</td>
+</tr>
+<tr>
+<td><code>0x1001_0000</code></td>
+<td>8 KiB</td>
+<td>ADAPT memory-tile staging buffers (tiles 0 and 3)</td>
+</tr>
+<tr>
+<td><code>0x2000_0000</code> + <em>c</em> · <code>0x1000</code></td>
+<td>per cluster <em>c</em> = 0…3</td>
+<td>CGPU cluster: I-cache preload <code>0x000–0x5FF</code>, LDS <code>0x800–0xFFF</code></td>
+</tr>
+<tr>
+<td><code>0x2001_0000</code></td>
+<td>256 B</td>
+<td>CGPU control: start PC, grid/block dims, launch, status</td>
+</tr>
+<tr>
+<td><code>0x3000_0000</code></td>
+<td>4 KiB</td>
+<td>Global performance counters (64-bit, read-latched)</td>
+</tr>
+<tr>
+<td><code>0x4000_0000</code></td>
+<td>32 MiB</td>
+<td>External XMB window (24-bit half-word address)</td>
+</tr>
+<tr>
+<td><code>0x5000_0000</code></td>
+<td>256 B</td>
+<td>System control: MODE, clock dividers, per-core clock enable, IRQ, ring-oscillator select, chip ID (<code>0x41544301</code> = "ATC" rev 1)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. ADAPT dataflow ISA (GPU-003)</h2>
+<p>A tile executes a <strong>static dataflow graph fragment</strong> of up to 64 instructions. An instruction fires when all source operands are present and every destination has a credit.</p>
+<h3>2.1 Encoding (48 bits)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Bits</th>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>47:42</td>
+<td><code>op</code></td>
+<td>opcode (table 2.2)</td>
+</tr>
+<tr>
+<td>41:38</td>
+<td><code>srcA</code></td>
+<td>0–3 = port N/E/S/W, 4–11 = r0–r7, 12 = imm, 13 = scratchpad[addr], 14 = zero, 15 = loop index</td>
+</tr>
+<tr>
+<td>37:34</td>
+<td><code>srcB</code></td>
+<td>as <code>srcA</code></td>
+</tr>
+<tr>
+<td>33:30</td>
+<td><code>srcC</code></td>
+<td>as <code>srcA</code> (FMA addend / select)</td>
+</tr>
+<tr>
+<td>29:25</td>
+<td><code>dst</code></td>
+<td>bit mask {N, E, S, W, local}: multicast allowed</td>
+</tr>
+<tr>
+<td>24:21</td>
+<td><code>rd</code></td>
+<td>local register written when <code>dst.local</code> = 1</td>
+</tr>
+<tr>
+<td>20:5</td>
+<td><code>imm</code></td>
+<td>16-bit immediate or scratchpad address</td>
+</tr>
+<tr>
+<td>4:3</td>
+<td><code>pred</code></td>
+<td>0 always, 1 if p, 2 if ¬p, 3 sets p</td>
+</tr>
+<tr>
+<td>2:0</td>
+<td><code>rep</code></td>
+<td>repeat count − 1 (streams up to 8 tokens per firing)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.2 Opcodes (common subset; tile types implement the rows marked)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Class</th>
+<th>Opcodes</th>
+<th>V</th>
+<th>T</th>
+<th>D</th>
+<th>S</th>
+<th>G</th>
+<th>Sp</th>
+<th>M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16/FP32 arithmetic</td>
+<td><code>fma.bf16</code>, <code>fadd</code>, <code>fmul</code>, <code>fmax</code>, <code>fmin</code>, <code>fcvt</code></td>
+<td>●</td>
+<td></td>
+<td>●</td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Integer</td>
+<td><code>add</code>, <code>sub</code>, <code>and</code>, <code>or</code>, <code>xor</code>, <code>shl</code>, <code>shr</code>, <code>slt</code>, <code>sel</code></td>
+<td>●</td>
+<td></td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+</tr>
+<tr>
+<td>Tensor</td>
+<td><code>mm.load</code>, <code>mm.step</code>, <code>mm.drain</code> (4 × 4 tile, K-loop)</td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Geometry</td>
+<td><code>isect.box</code>, <code>isect.tri</code> (micro-coded)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Sparse</td>
+<td><code>csr.next</code>, <code>merge</code>, <code>hash.ins</code>, <code>hash.test</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+</tr>
+<tr>
+<td>Memory</td>
+<td><code>stream.cfg</code>, <code>ld.ext</code>, <code>st.ext</code>, <code>gather</code>, <code>scatter</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+</tr>
+<tr>
+<td>Control</td>
+<td><code>steer</code> (route token by predicate), <code>merge.tok</code>, <code>sync</code>, <code>halt</code></td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+</tr>
+</tbody>
+</table></div>
+<p>The scalar tile runs <strong>RV32IMC</strong> natively and reaches neighbours through memory-mapped port registers (<code>0xF40–0xF4F</code>).</p>
+<h3>2.3 Worked example — z = (ab + cd)(e + f) (ADAPT §4)</h3>
+<p>Placement: in dataflow tile (1,1), PE0 computes <code>ab</code> while vector tile (0,1) computes <code>e+f</code> and routes it one hop south (2 cycles, overlapped); PE1 forms <code>ab+cd</code> as a single <code>fma(c,d,ab)</code>; PE2 multiplies by <code>e+f</code>. The critical path is 3 dependent operations (mul → fma → mul); the lower bound of model <code>time_lower_bound_s</code> applies. The same expression on CGPU-4 executes as 3 dependent SIMT instructions per thread with register round-trips.</p>
+<h2>3. CGPU ISA (GPU-003)</h2>
+<p>Base <strong>RV32IMF</strong> (F used for FP32 compare/convert only) + Vortex SIMT extensions (<code>wspawn</code>, <code>tmc</code>, <code>split</code>, <code>join</code>, <code>bar</code>, <code>pred</code>) + custom-0 opcode space:</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Custom op</th>
+<th>Semantics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fma.bf16 rd, rs1, rs2, rs3</code></td>
+<td><code>rd</code> (FP32) = <code>rs1[15:0]</code> (BF16) × <code>rs2[15:0]</code> (BF16) + <code>rs3</code> (FP32), one rounding</td>
+</tr>
+<tr>
+<td><code>mm.issue rs1, rs2</code></td>
+<td>enqueue 4 × 4 BF16 tile pair to the pair's matrix unit</td>
+</tr>
+<tr>
+<td><code>mm.read rd, idx</code></td>
+<td>read FP32 accumulator element</td>
+</tr>
+<tr>
+<td><code>rt.box rd, rs1</code> / <code>rt.tri rd, rs1</code></td>
+<td>submit ray/node record at LDS address rs1 to the pair's intersection pipe; rd ← hit mask/t</td>
+</tr>
+</tbody>
+</table></div>
+<h2>4. Logic design rules (GPU-005)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Topic</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cells</td>
+<td>Foundry standard-cell library only (GF180MCU 7-track primary; 9-track for clock tree). NAND-only construction is a verification exercise (§4.1), not the implementation style.</td>
+</tr>
+<tr>
+<td>Reset</td>
+<td>Asynchronous assert, synchronous de-assert, per clock domain; reset tree treated as a clock-like net.</td>
+</tr>
+<tr>
+<td>Clock domains</td>
+<td><code>core_clk</code> (both cores + uncore), <code>tck</code> (JTAG), <code>sck</code> (SPI), <code>xm_clk</code> = <code>core_clk</code>. Crossings: 2-flop synchronisers for single bits; gray-coded async FIFOs for data.</td>
+</tr>
+<tr>
+<td>Clock gating</td>
+<td>Library ICG cells only; no gating in logic.</td>
+</tr>
+<tr>
+<td>Latches</td>
+<td>Forbidden except inside ICG and SRAM macros.</td>
+</tr>
+<tr>
+<td>Multicycle/false paths</td>
+<td>Only where listed in the SDC with a written justification.</td>
+</tr>
+<tr>
+<td>Lint</td>
+<td>Verilator <code>-Wall</code> clean; CDC check with an open CDC script or commercial tool at ATC-2.</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.1 NAND construction check (from CGPU §2)</h3>
+<p>A generated netlist of a 32-bit ripple adder, 4:1 mux, D flip-flop (master–slave from NANDs) and 8-bit array multiplier using only <code>NAND2</code> is equivalence-checked (Yosys <code>equiv_*</code> / SymbiYosys) against the RTL versions. This proves the functional-completeness chain in the documentation; it is not taped out.</p>
+<h2>5. RTL source (GPU-006)</h2>
+<h3>5.1 Repository layout (to be created at RTL kick-off)</h3>
+<pre><code>rtl/
+  chisel/adapt/        Tile shell, router, 7 tile datapaths, mesh generator (rows, cols, mix)
+  chisel/cgpu/         Wrappers and parameter overrides for the Vortex-derived cluster
+  chisel/common/       BF16 FMA, systolic MAC array, intersection pipe (shared macros: parity)
+  sv/top/              atc1_top.sv (pads, clock mux, MODE), uncore glue
+  sv/tb/               cocotb testbenches
+  constraints/         SDC, pad order, floorplan DEF seed
+</code></pre>
+<h3>5.2 Generator parameters</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Parameter</th>
+<th>ATC-1</th>
+<th>AFP-1 scale-up</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MESH_ROWS × MESH_COLS</code></td>
+<td>4 × 4</td>
+<td>8 × 8, 16 × 16</td>
+<td>ADAPT mesh</td>
+</tr>
+<tr>
+<td><code>TILE_MIX</code></td>
+<td>table vol. 02 §2.2</td>
+<td>generated by DSE</td>
+<td>tile type per coordinate</td>
+</tr>
+<tr>
+<td><code>SPM_BYTES</code></td>
+<td>1024</td>
+<td>4096</td>
+<td>tile scratchpad</td>
+</tr>
+<tr>
+<td><code>CFG_DEPTH</code></td>
+<td>64</td>
+<td>128</td>
+<td>instructions per tile</td>
+</tr>
+<tr>
+<td><code>VCS</code>, <code>FLIT_BITS</code></td>
+<td>2, 34</td>
+<td>2, 66</td>
+<td>router</td>
+</tr>
+<tr>
+<td><code>NUM_CLUSTERS</code>, <code>SIMD_LANES</code>, <code>WAVE_SIZE</code></td>
+<td>4, 8, 32</td>
+<td>16, 16, 32</td>
+<td>CGPU (source §8 module, completed)</td>
+</tr>
+<tr>
+<td><code>ENABLE_MATRIX</code>, <code>ENABLE_RT</code></td>
+<td>1, 1</td>
+<td>1, 1</td>
+<td>CGPU options</td>
+</tr>
+</tbody>
+</table></div>
+<h3>5.3 Top level (pads per volume 06 §3)</h3>
+<pre><code class="language-systemverilog">module atc1_top (
+  input  logic        clk_in, rst_n,
+  input  logic [1:0]  mode,          // 00 idle, 01 ADAPT, 10 CGPU, 11 scan
+  inout  wire  [15:0] xm_dq,
+  output logic        xm_clk, xm_cs_n, xm_we_n, xm_ale,
+  input  logic        xm_rdy,
+  input  logic        tck, tms, tdi, trst_n,
+  output logic        tdo,
+  input  logic        spi_sck, spi_cs_n, spi_mosi,
+  output logic        spi_miso,
+  output logic        irq_out, trig_out, clk_obs, ro_out,
+  inout  wire  [1:0]  gpio
+);
+  // uncore, adapt_mesh #(.ROWS(4),.COLS(4)), cgpu #(.NUM_CLUSTERS(4),.SIMD_LANES(8)), xmb_ctrl ...
+endmodule
+</code></pre>
+<h2>6. AFP-1 FPGA prototype</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Platform (alternatives)</th>
+<th>Content</th>
+<th>Exit criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AFP-1a</td>
+<td>Virtex UltraScale+ VU9P-class board (e.g. VCU118); alt. Kintex UltraScale+ KU15P</td>
+<td>Full ATC-1 RTL at 25–50 MHz, XMB emulated in fabric</td>
+<td>All volume 09 directed + random tests pass; counters match RTL simulation cycle-exactly</td>
+</tr>
+<tr>
+<td>AFP-1b</td>
+<td>HBM-equipped accelerator card (AMD Alveo V80 or U55C class; alt. Intel Agilex 7 M-series)</td>
+<td>ADAPT-64 / ADAPT-256 and CGPU-16 with HBM</td>
+<td>Benchmark suite of volume 09 §3 at scale</td>
+</tr>
+</tbody>
+</table></div>
+<p>Board availability and prices to be confirmed at order time.</p>
+<h2>7. Arithmetic (GPU-007)</h2>
+<h3>7.1 Formats</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Format</th>
+<th>Layout (sign-exp-frac)</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BF16</td>
+<td>1-8-7</td>
+<td>multiplicands (vector, dataflow, tensor)</td>
+</tr>
+<tr>
+<td>FP32</td>
+<td>1-8-23</td>
+<td>accumulators, geometry pipe</td>
+</tr>
+<tr>
+<td>INT32</td>
+<td>two's complement</td>
+<td>addresses, sparse indices, scalar</td>
+</tr>
+</tbody>
+</table></div>
+<h3>7.2 BF16 FMA (shared macro, identical in both cores)</h3>
+<ul>
+<li>The BF16 × BF16 product has an 8 × 8 = 16-bit significand, <strong>exact</strong> in FP32's 24-bit significand, so <code>fma.bf16</code> = exact product + FP32 addend with a <strong>single</strong> round-to-nearest-even.</li>
+<li>Subnormals: inputs flushed to zero (DAZ) and outputs flushed (FTZ) — a documented IEEE 754-2019 deviation, identical in both cores.</li>
+<li>NaN/Inf: IEEE propagation; canonical quiet NaN <code>0x7FC00000</code>.</li>
+<li>Pipeline: 3 stages at 50 MHz on GF180MCU (<em>planning</em>; confirmed by STA).</li>
+<li>Error bound per operation: |δ| ≤ u = 2⁻²⁴ relative. Dot products of length <em>n</em> accumulate within γₙ = nu/(1 − nu) (standard forward bound); kernels are validated against FP64 references with tolerance max(γₙ·Σ|aᵢbᵢ|, 1e-6).</li>
+</ul>
+<h3>7.3 Systolic MAC array</h3>
+<p>4 × 4 output-stationary; each PE = BF16 multiplier + FP32 adder (2 stages); operands skewed at array edges; <code>mm.step</code> advances K by 1 per cycle; drain 4 cycles.</p>
+<h3>7.4 Intersection pipe</h3>
+<p>One FP32 FMA + compare unit, micro-sequenced. Ray–box: slab method, 6 FMAs + min/max, 12 cycles. Ray–triangle: Möller–Trumbore (1997), ≈ 27 FLOPs, 30 cycles, ε = 1e-7 scaled by triangle extent. Alternative considered: watertight test (Woop et al. 2013) — more operations; adopted for production references, not ATC-1.</p>
+<h3>7.5 Integer and address arithmetic</h3>
+<p>INT32 wrap-around; memory-tile address streams compute <code>base + i·s0 + j·s1 + k·s2</code> with 16-bit strides, 3 nested counters, one address per cycle.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-04"><h1>04 — Clock, power and transistor-level design</h1>
+<p>Covers <strong>GPU-012</strong> Clock architecture · <strong>GPU-013</strong> Power architecture · <strong>GPU-014</strong> Transistor-level design.
+Revision A · 2026-12-08</p>
+<h2>1. Clock architecture (GPU-012)</h2>
+<h3>1.1 Alternatives</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Option</th>
+<th>Pros</th>
+<th>Cons</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>On-die PLL (open-source analog IP)</td>
+<td>Independent of board clock quality</td>
+<td>No silicon-proven open PLL for GF180MCU identified; analog risk on a first run</td>
+<td>Rejected for ATC-1</td>
+</tr>
+<tr>
+<td><strong>External clock + on-die dividers + ring-oscillator debug source</strong></td>
+<td>Zero analog risk; board generator is programmable</td>
+<td>Pad and board jitter enter the core</td>
+<td><strong>Adopted</strong></td>
+</tr>
+<tr>
+<td>Licensed PLL</td>
+<td>Proven</td>
+<td>Cost/NDA for an open run</td>
+<td>ATC-2 / production</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.2 ATC-1 clocking</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Item</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source</td>
+<td><code>CLK_IN</code> LVCMOS 3.3 V, 1–100 MHz from board programmable clock generator</td>
+</tr>
+<tr>
+<td>Dividers</td>
+<td>÷1, ÷2, ÷4, ÷8, glitch-free switch, selected in system control</td>
+</tr>
+<tr>
+<td>Debug source</td>
+<td>31-stage ring oscillator (≈ 100–200 MHz, <em>planning</em>), selectable, also routed ÷64 to <code>RO_OUT</code> for process monitoring</td>
+</tr>
+<tr>
+<td>Domains</td>
+<td><code>core_clk</code> (uncore + both cores + XMB), <code>tck</code>, <code>spi_sck</code> — CDC per volume 03 §4</td>
+</tr>
+<tr>
+<td>Tree</td>
+<td>OpenROAD CTS; targets: skew ≤ 0.5 ns, insertion delay ≤ 3 ns, transition ≤ 1.0 ns at SS corner</td>
+</tr>
+<tr>
+<td>Gating</td>
+<td>Per-tile and per-cluster ICGs; whole-core gate for the idle core</td>
+</tr>
+<tr>
+<td>Jitter budget</td>
+<td>Generator ≤ 50 ps rms + pad/tree ≤ 150 ps → ≤ 0.3 ns setup uncertainty in SDC at 50 MHz (20 ns period)</td>
+</tr>
+<tr>
+<td>Observation</td>
+<td><code>CLK_OBS</code> = <code>core_clk</code> ÷ 16</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.3 Production reference clocking</h3>
+<p>Per-cluster-group fractional-N PLLs, adaptive clocking with droop detectors (clock stretch within one cycle), separate memory-controller and display PLLs, GDDR7 PHY clocking from licensed IP. Boost 2.5 GHz at nominal voltage.</p>
+<h2>2. Power architecture (GPU-013)</h2>
+<h3>2.1 ATC-1 rails</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Rail</th>
+<th>Nominal</th>
+<th>Range (board-adjustable)</th>
+<th>Pads</th>
+<th>Load (<em>planning</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VDD_A</code> (ADAPT-16)</td>
+<td>3.3 V</td>
+<td>2.7–3.6 V</td>
+<td>8</td>
+<td>≤ 150 mW active at 50 MHz; clock-gated idle ≤ 5 mW</td>
+</tr>
+<tr>
+<td><code>VDD_C</code> (CGPU-4)</td>
+<td>3.3 V</td>
+<td>2.7–3.6 V</td>
+<td>8</td>
+<td>≤ 150 mW active</td>
+</tr>
+<tr>
+<td><code>VDD_U</code> (uncore, XMB, clocks)</td>
+<td>3.3 V</td>
+<td>fixed</td>
+<td>4</td>
+<td>≤ 60 mW</td>
+</tr>
+<tr>
+<td><code>VDDIO</code></td>
+<td>3.3 V</td>
+<td>fixed</td>
+<td>8</td>
+<td>≤ 100 mW at 50 MHz bus toggling</td>
+</tr>
+<tr>
+<td><code>VSS</code></td>
+<td>0 V</td>
+<td>—</td>
+<td>20</td>
+<td>common substrate ground</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total ≤ 0.46 W with one core active — within R-09 (&lt; 1 W). The <em>planning</em> core figure assumes an effective switched capacitance α·C ≈ 275 pF (P = αCV²f = 275 pF × 3.3² V² × 50 MHz ≈ 0.15 W), i.e. ≈ 23 pJ per peak FLOP; it is replaced by post-layout power analysis (OpenROAD/OpenSTA with SAIF activity from RTL simulation).</p>
+<p>Why separate core rails and no power switches: energy per operation (volume 01 §5) must be measured per core at the rail. Both cores stay powered; the idle core is clock-gated and its residual current is measured and subtracted. Power gating would need isolation cells and a header-switch library not proven on GF180MCU.</p>
+<h3>2.2 Power-delivery network</h3>
+<p>Core rings on the top two metals, ≥ 10 µm wide (<em>planning</em>), straps every 100 µm; IR-drop budget ≤ 5 % (165 mV) static, ≤ 8 % dynamic; electromigration per PDK rules at 110 °C. Decoupling: filler-decap cells ≥ 15 % of free core area.</p>
+<h3>2.3 Production reference (CGPU-P / ADAPT-P) — 350 W board</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Consumer</th>
+<th style="text-align: right;">Power</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU core rail (<code>NVDD</code>, 0.70–1.05 V DVFS, 0.90 V nominal)</td>
+<td style="text-align: right;">250 W</td>
+<td>≈ 278 A at 0.90 V</td>
+</tr>
+<tr>
+<td>SRAM / uncore / PHY rails</td>
+<td style="text-align: right;">20 W</td>
+<td>separate SRAM rail allows retention-limited minimum</td>
+</tr>
+<tr>
+<td>GDDR7 devices (12)</td>
+<td style="text-align: right;">36 W</td>
+<td>≈ 3 W each, <em>planning</em></td>
+</tr>
+<tr>
+<td>VRM conversion loss (≈ 90 % efficiency)</td>
+<td style="text-align: right;">34 W</td>
+<td></td>
+</tr>
+<tr>
+<td>Fans, controller, misc</td>
+<td style="text-align: right;">10 W</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Total board power</strong></td>
+<td style="text-align: right;"><strong>350 W</strong></td>
+<td>input: PCIe slot ≤ 75 W + one 12V-2×6 connector</td>
+</tr>
+</tbody>
+</table></div>
+<p>Die dissipation ≈ 270 W → required junction-to-ambient resistance (90 °C max junction, 45 °C in-case air) θ ≤ 45/270 = 0.167 K/W; for the full 350 W as a conservative bound θ ≤ 0.129 K/W (<code>theta_required_k_per_w</code>).</p>
+<p>Core VRM: 10 phases with 70 A-class smart power stages (≈ 28 A per phase average at 278 A), digital multiphase controller with PMBus telemetry; transient spec ±3 % for a 200 A step at 1 A/ns (<em>planning</em>, from controller app-note practice). On-die power controller: 1 ms average-power loop, 10 µs current-limit loop, on-die critical-path monitors for adaptive voltage scaling.</p>
+<h2>3. Transistor-level design (GPU-014)</h2>
+<h3>3.1 Policy</h3>
+<p>ATC-1 contains <strong>no custom transistor-level circuits</strong>: logic uses the foundry standard cells, memory uses foundry SRAM macros, pads use the foundry I/O library, ring oscillators are built from standard inverters. This removes the highest-risk activity from a first open-PDK run.</p>
+<h3>3.2 Reference: CMOS NAND2 (basis of the NAND→GPU chain)</h3>
+<ul>
+<li>Pull-up: two PMOS in <strong>parallel</strong>; pull-down: two NMOS in <strong>series</strong>.</li>
+<li>Equal worst-case rise/fall: series NMOS sized 2 × the unit NMOS; PMOS sized by mobility ratio μn/μp (≈ 2–3 in bulk CMOS) × unit. In FinFET nodes widths are quantised to fin counts.</li>
+<li>Characterisation: ngspice with the PDK's SPICE models across TT/SS/FF, 3.0–3.6 V, −40/25/125 °C; compare with the library's Liberty timing.</li>
+</ul>
+<h3>3.3 Production-node custom circuits (reference only)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Circuit</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRAM bit-cells, register files (8T multi-port)</td>
+<td>Foundry compiler / licensed</td>
+</tr>
+<tr>
+<td>GDDR7 PHY (PAM3), PCIe 5.0 SerDes, DisplayPort/HDMI PHYs</td>
+<td>Licensed silicon-proven IP</td>
+</tr>
+<tr>
+<td>PLLs, droop detectors, thermal sensors, fuses</td>
+<td>Licensed IP</td>
+</tr>
+<tr>
+<td>Clock mesh/spine drivers</td>
+<td>Custom, signed off with SPICE</td>
+</tr>
+</tbody>
+</table></div>
+<p>All production analog/mixed-signal IP is purchased; none is specified at transistor level in this package.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-05"><h1>05 — Physical design, timing, PDK and mask layout</h1>
+<p>Covers <strong>GPU-015</strong> Physical design · <strong>GPU-016</strong> Timing specification · <strong>GPU-017</strong> Process design kit · <strong>GPU-018</strong> Mask layout.
+Revision A · 2026-12-08</p>
+<h2>1. Process selection (GPU-017)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Product</th>
+<th>Process</th>
+<th>PDK</th>
+<th>Libraries</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATC-1 (primary)</td>
+<td>GlobalFoundries 180 nm MCU (GF180MCU)</td>
+<td>Open PDK (<code>gf180mcu</code> via open_pdks; version pinned by commit hash in <code>pdk.lock</code>)</td>
+<td><code>gf180mcu_fd_sc_mcu7t5v0</code> (logic), <code>…mcu9t5v0</code> (clock tree), <code>gf180mcu_fd_io</code> (pads), <code>gf180mcu_fd_ip_sram</code> (SRAM macros)</td>
+<td>Selected (volume 01 D2)</td>
+</tr>
+<tr>
+<td>ATC-1 (secondary)</td>
+<td>SkyWater 130 nm (SKY130)</td>
+<td>Open PDK</td>
+<td><code>sky130_fd_sc_hd</code>, OpenRAM SRAM</td>
+<td>Port kept compiling in CI</td>
+</tr>
+<tr>
+<td>ATC-1 (alternate)</td>
+<td>IHP 130 nm SG13</td>
+<td>Open PDK</td>
+<td>IHP open standard cells, SRAM</td>
+<td>Evaluated</td>
+</tr>
+<tr>
+<td>ATC-2 / production</td>
+<td>22–28 nm planar (ATC-2), N3-class FinFET (production)</td>
+<td>Foundry NDA PDK</td>
+<td>Foundry/IP vendor</td>
+<td>Not started</td>
+</tr>
+</tbody>
+</table></div>
+<p>Metal stack, wafer diameter (200 mm assumed for 180 nm class), and pad-pitch rules are those of the booked run and <strong>shall</strong> be confirmed in writing before floorplan freeze. The standard-cell names above end in <code>5v0</code> (5 V-rated devices); ATC-1 runs them at 3.3 V using the PDK's 3.3 V characterisation corners — confirm Liberty availability for all three corners in §3.</p>
+<h2>2. Area budget and floorplan (GPU-015)</h2>
+<h3>2.1 Budget (<code>models/gpu_model.py: atc1_area</code>)</h3>
+<p>Planning density 74 kGE/mm² placed (≈ 8.8 µm² per NAND2-equivalent at 7-track, 65 % utilisation); SRAM 10 µm²/bit including periphery.</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Block</th>
+<th style="text-align: right;">Logic (kGE)</th>
+<th style="text-align: right;">SRAM</th>
+<th style="text-align: right;">Area (mm²)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADAPT-16 (4 vector 48, 2 tensor 100, 4 dataflow 58, scalar 43, 2 geometry 33, sparse 38, 2 memory 31 kGE each)</td>
+<td style="text-align: right;">833</td>
+<td style="text-align: right;">30 KiB</td>
+<td style="text-align: right;">13.71</td>
+</tr>
+<tr>
+<td>CGPU-4 (4 clusters × 97, 2 matrix × 80, 2 RT × 15, crossbar 10 kGE)</td>
+<td style="text-align: right;">588</td>
+<td style="text-align: right;">30 KiB</td>
+<td style="text-align: right;">10.40</td>
+</tr>
+<tr>
+<td>Uncore (Ibex, JTAG, SPI, XMB, counters, clocks)</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">4 KiB</td>
+<td style="text-align: right;">1.14</td>
+</tr>
+<tr>
+<td><strong>Total cells + SRAM</strong></td>
+<td style="text-align: right;">1,481</td>
+<td style="text-align: right;">64 KiB</td>
+<td style="text-align: right;"><strong>25.26</strong></td>
+</tr>
+<tr>
+<td>Core area (6.5 mm die − 0.4 mm pad ring per side → 5.7 × 5.7 mm)</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">32.49</td>
+</tr>
+<tr>
+<td><strong>Fill</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>78 %</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The two cores do <strong>not</strong> have equal area: ADAPT spends ≈ 245 kGE more on routers, schedulers and per-tile control. That overhead <em>is</em> part of the hypothesis, so every result is reported both raw and normalised per mm² of the measured layout (ADAPT §11).</p>
+<blockquote>
+<p><strong>Revision B:</strong> this budget does not fit the shared-run slot; the two-die budget and density sensitivity are in volume 11 §2.</p>
+</blockquote>
+<h3>2.2 Floorplan (die 6,500 × 6,500 µm, origin lower-left)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Region</th>
+<th>x (µm)</th>
+<th>y (µm)</th>
+<th>Size (µm)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pad ring + seal ring</td>
+<td>0–6,500</td>
+<td>0–6,500</td>
+<td>400 wide each side</td>
+</tr>
+<tr>
+<td>Uncore + XMB controller (north strip, next to XMB pads)</td>
+<td>400–6,100</td>
+<td>5,600–6,100</td>
+<td>5,700 × 500</td>
+</tr>
+<tr>
+<td>ADAPT-16 (west)</td>
+<td>400–3,600</td>
+<td>400–5,600</td>
+<td>3,200 × 5,200</td>
+</tr>
+<tr>
+<td>CGPU-4 (east)</td>
+<td>3,600–6,100</td>
+<td>400–5,600</td>
+<td>2,500 × 5,200</td>
+</tr>
+</tbody>
+</table></div>
+<p>ADAPT tiles form a logical 4 × 4 mesh; physical rows and columns are sized to their largest tile (tensor tiles ≈ 1.4 mm², vector ≈ 0.75 mm²), so the grid is non-uniform. Routers sit at tile corners facing the channel; mesh links are routed on two dedicated metal layers with repeaters every 600 µm (<em>planning</em>). Power domains VDD_A / VDD_C / VDD_U are separate rings with no shared straps.</p>
+<h3>2.3 Flow</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Step</th>
+<th>Tool (open flow, LibreLane/OpenROAD)</th>
+<th>Output / check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthesis</td>
+<td>Yosys (+ sv2v or slang front-end for SystemVerilog)</td>
+<td>netlist; kGE report replaces §2.1</td>
+</tr>
+<tr>
+<td>Floorplan, I/O placement, PDN</td>
+<td>OpenROAD (ifp, ppl, pdngen)</td>
+<td>DEF with macros placed</td>
+</tr>
+<tr>
+<td>Placement</td>
+<td>RePlAce / DPL</td>
+<td>≤ 70 % local density</td>
+</tr>
+<tr>
+<td>CTS</td>
+<td>TritonCTS</td>
+<td>volume 04 §1.2 targets</td>
+</tr>
+<tr>
+<td>Global/detail route</td>
+<td>FastRoute / TritonRoute</td>
+<td>0 DRC from router</td>
+</tr>
+<tr>
+<td>STA</td>
+<td>OpenSTA, 3 corners (§3)</td>
+<td>WNS ≥ 0, WHS ≥ 0</td>
+</tr>
+<tr>
+<td>Power/IR</td>
+<td>OpenROAD PSM</td>
+<td>≤ 5 % static drop</td>
+</tr>
+<tr>
+<td>Fill, antenna</td>
+<td>KLayout fill deck, OpenROAD antenna repair</td>
+<td>density and antenna clean</td>
+</tr>
+<tr>
+<td>DRC</td>
+<td>KLayout and Magic with foundry decks</td>
+<td>0 violations</td>
+</tr>
+<tr>
+<td>LVS</td>
+<td>Netgen</td>
+<td>clean</td>
+</tr>
+<tr>
+<td>Equivalence</td>
+<td>Yosys eqy RTL ↔ post-route netlist</td>
+<td>proven</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Timing specification (GPU-016)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Corner</th>
+<th>Process</th>
+<th>Voltage</th>
+<th>Temp</th>
+<th>Clock</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SS</td>
+<td>slow-slow</td>
+<td>3.0 V</td>
+<td>125 °C</td>
+<td>40 MHz (25 ns)</td>
+<td>setup sign-off (R-04)</td>
+</tr>
+<tr>
+<td>TT</td>
+<td>typical</td>
+<td>3.3 V</td>
+<td>25 °C</td>
+<td>50 MHz (20 ns)</td>
+<td>target</td>
+</tr>
+<tr>
+<td>FF</td>
+<td>fast-fast</td>
+<td>3.6 V</td>
+<td>−40 °C</td>
+<td>—</td>
+<td>hold sign-off</td>
+</tr>
+</tbody>
+</table></div>
+<p>SDC essentials:</p>
+<pre><code class="language-tcl">create_clock -name core_clk -period 20.0 [get_ports clk_in]
+set_clock_uncertainty -setup 0.3 [get_clocks core_clk]
+set_clock_uncertainty -hold  0.1 [get_clocks core_clk]
+set_clock_transition 1.0 [get_clocks core_clk]
+create_generated_clock -name xm_clk -source [get_ports clk_in] -divide_by 1 [get_ports xm_clk]
+set_output_delay -max 8.0 -clock xm_clk [get_ports {xm_dq* xm_cs_n xm_we_n xm_ale}]
+set_input_delay  -max 8.0 -clock xm_clk [get_ports {xm_dq* xm_rdy}]
+create_clock -name tck -period 100.0 [get_ports tck]
+create_clock -name sck -period 40.0  [get_ports spi_sck]
+set_clock_groups -asynchronous -group core_clk -group tck -group sck
+set_timing_derate -early 0.95 ; set_timing_derate -late 1.05
+set_max_transition 1.5 [current_design]
+</code></pre>
+<p>Pipeline budget: BF16 FMA 3 stages, router 1 stage + link 1 stage, SRAM access 1 cycle registered. Any path not meeting 25 ns at SS gets a pipeline stage, never a multicycle exception, unless approved in the SDC review.</p>
+<h2>4. Pad ring (input to volume 06 §3)</h2>
+<blockquote>
+<p><strong>Revision B:</strong> each die uses the slot's 74-pad padframe (56 I/O + 18 supply); the lead-by-lead map is <a href="data/pinmap_atc1_revB.csv"><code>pinmap_atc1_revB.csv</code></a> (volume 11 §6). The Revision A ring below applies only to the alternate single-die route.</p>
+</blockquote>
+<p>88 pads, 22 per side, ≈ 250 µm pitch (full list in volume 06 §3):</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Side</th>
+<th>Signals</th>
+<th>Supplies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North</td>
+<td>XM_DQ[15:0] (16)</td>
+<td>VDDIO × 3, VSS × 3</td>
+</tr>
+<tr>
+<td>East</td>
+<td>XM_CLK, XM_CS_n, XM_WE_n, XM_ALE, XM_RDY, SPI × 4 (9)</td>
+<td>VDD_C × 8, VSS × 5</td>
+</tr>
+<tr>
+<td>South</td>
+<td>CLK_IN, RST_n, MODE[1:0], IRQ_OUT, TRIG_OUT, CLK_OBS, RO_OUT, GPIO[1:0] (10)</td>
+<td>VDD_U × 4, VDDIO × 3, VSS × 5</td>
+</tr>
+<tr>
+<td>West</td>
+<td>TCK, TMS, TDI, TDO, TRST_n (5)</td>
+<td>VDD_A × 8, VDDIO × 2, VSS × 7</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>40</strong></td>
+<td><strong>48</strong> (VDD_A 8, VDD_C 8, VDD_U 4, VDDIO 8, VSS 20)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Supplies of each core sit on the side nearest that core to keep IR drop and bond-wire inductance low. Final order lives in <code>constraints/pads.csv</code>.</p>
+<h2>5. Mask layout and tape-out deliverables (GPU-018)</h2>
+<p>On a shared run the foundry makes the masks from the merged GDS; the design team delivers:</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>atc1.gds</code> (GDSII; OASIS if requested) with seal ring, die ID text "ATC-1 rev A", alignment marks as per run rules</td>
+<td>Opens in KLayout; top cell name per run rules</td>
+</tr>
+<tr>
+<td>DRC report, foundry deck version</td>
+<td>0 violations (waivers only with foundry approval)</td>
+</tr>
+<tr>
+<td>LVS report</td>
+<td>clean</td>
+</tr>
+<tr>
+<td>Density/fill report</td>
+<td>within min/max per layer and window</td>
+</tr>
+<tr>
+<td>Antenna report</td>
+<td>clean</td>
+</tr>
+<tr>
+<td>Pad/bond diagram (PDF + CSV)</td>
+<td>matches volume 06 §3</td>
+</tr>
+<tr>
+<td>Netlist + SDC + SPEF + STA reports (3 corners)</td>
+<td>WNS/WHS ≥ 0</td>
+</tr>
+<tr>
+<td><code>pdk.lock</code>, tool versions, scripts</td>
+<td>reproduce GDS bit-for-bit from tagged source</td>
+</tr>
+</tbody>
+</table></div>
+<p>Production note: an N3-class product uses on the order of several dozen mask layers including EUV layers; masks are generated by the foundry after the customer's sign-off and a separate mask-data-prep review. The mask set is a major NRE line (volume 10).</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-06"><h1>06 — Fabrication and packaging</h1>
+<p>Covers <strong>GPU-019</strong> Fabrication specification · <strong>GPU-020</strong> Packaging design.
+Revision A · 2026-12-08</p>
+<h2>1. Fabrication route for ATC-1 (GPU-019)</h2>
+<h3>1.1 Supplier route and alternatives</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Route</th>
+<th>What the provider does</th>
+<th>What we do</th>
+<th>Status (Dec 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>wafer.space GF180MCU shared run</strong> (primary)</td>
+<td>Merges designs, foundry processing, returns diced dies</td>
+<td>GDS per volume 05 §5; packaging via third party</td>
+<td>Run 1 wafers delivered 2026; a Tiny Tapeout design confirmed functional; Run 2 open</td>
+</tr>
+<tr>
+<td>ChipFoundry (Caravel / OpenFrame harness, SKY130)</td>
+<td>Former Efabless shuttle programme</td>
+<td>Fit design in harness user area</td>
+<td>Continuing after Efabless closed (≈ Mar 2025)</td>
+</tr>
+<tr>
+<td>IHP open-PDK MPW (130 nm)</td>
+<td>Research shuttle</td>
+<td>GDS, IHP rules</td>
+<td>Periodic runs</td>
+</tr>
+<tr>
+<td>SkyWater direct MPW</td>
+<td>Commercial agreement</td>
+<td>GDS</td>
+<td>Requires contract</td>
+</tr>
+</tbody>
+</table></div>
+<p>Slot size, number of dies returned, schedule and price <strong>shall</strong> be confirmed in a written quote before RTL freeze; the design has a 20 mm² fallback (R-07).</p>
+<h3>1.2 Process flow (generic 180 nm CMOS, for understanding and incoming inspection)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Module</th>
+<th>Steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wafer preparation</td>
+<td>p-type Si substrate (200 mm assumed), clean, alignment marks</td>
+</tr>
+<tr>
+<td>FEOL</td>
+<td>Shallow-trench isolation → n-well / p-well implants → dual gate oxide (thin core, thick I/O) → poly gate pattern/etch → LDD implants → spacers → source/drain implants → anneal → silicide</td>
+</tr>
+<tr>
+<td>MOL</td>
+<td>Pre-metal dielectric, CMP, contact etch, tungsten plugs</td>
+</tr>
+<tr>
+<td>BEOL</td>
+<td>Metal 1…N with inter-metal dielectric and vias (aluminium-based interconnect typical of this class — confirm for the run), top thick metal for power, passivation, pad openings</td>
+</tr>
+<tr>
+<td>Wafer acceptance test (foundry)</td>
+<td>Process-control monitors in scribe: Vt, Idsat, sheet/contact resistance, capacitance</td>
+</tr>
+</tbody>
+</table></div>
+<p>The foundry owns recipes; none are specified here. The design team's control points are DRC/LVS-clean GDS, the run's design rules, and the measurements in §1.3.</p>
+<h3>1.3 Incoming quality checks (on received dies)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Check</th>
+<th>Sample</th>
+<th>Accept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual (20×–50× optical): scratches, chipped edges, pad damage</td>
+<td>100 % of dies to be packaged</td>
+<td>No cracks into seal ring; pads intact</td>
+</tr>
+<tr>
+<td>Die dimensions</td>
+<td>5 dies</td>
+<td>6.5 ± 0.05 mm per side (plus saw kerf tolerance per provider)</td>
+</tr>
+<tr>
+<td>Ring-oscillator frequency (after packaging)</td>
+<td>100 %</td>
+<td>logged; used for process binning (volume 09)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Production fabrication (reference)</h2>
+<p>N3-class FinFET (or GAA at 2 nm class) at a leading-edge foundry; 300 mm wafers; dozens of mask layers with EUV for critical layers; 15+ copper metal layers; full wafer sort with probe cards at 2 temperatures; bump (Cu pillar / micro-bump) at the foundry or OSAT. Wafer price is an <strong>assumption</strong> in volume 10 (USD 17–23 k sensitivity range).</p>
+<h2>3. ATC-1 packaging (GPU-020)</h2>
+<h3>3.1 Alternatives</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Option</th>
+<th>Cost (20–100 parts)</th>
+<th>Electrical</th>
+<th>Bench use</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chip-on-board (die glued and wire-bonded to ATB-1)</td>
+<td>lowest</td>
+<td>best (short bonds)</td>
+<td>one die per board</td>
+<td>First 3 bring-up boards</td>
+</tr>
+<tr>
+<td><strong>QFN-88 plastic or air-cavity, wire-bonded</strong></td>
+<td>low</td>
+<td>good</td>
+<td>socketed → many dies per board</td>
+<td><strong>Production of 50–100 test parts</strong></td>
+</tr>
+<tr>
+<td>Ceramic PGA/CQFP open-cavity</td>
+<td>high</td>
+<td>good</td>
+<td>probe access to die</td>
+<td>5 parts for failure analysis</td>
+</tr>
+<tr>
+<td>Flip-chip BGA</td>
+<td>high NRE (bump + substrate)</td>
+<td>best</td>
+<td>—</td>
+<td>Rejected for 180 nm test chip</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 QFN-88 specification</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body</td>
+<td>10.0 × 10.0 mm, 0.85–0.90 mm thick</td>
+</tr>
+<tr>
+<td>Lead pitch</td>
+<td>0.4 mm, 22 leads per side</td>
+</tr>
+<tr>
+<td>Exposed paddle</td>
+<td>≥ 7.0 × 7.0 mm, connected to VSS (board ground)</td>
+</tr>
+<tr>
+<td>Die attach</td>
+<td>conductive epoxy to paddle</td>
+</tr>
+<tr>
+<td>Bond wire</td>
+<td>25 µm (1 mil) Au (Cu acceptable if pad metallurgy qualified); max length 3.0 mm; one wire per pad (the 48 supply/ground pads give 48 parallel supply and return wires)</td>
+</tr>
+<tr>
+<td>Down-bonds</td>
+<td>VSS pads may down-bond to paddle ring</td>
+</tr>
+<tr>
+<td>Mould / lid</td>
+<td>standard mould compound; 5 parts air-cavity with lid for FA</td>
+</tr>
+<tr>
+<td>Marking</td>
+<td>"ATC-1 A" + lot + die serial (laser)</td>
+</tr>
+<tr>
+<td>Moisture sensitivity</td>
+<td>MSL 3 (bake before reflow if exposed)</td>
+</tr>
+<tr>
+<td>Bond diagram</td>
+<td>pad <em>n</em> → lead <em>n</em>, one-to-one, pin 1 = north-west corner, counter-clockwise; generated from <code>constraints/pads.csv</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.3 Pin list (QFN lead = die pad number)</h3>
+<blockquote>
+<p><strong>Revision B:</strong> superseded by the machine-readable <a href="data/pinmap_atc1_revB.csv"><code>pinmap_atc1_revB.csv</code></a> (74 bonded leads, corner leads open; volume 11 §6–7). The table below is the Revision A single-die map.</p>
+</blockquote>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Leads</th>
+<th>Side</th>
+<th>Assignment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–22</td>
+<td>North (W→E)</td>
+<td>VSS, VDDIO, XM_DQ0–3, VSS, VDDIO, XM_DQ4–7, XM_DQ8–11, VSS, VDDIO, XM_DQ12–15</td>
+</tr>
+<tr>
+<td>23–44</td>
+<td>East (N→S)</td>
+<td>XM_CLK, XM_CS_n, XM_WE_n, XM_ALE, XM_RDY, VSS, VDD_C ×4, SPI_SCK, SPI_CS_n, SPI_MOSI, SPI_MISO, VSS ×2, VDD_C ×4, VSS ×2</td>
+</tr>
+<tr>
+<td>45–66</td>
+<td>South (E→W)</td>
+<td>VSS, VDD_U ×2, CLK_IN, VSS, VDDIO, RST_n, MODE0, MODE1, IRQ_OUT, TRIG_OUT, VDDIO, CLK_OBS, RO_OUT, GPIO0, GPIO1, VDDIO, VDD_U ×2, VSS ×3</td>
+</tr>
+<tr>
+<td>67–88</td>
+<td>West (S→N)</td>
+<td>VSS ×2, VDD_A ×4, TCK, TMS, TDI, TDO, TRST_n, VSS ×2, VDDIO ×2, VDD_A ×4, VSS ×3</td>
+</tr>
+</tbody>
+</table></div>
+<p>Counts by function equal volume 05 §4 (signals 40; VDD_A 8, VDD_C 8, VDD_U 4, VDDIO 8, VSS 20). CLK_IN sits between VSS and VDDIO to give the clock a quiet return path.</p>
+<h2>4. Production package (CGPU-P / ADAPT-P reference)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value (<em>planning</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Flip-chip BGA, monolithic die, organic ABF build-up substrate</td>
+</tr>
+<tr>
+<td>Die bumps</td>
+<td>Cu pillar, ≈ 130–150 µm pitch region array</td>
+</tr>
+<tr>
+<td>Substrate</td>
+<td>≈ 50 × 50 mm, build-up layers per OSAT design rules, embedded/land-side capacitors under the core rail</td>
+</tr>
+<tr>
+<td>Balls</td>
+<td>≈ 3,000+ at 0.8–1.0 mm pitch</td>
+</tr>
+<tr>
+<td>Underfill</td>
+<td>capillary underfill</td>
+</tr>
+<tr>
+<td>Lid / TIM1</td>
+<td>Ni-plated Cu lid; indium or high-conductivity polymer TIM1</td>
+</tr>
+<tr>
+<td>Alternative (data-centre variant)</td>
+<td>2.5-D interposer (CoWoS-class) with 4–8 HBM3E/HBM4 stacks</td>
+</tr>
+<tr>
+<td>Qualification</td>
+<td>volume 09 §6</td>
+</tr>
+</tbody>
+</table></div><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-07"><h1>07 — PCB engineering, bill of materials and thermal engineering</h1>
+<p>Covers <strong>GPU-021</strong> PCB engineering · <strong>GPU-022</strong> Bill of materials · <strong>GPU-023</strong> Thermal engineering.
+Revision A · 2026-12-08</p>
+<h2>1. ATB-1 bring-up and measurement board (GPU-021)</h2>
+<h3>1.1 Functions</h3>
+<ol>
+<li>Hold one ATC-1 in a QFN-88 socket (or chip-on-board variant).</li>
+<li>Supply VDD_A, VDD_C, VDD_U independently, adjustable 2.7–3.6 V, each with a 20-bit current/voltage/energy monitor.</li>
+<li>Emulate external memory (XMB) with programmable latency and bandwidth.</li>
+<li>Provide clock (1–100 MHz programmable), JTAG, SPI and triggers from one USB-C link.</li>
+<li>Expose scope points: TRIG_OUT, CLK_OBS, RO_OUT, rails (Kelvin sense).</li>
+</ol>
+<h3>1.2 Block diagram</h3>
+<pre><code>USB-C ─► RP2350 controller ─┬─ JTAG (PIO) ─────────────► ATC-1 socket
+ 5 V                        ├─ SPI ────────────────────► ATC-1
+  │                         ├─ I²C: clock gen, DAC, 3 × power monitors, temp sensor
+  │                         └─ SPI config ─► ECP5 FPGA ◄─ XMB 16-bit ─► ATC-1
+  ▼                                               └─ 16-bit SDR SDRAM (32 MB)
+ buck 5→3.8 V ─► LDO VDD_A ┐  shunt + monitor
+               ─► LDO VDD_C ├─ shunt + monitor ─► ATC-1 supply pads (Kelvin sensed)
+               ─► LDO VDD_U ┘  shunt + monitor
+               ─► LDO 3.3 V VDDIO, FPGA 1.1 V / 2.5 V / 3.3 V
+</code></pre>
+<h3>1.3 Stack-up and fabrication</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Size</td>
+<td>120 × 100 mm, 4 × M3 mounting holes</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>4: L1 signal/components, L2 solid GND, L3 power planes (split per rail), L4 signal</td>
+</tr>
+<tr>
+<td>Material</td>
+<td>FR-4, Tg ≥ 170 °C, 1.6 mm finished</td>
+</tr>
+<tr>
+<td>Copper</td>
+<td>1 oz outer (after plating), 1 oz inner</td>
+</tr>
+<tr>
+<td>Finish</td>
+<td>ENIG (flat pads for the fine-pitch socket and QFN)</td>
+</tr>
+<tr>
+<td>Min track/space</td>
+<td>0.10 / 0.10 mm; via 0.3 mm drill / 0.6 mm pad</td>
+</tr>
+<tr>
+<td>Impedance</td>
+<td>50 Ω single-ended on XMB, clock and SPI (controlled, ±10 %)</td>
+</tr>
+<tr>
+<td>Solder mask / silk</td>
+<td>green / white; rail names and test-point labels on silk</td>
+</tr>
+<tr>
+<td>Class</td>
+<td>IPC-6012 Class 2; IPC-A-610 Class 2 assembly</td>
+</tr>
+</tbody>
+</table></div>
+<h3>1.4 Layout rules</h3>
+<ul>
+<li>XMB: 21 nets length-matched to ±5 mm to XM_CLK; 33 Ω series resistors at the driver end of each direction (source termination at 50 MHz).</li>
+<li>CLK_IN: from clock generator through 33 Ω, guarded by GND both sides, no vias except at ends; SMA alternative input via 0 Ω option.</li>
+<li>Each DUT rail: shunt 0.1 Ω 0.1 % (I² = 2.5 µW at 5 mA; 5 mV at 50 mA) in the high side; Kelvin sense lines from socket pads back to LDO feedback and monitor inputs.</li>
+<li>Decoupling at the socket: per supply pad group 100 nF 0402 + 1 µF 0603, plus 10 µF bulk per rail; decoupling current is outside the measured window only if placed after the shunt — <strong>all DUT decoupling is after the shunt</strong>, so energy integrates correctly over windows ≫ RC time constants (≈ 10 µs).</li>
+<li>Power sequencing (controller-enforced): VDDIO → VDD_U → VDD_A/VDD_C → release RST_n after 10 ms; reverse on power-down.</li>
+</ul>
+<h3>1.5 Memory emulator (FPGA)</h3>
+<p>ECP5 runs an SDRAM controller at 100 MHz and an XMB target at the DUT's 50 MHz <code>XM_CLK</code>. Registers set read latency (0–255 cycles via XM_RDY), bandwidth throttle (1/1 … 1/16 of cycles), and a traffic log (bytes read/written) used as ground truth against on-chip counters. Bitstream built with the open Yosys/nextpnr-ecp5 flow.</p>
+<h2>2. CGPU-P / ADAPT-P graphics card (reference)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Item</th>
+<th>Value (<em>planning</em>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Form factor</td>
+<td>PCIe CEM, full height, ≈ 300 mm long, triple-slot cooler</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>PCIe 5.0 × 16, hard-gold fingers, card thickness at edge per CEM</td>
+</tr>
+<tr>
+<td>Power input</td>
+<td>slot (≤ 75 W) + one 12V-2×6 connector (rated 600 W)</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>14, high-density with back-drilled PCIe vias</td>
+</tr>
+<tr>
+<td>Material</td>
+<td>mid/low-loss laminate (Df ≤ 0.008 at 10 GHz class) for PCIe 5.0 and GDDR7 regions</td>
+</tr>
+<tr>
+<td>Impedances</td>
+<td>PCIe 85 Ω differential; DisplayPort/HDMI 100 Ω differential; GDDR7 single-ended per memory-vendor guide</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>12 × GDDR7 32-bit devices around the package, single-sided</td>
+</tr>
+<tr>
+<td>Core VRM</td>
+<td>10 phases, smart power stages, digital controller; plus memory (3 phases) and auxiliary rails</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>3 × DisplayPort 2.1, 1 × HDMI 2.1</td>
+</tr>
+<tr>
+<td>Board management</td>
+<td>microcontroller for fan control, telemetry, firmware update; signed firmware</td>
+</tr>
+</tbody>
+</table></div>
+<h2>3. Bill of materials — ATB-1 (GPU-022)</h2>
+<p>Part examples are representative families; buyers <strong>shall</strong> confirm availability, lifecycle and price. Costs are <em>assumptions</em> for 20-board builds.</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>#</th>
+<th style="text-align: right;">Qty</th>
+<th>Function</th>
+<th>Example part / family</th>
+<th style="text-align: right;">Est. unit USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">1</td>
+<td>Device under test</td>
+<td>ATC-1 in QFN-88</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">1</td>
+<td>Test socket</td>
+<td>QFN-88 10 × 10 mm 0.4 mm open-top / clamshell, pogo contacts</td>
+<td style="text-align: right;">350</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">1</td>
+<td>Controller MCU</td>
+<td>Raspberry Pi RP2350 + 16 MB QSPI flash (W25Q128-class) + 12 MHz crystal</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">1</td>
+<td>Memory-emulator FPGA</td>
+<td>Lattice ECP5 LFE5U-25F (CABGA-256) + SPI config flash</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">1</td>
+<td>Emulator memory</td>
+<td>256 Mb × 16 SDR SDRAM (W9825G6KH-class)</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align: right;">1</td>
+<td>Clock generator</td>
+<td>Si5351A-class I²C programmable, 25 MHz crystal</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>7</td>
+<td style="text-align: right;">3</td>
+<td>DUT rail regulators</td>
+<td>1 A low-noise adjustable LDO</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align: right;">1</td>
+<td>Rail margining DAC</td>
+<td>MCP4728-class quad 12-bit I²C DAC (injects into LDO feedback)</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>9</td>
+<td style="text-align: right;">3</td>
+<td>Power monitors</td>
+<td>TI INA228-class 20-bit, I²C, energy accumulator</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align: right;">3</td>
+<td>Shunts</td>
+<td>0.1 Ω, 0.1 %, 0805, low TCR</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>11</td>
+<td style="text-align: right;">1</td>
+<td>Pre-regulator</td>
+<td>5 V → 3.8 V synchronous buck, 2 A</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>12</td>
+<td style="text-align: right;">4</td>
+<td>Fixed LDOs</td>
+<td>3.3 V VDDIO; FPGA 1.1 V, 2.5 V, 3.3 V</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>13</td>
+<td style="text-align: right;">1</td>
+<td>Temperature sensor</td>
+<td>TMP117-class ±0.1 °C, near socket</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>14</td>
+<td style="text-align: right;">1</td>
+<td>USB-C receptacle + ESD array + CC resistors</td>
+<td>USB 2.0 data, 5 V/3 A sink</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>15</td>
+<td style="text-align: right;">3</td>
+<td>SMA edge connectors</td>
+<td>TRIG_OUT, CLK_OBS, external clock in</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>16</td>
+<td style="text-align: right;">1</td>
+<td>JTAG header</td>
+<td>2 × 5, 1.27 mm (external probe option)</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>17</td>
+<td style="text-align: right;">~120</td>
+<td>Passives</td>
+<td>0402/0603 R and C, ferrite beads</td>
+<td style="text-align: right;">0.02</td>
+</tr>
+<tr>
+<td>18</td>
+<td style="text-align: right;">21 + 3</td>
+<td>Series resistors</td>
+<td>33 Ω 0402 (XMB, clock, SPI)</td>
+<td style="text-align: right;">0.01</td>
+</tr>
+<tr>
+<td>19</td>
+<td style="text-align: right;">12</td>
+<td>Test points + LEDs</td>
+<td>rail sense, status</td>
+<td style="text-align: right;">0.1</td>
+</tr>
+<tr>
+<td>20</td>
+<td style="text-align: right;">1</td>
+<td>PCB</td>
+<td>§1.3, ENIG, 4 layers</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td><strong>Board without socket/DUT</strong> (sum of rows 3–20)</td>
+<td></td>
+<td style="text-align: right;"><strong>≈ 104</strong></td>
+</tr>
+<tr>
+<td></td>
+<td style="text-align: right;"></td>
+<td><strong>Board with socket</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>≈ 454</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Assembly: one-side SMT + hand-placed socket; X-ray inspection of the ECP5 BGA on the first 3 boards.</p>
+<h2>4. Thermal engineering (GPU-023)</h2>
+<h3>4.1 ATC-1</h3>
+<p>Dissipation ≤ 0.46 W (volume 04 §2.1). A QFN-88 with exposed paddle soldered to ground pour has θJA on the order of 25–35 K/W (<em>planning</em>; confirm with package datasheet) → junction rise ≤ 16 K. <strong>No heatsink.</strong> For socketed parts the paddle contact is through the socket; temperature is logged by the TMP117 and the bench limits ambient to 25 ± 2 °C during measurements. Corner tests (−40 / 125 °C) use a thermal-forcing head over the socket.</p>
+<h3>4.2 CGPU-P / ADAPT-P (270 W die, 350 W board)</h3>
+<p>Required θJA ≤ 0.167 K/W for the die at 90 °C junction / 45 °C in-case air (volume 04 §2.3).</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Resistance element</th>
+<th style="text-align: right;">Budget (K/W)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Junction → lid (incl. TIM1)</td>
+<td style="text-align: right;">0.030</td>
+</tr>
+<tr>
+<td>Lid → cold plate (TIM2, phase-change pad or paste)</td>
+<td style="text-align: right;">0.020</td>
+</tr>
+<tr>
+<td>Vapour chamber + fin stack → air at full fan speed</td>
+<td style="text-align: right;">0.080</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>0.130</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>At 270 W: ΔT = 35 K → Tj ≈ 80 °C at 45 °C inlet, 10 °C margin to the 90 °C limit. Average power density 270 W / 600 mm² = 0.45 W/mm²; hot-spots up to 2× are handled by the vapour chamber's spreading. Memory devices: case temperature within GDDR7 datasheet limits via thermal pads to the cooler base plate. Fans: three 90 mm axial, PWM, zero-RPM below 55 °C; acoustic goal ≤ 38 dBA at 350 W (<em>goal</em>). Option SKU: 360 mm liquid AIO.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-08"><h1>08 — Firmware, driver and compiler architecture</h1>
+<p>Covers <strong>GPU-024</strong> Firmware · <strong>GPU-025</strong> Driver architecture, plus the ADAPT graph compiler and temporal-adaptivity runtime that the ADAPT proposal depends on.
+Revision A · 2026-12-08</p>
+<h2>1. Layering (ATC-1)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Layer</th>
+<th>Runs on</th>
+<th>Language</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host library <code>atc</code></td>
+<td>PC (Linux/macOS/Windows)</td>
+<td>Python 3.11+</td>
+<td>device discovery, load/run kernels, counters, energy, benchmark harness</td>
+</tr>
+<tr>
+<td>Board firmware</td>
+<td>RP2350 on ATB-1</td>
+<td>C (Pico SDK) or Rust</td>
+<td>USB protocol, JTAG/SPI bridging, rail control and sequencing, 1 kHz telemetry, FPGA configuration</td>
+</tr>
+<tr>
+<td>Memory-emulator gateware</td>
+<td>ECP5</td>
+<td>Verilog</td>
+<td>XMB target, SDRAM controller, latency/bandwidth throttle, traffic log</td>
+</tr>
+<tr>
+<td>Uncore runtime</td>
+<td>Ibex in ATC-1</td>
+<td>C (RV32IMC, ≤ 3 KiB)</td>
+<td>command loop, kernel launch, counter snapshot, MBIST trigger, XMB self-test</td>
+</tr>
+<tr>
+<td>ADAPT compiler</td>
+<td>PC</td>
+<td>MLIR (C++/Python bindings)</td>
+<td>graph → placement → routes → 48-bit configs</td>
+</tr>
+<tr>
+<td>CGPU toolchain</td>
+<td>PC</td>
+<td>LLVM RISC-V + Vortex runtime, OpenCL via POCL</td>
+<td>kernels → RV32 SIMT binaries with BF16 intrinsics</td>
+</tr>
+</tbody>
+</table></div>
+<h2>2. Firmware (GPU-024)</h2>
+<h3>2.1 Board firmware state machine</h3>
+<p><code>OFF → IO_ON (VDDIO) → UNCORE_ON (VDD_U) → CORES_ON (VDD_A, VDD_C) → RESET_RELEASED → READY ⇄ RUNNING → FAULT</code></p>
+<ul>
+<li>Over-current trip per rail: 300 mA (<em>planning</em>) for 1 ms → <code>FAULT</code>, all rails off in reverse order.</li>
+<li>Telemetry frame (1 kHz, USB bulk): timestamp µs, V/I/P for 3 DUT rails, energy accumulators, DUT temperature, TRIG_OUT edge count.</li>
+<li>Energy window: the INA228 accumulators are cleared on TRIG_OUT rising edge and latched on falling edge (RP2350 GPIO interrupt, &lt; 2 µs latency); the kernel brackets its measured region with TRIG_OUT.</li>
+</ul>
+<h3>2.2 Host ↔ board protocol (USB vendor class)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Command</th>
+<th>Payload</th>
+<th>Reply</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PWR_SET</code></td>
+<td>rail, mV</td>
+<td>measured mV</td>
+</tr>
+<tr>
+<td><code>CLK_SET</code></td>
+<td>Hz</td>
+<td>achieved Hz</td>
+</tr>
+<tr>
+<td><code>JTAG_SHIFT</code></td>
+<td>IR/DR bits</td>
+<td>TDO bits</td>
+</tr>
+<tr>
+<td><code>MEM_WRITE</code> / <code>MEM_READ</code></td>
+<td>DUT address, bytes (via SPI target, 25 MHz)</td>
+<td>ack / bytes</td>
+</tr>
+<tr>
+<td><code>EMU_CFG</code></td>
+<td>latency, throttle</td>
+<td>ack</td>
+</tr>
+<tr>
+<td><code>RUN</code></td>
+<td>mode (ADAPT/CGPU), entry</td>
+<td>cycles, energy per rail, counters block</td>
+</tr>
+<tr>
+<td><code>TELEMETRY_STREAM</code></td>
+<td>on/off</td>
+<td>1 kHz frames</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.3 Uncore runtime</h3>
+<p>Polls a mailbox in boot SRAM; commands: <code>LAUNCH_ADAPT(cfg_ptr)</code>, <code>LAUNCH_CGPU(entry, grid)</code>, <code>SNAPSHOT_COUNTERS</code>, <code>MBIST(core)</code>, <code>XMB_TEST(pattern)</code>. Loaded by JTAG/SPI at power-up (R-10: no ROM, no flash on die).</p>
+<h2>3. Driver architecture (GPU-025)</h2>
+<h3>3.1 ATC-1 host library (<code>atc</code>)</h3>
+<pre><code class="language-python">import atc
+dev = atc.open()                               # first ATB-1 on USB
+dev.power(vdd_a=3.3, vdd_c=3.3, vdd_u=3.3); dev.clock(50e6)
+dev.emulator(latency_cycles=40, throttle=1)    # sweep to set the ridge point
+prog = atc.adapt.compile(&quot;kernels/xpbd_cloth.mlir&quot;, mesh=(4, 4))
+r = dev.run(prog, inputs={&quot;x&quot;: x0})            # -&gt; cycles, energy_j per rail, counters, outputs
+print(r.flops / r.energy_j[&quot;VDD_A&quot;] / 1e9, &quot;GFLOP/J&quot;)
+</code></pre>
+<h3>3.2 Production references (outline)</h3>
+<p>Linux DRM kernel driver (memory manager, command submission rings, power management, display), Mesa user-mode drivers for Vulkan and OpenCL/compute, firmware for the on-die power controller and display engine, secure boot chain with signed firmware images and a hardware root of trust. The ADAPT-P driver adds a placement/routing service in user mode backed by the same compiler.</p>
+<h2>4. ADAPT graph compiler</h2>
+<h3>4.1 Pipeline</h3>
+<ol>
+<li><strong>Front end</strong> — MLIR <code>linalg</code>/<code>scf</code> from a Python DSL, or a hand-built kernel graph.</li>
+<li><strong>Graph extraction</strong> — G = (V, E): operations and dependencies (ADAPT §5).</li>
+<li><strong>Partitioning</strong> — classify each op to a tile type (vector, tensor, scalar, geometry, dataflow, sparse, memory) by pattern; split graphs larger than one tile's 64-instruction capacity.</li>
+<li><strong>Placement</strong> φ: V → P — minimise J = αT + βE + γD (δA is fixed for given hardware) with simulated annealing (default) or an ILP for graphs ≤ 200 nodes; T from a list-scheduling estimate, D = Σ flits × hops, E from per-op and per-hop energy tables calibrated on silicon.</li>
+<li><strong>Routing</strong> — XY routes; check each link's token rate ≤ 1 flit/cycle per VC; reroute by perturbing placement if over capacity.</li>
+<li><strong>Scheduling</strong> — static order within tile; tokens fire dynamically.</li>
+<li><strong>Encoding</strong> — 48-bit words (volume 03 §2.1) + memory-tile stream descriptors.</li>
+<li><strong>Verification</strong> — the compiled graph is executed on the Python reference interpreter and on Verilator before silicon; outputs must match bit-for-bit (BF16 FMA model from SoftFloat).</li>
+</ol>
+<p>Weights α, β, γ normalise units by dividing each term by its value for a naive (row-major) placement, so J = 1 is the baseline.</p>
+<h3>4.2 Alternatives considered</h3>
+<p>TVM (strong for tensors, weak for irregular graphs), Halide (schedules but not spatial placement), custom C++ (fast start, poor reuse), <strong>MLIR</strong> (dialects for both CGPU lowering and ADAPT spatial lowering; CIRCT ties into hardware generation). SPADA's formal routing semantics (volume 01 §3.3) are adopted as the correctness reference for asynchronous routes.</p>
+<h2>5. Temporal-adaptivity runtime</h2>
+<p>For each subsystem <em>i</em> (render, contact solver, animation, physics, crowd, strategy, distant environment) the runtime selects</p>
+<p>Δtᵢ = min( Δtᵢᵉʳʳ, Δtᵢˢᵗᵃᵇ, Δtᵢᶜᵒᵘᵖ, deadlineᵢ ),</p>
+<p>where Δtᵢᵉʳʳ = max{Δt : ε̂ᵢ(Δt) ≤ εᵢᵐᵃˣ} from an embedded error estimator (step-doubling or a lower-order embedded pair), Δtᵢˢᵗᵃᵇ is the stability limit (CFL-type for explicit integrators), and Δtᵢᶜᵒᵘᵖ bounds the step of any subsystem coupled to a faster one (contact ↔ physics). The source's illustrative rates (rendering 1,020 Hz, contact 500 Hz, animation 120 Hz, physics 120 Hz, crowd 30 Hz, strategy 10 Hz, distant 1 Hz) are initial <em>targets</em>; this programme renders at 1,000 Hz (volume 01 A8). Benchmarks report achieved rates, error against a fixed-small-step reference, and tail latency.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-09"><h1>09 — Verification, manufacturing test, yield and reliability</h1>
+<p>Covers <strong>GPU-026</strong> Verification · <strong>GPU-027</strong> Manufacturing testing · <strong>GPU-028</strong> Yield engineering · <strong>GPU-029</strong> Reliability engineering, plus the benchmark protocol that decides the ADAPT gate (volume 01 §5).
+Revision A · 2026-12-08</p>
+<h2>1. Verification plan (GPU-026)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Level</th>
+<th>Method</th>
+<th>Tools</th>
+<th>Closure criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arithmetic</td>
+<td>BF16 FMA, FP32 add, intersection vs. golden models; all rounding/special cases + 10⁸ random vectors</td>
+<td>Berkeley SoftFloat / TestFloat as golden, cocotb, Verilator</td>
+<td>0 mismatches; corner list 100 % hit</td>
+</tr>
+<tr>
+<td>Router / NoC</td>
+<td>Formal: no deadlock under XY + 2 VCs, no flit loss/duplication, credit conservation; random traffic sims</td>
+<td>SymbiYosys, cocotb</td>
+<td>all properties proven (k-induction); 10⁷ random flits</td>
+</tr>
+<tr>
+<td>Tile</td>
+<td>Directed + constrained-random per opcode; dataflow firing rule properties</td>
+<td>cocotb</td>
+<td>functional coverage ≥ 95 % (opcode × operand source × destination mask)</td>
+</tr>
+<tr>
+<td>ADAPT mesh</td>
+<td>Compiled kernels vs. Python reference interpreter</td>
+<td>Verilator</td>
+<td>bit-exact outputs on the full benchmark suite</td>
+</tr>
+<tr>
+<td>CGPU</td>
+<td>RISC-V compliance for RV32IMF subset; Vortex regression suite; BF16 custom ops</td>
+<td>riscv-arch-test (RISCOF), Vortex tests</td>
+<td>all pass</td>
+</tr>
+<tr>
+<td>Uncore / top</td>
+<td>JTAG, SPI, XMB protocol, boot sequence, MODE pins, counters</td>
+<td>cocotb with board models</td>
+<td>all pass</td>
+</tr>
+<tr>
+<td>Gate level</td>
+<td>Post-route netlist with SDF, SS and FF corners, boot + 3 kernels</td>
+<td>Verilator/Icarus with SDF</td>
+<td>identical outputs, no X</td>
+</tr>
+<tr>
+<td>Equivalence</td>
+<td>RTL ↔ synthesised ↔ post-route netlist</td>
+<td>Yosys eqy</td>
+<td>proven</td>
+</tr>
+<tr>
+<td>FPGA (AFP-1a)</td>
+<td>Full suite at 25–50 MHz on hardware</td>
+<td>volume 03 §6</td>
+<td>cycle counts equal to RTL simulation</td>
+</tr>
+<tr>
+<td>NAND chain</td>
+<td>NAND-only netlists ≡ RTL (volume 03 §4.1)</td>
+<td>Yosys equiv</td>
+<td>proven</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sign-off checklist (tape-out blocking): all rows closed · STA clean at 3 corners · DRC/LVS/antenna clean · IR drop within budget · pad/bond diagram reviewed against package house drawing · <code>pdk.lock</code> reproducible build.</p>
+<h2>2. Benchmark protocol (decides the ADAPT gate)</h2>
+<h3>2.1 Kernels (ATC-1 scale versions of ADAPT §11)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>#</th>
+<th>Source workload</th>
+<th>ATC-1 kernel</th>
+<th>Dominant tiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K1</td>
+<td>2,000 animated characters</td>
+<td>Linear-blend skinning, 256 vertices × 4 bones</td>
+<td>vector, tensor</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>Cloth</td>
+<td>XPBD, 16 × 16 particle grid, 10 iterations</td>
+<td>dataflow, vector</td>
+</tr>
+<tr>
+<td>K3</td>
+<td>Environmental destruction</td>
+<td>64 convex fragments: broad-phase (grid) + narrow-phase</td>
+<td>sparse, geometry</td>
+</tr>
+<tr>
+<td>K4</td>
+<td>8 × 8 km environment</td>
+<td>Uniform-grid spatial queries over 1,024 objects</td>
+<td>memory, sparse</td>
+</tr>
+<tr>
+<td>K5</td>
+<td>Crowd behaviour</td>
+<td>256 boids + BFS on a 1,024-node navigation graph</td>
+<td>scalar, sparse</td>
+</tr>
+<tr>
+<td>K6</td>
+<td>Ray-traced lighting</td>
+<td>64 × 64 px, 1 spp, 512-triangle BVH, Lambert shading</td>
+<td>geometry, vector</td>
+</tr>
+<tr>
+<td>K7</td>
+<td>1,000 Hz frame</td>
+<td>K1 + K2 + K6 composed with a per-frame deadline</td>
+<td>all</td>
+</tr>
+<tr>
+<td>µ1–µ4</td>
+<td>Micro</td>
+<td>GEMM 64 × 64 BF16; SpMV (CSR); STREAM copy; z = (ab + cd)(e + f) chain</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each kernel is written once at algorithm level and compiled for both cores (ADAPT compiler, CGPU OpenCL); hand-tuning budget is equal (≤ 2 engineer-days per kernel per core) and logged.</p>
+<h3>2.2 Measurement</h3>
+<ul>
+<li>Same die, same clock (50 MHz), same voltage (3.3 V), same emulator latency/throttle setting; ambient 25 ± 2 °C.</li>
+<li>30 runs per configuration; report median and 99th percentile of cycles, energy per rail (INA228 window on TRIG_OUT), external bytes (emulator log, cross-checked with on-chip counters), and numerical error vs. FP64 reference.</li>
+<li>Normalised metrics: throughput/mm² (measured layout area), throughput/W, bytes/FLOP.</li>
+<li>Sweep emulator ridge 16 → 256 FLOP/B to show sensitivity.</li>
+<li>At least 3 dies from different wafer positions; report die-to-die spread.</li>
+</ul>
+<h2>3. Manufacturing test (GPU-027)</h2>
+<h3>3.1 Design-for-test</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Feature</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scan</td>
+<td>Full-scan mux-D, 8 chains, MODE = 11 selects scan; chains through JTAG user data registers (no extra pins)</td>
+</tr>
+<tr>
+<td>ATPG</td>
+<td>Open-source ATPG (e.g. Fault) on the post-synthesis netlist; target stuck-at coverage ≥ 95 %, transition ≥ 80 %</td>
+</tr>
+<tr>
+<td>Memory BIST</td>
+<td>March C− (10N) on every SRAM macro, controller per core, results in counters</td>
+</tr>
+<tr>
+<td>IDs</td>
+<td>JTAG IDCODE and system-control chip ID <code>0x41544301</code></td>
+</tr>
+<tr>
+<td>Monitors</td>
+<td>Ring oscillator per core + uncore, selectable to RO_OUT</td>
+</tr>
+</tbody>
+</table></div>
+<h3>3.2 Socketed test flow (per packaged part)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Step</th>
+<th>Test</th>
+<th>Limits (<em>planning</em>, refined after first 10 parts)</th>
+<th>Fail bin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0</td>
+<td>Continuity/opens-shorts via pad ESD diodes, −100 µA forced</td>
+<td>0.2–0.9 V</td>
+<td>F1</td>
+</tr>
+<tr>
+<td>T1</td>
+<td>Static IDDQ per rail, clocks stopped, 3.3 V, 25 °C</td>
+<td>&lt; 1 mA per rail</td>
+<td>F2</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>JTAG IDCODE, chip ID register</td>
+<td>exact</td>
+<td>F3</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Scan shift + ATPG patterns at 10 MHz</td>
+<td>0 mismatches</td>
+<td>F3</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>MBIST March C− all macros</td>
+<td>pass</td>
+<td>F4</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Functional suite at 25 MHz, 3.3 V</td>
+<td>bit-exact</td>
+<td>F5</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Functional suite at 50 MHz, 3.3 V</td>
+<td>bit-exact</td>
+<td>bin</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Shmoo: 2.7–3.6 V (0.1 V steps) × 10–80 MHz (5 MHz steps)</td>
+<td>logged</td>
+<td>—</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Ring-oscillator frequencies</td>
+<td>logged</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bins: <strong>B1</strong> pass T6 (≥ 50 MHz at 3.3 V) — benchmark parts; <strong>B2</strong> pass at 40–50 MHz; <strong>B3</strong> functional &lt; 40 MHz — debug only. Estimated test time ≈ 3 min per part on ATB-1.</p>
+<h2>4. Yield engineering (GPU-028)</h2>
+<h3>4.1 ATC-1 expectation</h3>
+<p>Die 42.25 mm². Negative-binomial yield (α = 3) at assumed D₀ of 0.1 / 0.2 / 0.3 / 0.5 cm⁻²: <strong>0.96 / 0.92 / 0.88 / 0.82</strong> (<code>yield_negbin</code>). A 200 mm wafer holds 626 die sites of 6.5 × 6.5 mm (exact placement, 3 mm edge exclusion, 0.1 mm scribe), but a shared run returns only the dies of our slot; ≥ 50 B1 parts are needed for the benchmark campaign.</p>
+<h3>4.2 Learning loop</h3>
+<p>Scan-chain diagnosis localises failing cells → map against floorplan region and ring-oscillator speed → separate random defects (uniform spatial) from systematic (repeat location, specific cell/macro) → feed back to ATC-2 (rules, macro choice, redundancy).</p>
+<h3>4.3 Production reference</h3>
+<p>At 600 mm² and D₀ = 0.1 cm⁻², a monolithic die with no redundancy yields 0.55–0.58; with 16 spare clusters (128 of 144 enabled; cluster ≈ 2.6 mm²) yield rises to ≈ 0.80 (<code>yield_harvested</code>). Further levers: redundant SRAM rows/columns with fuse repair, L2 slice disable, memory-channel disable (lower SKU). Binning uses AVFS ring-oscillator data at wafer sort.</p>
+<h2>5. Reliability engineering (GPU-029)</h2>
+<h3>5.1 ATC-1</h3>
+<p>Research part; no formal qualification. Design-in measures: foundry ESD-protected I/O cells (≥ 2 kV HBM target), latch-up guard rings per PDK, EM/IR sign-off at 110 °C, operation limited to the PDK's rated voltage/temperature. Parts used for the benchmark are stress-free (no burn-in) to avoid shifting energy results.</p>
+<h3>5.2 Production qualification plan (JEDEC-based)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Test</th>
+<th>Standard</th>
+<th>Condition (<em>planning</em>)</th>
+<th>Sample</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High-temperature operating life</td>
+<td>JESD22-A108</td>
+<td>1,000 h, Tj = 125 °C, max V</td>
+<td>3 lots × 77</td>
+</tr>
+<tr>
+<td>Early-life failure rate</td>
+<td>JESD74</td>
+<td>48–168 h</td>
+<td>per plan</td>
+</tr>
+<tr>
+<td>Temperature cycling (package)</td>
+<td>JESD22-A104</td>
+<td>−55/125 °C, 1,000 cycles</td>
+<td>3 lots × 77</td>
+</tr>
+<tr>
+<td>Unbiased HAST</td>
+<td>JESD22-A118</td>
+<td>130 °C / 85 % RH, 96 h</td>
+<td>3 lots × 77</td>
+</tr>
+<tr>
+<td>ESD HBM / CDM</td>
+<td>ANSI/ESDA/JEDEC JS-001 / JS-002</td>
+<td>≥ 1 kV HBM, ≥ 250 V CDM</td>
+<td>3 per level</td>
+</tr>
+<tr>
+<td>Latch-up</td>
+<td>JESD78</td>
+<td>class II</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Overall</td>
+<td>JESD47 (stress-test-driven qualification)</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lifetime goal: 5 years at 70 % duty and Tj ≤ 90 °C; FIT goal ≤ 100 (<em>goals</em>, confirmed by HTOL acceleration with Arrhenius/voltage models).</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-10"><h1>10 — Production economics</h1>
+<p>Covers <strong>GPU-030</strong> Production economics.
+Revision A · 2026-12-08 · Every money figure here is an <strong>assumption</strong> for planning unless a quote is attached; derived figures come from <code>models/gpu_model.py</code> and are pinned by <code>models/test_gpu_model.py</code>.</p>
+<h2>1. ATC-1 programme budget (to first benchmark results)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Line</th>
+<th>Basis</th>
+<th style="text-align: right;">Planning USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shared-run slot, GF180MCU</td>
+<td>Revision B: two 1×1 slots, list price 7,000–8,000 each (volume 11 §2)</td>
+<td style="text-align: right;">16,000</td>
+</tr>
+<tr>
+<td>Packaging: 100 × QFN-88 plastic + 5 air-cavity, bonding set-up</td>
+<td>quote required</td>
+<td style="text-align: right;">8,000</td>
+</tr>
+<tr>
+<td>ATB-1: 20 boards with sockets (volume 07 §3, ≈ 454 each) + assembly</td>
+<td>BOM + 3,000 assembly</td>
+<td style="text-align: right;">12,100</td>
+</tr>
+<tr>
+<td>AFP-1a FPGA board (VU9P class) and AFP-1b HBM card</td>
+<td>catalogue, confirm</td>
+<td style="text-align: right;">25,000</td>
+</tr>
+<tr>
+<td>EDA</td>
+<td>open flow (Yosys, OpenROAD, KLayout, Magic, Netgen, Verilator, cocotb)</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Thermal-forcing head rental (corner tests, 2 weeks)</td>
+<td>quote</td>
+<td style="text-align: right;">4,000</td>
+</tr>
+<tr>
+<td>Contingency 20 % on the above</td>
+<td></td>
+<td style="text-align: right;">11,820</td>
+</tr>
+<tr>
+<td><strong>Materials and services</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>70,920</strong></td>
+</tr>
+<tr>
+<td>Engineering effort</td>
+<td>RTL 24, verification 24, physical design 6, board 4, firmware + compiler 18, bench + test 6 = <strong>82 person-months</strong> × 15,000 fully loaded</td>
+<td style="text-align: right;">1,230,000</td>
+</tr>
+<tr>
+<td><strong>Programme total</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>≈ 1.30 M</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Schedule (critical path): RTL + verification 9 months (FPGA AFP-1a from month 5) → physical design 2 months → tape-out → fabrication and return per the run's calendar (typically several months) → packaging 1 month → bring-up 1 month → benchmark campaign 2 months.</p>
+<h2>2. Production reference unit cost (CGPU-P / ADAPT-P card)</h2>
+<h3>2.1 Base case</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Input</th>
+<th>Value</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wafer (300 mm, N3-class)</td>
+<td>USD 20,000</td>
+<td>assumption</td>
+</tr>
+<tr>
+<td>Die</td>
+<td>√600 = 24.49 × 24.49 mm = 600 mm² (Revision A wrote 24.5 mm = 600.25 mm²)</td>
+<td>volume 02 §1.2</td>
+</tr>
+<tr>
+<td>Gross dies</td>
+<td>93 (exact placement, 3 mm edge exclusion, 0.1 mm scribe)</td>
+<td><code>die_grid</code></td>
+</tr>
+<tr>
+<td>D₀</td>
+<td>0.1 cm⁻²</td>
+<td>assumption, mature node</td>
+</tr>
+<tr>
+<td>Die yield</td>
+<td>0.805 (128 of 144 clusters good)</td>
+<td><code>yield_harvested</code></td>
+</tr>
+<tr>
+<td>Good-die cost</td>
+<td><strong>USD 267.31</strong></td>
+<td><code>unit_cost</code></td>
+</tr>
+<tr>
+<td>Wafer-sort test</td>
+<td>USD 8 per gross die</td>
+<td>assumption</td>
+</tr>
+<tr>
+<td>Package + assembly</td>
+<td>USD 120, package yield 0.98</td>
+<td>assumption</td>
+</tr>
+<tr>
+<td>Board: 24 GB GDDR7 (USD 8/GB → 192), PCB 35, VRM/power 45, cooler 45, connectors/assembly/misc 40</td>
+<td>USD 357</td>
+<td>assumption</td>
+</tr>
+<tr>
+<td><strong>Finished card cost</strong></td>
+<td><strong>USD 762</strong></td>
+<td><code>unit_cost</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Without cluster redundancy (yield 0.58) the same card costs USD 873: redundancy is worth ≈ USD 110 per card, which is why it is specified (volume 01 Q7).</p>
+<h3>2.2 Sensitivity (finished card cost, USD)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>D₀ (cm⁻²) \ wafer</th>
+<th style="text-align: right;">17,000</th>
+<th style="text-align: right;">20,000</th>
+<th style="text-align: right;">23,000</th>
+<th style="text-align: right;">die yield</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.07</td>
+<td style="text-align: right;">707</td>
+<td style="text-align: right;">745</td>
+<td style="text-align: right;">783</td>
+<td style="text-align: right;">0.857</td>
+</tr>
+<tr>
+<td>0.10</td>
+<td style="text-align: right;">721</td>
+<td style="text-align: right;">762</td>
+<td style="text-align: right;">803</td>
+<td style="text-align: right;">0.805</td>
+</tr>
+<tr>
+<td>0.15</td>
+<td style="text-align: right;">748</td>
+<td style="text-align: right;">793</td>
+<td style="text-align: right;">838</td>
+<td style="text-align: right;">0.726</td>
+</tr>
+<tr>
+<td>0.20</td>
+<td style="text-align: right;">776</td>
+<td style="text-align: right;">826</td>
+<td style="text-align: right;">876</td>
+<td style="text-align: right;">0.657</td>
+</tr>
+</tbody>
+</table></div>
+<p>Memory price is the next largest lever: ± USD 2/GB moves the card by ± USD 48.</p>
+<h3>2.3 Non-recurring engineering and break-even (order of magnitude)</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>NRE line</th>
+<th style="text-align: right;">Planning USD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mask set (N3-class, incl. EUV layers)</td>
+<td style="text-align: right;">25 M</td>
+</tr>
+<tr>
+<td>Licensed IP (GDDR7 PHY, PCIe 5.0, display PHYs, PLLs)</td>
+<td style="text-align: right;">15 M</td>
+</tr>
+<tr>
+<td>EDA licences and compute</td>
+<td style="text-align: right;">10 M</td>
+</tr>
+<tr>
+<td>Engineering (≈ 300 engineers × 2.5 years × 0.3 M)</td>
+<td style="text-align: right;">225 M</td>
+</tr>
+<tr>
+<td>Qualification, bring-up silicon, re-spin reserve</td>
+<td style="text-align: right;">25 M</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>≈ 300 M</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>With an assumed wholesale price of USD 1,100 and the base unit cost of USD 762, contribution is ≈ USD 338 per card, so break-even is ≈ <strong>0.89 M cards</strong> (excluding marketing, channel, warranty and software support). This is why ADAPT-P is gated on ATC-1 evidence (volume 01 §5): the test chip costs ≈ 0.4 % of a production programme.</p>
+<h2>3. What the source calculator omitted</h2>
+<p>The supplied <code>calculator.py</code> gives USD 735.71 for a finished unit (90 gross dies, 0.7 yield, USD 150 package, USD 300 board). The differences here: exact die count (93), a yield that is justified by redundancy rather than assumed, test cost, package yield loss, and a board cost that includes 24 GB of GDDR7. NRE, logistics, margin and warranty remain excluded, as in the source.</p><p class="top"><a href="#toc">Back to contents</a></p></section><section class="vol" id="vol-11"><h1>11 — Revision B: tape-out route correction and engineering-audit response</h1>
+<p>Covers changes to <strong>GPU-001, 002, 003, 004, 008, 011, 013, 015, 020, 021, 024, 026, 028, 029, 030</strong>.
+Revision B · 2026-12-08 · Generated by <code>models/gen_revision_b.py</code> from <code>models/gpu_model.py</code>; every number below is pinned by <code>models/test_gpu_model.py</code>. Where this volume conflicts with volumes 00–10 (Revision A), <strong>this volume governs</strong>. Revision A text is kept unchanged for traceability, as the independent audit recommended (<code>ENGINEERING_AUDIT.md</code>).</p>
+<h2>1. Status and release gates (audit A01)</h2>
+<p>Revision A called ATC-1 <em>specified for manufacture</em>. That overstated readiness: no RTL, netlist, GDS, PCB CAD or measured silicon exists. From Revision B the status is <strong>specified for design</strong>. Fabrication may be authorised only when every release manifest below is signed.</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Gate</th>
+<th>Manifest (all files versioned, hashes recorded)</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1 Architecture freeze</td>
+<td>ISA tables (§5), memory map, XMB timing (§4), storage inventory (§3), benchmark semantics (§9)</td>
+<td>Reference interpreter (<code>firmware/dataflow_ref.py</code>) and protocol tests agree; no undefined legal encoding</td>
+</tr>
+<tr>
+<td>G2 RTL / FPGA</td>
+<td>RTL tag, testbench, coverage report, AFP-1 bitstreams</td>
+<td>Bit-exact against the reference; randomised back-pressure; formal FIFO/credit assertions; reset and CDC checks</td>
+</tr>
+<tr>
+<td>G3 Physical</td>
+<td>GDS, DEF, SDC, STA/DRC/LVS/antenna/IR/EM reports, PDK version</td>
+<td>40 MHz at SS corner, zero DRC/LVS errors, slot padframe accepted by the run operator</td>
+</tr>
+<tr>
+<td>G4 Package and board</td>
+<td>Bond diagram from <a href="data/pinmap_atc1_revB.csv"><code>pinmap_atc1_revB.csv</code></a>, package drawing, ATB-1 schematic/PCB/Gerbers/drill/assembly</td>
+<td>Package-house approval; board bring-up with a golden workload</td>
+</tr>
+<tr>
+<td>G5 Silicon experiment</td>
+<td>Pre-registered protocol (§9), raw data, analysis scripts</td>
+<td>Paired measurements on ≥ 10 dies per core with confidence intervals</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Disposition:</strong> proceed with architecture refinement and FPGA prototyping; do not authorise fabrication until G1–G4 are signed.</p>
+<h2>2. Shared-run slot does not fit the Revision A die (open action 1.1)</h2>
+<p>The wafer.space GF180MCU 1×1 slot is <strong>3.93 × 5.12 mm</strong> with a <strong>3.048 × 4.238 mm core (12.92 mm²)</strong> inside the default 74-pad wire-bond padframe (56 I/O). Run 3 lists early-bird USD 7,000 and standard USD 8,000 per full slot; Run 2 delivered 1,000 dies per slot. The Revision A die (6.5 × 6.5 mm, 25.3 mm² of cells in a 32.5 mm² core) <strong>does not fit</strong> (<code>slot_fits(6.5, 6.5)</code> is false), and neither core alone fits one slot at full parity.</p>
+<p>Options considered:</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. Two 1×1 slots on the same run, one core per die, half parity</td>
+<td>Both dies on the same wafers; 14,000–16,000 USD for 2,000 dies; one board serves both</td>
+<td><strong>Selected (Revision B)</strong></td>
+</tr>
+<tr>
+<td>B. Keep the 6.5 mm die on a per-area shuttle (IHP SG13G2, Europractice)</td>
+<td>Full parity on one die; no verified price; different process</td>
+<td>Alternate, revisit with a quote</td>
+</tr>
+<tr>
+<td>C. Keep parity, four slots (two per core)</td>
+<td>Cores would span two dies: no</td>
+<td>Rejected</td>
+</tr>
+<tr>
+<td>D. Shrink to ADAPT-9 + CGPU-2 on one slot</td>
+<td>Needs ≈ 14.1 mm² of cells and storage in a 12.9 mm² core (109 % fill)</td>
+<td>Rejected (does not fit)</td>
+</tr>
+</tbody>
+</table></div>
+<h3>2.1 Revision B dies</h3>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">ATC-1A (ADAPT-8)</th>
+<th style="text-align: right;">ATC-1C (CGPU-2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Organisation</td>
+<td style="text-align: right;">2 × 4 mesh: 2 vector, 1 tensor, 2 dataflow, scalar, geometry, memory</td>
+<td style="text-align: right;">2 SIMT clusters × 8 lanes, 1 matrix unit, 1 RT pipe</td>
+</tr>
+<tr>
+<td>BF16 FMA lanes / BF16 MACs / RT pipes</td>
+<td style="text-align: right;">16 / 16 / 1</td>
+<td style="text-align: right;">16 / 16 / 1</td>
+</tr>
+<tr>
+<td>Logic (kGE, planning)</td>
+<td style="text-align: right;">419</td>
+<td style="text-align: right;">295</td>
+</tr>
+<tr>
+<td>All physical storage (§3)</td>
+<td style="text-align: right;">15,616 B</td>
+<td style="text-align: right;">15,360 B</td>
+</tr>
+<tr>
+<td>Cells + storage + uncore</td>
+<td style="text-align: right;">8.11 mm²</td>
+<td style="text-align: right;">6.44 mm²</td>
+</tr>
+<tr>
+<td>Core fill of the slot</td>
+<td style="text-align: right;">62.8 %</td>
+<td style="text-align: right;">49.8 %</td>
+</tr>
+<tr>
+<td>Fill if placement density is 55 % instead of 65 %</td>
+<td style="text-align: right;">71.9 %</td>
+<td style="text-align: right;">56.6 %</td>
+</tr>
+<tr>
+<td>Die / package</td>
+<td style="text-align: right;">20.12 mm² in QFN-88</td>
+<td style="text-align: right;">20.12 mm² in QFN-88</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both dies carry the identical uncore (Ibex, JTAG, SPI, XMB, counters; 1.14 mm²) and the identical padframe and pin map (§6), so one ATB-1 board and one socket test either die. A 200 mm wafer holds 1,329 sites of this size; negative-binomial yield at the assumed D₀ = 0.2 cm⁻² is 0.961. ATC-1C fills 13 percentage points less of its slot than ATC-1A; the spare area stays empty (no extra resources) so that parity holds.</p>
+<h3>2.2 Area evidence (audit A08)</h3>
+<p>The kGE and density figures remain planning values. Before G3 the team <strong>shall</strong> synthesise one vector tile, one dataflow tile and one SIMT cluster with Yosys against the GF180MCU 7-track library and the selected SRAM macros, place and route them in OpenROAD with the real LEF/Liberty, and replace <code>ADAPT_TILE_KGE</code>, <code>CGPU_KGE</code>, <code>GE_PER_MM2_PLACED</code> and <code>SRAM_UM2_PER_BIT</code> with the measured values. The sensitivity row above shows the margin: both dies still fit if density is 15 % worse than planned.</p>
+<h2>3. Storage parity (audit A02)</h2>
+<p>Revision A compared 24 KiB of ADAPT scratchpad/staging with 24 KiB of CGPU storage that included the register file, while ADAPT register files, FIFOs, PE latches and router buffers were uncounted. Revision B counts <strong>every physical storage bit</strong> by category and equalises the totals (within 2 %).</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>ATC-1A category</th>
+<th style="text-align: right;">Bytes</th>
+<th>ATC-1C category</th>
+<th style="text-align: right;">Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>scratchpad</td>
+<td style="text-align: right;">10,240</td>
+<td>register file</td>
+<td style="text-align: right;">8,192</td>
+</tr>
+<tr>
+<td>config</td>
+<td style="text-align: right;">3,072</td>
+<td>shared memory</td>
+<td style="text-align: right;">3,072</td>
+</tr>
+<tr>
+<td>vector rf</td>
+<td style="text-align: right;">512</td>
+<td>instruction</td>
+<td style="text-align: right;">3,072</td>
+</tr>
+<tr>
+<td>tensor fifo</td>
+<td style="text-align: right;">512</td>
+<td>matrix fifo</td>
+<td style="text-align: right;">512</td>
+</tr>
+<tr>
+<td>pe latches</td>
+<td style="text-align: right;">512</td>
+<td>warp state</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<td>router buffers</td>
+<td style="text-align: right;">640</td>
+<td>crossbar buffers</td>
+<td style="text-align: right;">256</td>
+</tr>
+<tr>
+<td>scalar state</td>
+<td style="text-align: right;">128</td>
+<td></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>15,616</strong></td>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>15,360</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Results are reported per category as well as in total, so a reader can see whether an advantage comes from organisation or from where the bits sit.</p>
+<h2>4. Throughput and memory bandwidth (audit A03, A04)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Per die at 50 MHz</th>
+<th style="text-align: right;">Revision A (per core)</th>
+<th style="text-align: right;">Revision B (per die)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vector FMA</td>
+<td style="text-align: right;">3.2 GFLOP/s</td>
+<td style="text-align: right;">1.6 GFLOP/s</td>
+</tr>
+<tr>
+<td>Tensor MAC</td>
+<td style="text-align: right;">3.2 GFLOP/s</td>
+<td style="text-align: right;">1.6 GFLOP/s</td>
+</tr>
+<tr>
+<td>Combined, <strong>conditional</strong> on both issuing every cycle with operands delivered</td>
+<td style="text-align: right;">6.4 GFLOP/s</td>
+<td style="text-align: right;">3.2 GFLOP/s</td>
+</tr>
+<tr>
+<td>XMB raw bus rate</td>
+<td style="text-align: right;">100 MB/s</td>
+<td style="text-align: right;">100 MB/s</td>
+</tr>
+<tr>
+<td>XMB payload, 16-word burst (2 address + 16 data cycles)</td>
+<td style="text-align: right;">88.89 MB/s</td>
+<td style="text-align: right;">88.89 MB/s</td>
+</tr>
+<tr>
+<td>XMB payload, single word</td>
+<td style="text-align: right;">33.33 MB/s</td>
+<td style="text-align: right;">33.33 MB/s</td>
+</tr>
+<tr>
+<td>Vector ridge point on payload bandwidth</td>
+<td style="text-align: right;">36 FLOP/B</td>
+<td style="text-align: right;">18 FLOP/B</td>
+</tr>
+</tbody>
+</table></div>
+<p>Combined figures are never quoted alone. Measured performance is reported as vector, tensor and mixed separately.</p>
+<p><strong>XMB transaction timing (Revision B).</strong> Cycle 1–2: <code>XM_ALE</code> high, address A[31:16] then A[15:0] on <code>XM_DQ</code>. Cycles 3…: one 16-bit word per cycle; <code>XM_WE_n</code> selects direction; <code>XM_RDY</code> low inserts wait states; a read→write turnaround costs one idle cycle. Burst length 1–16 words, word-aligned, no wrap across a 32-byte boundary; byte enables are carried in address bits A[1:0] of the first cycle for single-word writes. The uncore arbiter is fixed-priority: running core &gt; DMA &gt; host SPI. The board emulator (<code>EMU_CFG</code>) may add latency and throttle but never exceeds this timing.</p>
+<h2>5. ISA corrections (audit A05)</h2>
+<p>Source fields address only <code>r0–r7</code>, but <code>rd</code> (bits 24:21) addressed <code>r0–r15</code>. Revision B narrows <code>rd</code> to <strong>bits 23:21 (r0–r7)</strong>; bit 24 is reserved, must be 0, and raises an illegal-instruction trap if set. Opcode numbers are fixed in <code>firmware/dataflow_ref.py</code> (<code>OPCODES</code>); an undefined opcode traps. Semantics:</p>
+<ul>
+<li><strong>Tokens</strong> carry no tag: each arc is a FIFO and the static graph guarantees order. <code>rep</code> streams 1–8 consecutive tokens from one firing; <code>idx</code> (source 15) reads the repeat index.</li>
+<li><strong>Predicates</strong>: <code>pred</code> 3 writes the tile's single predicate bit from the result's sign/non-zero; 1 and 2 squash the firing (inputs consumed, nothing sent) when the predicate is false/true.</li>
+<li><strong>Exceptions</strong>: illegal instruction, scratchpad bound violation or a stream descriptor fault halt the tile, raise <code>IRQ_OUT</code> and latch the cause and PC in the tile's status register (readable over JTAG).</li>
+</ul>
+<h2>6. Pads, supplies and domain crossings (audit A07, A09)</h2>
+<p>The machine-readable pin map is <strong><code>specs/pinmap_atc1_revB.csv</code></strong> (one row per QFN-88 lead): 56 I/O pads (9 spare, tied off on die) and 18 supply pads, 74 bonded leads, 14 corner leads not bonded. Supplies: VDD_K 5, VDD_U 2, VDDIO 3, VSS 8. Pad positions <strong>shall</strong> be reconciled with the fixed power-pad positions of the run's <code>slot_1x1</code> padframe before G3; if the padframe ties core supplies to one net, VDD_U merges into VDD_K and uncore energy is subtracted using an idle-core measurement (§8).</p>
+<ul>
+<li><strong>Supply pads per rail.</strong> At ≤ 0.15 W per core rail (§8) and an assumed 0.1 A rating per supply pad derated to 50 %, each rail needs 1 pads; VDD_K has 5. <em>The rating comes from the GF180MCU I/O library datasheet and must be confirmed.</em></li>
+<li><strong>Simultaneous switching.</strong> 20 outputs (XMB data and strobes) at 4 mA drive, 2 ns edges, 3 nH per pad and 4 VSS pads shared by the I/O ring give ≈ 30 mV ground bounce (<code>ground_bounce_v</code>), well inside the 3.3 V input margins.</li>
+<li><strong>Domains.</strong> VDD_K, VDD_U and VDDIO share one substrate and VSS. During measurement all three stay within ±5 % of each other, so no level shifters are needed on VDD_K↔VDD_U crossings; voltage margining of VDD_K beyond ±5 % is allowed only with the core held in reset and the crossings isolated by AND-gating cells powered from VDD_U. Power sequencing is VDDIO → VDD_U → VDD_K up and the reverse down (enforced by firmware, §10). ESD: every supply has its own clamp to VSS and back-to-back diodes between supplies, per the I/O library's recommended topology, verified in G3.</li>
+</ul>
+<h2>7. Package and board (audit A10; open actions 1.4, 1.5)</h2>
+<ul>
+<li><strong>Package:</strong> QFN-88 (10 × 10 mm, 0.4 mm pitch) is retained, so the socket and board serve both dies. The 3.93 × 5.12 mm die sits on a ≥ 6.0 × 6.0 mm paddle; bond wires run 2.2–2.8 mm (≤ 3.0 mm limit). 74 leads bonded; corner leads open.</li>
+<li><strong>Socket:</strong> 3M Textool <strong>288-4205-01</strong> (open-top, 88 positions, 0.4 mm pitch, 10 × 10 mm package). A clamshell alternative is the Yamaichi QFN11T series (88-pin 0.4 mm variant to be confirmed with Yamaichi).</li>
+<li><strong>Reference netlist:</strong> <strong><code>specs/atb1_netlist_revB.csv</code></strong> lists every part with a manufacturer part number and every DUT-side connection. It is the input to schematic capture; PCB layout, Gerbers and assembly files remain G4 deliverables.</li>
+<li><strong>Impedance:</strong> on the assumed 4-layer stack (L1–L2 prepreg 0.2104 mm, εr 4.4, 1 oz copper), a 50 Ω microstrip needs <strong>0.36 mm</strong> (<code>width_for_z0</code>, Hammerstad–Jensen with thickness correction; 49.7 Ω at 0.36 mm). Confirm against the board house's stack-up and calculator before layout.</li>
+</ul>
+<h2>8. Energy per operation (open action 2; audit A13)</h2>
+<p>Planning model <code>energy_per_flop_pj</code>: one shared BF16 FMA macro, plus operand delivery and control, at 3.3 V. All coefficients are assumptions to be replaced by measurement.</p>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>pJ per FLOP</th>
+<th style="text-align: right;">FMA</th>
+<th style="text-align: right;">Operand storage</th>
+<th style="text-align: right;">Wires</th>
+<th style="text-align: right;">Control</th>
+<th style="text-align: right;"><strong>Total</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATC-1A (ADAPT)</td>
+<td style="text-align: right;">11.8</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">7.6</td>
+<td style="text-align: right;">0.8</td>
+<td style="text-align: right;"><strong>22.1</strong></td>
+</tr>
+<tr>
+<td>ATC-1C (CGPU)</td>
+<td style="text-align: right;">11.8</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">3.4</td>
+<td style="text-align: right;">5.9</td>
+<td style="text-align: right;"><strong>33.0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The model predicts CGPU at 1.49× ADAPT's energy per FLOP, because SIMT spends energy on register-file reads and instruction control that dataflow avoids; ADAPT spends more on wires. This is the hypothesis, not a result. <strong>Measurement method:</strong> report (1) core-incremental energy (VDD_K, idle baseline subtracted), (2) die energy (VDD_K + VDD_U + VDDIO) and (3) full-system energy including the memory emulator's XMB traffic, so work cannot be hidden in the uncore or the FPGA. Shunts are calibrated against a 4-wire reference at three currents; each kernel is repeated over ≥ 100 TRIG_OUT windows and reported with a 95 % interval.</p>
+<h2>9. Benchmark statistics (audit A12, A26)</h2>
+<p>Thirty runs see any sample above the true p99 only 26 % of the time, so they cannot estimate p99. Revision B requires <strong>≥ 1,000 independent samples per kernel and condition</strong>; the p99 is reported with a distribution-free 95 % interval from order statistics (for n = 1,000: ranks 983–998). Core order is randomised and paired (A then C on the same board, same socket insertion count, same temperature ±0.5 °C). The programme gate (volume 01 §5) now cites volume 09 <strong>§2</strong> (benchmark protocol), not §3.</p>
+<h2>10. Firmware, driver and compiler executables (audit A06, A11)</h2>
+<ul>
+<li><code>firmware/atb_protocol.py</code> — executable specification of the USB protocol: versioned frames, CRC-16/CCITT-FALSE, length bounds, stream resynchronisation after corruption, address-window checks, rail sequencing, 2 s host time-out, over-current fault and reset recovery. The RP2350 firmware and the host library are tested against it.</li>
+<li><code>firmware/dataflow_ref.py</code> — ADAPT reference interpreter with the Revision B encoding, atomic multicast and a <strong>graph liveness check</strong>: every cycle in the graph augmented with reverse capacity arcs must hold a token. The compiler (volume 08 §4.1 step 8) rejects graphs that fail the check; RTL must pass randomised back-pressure tests against the interpreter. Credit availability per link is necessary but not sufficient.</li>
+<li>Remaining work: RP2350 C firmware, host library, compiler passes, the CGPU toolchain. These are G2 deliverables.</li>
+</ul>
+<h2>11. Yield and economics (audit A14, A15, A16; open action 6)</h2>
+<ul>
+<li><strong>Latent-defect model.</strong> With one Gamma-distributed defect density shared by the whole die (<code>yield_harvested_joint</code>), CGPU-P yield is 0.8045 versus 0.8045 for the Revision A mixed model: the independence assumption is immaterial here because 16 spare clusters almost always cover the replicated area; the shared logic dominates. Systematic (non-random) failures, memory repair and speed binning are not modelled and are the larger risk.</li>
+<li><strong>Die size.</strong> A square 600 mm² die is √600 = 24.49 mm per side (Revision A wrote 24.5 mm = 600.25 mm²); the exact placement still gives 93 sites per 300 mm wafer.</li>
+<li><strong>Cost range.</strong> Monte Carlo over D₀ (lognormal, σ = 0.3), wafer price (17–24 k USD), package (100–160) and board (320–420): finished CGPU-P card <strong>p10 739 / p50 784 / p90 833 USD</strong> (<code>cost_monte_carlo</code>). The single point of 762 USD sits near p10–p50, not at a typical outcome.</li>
+<li><strong>Programme cash flow (Revision B).</strong> Slots 14,000–16,000 USD (quoted list price); packaging, boards and FPGA lines as volume 10 §1 pending quotes; <strong>re-spin reserve</strong> of one further pair of slots plus packaging (≈ 24,000 USD) is added to contingency. The 0.89 M-unit break-even of volume 10 §2.3 is a contribution-margin illustration, not a forecast; a business case needs volume ramps, NRE amortisation, warranty, distribution and board yield.</li>
+</ul>
+<p><strong>Quotes still required:</strong> packaging house (QFN-88, 3.93 × 5.12 mm die), PCB fabrication and assembly (20 boards), FPGA boards, thermal-forcing rental. Supplier quotations, foundry capabilities and external citations remain unverified dependencies.</p>
+<h2>12. Verification closure criteria (open action 1.2)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Item</th>
+<th>Criterion for RTL freeze</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Functional coverage</td>
+<td>100 % of ISA opcodes × source/destination modes; 100 % of XMB burst lengths, waits and turnarounds; all FSM states and transitions; ≥ 95 % toggle coverage on control</td>
+</tr>
+<tr>
+<td>Code coverage</td>
+<td>≥ 98 % line and ≥ 95 % branch per block, waivers reviewed</td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td>BF16 FMA bit-exact against SoftFloat for 10⁹ random vectors plus all special-value pairs</td>
+</tr>
+<tr>
+<td>Back-pressure</td>
+<td>Randomised credit stalls on every link; no deadlock or token loss in 10⁸ cycles; liveness check agrees with simulation</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Each of the 7 kernels within ±10 % of the cycle model on AFP-1 before G2</td>
+</tr>
+<tr>
+<td>Bug trend</td>
+<td>No open severity-1/2 bugs; new-bug rate &lt; 1 per week for 4 weeks</td>
+</tr>
+</tbody>
+</table></div>
+<h2>13. Reliability test plan, scaled for a test chip (open action 1.7)</h2>
+<div class="scroll"><table class="reg">
+<thead>
+<tr>
+<th>Test</th>
+<th>Condition</th>
+<th>Sample</th>
+<th>Pass</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Early-life burn-in</td>
+<td>125 °C, 3.6 V, 48 h, dynamic (kernel loop)</td>
+<td>all parts used for benchmarks</td>
+<td>No functional fails; ≤ 5 % drift in ring-oscillator frequency</td>
+</tr>
+<tr>
+<td>HTOL (indicative)</td>
+<td>125 °C, 3.6 V, 168 h</td>
+<td>22 parts per die type</td>
+<td>0 fails (JESD47 lot sizes are not required for a test chip)</td>
+</tr>
+<tr>
+<td>Temperature cycling</td>
+<td>−40 to 125 °C, 200 cycles</td>
+<td>11 packaged parts</td>
+<td>0 opens; bond pull ≥ 3 gf after test</td>
+</tr>
+<tr>
+<td>ESD</td>
+<td>HBM 2 kV, CDM 500 V</td>
+<td>3 parts per level</td>
+<td>Pass functional and leakage</td>
+</tr>
+<tr>
+<td>Latch-up</td>
+<td>JESD78 class I, ±100 mA</td>
+<td>3 parts</td>
+<td>No latch-up</td>
+</tr>
+</tbody>
+</table></div>
+<p>Results feed volume 09 §5; production qualification remains the JEDEC plan in volume 09 §5.2.</p><p class="top"><a href="#toc">Back to contents</a></p></section>
+</main>
+<footer class="site-foot"><p>Generated from <code>specs/*.md</code> by <code>site/tools/build_specs.py</code>. Revision B, 8 December 2026.</p></footer>
+</body>
+</html>

@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software capitalization and AAA publishing · NandtoTetris</title>
+<meta name="description" content="When the cost of making a video game becomes an asset: recognition thresholds, job costing, Take-Two's reported figures, a simulator, and the economics of AAA publishing.">
+<link rel="stylesheet" href="../type.css">
+<style>
+:root{--ink:#151a24;--muted:#56606e;--brass:#1f3a8a;--cobalt:#1f3fbf;--ruby:#c2384d;--teal:#138477;--line:rgba(31,58,138,.3);--plate:#fff;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fc;color:var(--ink);font:16.5px/1.6 var(--sans)}
+a{color:var(--cobalt);text-underline-offset:4px}
+nav{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding:12px max(16px,5vw);border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+nav a{color:var(--ink);text-decoration:none;font-size:14.5px} nav a:hover{color:var(--brass)}
+nav .brand{font:600 23px/1 var(--serif);margin-right:auto}
+main{max-width:1000px;margin:0 auto;padding:24px 16px 80px;display:grid;gap:22px}
+main>*{min-width:0} p,li,td{overflow-wrap:anywhere}
+main>section{background:var(--plate);border:1px solid var(--line);border-radius:5px;padding:clamp(18px,3.4vw,38px);box-shadow:0 10px 34px rgba(30,40,80,.06)}
+h1,h2{font-family:var(--serif);font-weight:600;margin:0 0 .4em;line-height:1.1}
+h1{font-size:clamp(36px,6vw,58px)} h2{font-size:clamp(26px,3.6vw,38px)}
+p{max-width:72ch;margin:0 0 .9em}
+.eyebrow{font-family:var(--mono);font-weight:500;font-size:12px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 10px}
+.lede{font-size:19px;color:var(--muted)}
+.stmt{font:600 22px/1.3 var(--serif);color:var(--ink);margin:.2em 0 .6em}
+.cond{color:var(--muted)}
+.therefore{display:flex;gap:12px;align-items:baseline;border-left:4px solid var(--ruby);background:#fbf3f4;padding:12px 16px;margin:14px 0 4px;border-radius:0 4px 4px 0;max-width:72ch}
+.therefore::before{content:"∴";font:600 26px/1 var(--serif);color:var(--ruby)}
+.therefore b{font:600 19px/1.35 var(--serif);color:var(--brass)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.how div{border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+.how b{display:block;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0 14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(31,58,138,.15);vertical-align:top}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+thead th{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.scroll{overflow-x:auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0;padding:0;list-style:none;counter-reset:s}
+.steps li{border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:14.5px;counter-increment:s}
+.steps li::before{content:counter(s);display:block;font:600 26px/1 var(--serif);color:var(--brass);margin-bottom:4px}
+.steps li.cap{background:#eef5f3;border-color:var(--teal)}
+.meter{height:12px;background:#e8ecf6;border-radius:6px;overflow:hidden;max-width:520px}
+.meter span{display:block;height:100%;background:var(--teal)}
+.formula{font:600 24px/1.4 var(--serif);text-align:center;padding:14px;background:#f2f4fb;border-radius:4px;margin:12px 0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.controls label{background:#f2f4fb;padding:10px;border-radius:4px;font-size:14.5px}
+.controls input{display:block;width:100%;accent-color:var(--teal)} output{float:right;font-family:var(--mono);font-weight:600}
+.legend{font-size:13px;color:var(--muted)} .legend i{display:inline-block;width:12px;height:12px;vertical-align:-1px;margin:0 4px 0 10px;border-radius:2px}
+button{font:600 14px var(--sans);padding:8px 14px;border:1px solid var(--brass);background:#fff;color:var(--brass);border-radius:3px;cursor:pointer}
+.note{font-size:13px;color:var(--muted)}
+@media print{nav,button,.controls{display:none}body{background:#fff}main>section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav aria-label="NandtoTetris">
+<a class="brand" href="index.html">NandtoTetris</a>
+<a href="../index.html#nandtotetris">← Mathematical Index</a>
+<a href="index.html#game">The game</a><a href="game/game.html">Play</a><a href="../index.html#t-the-art-of-computer-programming">TAOCP</a>
+</nav>
+<main>
+
+<section id="top">
+<p class="eyebrow">Project accounting · Industrial organisation · December 2026</p>
+<h1>Software capitalization and the economics of AAA games</h1>
+<p class="lede">When does the cost of making a game become an asset, and what does that change? Activision Blizzard, Electronic Arts, Take-Two and Ubisoft, compared.</p>
+<p>Every section is a syllogism set in three forms, so a long argument can be read at a glance.</p>
+<div class="how"><div><b>Statement</b>The rule, in one sentence.</div><div><b>Conditions</b>When it applies, in one paragraph.</div><div><b>∴ Conclusion</b>What follows, set apart in a box.</div></div>
+</section>
+
+<section id="capitalization">
+<p class="eyebrow">01 · Definition</p>
+<h2>What capitalization is</h2>
+<p class="stmt">Capitalization records qualifying spending as an asset instead of an expense.</p>
+<p class="cond">If a cost qualifies, it waits on the balance sheet and reaches the income statement later, as amortization, cost of sales or impairment. If it does not qualify, it is expensed when incurred.</p>
+<div class="scroll"><table><thead><tr><th>$100 M spent</th><th class="n">Expensed</th><th class="n">Capitalized</th></tr></thead><tbody>
+<tr><td>Asset on day one</td><td class="n">0</td><td class="n">100</td></tr>
+<tr><td>Expense on day one</td><td class="n">100</td><td class="n">0</td></tr>
+<tr><td>Pre-tax earnings on day one</td><td class="n">(100)</td><td class="n">0</td></tr></tbody></table></div>
+<p class="note">Full capitalization is an illustration, not an accounting choice a company can simply make.</p>
+<div class="therefore"><b>Capitalization changes when expense is recognised, never how much cash is spent.</b></div>
+</section>
+
+<section id="analogy">
+<p class="eyebrow">02 · Analogy</p>
+<h2>A game is built like a building</h2>
+<p class="stmt">A game and a building are both capital projects.</p>
+<p class="cond">Both turn labour, materials and technology into an asset expected to earn future benefits. They differ in what the asset is and in when the rules let it be recognised.</p>
+<div class="scroll"><table><thead><tr><th>Real estate</th><th>Video games</th></tr></thead><tbody>
+<tr><td>Property project, project number</td><td>Title or franchise, production code</td></tr>
+<tr><td>Land acquisition</td><td>IP acquisition</td></tr>
+<tr><td>Architectural design, structural engineering</td><td>Game design, engine engineering</td></tr>
+<tr><td>Construction labour, subcontractors</td><td>Programmers, artists, animators; external studios</td></tr>
+<tr><td>Building materials</td><td>Digital assets and licences</td></tr>
+<tr><td>Construction in progress</td><td>Software development in progress</td></tr>
+<tr><td>Quantity surveyor</td><td>Production controller</td></tr>
+<tr><td>Completion; sale or rent</td><td>Release; sales, licences, subscriptions</td></tr>
+<tr><td>Deficiencies; abandonment</td><td>Defects and technical debt; cancellation</td></tr></tbody></table></div>
+<div class="therefore"><b>The job-costing discipline of construction serves game production.</b></div>
+</section>
+
+<section id="jobcost">
+<p class="eyebrow">03 · Job costing</p>
+<h2>Every game is a job</h2>
+<p class="stmt">Each game carries its own budget, cost codes and forecast.</p>
+<p class="cond">Costs are captured by code against the budget, then tracked through commitments, actuals, estimate to complete and estimate at completion. Job costing says where a cost belongs; the accounting standard says how it is recognised.</p>
+<div class="scroll"><table><thead><tr><th>Code</th><th>Work</th><th class="n">Budget $M</th><th class="n">Actual $M</th></tr></thead><tbody>
+<tr><td>1000</td><td>Research and concept</td><td class="n">15</td><td class="n">15</td></tr>
+<tr><td>2000</td><td>Software engineering</td><td class="n">45</td><td class="n">32</td></tr>
+<tr><td>3000</td><td>Environment and character art</td><td class="n">40</td><td class="n">28</td></tr>
+<tr><td>4000</td><td>Animation and motion capture</td><td class="n">25</td><td class="n">18</td></tr>
+<tr><td>5000</td><td>Audio and cinematics</td><td class="n">15</td><td class="n">10</td></tr>
+<tr><td>6000</td><td>External development</td><td class="n">25</td><td class="n">20</td></tr>
+<tr><td>7000</td><td>Quality assurance</td><td class="n">15</td><td class="n">8</td></tr>
+<tr><td>8000</td><td>Production management</td><td class="n">20</td><td class="n">14</td></tr>
+<tr><th></th><th>Total</th><th class="n">200</th><th class="n">145</th></tr></tbody></table></div>
+<div class="meter" role="img" aria-label="72.5 percent of budget spent"><span style="width:72.5%"></span></div>
+<div class="therefore"><b>$145 M of $200 M is spent: 72.5% of budget. Recoverability is tested against the forecast, not the budget.</b></div>
+</section>
+
+<section id="threshold">
+<p class="eyebrow">04 · Recognition</p>
+<h2>The threshold between research and asset</h2>
+<p class="stmt">Research is always expensed; development becomes an asset only past a threshold.</p>
+<p class="cond">Under US GAAP, software to be sold (ASC 985-20) is expensed until technological feasibility, then capitalized until general release. Under IFRS (IAS 38), development is capitalized only when six things are shown together: technical feasibility, intention to complete, ability to use or sell, probable future benefits, adequate resources and reliable measurement. Internal-use software follows ASC 350-40. A property developer, by contrast, accumulates the costs of bringing a building to its intended condition and excludes preliminary studies, abnormal waste, general administration and selling costs.</p>
+<ol class="steps"><li>Research and pre-feasibility: <b>expense</b></li><li>Feasibility or the IAS 38 criteria met</li><li class="cap">Eligible production: <b>capitalize</b></li><li>Release or available for use: <b>amortize</b></li></ol>
+<div class="therefore"><b>The later feasibility is reached, the shorter the window for capitalization.</b></div>
+</section>
+
+<section id="publishers">
+<p class="eyebrow">05 · Four publishers</p>
+<h2>Where each publisher draws the line</h2>
+<p class="stmt">Publishers reach the threshold at different points.</p>
+<p class="cond">Electronic Arts has historically expensed most development: feasibility can come late, leaving little to capitalize. Activision Blizzard historically capitalized eligible costs after feasibility and expensed the rest. Take-Two holds large software and licence assets alongside large R&amp;D expense. Ubisoft reports under IFRS, where the IAS 38 criteria can open a different window. These are descriptions of policy, not a ranking of capitalization rates.</p>
+<div class="scroll"><table><thead><tr><th>Take-Two, US$ M</th><th class="n">FY2024</th><th class="n">FY2025</th><th class="n">Change</th></tr></thead><tbody>
+<tr><td>Software and licences, current</td><td class="n">88.3</td><td class="n">80.8</td><td class="n">−8.5%</td></tr>
+<tr><td>Software and licences, non-current</td><td class="n">1,446.5</td><td class="n">1,892.6</td><td class="n">+30.8%</td></tr>
+<tr><th>Software and licences, total</th><th class="n">1,534.8</th><th class="n">1,973.4</th><th class="n">+28.6%</th></tr>
+<tr><td>R&amp;D expense</td><td class="n">948.2</td><td class="n">1,005.2</td><td class="n">+6.0%</td></tr>
+<tr><td>Software costs and royalties in cost of revenue</td><td class="n">346.7</td><td class="n">168.1</td><td class="n">−51.5%</td></tr>
+<tr><td>Revenue</td><td class="n">5,349.6</td><td class="n">5,633.6</td><td class="n">+5.3%</td></tr></tbody></table></div>
+<div id="chart"></div>
+<p class="legend"><i style="background:#8aa0cf"></i>FY2024<i style="background:var(--teal)"></i>FY2025</p>
+<div class="therefore"><b>Software assets grew 28.6% while R&amp;D expense grew 6.0%. A balance is a stock: its growth is not the amount newly capitalized.</b></div>
+<p class="note">Source: HBS case 526-011, Take-Two Interactive Software Inc.: The Business Behind Video Gaming’s Biggest Hits, exhibits 4a and 4c. Policy descriptions are carried forward from earlier notes and have not been revalidated.</p>
+</section>
+
+<section id="simulator">
+<p class="eyebrow">06 · Simulator</p>
+<h2>Expense everything, or capitalize what qualifies</h2>
+<p class="stmt">The same spending gives two different operating profits.</p>
+<p class="cond">An illustrative year before release, in US$ millions: revenue comes from other operations; there is no tax, financing or impairment. Straight-line amortization is shown for simplicity; ASC 985-20 requires the greater of the revenue-ratio amount and the straight-line minimum.</p>
+<div class="controls">
+<label>Development spending <output id="costo">200</output><input id="cost" type="range" min="20" max="500" step="10" value="200"></label>
+<label>Eligible to capitalize, % <output id="rateo">65</output><input id="rate" type="range" min="0" max="100" step="5" value="65"></label>
+<label>Revenue <output id="revo">300</output><input id="rev" type="range" min="0" max="600" step="10" value="300"></label>
+<label>Other operating costs <output id="othero">80</output><input id="other" type="range" min="0" max="300" step="10" value="80"></label>
+<label>Amortization years <output id="yearso">3</output><input id="years" type="range" min="1" max="7" step="1" value="3"></label>
+</div>
+<div class="scroll" id="simtable"></div>
+<div class="therefore"><b id="simconc"></b></div>
+<p><button type="button" id="reset">Reset</button></p>
+</section>
+
+<section id="entries">
+<p class="eyebrow">07 · Journal entries</p>
+<h2>The entries, with the simulator’s defaults</h2>
+<p class="stmt">Eligible cost moves from cash, to work in progress, to completed software, to cost of revenue.</p>
+<div class="scroll"><table><thead><tr><th>Event</th><th>Debit</th><th>Credit</th><th class="n">$M</th></tr></thead><tbody>
+<tr><td>Research</td><td>R&amp;D expense</td><td>Cash, payroll, payables</td><td class="n">70</td></tr>
+<tr><td>Eligible production</td><td>Software in progress</td><td>Cash, payroll, payables</td><td class="n">130</td></tr>
+<tr><td>Release</td><td>Completed software</td><td>Software in progress</td><td class="n">130</td></tr>
+<tr><td>Each year after release</td><td>Cost of revenue</td><td>Accumulated amortization</td><td class="n">43.33</td></tr></tbody></table></div>
+<p class="cond">The real-estate equivalents are construction in progress, completed property inventory and cost of sales on sale, or depreciation if the property is kept.</p>
+<div class="therefore"><b>The $130 M reaches the income statement over three years instead of at once.</b></div>
+</section>
+
+<section id="stocks">
+<p class="eyebrow">08 · Stocks and flows</p>
+<h2>The ledger as a stock and its flows</h2>
+<p class="stmt">The software asset is a stock filled by qualifying spending and drained by amortization and impairment.</p>
+<div class="formula">K(t) = K(0) + ∫₀ᵗ [ c(s) − a(s) − i(s) ] ds</div>
+<p class="cond">K is the asset, c qualifying spending, a amortization or cost of sales, i impairment. Acquisitions, disposals and currency movements are left out. Job costing measures events, the standards classify them, and the ledger adds them into statements.</p>
+<div class="therefore"><b>A closing balance is a stock. Never use it in place of the year’s additions.</b></div>
+</section>
+
+<section id="statements">
+<p class="eyebrow">09 · Statements</p>
+<h2>What more capitalization does to the statements</h2>
+<p class="stmt">More capitalization, all else equal, raises earnings now and lowers them later.</p>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Operating profit now</td><td>Higher, before amortization</td></tr>
+<tr><td>EBITDA</td><td>Generally higher</td></tr>
+<tr><td>Assets</td><td>Higher</td></tr>
+<tr><td>R&amp;D expense now</td><td>Lower</td></tr>
+<tr><td>Amortization later</td><td>Higher</td></tr>
+<tr><td>Exposure to impairment</td><td>Higher</td></tr>
+<tr><td>Cash spent</td><td>Unchanged</td></tr>
+<tr><td>Operating cash flow</td><td>May differ, by classification</td></tr>
+<tr><td>Return on assets; free cash flow</td><td>Ambiguous; depends on definition</td></tr></tbody></table></div>
+<p class="cond">To compare investment across publishers, add development expense to new capitalized development, adjusted for overlap and scope.</p>
+<div class="therefore"><b>Compare publishers on spending, not on earnings shaped by where each draws the line.</b></div>
+</section>
+
+<section id="oligopoly">
+<p class="eyebrow">10 · Industrial organisation</p>
+<h2>AAA publishing as an oligopoly</h2>
+<p class="stmt">AAA publishing has the structure of an oligopoly: a few large firms finance portfolios of costly, differentiated products.</p>
+<p class="cond">This is a qualitative assessment. A formal finding needs a defined market, market shares and concentration measures. Independent and mobile games face different conditions to entry.</p>
+<div class="scroll"><table><thead><tr><th>Barrier</th><th>Mechanism</th></tr></thead><tbody>
+<tr><td>Large sunk costs</td><td>Years of development and marketing, and failed projects, put capital at risk before any sale.</td></tr>
+<tr><td>Scale and scope</td><td>Engines, tools, motion capture, QA and distribution spread fixed cost across titles.</td></tr>
+<tr><td>Intellectual property</td><td>Established franchises lower discovery risk and differentiate products.</td></tr>
+<tr><td>People and organisation</td><td>Specialised teams and pipelines take years to build.</td></tr>
+<tr><td>Distribution and attention</td><td>Platform access, marketing reach and community drive sales.</td></tr>
+<tr><td>Portfolio risk</td><td>Large firms spread risk across releases and absorb cancellations.</td></tr></tbody></table></div>
+<p class="cond">The barriers reinforce each other: capabilities support larger projects, whose cash funds the next. Capitalization finances none of this; it only reports eligible costs as assets. Outsourcing, available engines and digital distribution lower some barriers.</p>
+<div class="formula">HHI = Σ sᵢ²</div>
+<p class="cond">With shares in percent the index runs from 0 to 10,000. Define product, geography, period and revenue basis before computing it. No shares are assumed here.</p>
+<div class="therefore"><b>A large software asset is not proof of market power, nor the cost of replacing a studio.</b></div>
+</section>
+
+<section id="standards">
+<p class="eyebrow">11 · Standards and conclusion</p>
+<h2>Standards cited</h2>
+<div class="scroll"><table><thead><tr><th>Standard</th><th>Subject</th></tr></thead><tbody>
+<tr><td>ASC 985-20</td><td>Software to be sold</td></tr><tr><td>ASC 350-40</td><td>Internal-use software</td></tr>
+<tr><td>ASC 730</td><td>Research and development</td></tr><tr><td>ASC 970</td><td>Real estate</td></tr>
+<tr><td>IAS 38</td><td>Intangible assets</td></tr><tr><td>IAS 2, 16, 40</td><td>Inventory, property plant and equipment, investment property</td></tr>
+<tr><td>IAS 23, 36</td><td>Borrowing costs, impairment</td></tr></tbody></table></div>
+<p class="stmt">A game can be run as a capital project.</p>
+<p class="cond">The differences from real estate lie in the asset, in its technical and commercial uncertainty, and in the recognition rules. Cost accumulation, controls, forecasts, commitments, accruals, work in progress and impairment testing transfer directly.</p>
+<div class="therefore"><b>A project accountant from real estate already holds most of the skills a game studio needs.</b></div>
+<p class="note">Sources: HBS case 526-011, exhibits 4a and 4c; the FASB Accounting Standards Codification and IFRS standards listed. The oligopoly analysis is conceptual, not a market-share study. In the game, the R&amp;D budget sits under <a href="game/game.html">Budgets and finance</a>.</p>
+</section>
+
+</main>
+<script>
+(() => {
+  const D = { cost: 200, rate: 65, rev: 300, other: 80, years: 3 }, $ = (id) => document.getElementById(id), f = (n) => (n < 0 ? `(${Math.abs(n).toFixed(1)})` : n.toFixed(1));
+  function update() {
+    const v = Object.fromEntries(Object.keys(D).map((k) => [k, +$(k).value])); for (const k in v) $(k + 'o').textContent = v[k];
+    const c = v.cost * v.rate / 100, e = v.cost - c, rows = [['Software asset', 0, c], ['Development expensed now', v.cost, e], ['Operating profit', v.rev - v.other - v.cost, v.rev - v.other - e], ['Amortization each later year', 0, c / v.years], ['Cash spent on development', v.cost, v.cost]];
+    $('simtable').innerHTML = '<table><thead><tr><th>US$ M</th><th class="n">Expense all</th><th class="n">Capitalize eligible</th></tr></thead><tbody>' + rows.map((r) => `<tr><td>${r[0]}</td><td class="n">${f(r[1])}</td><td class="n">${f(r[2])}</td></tr>`).join('') + '</tbody></table>';
+    $('simconc').textContent = `Operating profit is ${c.toFixed(1)} higher this year, and ${(c / v.years).toFixed(1)} lower in each of the next ${v.years} year${v.years > 1 ? 's' : ''}. Cash spent is ${v.cost} either way.`;
+  }
+  for (const k in D) $(k).addEventListener('input', update); $('reset').onclick = () => { for (const k in D) $(k).value = D[k]; update(); }; update();
+  const data = [['Software assets', 1534.8, 1973.4], ['R&D expense', 948.2, 1005.2], ['Software costs and royalties', 346.7, 168.1]], x = (n) => n / 2000 * 360;
+  $('chart').innerHTML = `<svg viewBox="0 0 640 176" role="img" aria-label="Take-Two FY2024 and FY2025: software assets, R&amp;D expense, software costs and royalties" style="width:100%;max-width:640px;height:auto;font-family:system-ui,sans-serif">` +
+    data.map((r, i) => `<text x="0" y="${24 + i * 56}" font-size="12.5" fill="#151a24">${r[0].replace('&', '&amp;')}</text>` + [1, 2].map((j) => `<rect x="200" y="${8 + i * 56 + (j - 1) * 20}" width="${x(r[j]).toFixed(1)}" height="16" rx="2" fill="${j === 1 ? '#8aa0cf' : '#138477'}"/><text x="${(206 + x(r[j])).toFixed(1)}" y="${21 + i * 56 + (j - 1) * 20}" font-size="11.5" fill="#56606e">${r[j].toLocaleString('en-US', { minimumFractionDigits: 1 })}</text>`).join('')).join('') + '</svg>';
+})();
+</script>
+</body>
+</html>

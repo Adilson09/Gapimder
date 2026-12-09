@@ -381,6 +381,19 @@ export function runStages(g, bill, { dry = false } = {}) {
       case 'promulgation': note(st, 'The law is promulgated.'); break;
     }
   }
+  // Rules of the economy enacted by statute. The debt brake binds the budget it is enacted in and every later one.
+  if (out.passed) {
+    const pr = projection(g, out.text), ratio = pr.now.deficit / pr.now.gdp, cap = C.deficitCap(out.text.debtBrake);
+    if (ratio > cap + 1e-9) { out.passed = false; out.failedAt = 'Debt brake'; note({ kind: 'rule', label: 'Fiscal rule' }, `The budget runs a deficit of ${(100 * ratio).toFixed(2)}% of GDP, above the ${(100 * cap).toFixed(1)}% the debt brake in law allows: it cannot be enacted.`); }
+    else if (out.text.debtBrake > 0) note({ kind: 'rule', label: 'Fiscal rule' }, `Within the debt brake (deficit ${(100 * ratio).toFixed(2)}% of GDP, cap ${(100 * cap).toFixed(1)}%).`);
+  }
+  // In Germany the debt brake is constitutional (Arts. 109, 115): changing it needs two-thirds of the Bundestag and of the Bundesrat (Art. 79(2)).
+  if (out.passed && g.polity.id === 'germany' && Math.abs(out.text.debtBrake - g.sq.debtBrake) > 1e-9) {
+    const bt = chamberVote(g, 'bundestag', out.text, { quota: 'twothirds' }), br = bundesratVote(g, out.text);
+    const ok = bt.passed && br.yes >= 46;
+    note({ kind: 'rule', label: 'Constitutional amendment (Art. 79)' }, `Changing the debt brake amends the Basic Law: Bundestag ${bt.yes}–${bt.no} (two-thirds needed), Bundesrat ${br.yes} of 69 (46 needed) — ${ok ? 'carried' : 'not carried'}.`);
+    if (!ok) { out.passed = false; out.failedAt = 'Constitutional amendment (debt brake)'; }
+  }
   return out;
 }
 
@@ -409,7 +422,8 @@ function mediation(g, bill) {
 // Swiss referendums. Optional: a party calls one if the bill costs it more than the price of 50,000 signatures.
 // Mandatory (VAT increase, Art. 130): a constitutional amendment needs a majority of voters and of cantons.
 function referendum(g, bill, dry) {
-  const vatUp = bill.vat > g.sq.vat + 1e-9; const nat = nationalShares(g);
+  // The VAT rate and the debt brake are both written into the Swiss Constitution (Arts. 126, 130): changing them needs a mandatory referendum.
+  const vatUp = bill.vat > g.sq.vat + 1e-9 || Math.abs(bill.debtBrake - g.sq.debtBrake) > 1e-9; const nat = nationalShares(g);
   const challengers = IDS.filter(k => utility(g, k, bill) < -1.2);
   if (!vatUp && !challengers.length) return null;
   const voterYes = k => utility(g, k, bill) > 0;
@@ -421,7 +435,7 @@ function referendum(g, bill, dry) {
   }
   const accepted = yes > 0.5 && (!vatUp || cantonsYes > cantonsTot / 2);
   const text = vatUp
-    ? `Mandatory referendum (VAT rates are set in the Constitution): ${(100 * yes).toFixed(1)}% of voters and ${cantonsYes} of ${cantonsTot} cantons in favour — ${accepted ? 'accepted by the double majority' : 'rejected'}.`
+    ? `Mandatory referendum (the VAT rate and the debt brake are set in the Constitution): ${(100 * yes).toFixed(1)}% of voters and ${cantonsYes} of ${cantonsTot} cantons in favour — ${accepted ? 'accepted by the double majority' : 'rejected'}.`
     : `${challengers.map(k => PARTY[k].short).join(' and ')} collect 50,000 signatures. Referendum: ${(100 * yes).toFixed(1)}% yes — ${accepted ? 'the act is approved' : 'the people reject the act'}.`;
   return { accepted, yes, cantonsYes, cantonsTot, mandatory: vatUp, text };
 }

@@ -33,9 +33,16 @@ export const INSTRUMENTS = [
   { key: 'transfers',   label: 'Transfers to workers',        unit: 'bn', min: 0,  max: 20,   step: 0.5 },
   { key: 'publicSpend', label: 'Public services',             unit: 'bn', min: 5,  max: 30,   step: 0.5 },
   { key: 'infra',       label: 'Infrastructure investment',   unit: 'bn', min: 0,  max: 10,   step: 0.25 },
+  // Rules of the economy that a legislature can also enact: they change the model's own parameters.
+  { key: 'immigration', label: 'Immigration quota (labour force)', unit: '%', min: -0.10, max: 0.15, step: 0.01, pct: true, rule: true },
+  { key: 'pensionSaving', label: 'Mandatory pension saving',  unit: '%',  min: 0,  max: 0.10, step: 0.01, pct: true, rule: true },
+  { key: 'emissionStandard', label: 'Emission standard (cut in intensity)', unit: '%', min: 0, max: 0.50, step: 0.05, pct: true, rule: true },
+  { key: 'debtBrake',   label: 'Debt brake (fiscal rule)',     unit: '',   min: 0,  max: 1,    step: 0.25, rule: true },
 ];
+// The debt brake caps the structural deficit: none at 0, 3% of GDP at 0.25, down to a balanced budget at 1.
+export const deficitCap = b => b <= 0 ? Infinity : 0.04 * (1 - b);
 
-export const BASE_POLICY = { labourTax: 0.25, capitalTax: 0.25, vat: 0.10, carbonTax: 0, mfgSubsidy: 0, transfers: 8, publicSpend: 18, infra: 3 };
+export const BASE_POLICY = { labourTax: 0.25, capitalTax: 0.25, vat: 0.10, carbonTax: 0, mfgSubsidy: 0, transfers: 8, publicSpend: 18, infra: 3, immigration: 0, pensionSaving: 0, emissionStandard: 0, debtBrake: 0 };
 
 export function clampPolicy(p) {
   const out = {};
@@ -51,34 +58,39 @@ const sum = a => a.reduce((s, x) => s + x, 0);
 export function solveYear(state, policyIn, P = PARAMS) {
   const pol = clampPolicy(policyIn);
   const w = 1;
-  const A = SECTORS.map(() => Math.pow(Math.max(1e-6, state.infraStock / state.infraStock0), P.infraElasticity));
+  // Enacted rules reshape the parameters: the emission standard cuts intensity at an abatement cost in productivity
+  // proportional to each sector's emissions; mandatory saving raises workers' saving; immigration scales the labour force.
+  const emis = P.emissions.map(e => e * (1 - pol.emissionStandard));
+  const abate = P.emissions.map(e => 1 - 0.25 * pol.emissionStandard * e);
+  const saveW = P.saveWorkers + pol.pensionSaving, Lbar = P.labourEndowment * (1 + pol.immigration);
+  const A = SECTORS.map((_, j) => abate[j] * Math.pow(Math.max(1e-6, state.infraStock / state.infraStock0), P.infraElasticity));
   // Net output subsidy rate by sector (negative = tax): manufacturing subsidy less the carbon tax on its emissions.
-  const s = SECTORS.map((_, j) => (j === 1 ? pol.mfgSubsidy : 0) - pol.carbonTax * P.emissions[j]);
+  const s = SECTORS.map((_, j) => (j === 1 ? pol.mfgSubsidy : 0) - pol.carbonTax * emis[j]);
 
   const evaluate = r => {
     const unitCost = P.labourShare.map((a, j) => Math.pow(w / a, a) * Math.pow(r / (1 - a), 1 - a) / A[j]);
     const p = unitCost.map((c, j) => c / (1 + s[j]));               // producer price received before subsidy
     const q = p.map(x => x * (1 + pol.vat));                        // consumer price
     const cpi = Math.exp(sum(P.workersBudget.map((b, j) => b * Math.log(q[j]))));
-    const L = P.labourEndowment * Math.pow(w * (1 - pol.labourTax) / cpi, P.labourElasticity);
+    const L = Lbar * Math.pow(w * (1 - pol.labourTax) / cpi, P.labourElasticity);
     const interestPaid = P.interest * state.debt;
     const incW = w * L * (1 - pol.labourTax) + pol.transfers;
     const incO = r * state.K * (1 - pol.capitalTax) + interestPaid;   // owners hold the public debt
     // Government purchases are fixed in real terms; the deficit depends on output, so iterate on output.
     let Y = [20, 35, 45], deficit = 0, C = [], G = [], I = [], invNominal = 0, revenue = 0, spending = 0;
     for (let it = 0; it < 80; it++) {
-      const consW = P.workersBudget.map((b, j) => b * (1 - P.saveWorkers) * incW / q[j]);
+      const consW = P.workersBudget.map((b, j) => b * (1 - saveW) * incW / q[j]);
       const consO = P.ownersBudget.map((b, j) => b * (1 - P.saveOwners) * incO / q[j]);
       C = consW.map((x, j) => x + consO[j]);
       G = P.publicMix.map((m, j) => m * pol.publicSpend / p[j]);                         // budgets are nominal
       const infraGoods = P.investMix.map((m, j) => m * pol.infra / p[j]);
       const vatRevenue = pol.vat * sum(C.map((c, j) => p[j] * c));
-      const carbonRevenue = pol.carbonTax * sum(Y.map((y, j) => P.emissions[j] * p[j] * y));   // booked gross
+      const carbonRevenue = pol.carbonTax * sum(Y.map((y, j) => emis[j] * p[j] * y));   // booked gross
       const subsidyCost = pol.mfgSubsidy * p[1] * Y[1];
       revenue = pol.labourTax * w * L + pol.capitalTax * r * state.K + vatRevenue + carbonRevenue;
       spending = sum(G.map((g, j) => p[j] * g)) + sum(infraGoods.map((g, j) => p[j] * g)) + pol.transfers + interestPaid + subsidyCost;
       deficit = spending - revenue;
-      const savings = P.saveWorkers * incW + P.saveOwners * incO;
+      const savings = saveW * incW + P.saveOwners * incO;
       invNominal = Math.max(0.05 * savings, savings - P.crowdingOut * deficit);          // crowding out; the floor binds only when
       //   the deficit exceeds national savings, which the model reports as an infeasible budget (Walras residual ≠ 0)
       I = P.investMix.map((m, j) => m * invNominal / p[j]);
@@ -92,7 +104,7 @@ export function solveYear(state, policyIn, P = PARAMS) {
     const vatRev = pol.vat * sum(C.map((c, j) => p[j] * c));
     const accounts = {
       labourTax: pol.labourTax * w * L, capitalTax: pol.capitalTax * r * state.K, vat: vatRev,
-      carbonTax: pol.carbonTax * sum(Y.map((y, j) => P.emissions[j] * p[j] * y)),
+      carbonTax: pol.carbonTax * sum(Y.map((y, j) => emis[j] * p[j] * y)),
       mfgSubsidy: pol.mfgSubsidy * p[1] * Y[1],
       publicSpend: pol.publicSpend, infra: pol.infra, transfers: pol.transfers, interest: interestPaid,
     };
@@ -108,10 +120,12 @@ export function solveYear(state, policyIn, P = PARAMS) {
   const services = P.publicValue * Math.sqrt(Math.max(0, sum(e.G.map((g, j) => p0[j] * g))));
   return {
     policy: pol, ...e, gdp, realGdp,
-    workersReal: (1 - P.saveWorkers) * e.incW / e.cpi + P.publicWorkersShare * services,
+    // per head of the base workforce, so that immigration is judged per worker, not by the size of the economy;
+    // mandatory saving is valued as deferred consumption at a discount of one half
+    workersReal: ((1 - saveW) * e.incW / e.cpi + 0.5 * pol.pensionSaving * e.incW / e.cpi) / (1 + pol.immigration) + P.publicWorkersShare * services / (1 + pol.immigration),
     ownersReal: (1 - P.saveOwners) * e.incO / e.cpi + (1 - P.publicWorkersShare) * services,
     services,
-    emissions: sum(e.Y.map((y, j) => y * P.emissions[j])),
+    emissions: sum(e.Y.map((y, j) => y * emis[j])),
     walrasResidual: (e.Ld - e.L) / e.L,
     investmentReal: sum(e.I),
   };

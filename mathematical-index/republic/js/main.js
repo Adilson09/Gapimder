@@ -32,7 +32,7 @@ const labelOf = k => PARTY[k]?.short || ({ crossbench: 'Crossbench', independent
 const pct = (v, d = 1) => (100 * v).toFixed(d) + '%';
 const sign = (v, d = 2) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(d);
 const tick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
-const fmtIns = (ins, v) => ins.pct ? (100 * v).toFixed(0) + '%' : v.toFixed(ins.step < 0.5 ? 2 : 1) + ' bn';
+const fmtIns = (ins, v) => ins.key === 'debtBrake' ? (v > 0 ? `cap ${(100 * C.deficitCap(v)).toFixed(0)}%` : 'none') : ins.pct ? (v > 0 && ins.key === 'immigration' ? '+' : '') + (100 * v).toFixed(0) + '%' : v.toFixed(ins.step < 0.5 ? 2 : 1) + ' bn';
 
 // ---------- Tabs ----------
 for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => showTab(b.dataset.tab));

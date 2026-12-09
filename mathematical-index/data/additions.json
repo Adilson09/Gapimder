@@ -20,7 +20,8 @@
   "Film production: story boarding and cinematography",
   "Value chain and the accounting cycle",
   "Transistors",
-  "Arithmetica Universalis: from universal arithmetic to arithmetic processors"
+  "Arithmetica Universalis: from universal arithmetic to arithmetic processors",
+  "The Art of Computer Programming"
  ],
  "book": {
   "title": "Mathematics: Its Content, Methods and Meaning",
@@ -1966,6 +1967,1239 @@
      "url": "https://www.gutenberg.org/ebooks/15114"
     }
    ]
+  },
+  {
+   "title": "The Art of Computer Programming",
+   "aliases": [
+    "TAOCP",
+    "Knuth",
+    "Donald Knuth",
+    "algorithms",
+    "algorithm",
+    "analysis of algorithms",
+    "sorting",
+    "searching",
+    "seminumerical algorithms",
+    "combinatorial algorithms",
+    "MIX",
+    "MMIX",
+    "TeX",
+    "literate programming",
+    "dancing links",
+    "Knuth-Morris-Pratt",
+    "LR parsing",
+    "alpha-beta",
+    "pigeonhole",
+    "syllogism",
+    "Euclid's algorithm",
+    "al-Khwarizmi"
+   ],
+   "coverage": "Donald Knuth’s series and the works it organises, 84 entries from Fascicle 7 (2025) back to Old Babylonian tablets. Each entry is filed in one of 15 pigeonholes, mapped by subject to the volume of the series that treats it, and stated three ways: a categorical sentence, a condition (if the task is this, the method is that), and a conclusion set as interface. The 55 candidate works of the supplied ledger are all here; their dates and sources were checked against Crossref, and Ershov’s paper is dated 1958, its year of publication. Subject filing is by theme. It does not claim that TAOCP cites a given work.",
+   "exhibits": [
+    {
+     "label": "Arithmetica Universalis",
+     "url": "#t-arithmetica-universalis-from-universal-arithmetic-to-arithmetic-processors",
+     "note": "The processor these algorithms run on, built up from one gate."
+    },
+    {
+     "label": "Index Manufacturing · decide by the numbers",
+     "url": "nandtotetris/game/game.html",
+     "note": "Alpha–beta and expected value at work: choose prices, capacity and designs month by month."
+    },
+    {
+     "label": "Software capitalization",
+     "url": "nandtotetris/capitalization.html",
+     "note": "When the cost of writing software becomes an asset, stated as premises and conclusions."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2025",
+     "who": "Donald Knuth · TAOCP Volume 4, Fascicle 7: Constraint Satisfaction",
+     "claim": "Fascicle 7 opens Volume 4C with constraint satisfaction.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4C",
+      "if": "satisfy many constraints over finite domains at once",
+      "then": "propagation, backtracking and dancing links",
+      "result": "the first instalment of Volume 4C",
+      "use": "puzzles, scheduling and design"
+     }
+    },
+    {
+     "date": "2023",
+     "who": "Donald Knuth · TAOCP Volume 4B: Combinatorial Algorithms, Part 2",
+     "claim": "Volume 4B collects backtracking, dancing links and satisfiability.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "search enormous combinatorial spaces exactly",
+      "then": "backtrack programming, dancing links and SAT solvers",
+      "result": "the second book of Volume 4",
+      "use": "exact cover, satisfiability and puzzles"
+     }
+    },
+    {
+     "date": "2011",
+     "who": "Donald Knuth · TAOCP Volume 4A: Combinatorial Algorithms, Part 1",
+     "claim": "Volume 4A covers Boolean functions and the generation of tuples, permutations, combinations, partitions and trees.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "generate and represent every combinatorial object of a kind",
+      "then": "bitwise tricks, binary decision diagrams and generation algorithms",
+      "result": "the first book of Volume 4",
+      "use": "testing, enumeration and design"
+     }
+    },
+    {
+     "date": "2005",
+     "who": "Donald Knuth · TAOCP Volume 1, Fascicle 1: MMIX",
+     "claim": "MMIX is the series’ machine for the new century.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "Machines",
+      "vol": "Vol. 1",
+      "if": "describe algorithms for a modern machine",
+      "then": "MMIX, a 64-bit RISC computer defined for the series",
+      "result": "the replacement for the 1960s MIX",
+      "use": "every machine-level example in the series"
+     }
+    },
+    {
+     "date": "2000",
+     "who": "Donald Knuth · Dancing Links",
+     "claim": "Dancing links makes backtracking over exact cover fast.",
+     "url": "https://arxiv.org/abs/cs/0011047",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "undo and redo choices quickly during backtracking",
+      "then": "unlinking a node from a doubly linked list and relinking it later",
+      "result": "Algorithm X with dancing links",
+      "use": "exact cover, Sudoku, pentominoes and queens"
+     }
+    },
+    {
+     "date": "1999",
+     "who": "J. P. Marques-Silva and K. A. Sakallah · GRASP: A Search Algorithm for Propositional Satisfiability",
+     "claim": "GRASP learns a clause from every conflict.",
+     "url": "https://doi.org/10.1109/12.769433",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "decide satisfiability for large industrial formulas",
+      "then": "conflict analysis and non-chronological backtracking",
+      "result": "clause learning",
+      "use": "hardware and software verification"
+     }
+    },
+    {
+     "date": "1997",
+     "who": "Donald Knuth · TAOCP third editions: Volumes 1 and 2 (1997), second edition of Volume 3 (1998)",
+     "claim": "The three foundational volumes were revised in 1997–1998.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "keep the foundations current",
+      "then": "revision of text, exercises and answers",
+      "result": "the editions in print today",
+      "use": "study and reference"
+     }
+    },
+    {
+     "date": "1992",
+     "who": "Donald Knuth · Two Notes on Notation",
+     "claim": "Good notation shortens proofs.",
+     "url": "https://doi.org/10.2307/2325085",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "write sums and combinatorial numbers without ambiguity",
+      "then": "Iverson’s bracket and Stirling-number notation",
+      "result": "notation used throughout concrete mathematics",
+      "use": "proofs about algorithms"
+     }
+    },
+    {
+     "date": "1991",
+     "who": "R. Cytron, J. Ferrante, B. Rosen, M. Wegman and K. Zadeck · Efficiently Computing Static Single Assignment Form and the Control Dependence Graph",
+     "claim": "SSA form is computed from dominance frontiers.",
+     "url": "https://doi.org/10.1145/115372.115320",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "give every variable exactly one definition",
+      "then": "dominance frontiers",
+      "result": "efficient SSA construction",
+      "use": "optimising compilers"
+     }
+    },
+    {
+     "date": "1989",
+     "who": "Donald Knuth · The Errors of TeX",
+     "claim": "Every error in TeX was recorded and classified.",
+     "url": "https://doi.org/10.1002/spe.4380190702",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "learn from every error in a large program",
+      "then": "a dated log of 850 changes, each classified",
+      "result": "a taxonomy of programming errors",
+      "use": "software engineering"
+     }
+    },
+    {
+     "date": "1986",
+     "who": "R. E. Bryant · Graph-Based Algorithms for Boolean Function Manipulation",
+     "claim": "An ordered BDD is canonical.",
+     "url": "https://doi.org/10.1109/TC.1986.1676819",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "represent and combine Boolean functions compactly",
+      "then": "reduced ordered binary decision diagrams",
+      "result": "a canonical form for a fixed variable order",
+      "use": "circuit verification"
+     }
+    },
+    {
+     "date": "1986",
+     "who": "L. Blum, M. Blum and M. Shub · A Simple Unpredictable Pseudo-Random Number Generator",
+     "claim": "Predicting this generator is as hard as factoring.",
+     "url": "https://doi.org/10.1137/0215025",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "generate bits no efficient observer can predict",
+      "then": "repeated squaring modulo a product of two primes",
+      "result": "the Blum–Blum–Shub generator",
+      "use": "cryptography"
+     }
+    },
+    {
+     "date": "1984",
+     "who": "Donald Knuth · Literate Programming",
+     "claim": "A program is written for people first.",
+     "url": "https://doi.org/10.1093/comjnl/27.2.97",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "make a program readable as a work of literature",
+      "then": "WEB: one source that yields both a typeset document and a compilable program",
+      "result": "literate programming",
+      "use": "TeX, METAFONT and documented software"
+     }
+    },
+    {
+     "date": "1981",
+     "who": "Donald Knuth and Michael Plass · Breaking Paragraphs into Lines",
+     "claim": "The best line breaks are found for the whole paragraph at once.",
+     "url": "https://doi.org/10.1002/spe.4380111102",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "break a paragraph into lines of even spacing",
+      "then": "dynamic programming over all feasible breakpoints, minimising total badness",
+      "result": "the Knuth–Plass algorithm",
+      "use": "TeX and modern typesetting"
+     }
+    },
+    {
+     "date": "1981",
+     "who": "A. P. Ershov and Donald Knuth, eds. · Algorithms in Modern Mathematics and Computer Science (Urgench)",
+     "claim": "The word algorithm comes from al-Khwārizmī.",
+     "url": "https://doi.org/10.1007/3-540-11157-3",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "honour the origin of the word algorithm",
+      "then": "a symposium in al-Khwārizmī’s home region",
+      "result": "a history of algorithms from al-Khwārizmī",
+      "use": "the history of the subject"
+     }
+    },
+    {
+     "date": "1979",
+     "who": "Donald Knuth · Mathematical Typography",
+     "claim": "TeX was written to typeset this series.",
+     "url": "https://doi.org/10.1090/S0273-0979-1979-14598-1",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "typeset mathematics by computer at the quality of hand composition",
+      "then": "TeX for layout and METAFONT for letterforms",
+      "result": "Computers & Typesetting",
+      "use": "every later volume of the series"
+     }
+    },
+    {
+     "date": "1978",
+     "who": "L. J. Guibas and R. Sedgewick · A Dichromatic Framework for Balanced Trees",
+     "claim": "Two colours keep a tree balanced.",
+     "url": "https://doi.org/10.1109/SFCS.1978.3",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "keep search trees balanced with simple rules",
+      "then": "colouring nodes red or black",
+      "result": "red–black trees",
+      "use": "library maps and sets"
+     }
+    },
+    {
+     "date": "1977",
+     "who": "Donald Knuth, James Morris and Vaughan Pratt · Fast Pattern Matching in Strings",
+     "claim": "KMP never rereads a character of the text.",
+     "url": "https://doi.org/10.1137/0206024",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "find a pattern in a text without backing up",
+      "then": "a failure function computed from the pattern",
+      "result": "the Knuth–Morris–Pratt algorithm, linear time",
+      "use": "text search and bioinformatics"
+     }
+    },
+    {
+     "date": "1977",
+     "who": "A. K. Mackworth · Consistency in Networks of Relations",
+     "claim": "Arc consistency removes values that cannot appear in any solution.",
+     "url": "https://doi.org/10.1016/0004-3702(77)90007-8",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "prune impossible values before search",
+      "then": "arc consistency",
+      "result": "constraint propagation",
+      "use": "constraint solvers"
+     }
+    },
+    {
+     "date": "1976",
+     "who": "Donald Knuth · Big Omicron and Big Omega and Big Theta",
+     "claim": "O bounds from above, Ω from below, Θ from both.",
+     "url": "https://doi.org/10.1145/1008328.1008329",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "state upper, lower and exact growth rates",
+      "then": "O, Ω and Θ with precise definitions",
+      "result": "the standard asymptotic notation",
+      "use": "every analysis of running time"
+     }
+    },
+    {
+     "date": "1975",
+     "who": "Donald Knuth and Ronald Moore · An Analysis of Alpha-Beta Pruning",
+     "claim": "Alpha–beta finds the minimax move while skipping branches that cannot matter.",
+     "url": "https://doi.org/10.1016/0004-3702(75)90019-3",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "choose the best move in a game tree without searching all of it",
+      "then": "alpha–beta bounds on minimax values",
+      "result": "a proof of correctness and the best-case cost of alpha–beta",
+      "use": "chess programs and game decision-making"
+     }
+    },
+    {
+     "date": "1975",
+     "who": "Donald Knuth · Estimating the Efficiency of Backtrack Programs",
+     "claim": "A few random paths estimate the whole tree.",
+     "url": "https://doi.org/10.1090/S0025-5718-1975-0373371-6",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "predict the size of a search tree before running it",
+      "then": "random probes down the tree",
+      "result": "an unbiased estimate of tree size",
+      "use": "planning long computations"
+     }
+    },
+    {
+     "date": "1974",
+     "who": "Donald Knuth · Computer Programming as an Art (Turing Award lecture)",
+     "claim": "Programming is an art because it is craft guided by taste.",
+     "url": "https://doi.org/10.1145/361604.361612",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "say what makes a program good",
+      "then": "the comparison of programming with art and craft",
+      "result": "the title and aim of the series",
+      "use": "the series as a whole"
+     }
+    },
+    {
+     "date": "1974",
+     "who": "Donald Knuth · Structured Programming with go to Statements",
+     "claim": "Structure is a discipline of thought, not a ban on one statement.",
+     "url": "https://doi.org/10.1145/356635.356640",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "write efficient programs that stay clear",
+      "then": "disciplined use of go to and program transformations",
+      "result": "a balanced view of structured programming",
+      "use": "program design"
+     }
+    },
+    {
+     "date": "1973",
+     "who": "J. Hopcroft and R. Tarjan · Algorithm 447: Efficient Algorithms for Graph Manipulation",
+     "claim": "Depth-first search solves connectivity in linear time.",
+     "url": "https://doi.org/10.1145/362248.362272",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "find components of a graph in linear time",
+      "then": "depth-first search",
+      "result": "linear-time graph algorithms",
+      "use": "networks and compilers"
+     }
+    },
+    {
+     "date": "1973",
+     "who": "Donald Knuth · TAOCP Volume 3: Sorting and Searching",
+     "claim": "Volume 3 analyses sorting and searching in full.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "put records in order and find them again",
+      "then": "internal and external sorting, trees, hashing and digital search",
+      "result": "the third volume",
+      "use": "databases and file systems"
+     }
+    },
+    {
+     "date": "1972",
+     "who": "Donald Knuth · Ancient Babylonian Algorithms",
+     "claim": "Babylonian scribes wrote algorithms as worked examples.",
+     "url": "https://doi.org/10.1145/361454.361514",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "read Old Babylonian tablets as procedures",
+      "then": "translation of worked examples into step-by-step algorithms",
+      "result": "the oldest known written algorithms",
+      "use": "the history of the subject"
+     }
+    },
+    {
+     "date": "1972",
+     "who": "Richard Karp · Reducibility Among Combinatorial Problems",
+     "claim": "Twenty-one classic problems are NP-complete.",
+     "url": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "show that many problems are equally hard",
+      "then": "polynomial-time reductions from satisfiability",
+      "result": "twenty-one NP-complete problems",
+      "use": "deciding when to seek approximations"
+     }
+    },
+    {
+     "date": "1972",
+     "who": "R. Bayer and E. McCreight · Organization and Maintenance of Large Ordered Indexes",
+     "claim": "B-trees keep disk searches short.",
+     "url": "https://doi.org/10.1007/978-3-642-48354-7_3",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "search large indexes on disk",
+      "then": "balanced trees with many keys per node",
+      "result": "B-trees",
+      "use": "databases and file systems"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "Stephen Cook · The Complexity of Theorem-Proving Procedures",
+     "claim": "Satisfiability is NP-complete.",
+     "url": "https://doi.org/10.1145/800157.805047",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "classify problems by how hard they are to solve",
+      "then": "polynomial-time reduction to satisfiability",
+      "result": "NP-completeness of SAT",
+      "use": "complexity theory"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "A. Schönhage and V. Strassen · Schnelle Multiplikation großer Zahlen",
+     "claim": "Large integers multiply in nearly linear time.",
+     "url": "https://doi.org/10.1007/BF02242355",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "multiply very large integers fast",
+      "then": "fast Fourier transforms over suitable rings",
+      "result": "O(n log n log log n) multiplication",
+      "use": "computer algebra and cryptography"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "Donald Knuth · Optimum Binary Search Trees",
+     "claim": "The optimal search tree is found in quadratic time.",
+     "url": "https://doi.org/10.1007/BF00264289",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "build the search tree with least expected cost",
+      "then": "dynamic programming with a monotone root property",
+      "result": "an O(n²) construction",
+      "use": "dictionaries with known access frequencies"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "Donald Knuth · An Empirical Study of FORTRAN Programs",
+     "claim": "Measure programs before optimising them.",
+     "url": "https://doi.org/10.1002/spe.4380010203",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "learn what real programs do",
+      "then": "static and dynamic counts over a sample of programs",
+      "result": "most time is spent in a few simple statements",
+      "use": "compiler optimisation"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Frances Allen · Control Flow Analysis",
+     "claim": "Control flow analysis makes optimisation systematic.",
+     "url": "https://doi.org/10.1145/800028.808479",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "find the structure of a program’s control flow",
+      "then": "intervals and dominance in the flow graph",
+      "result": "foundations of optimisation",
+      "use": "optimising compilers"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Jay Earley · An Efficient Context-Free Parsing Algorithm",
+     "claim": "Earley parses every context-free grammar in at most cubic time.",
+     "url": "https://doi.org/10.1145/362007.362035",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "parse any context-free grammar",
+      "then": "dynamic programming over item sets",
+      "result": "Earley’s algorithm",
+      "use": "natural-language and general parsing"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "B. H. Bloom · Space/Time Trade-offs in Hash Coding with Allowable Errors",
+     "claim": "A Bloom filter trades rare false positives for space.",
+     "url": "https://doi.org/10.1145/362686.362692",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "test set membership in little space",
+      "then": "several hash functions setting bits, with false positives allowed",
+      "result": "Bloom filters",
+      "use": "caches and databases"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Donald Knuth and Peter Bendix · Simple Word Problems in Universal Algebras",
+     "claim": "Completion turns equations into a decision procedure.",
+     "url": "https://doi.org/10.1016/B978-0-08-012975-4.50028-X",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "decide equality in an algebra given by equations",
+      "then": "orient equations into rewrite rules and complete them",
+      "result": "the Knuth–Bendix completion procedure",
+      "use": "theorem provers and computer algebra"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Donald Knuth · Von Neumann’s First Computer Program",
+     "claim": "The first stored program was a sort.",
+     "url": "https://doi.org/10.1145/356580.356581",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "recover the earliest stored-program code",
+      "then": "reading von Neumann’s 1945 merge-sort manuscript",
+      "result": "the first program written for a stored-program computer",
+      "use": "the history of the subject"
+     }
+    },
+    {
+     "date": "1969",
+     "who": "Donald Knuth · TAOCP Volume 2: Seminumerical Algorithms",
+     "claim": "Volume 2 joins random numbers with arithmetic.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "compute with numbers exactly and generate randomness",
+      "then": "random number generation and testing, and arithmetic of all kinds",
+      "result": "the second volume",
+      "use": "simulation and scientific computing"
+     }
+    },
+    {
+     "date": "1968",
+     "who": "Donald Knuth · TAOCP Volume 1: Fundamental Algorithms",
+     "claim": "Volume 1 begins with Euclid’s algorithm.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "state what an algorithm is and how to analyse one",
+      "then": "mathematical preliminaries, MIX, and information structures",
+      "result": "the first volume",
+      "use": "the whole of programming"
+     }
+    },
+    {
+     "date": "1968",
+     "who": "Donald Knuth · Semantics of Context-Free Languages",
+     "claim": "Attributes give a grammar its meaning.",
+     "url": "https://doi.org/10.1007/BF01692511",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "give meaning to the phrases of a grammar",
+      "then": "synthesised and inherited attributes",
+      "result": "attribute grammars",
+      "use": "compilers and language tools"
+     }
+    },
+    {
+     "date": "1965",
+     "who": "Donald Knuth · On the Translation of Languages from Left to Right",
+     "claim": "LR(k) grammars parse in one pass without backtracking.",
+     "url": "https://doi.org/10.1016/S0019-9958(65)90426-2",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "parse deterministically in one left-to-right pass",
+      "then": "LR(k) items and state machines",
+      "result": "LR parsing",
+      "use": "parser generators such as yacc"
+     }
+    },
+    {
+     "date": "1965",
+     "who": "J. W. Cooley and J. W. Tukey · An Algorithm for the Machine Calculation of Complex Fourier Series",
+     "claim": "The FFT computes n-point transforms in n log n steps.",
+     "url": "https://doi.org/10.1090/S0025-5718-1965-0178586-1",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "compute a discrete Fourier transform quickly",
+      "then": "recursive splitting of the transform",
+      "result": "the fast Fourier transform, O(n log n)",
+      "use": "signal processing and fast multiplication"
+     }
+    },
+    {
+     "date": "1964",
+     "who": "J. W. J. Williams · Algorithm 232: Heapsort",
+     "claim": "A heap sorts in place in n log n time.",
+     "url": "https://doi.org/10.1145/512274.3734138",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort in place with a guaranteed bound",
+      "then": "a binary heap in an array",
+      "result": "heapsort, O(n log n) worst case",
+      "use": "priority queues"
+     }
+    },
+    {
+     "date": "1964",
+     "who": "G. M. Amdahl, G. A. Blaauw and F. P. Brooks Jr. · Architecture of the IBM System/360",
+     "claim": "Architecture is the interface, not the implementation.",
+     "url": "https://doi.org/10.1147/rd.82.0087",
+     "form": {
+      "hole": "Machines",
+      "vol": "Vol. 1",
+      "if": "run one program on machines of different sizes",
+      "then": "separating architecture from implementation",
+      "result": "a compatible computer family",
+      "use": "every later instruction-set architecture"
+     }
+    },
+    {
+     "date": "1963",
+     "who": "S. M. Johnson · Generation of Permutations by Adjacent Transposition",
+     "claim": "Each permutation differs from the last by one adjacent swap.",
+     "url": "https://doi.org/10.1090/S0025-5718-1963-0159764-2",
+     "form": {
+      "hole": "Generation",
+      "vol": "Vol. 4A",
+      "if": "list all permutations with minimal change",
+      "then": "swapping adjacent elements",
+      "result": "the Steinhaus–Johnson–Trotter order",
+      "use": "exhaustive testing"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "M. Held and R. M. Karp · A Dynamic Programming Approach to Sequencing Problems",
+     "claim": "Dynamic programming over subsets solves sequencing exactly.",
+     "url": "https://doi.org/10.1137/0110015",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "solve the travelling salesman problem exactly",
+      "then": "dynamic programming over subsets",
+      "result": "an O(n²2ⁿ) algorithm",
+      "use": "scheduling and routing"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "M. Davis, G. Logemann and D. Loveland · A Machine Program for Theorem-Proving",
+     "claim": "DPLL branches and propagates.",
+     "url": "https://doi.org/10.1145/368273.368557",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "decide satisfiability with little memory",
+      "then": "branching with unit propagation",
+      "result": "the DPLL procedure",
+      "use": "every modern SAT solver"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "G. M. Adelson-Velsky and E. M. Landis · An Algorithm for the Organization of Information",
+     "claim": "AVL trees keep search logarithmic.",
+     "url": "",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "keep a binary search tree balanced under insertion",
+      "then": "height-balance rotations",
+      "result": "AVL trees",
+      "use": "in-memory dictionaries"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "C. A. R. Hoare · Quicksort",
+     "claim": "Quicksort partitions and recurses.",
+     "url": "https://doi.org/10.1093/comjnl/5.1.10",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort quickly on average",
+      "then": "partition around a pivot and recurse",
+      "result": "quicksort, O(n log n) expected",
+      "use": "standard library sorts"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "A. Karatsuba and Yu. Ofman · Multiplication of Multidigit Numbers on Automata",
+     "claim": "Three multiplications do the work of four.",
+     "url": "",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "multiply n-digit numbers in fewer than n² steps",
+      "then": "three half-size products instead of four",
+      "result": "O(n^1.585) multiplication",
+      "use": "computer algebra"
+     }
+    },
+    {
+     "date": "1961",
+     "who": "Y. Bar-Hillel, M. Perles and E. Shamir · On Formal Properties of Simple Phrase Structure Grammars",
+     "claim": "Long context-free strings can be pumped.",
+     "url": "https://doi.org/10.1524/stuf.1961.14.14.143",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "state what context-free languages can and cannot do",
+      "then": "the pumping lemma and closure properties",
+      "result": "structural limits of context-free languages",
+      "use": "language design"
+     }
+    },
+    {
+     "date": "1960",
+     "who": "M. Davis and H. Putnam · A Computing Procedure for Quantification Theory",
+     "claim": "Eliminate one variable at a time.",
+     "url": "https://doi.org/10.1145/321033.321034",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "decide satisfiability of propositional formulas",
+      "then": "resolution-based variable elimination",
+      "result": "the Davis–Putnam procedure",
+      "use": "theorem proving"
+     }
+    },
+    {
+     "date": "1960",
+     "who": "John McCarthy · Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I",
+     "claim": "Lisp computes with lists by recursion.",
+     "url": "https://doi.org/10.1145/367177.367199",
+     "form": {
+      "hole": "Information structures",
+      "vol": "Vol. 1",
+      "if": "compute with symbols and lists",
+      "then": "recursive functions over S-expressions",
+      "result": "Lisp",
+      "use": "symbolic computation and AI"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "Michael Rabin and Dana Scott · Finite Automata and Their Decision Problems",
+     "claim": "Every nondeterministic automaton has a deterministic equivalent.",
+     "url": "https://doi.org/10.1147/rd.32.0114",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "decide questions about finite machines",
+      "then": "nondeterministic automata and the subset construction",
+      "result": "determinisation and decision results",
+      "use": "lexers and pattern matching"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "John Backus · The Syntax and Semantics of the Proposed International Algebraic Language",
+     "claim": "Syntax can be defined by formulas.",
+     "url": "",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "define a language’s syntax exactly",
+      "then": "metalinguistic formulas",
+      "result": "the precursor of Backus–Naur form",
+      "use": "every programming-language definition"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "D. L. Shell · A High-Speed Sorting Procedure",
+     "claim": "Shellsort sorts by diminishing increments.",
+     "url": "https://doi.org/10.1145/368370.368387",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort faster than insertion sort with little code",
+      "then": "insertion sorts over shrinking gaps",
+      "result": "Shellsort",
+      "use": "small and embedded sorts"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "E. W. Dijkstra · A Note on Two Problems in Connexion with Graphs",
+     "claim": "Shortest paths grow outward from the source.",
+     "url": "https://doi.org/10.1007/BF01386390",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "find shortest paths and minimum spanning trees",
+      "then": "grow a settled set greedily",
+      "result": "Dijkstra’s algorithm",
+      "use": "routing and navigation"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "Donald Knuth · RUNCIBLE: Algebraic Translation on a Limited Computer",
+     "claim": "Knuth began with a compiler.",
+     "url": "https://doi.org/10.1145/368481.368507",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "compile algebraic formulas on a small machine",
+      "then": "a compact translator for the IBM 650",
+      "result": "Knuth’s first published computing paper",
+      "use": "early compilers"
+     }
+    },
+    {
+     "date": "1958",
+     "who": "A. P. Ershov · On Programming of Arithmetic Operations",
+     "claim": "Expression trees determine register needs.",
+     "url": "https://doi.org/10.1145/368892.368907",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "evaluate expressions with fewest working registers",
+      "then": "labelling expression trees by need",
+      "result": "register requirements of expressions",
+      "use": "code generation"
+     }
+    },
+    {
+     "date": "1957",
+     "who": "J. W. Backus and colleagues · The FORTRAN Automatic Coding System",
+     "claim": "FORTRAN made compiled code competitive.",
+     "url": "https://doi.org/10.1145/1455567.1455599",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "translate formulas into efficient machine code",
+      "then": "an optimising compiler",
+      "result": "the first practical high-level language compiler",
+      "use": "scientific computing"
+     }
+    },
+    {
+     "date": "1956",
+     "who": "Noam Chomsky · Three Models for the Description of Language",
+     "claim": "Grammars form a hierarchy of power.",
+     "url": "https://doi.org/10.1109/TIT.1956.1056813",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "classify the grammars of languages",
+      "then": "finite-state, phrase-structure and transformational models",
+      "result": "the Chomsky hierarchy",
+      "use": "parsing theory"
+     }
+    },
+    {
+     "date": "1956",
+     "who": "L. R. Ford Jr. and D. R. Fulkerson · Maximal Flow Through a Network",
+     "claim": "Maximum flow equals minimum cut.",
+     "url": "https://doi.org/10.4153/CJM-1956-045-5",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "send the most flow from source to sink",
+      "then": "augmenting paths",
+      "result": "max-flow equals min-cut",
+      "use": "transport and matching"
+     }
+    },
+    {
+     "date": "1955",
+     "who": "H. W. Kuhn · The Hungarian Method for the Assignment Problem",
+     "claim": "The assignment problem has a polynomial algorithm.",
+     "url": "https://doi.org/10.1002/nav.3800020109",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "assign workers to jobs at least cost",
+      "then": "dual adjustments on a cost matrix",
+      "result": "the Hungarian algorithm",
+      "use": "assignment and matching"
+     }
+    },
+    {
+     "date": "1953",
+     "who": "F. Gray · Pulse Code Communication (US patent 2,632,058)",
+     "claim": "Successive Gray codes differ in one bit.",
+     "url": "https://patents.google.com/patent/US2632058A",
+     "form": {
+      "hole": "Generation",
+      "vol": "Vol. 4A",
+      "if": "encode numbers so that successive codes differ in one bit",
+      "then": "reflected binary code",
+      "result": "the Gray code",
+      "use": "encoders and combinatorial generation"
+     }
+    },
+    {
+     "date": "1953",
+     "who": "N. Metropolis, A. Rosenbluth, M. Rosenbluth, A. Teller and E. Teller · Equation of State Calculations by Fast Computing Machines",
+     "claim": "Random moves accepted by rule sample the target distribution.",
+     "url": "https://doi.org/10.1063/1.1699114",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "sample from a complicated distribution",
+      "then": "accept or reject random moves by an energy rule",
+      "result": "the Metropolis algorithm",
+      "use": "physics and Bayesian statistics"
+     }
+    },
+    {
+     "date": "1951",
+     "who": "D. H. Lehmer · Mathematical Methods in Large-Scale Computing Units",
+     "claim": "A linear congruence generates pseudo-random numbers.",
+     "url": "",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "generate random-looking numbers by a deterministic rule",
+      "then": "the linear congruential method",
+      "result": "Lehmer’s generator",
+      "use": "simulation"
+     }
+    },
+    {
+     "date": "1949",
+     "who": "Nicholas Metropolis and Stanislaw Ulam · The Monte Carlo Method",
+     "claim": "Random samples estimate what cannot be computed exactly.",
+     "url": "https://doi.org/10.1080/01621459.1949.10483310",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "estimate quantities too complex to compute directly",
+      "then": "random sampling",
+      "result": "the Monte Carlo method",
+      "use": "simulation"
+     }
+    },
+    {
+     "date": "1946",
+     "who": "John Mauchly · Sorting and Collating (Moore School lectures)",
+     "claim": "Sorting was among the first tasks given to electronic computers.",
+     "url": "",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort data on an electronic computer",
+      "then": "merging and distribution methods",
+      "result": "early electronic sorting methods",
+      "use": "data processing"
+     }
+    },
+    {
+     "date": "1945",
+     "who": "John von Neumann · First Draft of a Report on the EDVAC",
+     "claim": "Instructions and data share one memory.",
+     "url": "https://doi.org/10.1109/85.238389",
+     "form": {
+      "hole": "Machines",
+      "vol": "Vol. 1",
+      "if": "design a general-purpose electronic computer",
+      "then": "one memory for instructions and data",
+      "result": "the stored-program design",
+      "use": "every later computer"
+     }
+    },
+    {
+     "date": "1938",
+     "who": "Claude Shannon · A Symbolic Analysis of Relay and Switching Circuits",
+     "claim": "Switching circuits obey Boolean algebra.",
+     "url": "https://doi.org/10.1109/T-AIEE.1938.5057767",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "design switching circuits systematically",
+      "then": "Boolean algebra applied to contacts",
+      "result": "logic circuit synthesis",
+      "use": "digital hardware"
+     }
+    },
+    {
+     "date": "1936",
+     "who": "Alonzo Church · An Unsolvable Problem of Elementary Number Theory",
+     "claim": "Some problems have no algorithm.",
+     "url": "https://doi.org/10.2307/2371045",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "say what effectively calculable means",
+      "then": "λ-definability",
+      "result": "an unsolvable problem",
+      "use": "the limits of algorithms"
+     }
+    },
+    {
+     "date": "1936",
+     "who": "Alan Turing · On Computable Numbers, with an Application to the Entscheidungsproblem",
+     "claim": "A universal machine can compute whatever any machine can.",
+     "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "define computation precisely",
+      "then": "an abstract machine reading and writing a tape",
+      "result": "the Turing machine and the halting problem",
+      "use": "the theory of computation"
+     }
+    },
+    {
+     "date": "1890",
+     "who": "Herman Hollerith · An Electric Tabulating System",
+     "claim": "Punched cards made data machine-sortable.",
+     "url": "https://doi.org/10.1016/S0016-0032(90)90161-B",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "tabulate a national census quickly",
+      "then": "punched cards read electrically",
+      "result": "mechanised data processing",
+      "use": "censuses and business records"
+     }
+    },
+    {
+     "date": "1889",
+     "who": "Giuseppe Peano · Arithmetices principia, nova methodo exposita",
+     "claim": "Induction is an axiom of arithmetic.",
+     "url": "",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "found arithmetic on axioms",
+      "then": "successor axioms and induction",
+      "result": "formal arithmetic",
+      "use": "proofs that loops terminate"
+     }
+    },
+    {
+     "date": "1854",
+     "who": "George Boole · An Investigation of the Laws of Thought",
+     "claim": "Logic is an algebra on 0 and 1.",
+     "url": "https://doi.org/10.5962/bhl.title.29413",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "reduce reasoning to calculation",
+      "then": "an algebra of classes with values 0 and 1",
+      "result": "the Boolean calculus",
+      "use": "logic circuits and programs"
+     }
+    },
+    {
+     "date": "1847",
+     "who": "George Boole · The Mathematical Analysis of Logic",
+     "claim": "Inference can be written as algebra.",
+     "url": "https://doi.org/10.1017/CBO9780511701337",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "formalise inference",
+      "then": "algebraic operations on classes",
+      "result": "symbolic logic",
+      "use": "logic and computing"
+     }
+    },
+    {
+     "date": "1801",
+     "who": "Carl Friedrich Gauss · Disquisitiones Arithmeticae",
+     "claim": "Integers can be computed modulo m.",
+     "url": "https://doi.org/10.1016/B978-044450871-3/50103-0",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "systematise the arithmetic of integers",
+      "then": "congruences",
+      "result": "modular arithmetic",
+      "use": "hashing, random numbers and cryptography"
+     }
+    },
+    {
+     "date": "1736",
+     "who": "Leonhard Euler · Solutio problematis ad geometriam situs pertinentis",
+     "claim": "A connected graph has an Euler path only if at most two vertices have odd degree.",
+     "url": "https://doi.org/10.1090/spec/098/33",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "decide whether the bridges of Königsberg can each be crossed once",
+      "then": "abstract the city into vertices and edges",
+      "result": "the criterion for an Eulerian path",
+      "use": "graph theory"
+     }
+    },
+    {
+     "date": "1713",
+     "who": "Jacob Bernoulli · Ars Conjectandi",
+     "claim": "Frequencies converge to probabilities.",
+     "url": "https://doi.org/10.1016/B978-044450871-3/50087-5",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "relate observed frequencies to probabilities",
+      "then": "combinatorial probability",
+      "result": "the law of large numbers",
+      "use": "Monte Carlo methods"
+     }
+    },
+    {
+     "date": "1654",
+     "who": "Blaise Pascal and Pierre de Fermat · Correspondence on the problem of points",
+     "claim": "Fair shares follow from counting outcomes.",
+     "url": "https://doi.org/10.1002/9781118839539.app1",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "divide the stakes of an unfinished game fairly",
+      "then": "count the ways the game could end",
+      "result": "the foundations of probability",
+      "use": "expected value and simulation"
+     }
+    },
+    {
+     "date": "c. 825",
+     "who": "Muḥammad ibn Mūsā al-Khwārizmī · On Calculation with Hindu Numerals",
+     "claim": "Algorithm is al-Khwārizmī’s name.",
+     "url": "https://doi.org/10.1007/3-540-11157-3",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "calculate with positional decimal numerals",
+      "then": "written procedures for each operation",
+      "result": "the word algorithm, from his name",
+      "use": "all arithmetic by rule"
+     }
+    },
+    {
+     "date": "c. 300 BC",
+     "who": "Euclid · Elements, Book VII, propositions 1–2",
+     "claim": "The oldest nontrivial algorithm still in use is Euclid’s.",
+     "url": "",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "find the greatest common divisor of two numbers",
+      "then": "repeated subtraction, that is, division with remainder",
+      "result": "Euclid’s algorithm, Algorithm E of Volume 1",
+      "use": "fractions, cryptography and the definition of an algorithm"
+     }
+    },
+    {
+     "date": "c. 1800 BC",
+     "who": "Old Babylonian scribes · Mathematical tablets",
+     "claim": "The first algorithms were written on clay.",
+     "url": "https://doi.org/10.1145/361454.361514",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "teach calculation by worked example",
+      "then": "step-by-step procedures in sexagesimal numbers",
+      "result": "the founding written algorithms",
+      "use": "the origin of the subject"
+     }
+    }
+   ],
+   "readings": [
+    {
+     "label": "Knuth, The Art of Computer Programming: the series page",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html"
+    },
+    {
+     "label": "Knuth, Computer Programming as an Art (1974)",
+     "url": "https://doi.org/10.1145/361604.361612"
+    }
+   ]
   }
  ],
  "explain": {
@@ -2376,6 +3610,34 @@
     [
      "I",
      "abstraction as the step from one layer to the next, and the Greek origin of proof"
+    ]
+   ]
+  },
+  "The Art of Computer Programming": {
+   "figure": "holes",
+   "lead": "An algorithm is a finite, definite, effective procedure with input and output. Knuth’s series files every such procedure by the problem it solves and proves what it costs.",
+   "body": [
+    "Each entry below is a syllogism compressed. The pigeonhole is the major premise: every work filed under Sorting puts records in order. The entry is the minor premise: this work is filed under Sorting. The conclusion follows and is shown as interface, not prose: the result line, the chips, and the volume where the subject is treated.",
+    "Three forms carry the reading. A categorical statement becomes one sentence. A condition becomes one paragraph: if the task is this, then that method gives this result. A conclusion becomes an element you can see and use: chips to filter by pigeonhole, and a cabinet of pigeonholes set in type.",
+    "The proof is in the count. The supplied ledger states 55 works in 1,770 lines and 6,695 words across twelve files. Here those works and Knuth’s own, 84 in all, take 2,061 words, because what every entry in a pigeonhole shares is said once, by the pigeonhole. Nothing the ledger asserted about a work is dropped: its topic, problem, method, result and application each have a fixed place."
+   ],
+   "method": "File, state, condition, conclude: one pigeonhole, one sentence, one if–then, one result.",
+   "book": [
+    [
+     "XIV",
+     "how machines carry out procedures step by step"
+    ],
+    [
+     "XIII",
+     "approximate and numerical methods, the matter of Volume 2"
+    ],
+    [
+     "XI",
+     "probability, which governs the average-case analysis of algorithms"
+    ],
+    [
+     "I",
+     "abstraction: a procedure stated once serves every case"
     ]
    ]
   },

@@ -50,6 +50,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .crown button.playing svg{filter:drop-shadow(0 0 14px rgba(217,168,79,.95))}
 .crown .song{font:11px/1.3 var(--mono);letter-spacing:.06em;color:var(--muted);min-height:1.3em}
 .crown .song.on{color:var(--brass)}
+.crown .player{width:160px;height:90px;margin-top:3px;border:1px solid var(--line);border-radius:3px;overflow:hidden;background:#000;opacity:.6;transition:opacity .25s,height .25s,margin .25s}
+.crown .player:hover,.crown .player:focus-within{opacity:1}
+.crown .player.folded{height:0;margin-top:0;border-width:0}
+.crown .player iframe{display:block;width:100%;height:100%;border:0}
 nav{display:flex;gap:6px 20px;align-items:center;flex-wrap:wrap;padding:10px max(16px,5vw) 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(248,248,255,.5),rgba(248,248,255,.92))}
 nav a{color:var(--ink);text-decoration:none;font-size:14.5px;opacity:.86}
 nav a:hover{opacity:1;color:var(--brass)}
@@ -61,26 +65,31 @@ nav .brand{font:700 23px/1 var(--display);letter-spacing:.01em;margin-right:auto
 <svg viewBox="0 0 26 42" aria-hidden="true"><defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd9f"/><stop offset=".55" stop-color="#d9a84f"/><stop offset="1" stop-color="#9a6b27"/></linearGradient></defs><path d="M10.4 1h5.2v9.4H25v5.2h-9.4V41h-5.2V15.6H1v-5.2h9.4z" fill="url(#cg)" stroke="#5c3d12" stroke-width=".6"/></svg>
 </button>
 <span class="song" id="crossSongLabel" aria-live="polite">♪ Back On You · DJO</span>
-<audio id="crossAudio" src="audio/back-on-you.mp3" preload="none"></audio>
+<div class="player" id="crossPlayer" hidden></div>
 </div>
-<script>/* The cross plays DJO's "Back On You" (The Boroughs, Netflix, 2026). Pointing at it starts the song (browsers allow
-   that only once the visitor has clicked somewhere on the page); clicking or tapping it plays and pauses. The file is
-   audio/back-on-you.mp3 beside this page; if it is missing, a click opens the song on YouTube instead. */
-(() => { const btn = document.getElementById('crossSong'), audio = document.getElementById('crossAudio'), label = document.getElementById('crossSongLabel');
-  if (!btn || !audio) return;
-  const TITLE = '♪ Back On You · DJO', YT = 'https://www.youtube.com/results?search_query=DJO+Back+On+You+The+Boroughs';
-  let missing = false, startedAt = 0;
-  const show = () => { const on = !audio.paused; btn.classList.toggle('playing', on); label.classList.toggle('on', on);
-    btn.setAttribute('aria-pressed', String(on)); btn.setAttribute('aria-label', 'A cross. ' + (on ? 'Pause' : 'Play') + ' Back On You by DJO');
-    label.textContent = on ? '▶ Back On You · DJO' : TITLE; };
-  const play = () => { if (missing || !audio.paused) return; startedAt = performance.now(); audio.play().catch(() => {}); };
-  audio.addEventListener('play', show); audio.addEventListener('pause', show); audio.addEventListener('ended', show);
-  audio.addEventListener('error', () => { missing = true; show(); });
-  btn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') play(); });
+<script>/* The cross plays DJO's "Back On You" (The Boroughs, Netflix, 2026) in YouTube's embedded player, which opens
+   under the cross. Pointing at the cross starts it (browsers allow sound only once the visitor has clicked somewhere
+   on the page); clicking or tapping it plays and pauses. */
+(() => { const btn = document.getElementById('crossSong'), label = document.getElementById('crossSongLabel'), box = document.getElementById('crossPlayer');
+  if (!btn || !box) return;
+  const VIDEO = 'lmhrFBKn9_A';
+  let player = null, ready = false, want = false, playing = false, startedAt = 0, apiAsked = false;
+  const show = () => { btn.classList.toggle('playing', playing); label.classList.toggle('on', playing);
+    btn.setAttribute('aria-pressed', String(playing)); btn.setAttribute('aria-label', 'A cross. ' + (playing ? 'Pause' : 'Play') + ' Back On You by DJO');
+    label.textContent = (playing ? '‖' : '♪') + ' Back On You · DJO'; };
+  const build = () => { box.hidden = false; const el = document.createElement('div'); box.append(el);
+    player = new YT.Player(el, { videoId: VIDEO, host: 'https://www.youtube-nocookie.com',
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
+      events: { onReady: () => { ready = true; if (want) { startedAt = performance.now(); player.playVideo(); } },
+        onStateChange: e => { playing = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING; box.classList.toggle('folded', !playing && e.data !== YT.PlayerState.UNSTARTED && e.data !== -1); show(); } } }); };
+  const load = () => { if (player) return; if (window.YT && YT.Player) return build();
+    const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); build(); };
+    if (!apiAsked) { apiAsked = true; const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.append(s); } };
+  const play = () => { want = true; startedAt = performance.now(); if (ready) player.playVideo(); else load(); };
+  btn.addEventListener('pointerenter', e => { if ((e.pointerType === 'mouse' || e.pointerType === 'pen') && !playing) play(); });
   btn.addEventListener('click', () => {
-    if (missing) { window.open(YT, '_blank', 'noopener'); return; }
-    if (audio.paused) play();
-    else if (performance.now() - startedAt > 600) audio.pause(); /* a click right after the hover started it keeps it playing */
+    if (!playing) play();
+    else if (performance.now() - startedAt > 600) { want = false; player.pauseVideo(); } /* a click right after the hover started it keeps it playing */
   });
 })();</script>
 <nav aria-label="Sections">

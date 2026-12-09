@@ -26,6 +26,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { STATIONS, AIRCRAFT } from '../data/brand.js';
 import { buildJet, jetDims, stageForStation } from './aircraft.js';
+import { buildDetail } from './detail.js';
 
 export const GROUND = 3;
 export const SUN_DIR = new THREE.Vector3(-0.62, 0.115, 0.78).normalize(); // low winter sun in the south-west
@@ -252,7 +253,7 @@ export async function createCampus({ renderer, scene, T, tier }) {
 
   // ── Sky, fog, light, image-based light ──
   const skyMat = skyMaterial(SUN_DIR);
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(16000, 48, 24), skyMat);
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(16000, tier === 'ultra' ? 128 : 48, tier === 'ultra' ? 64 : 24), skyMat);
   sky.frustumCulled = false; sky.renderOrder = -10;
   scene.add(sky);
   scene.fog = new THREE.FogExp2(0x66738a, 0.000105);
@@ -283,7 +284,7 @@ export async function createCampus({ renderer, scene, T, tier }) {
 
   // ── Terrain ──
   {
-    const W = 15000, D = 13000, nx = tier === 'low' ? 170 : tier === 'medium' ? 240 : 320, nz = tier === 'low' ? 150 : tier === 'medium' ? 210 : 280;
+    const W = 15000, D = 13000, nx = tier === 'low' ? 170 : tier === 'medium' ? 240 : tier === 'ultra' ? 640 : 320, nz = tier === 'low' ? 150 : tier === 'medium' ? 210 : tier === 'ultra' ? 560 : 280;
     const g = new THREE.PlaneGeometry(W, D, nx, nz).rotateX(-Math.PI / 2).translate(0, 0, 1000);
     const P = g.attributes.position;
     for (let i = 0; i < P.count; i++) P.setY(i, terrain.height(P.getX(i), P.getZ(i)));
@@ -299,9 +300,10 @@ export async function createCampus({ renderer, scene, T, tier }) {
 
   // ── Forest: instanced spruce ──
   {
-    const parts = [new THREE.CylinderGeometry(0.2, 0.32, 3.4, 4, 1, true).translate(0, 1.7, 0)];
-    const tiers = [[3.0, 6.4, 2.4], [2.3, 5.6, 6.6], [1.5, 4.8, 10.6], [0.8, 3.8, 14.2]];
-    for (const [r, h, y] of tiers) parts.push(new THREE.ConeGeometry(r, h, 6, 1, true).translate(0, y + h / 2, 0));
+    const U = tier === 'ultra', seg = U ? 9 : 6;
+    const parts = [new THREE.CylinderGeometry(0.2, 0.32, 3.4, U ? 7 : 4, 1, true).translate(0, 1.7, 0)];
+    const tiers = U ? [[3.1, 5.0, 1.9], [2.7, 4.6, 4.6], [2.2, 4.2, 7.2], [1.7, 3.8, 9.6], [1.2, 3.4, 11.8], [0.7, 3.0, 13.8]] : [[3.0, 6.4, 2.4], [2.3, 5.6, 6.6], [1.5, 4.8, 10.6], [0.8, 3.8, 14.2]];
+    for (const [r, h, y] of tiers) parts.push(new THREE.ConeGeometry(r, h, seg, U ? 2 : 1, true).translate(0, y + h / 2, 0));
     const tg = merged(parts);
     const tm = std({ roughness: 0.95, metalness: 0 });
     tm.colorNode = Fn(() => {
@@ -311,7 +313,7 @@ export async function createCampus({ renderer, scene, T, tier }) {
       const trunk = smoothstep(1.6, 2.4, positionLocal.y);
       return mix(color(0x2b231d), mix(green, color(0xdfe7ec), snowy.mul(0.85)), trunk);
     })();
-    const N = Math.round(22000 * T.instances);
+    const N = Math.round(22000 * T.instances * (tier === 'ultra' ? 2.4 : 1));
     const trees = new THREE.InstancedMesh(track(tg), track(tm), N);
     trees.name = 'forest';
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
@@ -773,6 +775,10 @@ export async function createCampus({ renderer, scene, T, tier }) {
     L.top = [L.x, GROUND + d.height + 3, L.z];
   }
 
+  // ── Detail layer: benches, racks, lighting grids, parking, studio lot (js/factory/detail.js) ──
+  const detail = buildDetail({ THREE, site, layout, hallState, T, R: rng(5150), track, GROUND });
+  stats.detail = detail.stats.instances; stats.detailDraws = detail.stats.draws;
+
   // ── Jets from the simulation ──
   const jetsRoot = new THREE.Group(); jetsRoot.name = 'jets'; site.add(jetsRoot);
   const entries = new Map(); // job id → { obj, stage, model, x, z, rot, tx, tz, trot, hall, slide }
@@ -1013,6 +1019,7 @@ export async function createCampus({ renderer, scene, T, tier }) {
       const dd = Math.hypot(f.x - h.cx, f.z - h.cz);
       if (dd < best && dd < h.len * 0.5 + 120) { best = dd; active = h; }
     }
+    detail.update();
     // work lights over the hall in focus
     if (active) {
       const xs = Math.max(active.x0 + 30, Math.min(active.x1 - 30, f.x));

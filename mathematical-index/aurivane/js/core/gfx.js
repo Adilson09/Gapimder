@@ -5,9 +5,10 @@ import * as THREE from 'three/webgpu';
 export { THREE };
 
 export const TIERS = {
-  high:   { dpr: 2,    shadows: true,  shadowSize: 2048, particles: 65536, agents: 4096, instances: 1, msaa: true },
-  medium: { dpr: 1.5,  shadows: true,  shadowSize: 1024, particles: 16384, agents: 1024, instances: 0.6, msaa: true },
-  low:    { dpr: 1,    shadows: false, shadowSize: 512,  particles: 4096,  agents: 256,  instances: 0.3, msaa: false },
+  ultra:  { dpr: 2.5,  minDpr: 1.5, shadows: true, shadowSize: 4096, particles: 65536, agents: 4096, instances: 1, msaa: true, detail: 1 },
+  high:   { dpr: 2,    shadows: true,  shadowSize: 2048, particles: 65536, agents: 4096, instances: 1, msaa: true, detail: 0.7 },
+  medium: { dpr: 1.5,  shadows: true,  shadowSize: 1024, particles: 16384, agents: 1024, instances: 0.6, msaa: true, detail: 0.4 },
+  low:    { dpr: 1,    shadows: false, shadowSize: 512,  particles: 4096,  agents: 256,  instances: 0.3, msaa: false, detail: 0.15 },
 };
 
 // One viewer's conveniences only (renderer and tier override). Storage may be missing in the viewer.
@@ -35,9 +36,12 @@ export function pickTier(backend) {
 const gfx = (window.__gfx = window.__gfx || { backend: null, tier: null, fps: 0, frames: 0, downgraded: false, errors: [] });
 
 // createRenderer(canvas, opts) → { renderer, backend: 'webgpu'|'webgl2', tier, T }
-// opts: { alpha, antialias, toneMapping, exposure, tier }  (tier forces a tier for this page)
+// opts: { alpha, antialias, toneMapping, exposure, tier, webgl, best }  (tier forces a tier for this page; webgl: true
+//   makes WebGL 2 the default for this page, WebGPU only when the viewer picks it; best: the default tier is 'ultra'
+//   unless the viewer picked one)
 export async function createRenderer(canvas, opts = {}) {
-  const forceWebGL = pref('renderer') === 'webgl';
+  const rp = pref('renderer');
+  const forceWebGL = opts.webgl ? rp !== 'webgpu' : rp === 'webgl';
   const probeTier = opts.tier || pref('tier');
   const renderer = new THREE.WebGPURenderer({
     canvas, alpha: !!opts.alpha, forceWebGL,
@@ -46,9 +50,9 @@ export async function createRenderer(canvas, opts = {}) {
   });
   await renderer.init();
   const backend = renderer.backend && renderer.backend.isWebGPUBackend ? 'webgpu' : 'webgl2';
-  const tier = opts.tier || pickTier(backend);
+  const tier = opts.tier || (opts.best && !(pref('tier') && TIERS[pref('tier')]) ? 'ultra' : pickTier(backend));
   const T = TIERS[tier];
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, T.dpr));
+  renderer.setPixelRatio(Math.max(T.minDpr || 0, Math.min(window.devicePixelRatio || 1, T.dpr)));
   renderer.toneMapping = opts.toneMapping ?? THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = opts.exposure ?? 1;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -98,10 +102,12 @@ export function mountBadge(host, { backend, tier }) {
   wrap.innerHTML = `<button type="button" class="gfx-chip" aria-expanded="false" aria-controls="gfx-menu">${label} · ${tier}</button>
     <div class="gfx-menu" id="gfx-menu" hidden>
       <p class="gfx-h">Renderer</p>
-      <button type="button" data-r="auto">Automatic (WebGPU when available)</button>
-      <button type="button" data-r="webgl">Compatibility (WebGL 2)</button>
+      <button type="button" data-r="auto">Page default</button>
+      <button type="button" data-r="webgl">WebGL 2</button>
+      <button type="button" data-r="webgpu">WebGPU</button>
       <p class="gfx-h">Quality</p>
       <button type="button" data-t="">Automatic</button>
+      <button type="button" data-t="ultra">Ultra</button>
       <button type="button" data-t="high">High</button>
       <button type="button" data-t="medium">Medium</button>
       <button type="button" data-t="low">Low</button>
@@ -110,7 +116,7 @@ export function mountBadge(host, { backend, tier }) {
   chip.addEventListener('click', () => { const open = menu.hidden; menu.hidden = !open; chip.setAttribute('aria-expanded', String(open)); });
   menu.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.r !== undefined) pref('renderer', b.dataset.r === 'webgl' ? 'webgl' : null);
+    if (b.dataset.r !== undefined) pref('renderer', b.dataset.r === 'auto' ? null : b.dataset.r);
     if (b.dataset.t !== undefined) pref('tier', b.dataset.t || null);
     location.reload();
   });

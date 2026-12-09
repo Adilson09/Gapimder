@@ -1,4 +1,5 @@
-// Aurivane Fjord Campus page (index.html): a scroll story over a live WebGPU scene of the factory.
+// Aurivane Fjord Campus page (index.html): a scroll story over a live WebGL 2 scene of the factory (WebGPU when the
+// viewer picks it in the renderer menu), at the ultra tier unless the viewer picks another.
 // Order of start-up: the simulation and the story (plain JS, so every word, figure and control works at once), then
 // three.js and the scene. If 3D cannot start, the page keeps its text, figures and control room.
 //   Camera     story keyframes (campus.views) joined by a centripetal Catmull-Rom on positions and look targets,
@@ -79,7 +80,7 @@ async function start3D() {
   const { THREE, createRenderer, autoResize, startLoop, mountBadge, showFailure } = gfx;
   try {
     loading('Starting the renderer', 0.06);
-    const { renderer, backend, tier, T } = await createRenderer(document.getElementById('c'), { exposure: 1.0 });
+    const { renderer, backend, tier, T } = await createRenderer(document.getElementById('c'), { exposure: 1.0, webgl: true, best: true });
     loading('Loading the campus', 0.14);
     const [{ createCampus, GROUND }, { createAgents }, { createGlobe }] = await Promise.all([import('./campus.js'), import('./agents.js'), import('./globe.js')]);
     const scene = new THREE.Scene();
@@ -149,7 +150,7 @@ async function start3D() {
     if (DBG.dpr) renderer.setPixelRatio(DBG.dpr);
     if (DBG.expose) DBG.ctx = { THREE, scene, cam, gcam, campus, agents, globe, renderer, sim, story };
     mountBadge(stageEl, { backend, tier });
-    Object.assign(page, { backend, tier, workers: agents.counts.workers, agvs: agents.counts.agvs, sparks: agents.counts.sparks, snow: agents.counts.snow, mist: agents.counts.mist, trees: campus.stats.trees, meshes: campus.stats.meshes });
+    Object.assign(page, { backend, tier, workers: agents.counts.workers, agvs: agents.counts.agvs, sparks: agents.counts.sparks, snow: agents.counts.snow, mist: agents.counts.mist, trees: campus.stats.trees, detail: campus.stats.detail, meshes: campus.stats.meshes });
 
     const scrim = document.getElementById('scrim'), veil = document.getElementById('veil');
     const custIdx = story.chapters.findIndex((c) => c.id === 'customers');
@@ -341,7 +342,7 @@ async function start3D() {
 
     loop3d = true;
     startLoop(renderer, frameTick, {
-      onSlow: () => { renderer.setPixelRatio(1); campus.lowerLoad(); page.lowered = true; },
+      onSlow: () => { renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5)); campus.lowerLoad(); page.lowered = true; },
     });
   } catch (e) {
     console.error(e);

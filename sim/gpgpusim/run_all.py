@@ -59,6 +59,7 @@ def main():
     ap.add_argument("--timeout", type=int, default=5400)
     ap.add_argument("--only", default="")
     ap.add_argument("--out", default=str(HERE / "results.json"))
+    ap.add_argument("--resume", action="store_true", help="skip runs the output file already holds with check=ok")
     a = ap.parse_args()
     cfgs = pathlib.Path(a.configs)
     meta = json.loads((cfgs / "designs.json").read_text())
@@ -71,6 +72,8 @@ def main():
             continue
         sizes = SIZES["small" if m.get("small") else "large"]
         for k, n in sizes.items():
+            if a.resume and results.get(m["id"], {}).get(k, {}).get("check") == "ok":
+                continue
             jobs.append((m["id"], k, n))
     with cf.ThreadPoolExecutor(a.jobs) as ex:
         futs = {ex.submit(run_one, cfgs / i, k, n, a.gpgpusim_lib, a.kernels, a.timeout): (i, k) for i, k, n in jobs}

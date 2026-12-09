@@ -3,7 +3,7 @@
 // ledger; the income statement, balance sheet and cash flow statement are derived from the ledger,
 // and the decisions a player makes are judged by what they do to those statements.
 // Money in the ledger is USD millions; unit prices are USD.
-import { NODES, MEMORY, PACKAGES, SEGMENTS, ASSUMPTIONS as A, MARKET_BASE, OEMS } from './data.js';
+import { NODES, MEMORY, PACKAGES, SEGMENTS, ASSUMPTIONS as A, MARKET_BASE, OEMS, META_FY2025 } from './data.js';
 import { dieGrid, yieldNegbin, yieldHarvested } from '../model.js';
 
 export const VERSION = 1;
@@ -21,7 +21,7 @@ export const ACCOUNTS = {
   ppe_fab: ['A', 'Fab buildings and equipment'], ppe_dc: ['A', 'Data-centre buildings, power and cooling'],
   ppe_gpu: ['A', 'GPUs deployed in own data centres'], cip: ['A', 'Construction in progress'],
   accdep: ['A', 'Accumulated depreciation'],
-  ap: ['L', 'Accounts payable'], accrued: ['L', 'Accrued liabilities'], warranty: ['L', 'Warranty reserve'],
+  ap: ['L', 'Accounts payable'], accrued: ['L', 'Accrued liabilities'], custdep: ['L', 'Customer deposits (contract liabilities)'], warranty: ['L', 'Warranty reserve'],
   taxpay: ['L', 'Income taxes payable'], revolver: ['L', 'Revolving credit facility'], term: ['L', 'Term loans'],
   paidin: ['E', 'Common stock and additional paid-in capital'], retained: ['E', 'Retained earnings (accumulated deficit)'],
   rev_gaming: ['R', 'Gaming GPUs'], rev_workstation: ['R', 'Workstation GPUs'], rev_dc: ['R', 'Data-centre accelerators'],
@@ -196,7 +196,7 @@ export function bestPrice(st, p) {
 }
 
 // ---------------------------------------------------------------- new game
-export function newGame(seed = 2027, name = 'Index Manufacturing') {
+export function newGame(seed = 2027, name = 'Index Manufacturing', scenario = null) {
   const st = {
     version: VERSION, name, seed, rng: seed >>> 0, month: 0, over: null,
     bal: Object.fromEntries(Object.keys(ACCOUNTS).map((k) => [k, 0])),
@@ -232,11 +232,50 @@ export function newGame(seed = 2027, name = 'Index Manufacturing') {
   st.cur = blankPeriod();
   st.opening = balanceSheet(st);
   makeOffers(st);
+  if (scenario === 'meta') startMeta(st);
   st.inbox = [
+    ...(st.scenario ? st.scenario.briefing.map((text) => ({ kind: 'event', text })) : []),
     { kind: 'info', text: `Welcome to ${name}. You run an N7 fab module (5,000 wafer starts a month) that is only 18 % loaded, one gaming GPU, and $3.5 B of cash. Unabsorbed fab cost and engineering payroll burn cash every month: fill the fab, design products that win, and watch the statements.` },
     { kind: 'info', text: 'Each month: read the reports, set prices, wafer starts and budgets, queue projects, then close the month. The preview shows what the month will do to the income statement, balance sheet and cash flow before you commit.' },
   ];
   return st;
+}
+// ---------------------------------------------------------------- scenario: supplying Meta (hypothetical)
+// A teaching scenario, not a real agreement: Meta's figures are its reported fiscal-2025 results; the offer, its terms
+// and everything that follows are invented. The lesson is the one in the Harvard case on Meta's data-centre
+// depreciation: the seller books the same revenue whatever the buyer does, but the buyer's earnings depend on the
+// useful life it picks for the GPUs, and that life is a judgement about how fast the chips become obsolete.
+export const META_TERMS = { oem: 'Meta (hypothetical anchor customer)', units: 2000, price: 36000, months: 36, minPerf: 4000, penalty: 0.15, prepay: 500, prepayShare: 0.5, expires: 30 };
+function startMeta(st) {
+  const t = META_TERMS;
+  st.scenario = {
+    key: 'meta', title: 'Supplying Meta with our GPUs', deliveries: [], renewals: 0,
+    briefing: [
+      'Scenario: Supplying Meta (a hypothetical teaching case). Meta reported $201 B of revenue, $83 B of operating income and $70 B of property and equipment purchases for 2025, and said capital spending would rise again in 2026 to build AI data centres. In January 2025 it lengthened the useful life of its servers and network equipment from 4.5 to 5.5 years, which it estimated would lower 2025 depreciation by about $2.9 B.',
+      `In this scenario Meta offers ${META_TERMS.units.toLocaleString('en-US')} data-centre accelerators a month for ${t.months} months at $${t.price.toLocaleString('en-US')} each, if a shipping product reaches ${t.minPerf.toLocaleString('en-US')} performance. On signing it pays a $${t.prepay} M deposit, a contract liability on your balance sheet, used to settle half of each invoice until it runs out. The offer stays open until ${monthLabel(t.expires - 1)}: design a data-centre accelerator (the preset is a start), qualify it, then accept under Market and OEMs.`,
+      'The Meta panel under Market and OEMs shows what your deliveries do to Meta’s books: the same purchases depreciate very differently over 2, 3, 4.5, 5.5 or 6 years, and the faster rival accelerators improve, the shorter the economic life of what you sold.',
+    ],
+  };
+  st.offers.push({ id: st.nextId++, oem: t.oem, segment: 'dc', units: t.units, months: t.months, price: t.price, minPerf: t.minPerf, penalty: t.penalty, expires: t.expires, anchor: true, prepay: t.prepay, prepayShare: t.prepayShare });
+}
+// Years until a product falls to half the performance of the rival product buyers compare it with (rival performance grows
+// every year): a rough economic life for the buyer, to set against the accounting life.
+export function economicLifeYears(st, perfSeg, seg = 'dc', m = st.month) {
+  const ref = segmentRef(st, seg, m).perf, g = SEGMENTS[seg].perfGrowth;
+  return Math.max(0, Math.log(2 * perfSeg / ref) / Math.log(1 + g));
+}
+// Meta's depreciation of the accelerators it bought from you, by calendar year, under several useful lives (straight line,
+// monthly, from the month after delivery). USD millions.
+export function customerDepreciation(st, lives = [2, 3, 4.5, 5.5, 6], horizonYears = 8) {
+  const d = st.scenario?.deliveries || [], y0 = A.startYear, years = Array.from({ length: horizonYears }, (_, i) => y0 + i);
+  const capex = years.map((y) => d.filter((x) => y0 + Math.floor(x.month / 12) === y).reduce((s, x) => s + x.value, 0));
+  const dep = {};
+  for (const L of lives) {
+    const n = Math.round(L * 12), row = years.map(() => 0);
+    for (const x of d) for (let k = 1; k <= n; k++) { const yi = Math.floor((x.month + k) / 12); if (yi < horizonYears) row[yi] += x.value / n; }
+    dep[L] = row;
+  }
+  return { years, capex, dep, lives, meta: META_FY2025 };
 }
 function blankPeriod() { return { journal: {}, cf: {}, sbc: 0, dep: 0, transfer: 0, kpi: { units: {}, demand: {}, lost: {}, revenueBySku: {} }, notes: [] }; }
 function makeProduct(st, spec, month) {
@@ -314,7 +353,11 @@ function applyActions(st) {
         const o = st.offers.find((x) => x.id === a.offer), p = st.products.find((q) => q.id === a.pid);
         if (!o || !p || p.segment !== o.segment || p.status !== 'production' || p.metrics.perfSeg < o.minPerf) { note(st, 'warn', 'Offer could not be accepted with that product.'); continue; }
         st.offers = st.offers.filter((x) => x !== o);
-        st.contracts.push({ ...o, pid: p.id, left: o.months });
+        st.contracts.push({ ...o, pid: p.id, left: o.months, depLeft: o.prepay || 0 });
+        if (o.prepay > 0) {
+          post(st, `Deposit received from ${o.oem} (contract liability, ASC 606)`, [['cash', o.prepay], ['custdep', -o.prepay]]);
+          note(st, 'good', `${o.oem} paid a $${o.prepay} M deposit. It sits as a liability until deliveries earn it.`);
+        }
         note(st, 'good', `Contract with ${o.oem}: ${o.units.toLocaleString('en-US')} × ${p.name} a month at $${o.price.toLocaleString('en-US')} for ${o.months} months.`);
       } else if (a.type === 'declineOffer') {
         st.offers = st.offers.filter((x) => x.id !== a.offer);
@@ -557,6 +600,11 @@ export function step(st) {
     const p = st.products.find((q) => q.id === c.pid), inv = st.fg[c.pid] || { units: 0, cost: 0 };
     const units = Math.min(c.units, Math.floor(inv.units));
     if (units > 0) sell(st, p, units, c.price, `OEM contract: ${c.oem}`);
+    if (units > 0 && c.anchor) {
+      const rev = M(units * c.price), use = Math.min(c.depLeft || 0, rev * (c.prepayShare || 0));
+      if (use > 0) { post(st, `Deposit applied to ${c.oem} invoices`, [['custdep', use], ['ar', -use]]); c.depLeft -= use; }
+      st.scenario?.deliveries.push({ month: m, units, value: rev, pid: p.id, perf: p.metrics.perfSeg });
+    }
     const short = c.units - units;
     if (short > 0) {
       const pen = M(short * c.price * c.penalty);
@@ -566,7 +614,18 @@ export function step(st) {
     c.left--;
   }
   const ended = st.contracts.filter((c) => c.left <= 0);
-  for (const c of ended) note(st, 'info', `Contract with ${c.oem} completed.`);
+  for (const c of ended) {
+    note(st, 'info', `Contract with ${c.oem} completed.`);
+    if (c.depLeft > 0) { post(st, `Unused deposit refunded to ${c.oem}`, [['custdep', c.depLeft], ['cash', -c.depLeft]]); c.depLeft = 0; }
+    if (c.anchor && st.scenario) {
+      const ref = segmentRef(st, 'dc'), best = Math.max(0, ...st.products.filter((q) => q.segment === 'dc' && q.status === 'production').map((q) => q.metrics.perfSeg));
+      if (best >= 0.7 * ref.perf) {
+        st.scenario.renewals++;
+        st.offers.push({ id: st.nextId++, oem: c.oem, segment: 'dc', units: Math.round(c.units * 1.25 / 10) * 10, months: 24, price: Math.round(ref.price * 0.8), minPerf: Math.round(0.7 * ref.perf), penalty: c.penalty, expires: st.month + 4, anchor: true, prepay: 0, prepayShare: 0 });
+        note(st, 'good', `${c.oem} offers a renewal: your best accelerator is still within 30 % of the rival product.`);
+      } else note(st, 'warn', `${c.oem} does not renew: your best accelerator has fallen more than 30 % behind the rival product.`);
+    }
+  }
   st.contracts = st.contracts.filter((c) => c.left > 0);
   for (const p of st.products.filter((q) => q.status === 'production')) {
     const want = Math.floor(demand[p.id] || 0), inv = st.fg[p.id] || { units: 0 };
@@ -735,10 +794,10 @@ export function balanceSheet(st) {
   const inventory = b.wip + b.fg, current = b.cash + b.ar + inventory;
   const ppeGross = b.ppe_fab + b.ppe_dc + b.ppe_gpu + b.cip, ppeNet = ppeGross + b.accdep;
   const totalAssets = current + ppeNet;
-  const curLiab = -(b.ap + b.accrued + b.warranty + b.taxpay + b.revolver), liab = curLiab - b.term;
+  const curLiab = -(b.ap + b.accrued + (b.custdep || 0) + b.warranty + b.taxpay + b.revolver), liab = curLiab - b.term;
   const equity = -(b.paidin + b.retained + TEMP.reduce((s, k) => s + b[k], 0));
   return { cash: b.cash, ar: b.ar, wip: b.wip, fg: b.fg, inventory, current, ppe_fab: b.ppe_fab, ppe_dc: b.ppe_dc, ppe_gpu: b.ppe_gpu, cip: b.cip, accdep: b.accdep, ppeGross, ppeNet, totalAssets,
-    ap: -b.ap, accrued: -b.accrued, warranty: -b.warranty, taxpay: -b.taxpay, revolver: -b.revolver, curLiab, term: -b.term, liab,
+    ap: -b.ap, accrued: -b.accrued, custdep: -(b.custdep || 0), warranty: -b.warranty, taxpay: -b.taxpay, revolver: -b.revolver, curLiab, term: -b.term, liab,
     paidin: -b.paidin, retained: -(b.retained + TEMP.reduce((s, k) => s + b[k], 0)), equity, totalLE: liab + equity };
 }
 export function valuation(st) {
@@ -760,12 +819,12 @@ function close(st, bs0, x) {
   const bs = balanceSheet(st);
   // cash flow statement: operating (indirect method) from balance changes, investing and financing from cash entries
   const d = (k) => bsPre[k] - bs0[k];
-  const cfo = is.net + dep + sbc - d('ar') - (d('wip') + d('fg') + st.cur.transfer) - d('ap') - d('accrued') - d('warranty') - d('taxpay');
+  const cfo = is.net + dep + sbc - d('ar') - (d('wip') + d('fg') + st.cur.transfer) - d('ap') - d('accrued') - d('custdep') - d('warranty') - d('taxpay');
   const cf = st.cur.cf, g = (k) => cf[k] || 0;
   const cfi = g('inv:capex_fab') + g('inv:capex_dc');
   const cff = g('fin:debt+') + g('fin:debt-') + g('fin:equity') + g('fin:buyback') + g('fin:dividend');
   const cfs = {
-    net: is.net, da: dep, sbc, ar: -d('ar'), inventory: -(d('wip') + d('fg') + st.cur.transfer), ap: -d('ap'), accrued: -(d('accrued') + d('warranty') + d('taxpay')), cfo,
+    net: is.net, da: dep, sbc, ar: -d('ar'), inventory: -(d('wip') + d('fg') + st.cur.transfer), ap: -d('ap'), deposits: -d('custdep'), accrued: -(d('accrued') + d('warranty') + d('taxpay')), cfo,
     capexFab: g('inv:capex_fab'), capexDc: g('inv:capex_dc'), cfi,
     debtIn: g('fin:debt+'), debtOut: g('fin:debt-'), equityIn: g('fin:equity'), buybacks: g('fin:buyback'), dividends: g('fin:dividend'), cff,
     change: bs.cash - bs0.cash, begin: bs0.cash, end: bs.cash, transfer: st.cur.transfer, directOp: g('op'), fcf: cfo + cfi,
@@ -816,6 +875,7 @@ export function save(st) { return JSON.stringify(st); }
 export function load(json) {
   const st = JSON.parse(json);
   if (!st || st.version !== VERSION || !st.bal) throw new Error('This save is from another version of the game.');
+  st.bal.custdep ??= 0;
   return st;
 }
 // aggregate months into a quarter/year/TTM column: flows are summed, balances are taken at the end

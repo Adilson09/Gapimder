@@ -192,4 +192,14 @@ export const ASSUMPTIONS = {
   ASSUMPTIONS.sbcShareDefault = Math.round(((BENCH.nvda.sbcPctOfOpex + BENCH.amd.sbcPctOfOpex) / 2) * 100) / 100;
 }
 
+// Meta Platforms, Inc., fiscal 2025 (Form 10-K, year ended 31 December 2025), USD millions; used only by the
+// hypothetical 'Supplying Meta' teaching scenario. Lives are the useful-life estimates Meta disclosed for servers and
+// network assets (4.5 years before 2025, 5.5 years from January 2025).
+export const META_FY2025 = {
+  source: 'Meta Platforms, Inc., Form 10-K for the year ended 31 December 2025',
+  revenue: 200966, costOfRevenue: 36175, rd: 57372, marketing: 11991, ga: 12152, operatingIncome: 83276, netIncome: 60458,
+  da: 18616, capexPPE: 69691, ppeNet: 176400, ppeGross: 233726, accumulatedDep: 57326, serversNetworkGross: 98040,
+  totalAssets: 366021, equity: 217243, longTermDebt: 58744,
+  serverLifeYears: 5.5, priorServerLifeYears: 4.5, lifeChangeSaving2025: 2900,
+};
 export const OEMS = ['Corvane Systems', 'Halden Compute', 'Teruma PC', 'Blackfen Rigs', 'Norsk Datavern', 'Quillon Cloud', 'Ardent Motors', 'Pellucid Labs', 'Sable & Finch', 'Orrin Robotics'];

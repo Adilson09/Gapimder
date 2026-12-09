@@ -1,7 +1,7 @@
 // Index Manufacturing: the game screen. Every rule lives in sim.js; this file shows the statements,
 // collects the month's decisions, previews their effect on the statements and closes the books.
 import * as S from './sim.js';
-import { NODES, MEMORY, PACKAGES, SEGMENTS, ASSUMPTIONS as A, BENCH, NVDA, AMD, SOURCES, MARKET_BASE, ratios } from './data.js';
+import { NODES, MEMORY, PACKAGES, SEGMENTS, ASSUMPTIONS as A, BENCH, NVDA, AMD, SOURCES, MARKET_BASE, ratios, META_FY2025 } from './data.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -16,7 +16,8 @@ const usd = (v) => (fin(v) ? `$${int(v)}` : '–');
 const pct = (v, d = 1) => (fin(v) ? `${(v * 100).toFixed(d)} %` : '–');
 const div = (a, b) => (b ? a / b : NaN);
 const SEG = Object.fromEntries(Object.entries(SEGMENTS).map(([k, v]) => [k, v.label]));
-const KEY = 'imx-game-v1';
+const SCN = new URLSearchParams(location.search).get('scenario') === 'meta' ? 'meta' : null;
+const KEY = SCN ? 'imx-game-meta-v1' : 'imx-game-v1';  // the scenario link keeps its own saved game
 const STATUS = { design: 'In design', tapeout: 'Taped out', production: 'Shipping', eol: 'Discontinued', cancelled: 'Cancelled', building: 'Building', running: 'Running', live: 'Live' };
 
 // ---------------------------------------------------------------- state and saving
@@ -26,7 +27,7 @@ function checked(g) {
 }
 let st = null;
 try { const s = localStorage.getItem(KEY); if (s) st = checked(S.load(s)); } catch (e) { console.warn('Saved game not loaded:', e.message); }
-if (!st) st = S.newGame(2027);
+if (!st) st = S.newGame(2027, 'Index Manufacturing', SCN);
 let saveT = 0;
 function persist(now = false) {
   clearTimeout(saveT);
@@ -200,6 +201,34 @@ function advice() {
 }
 function tile(k, v, sub = '') { return `<div class="tile"><dt>${k}</dt><dd>${v}${sub ? `<small>${sub}</small>` : ''}</dd></div>`; }
 function delta(a, b, f = money) { if (!fin(a) || !fin(b)) return ''; const d = a - b; return `<span class="${d >= 0 ? 'up' : 'down'}">${d >= 0 ? '▲' : '▼'} ${f(Math.abs(d))}</span>`; }
+// ---------------------------------------------------------------- scenario panel: supplying Meta (hypothetical)
+function metaPanel() {
+  const c = st.contracts.find((x) => x.anchor), o = st.offers.find((x) => x.anchor), sc = st.scenario, F = META_FY2025;
+  const delivered = sc.deliveries.reduce((s, x) => s + x.units, 0), value = sc.deliveries.reduce((s, x) => s + x.value, 0);
+  const cd = S.customerDepreciation(st), yrs = cd.years.filter((_, i) => cd.capex[i] > 0 || cd.lives.some((L) => cd.dep[L][i] > 0.05));
+  const bestDc = st.products.filter((p) => p.segment === 'dc' && p.status === 'production').sort((a, b) => b.metrics.perfSeg - a.metrics.perfSeg)[0];
+  const econ = bestDc ? S.economicLifeYears(st, bestDc.metrics.perfSeg) : null;
+  const status = c ? `Contract running: ${int(c.units)} a month at ${usd(c.price)}, ${c.left} months left. Deposit still to be earned: ${money(c.depLeft || 0)}.`
+    : o ? `Offer open until ${S.monthLabel(o.expires - 1)}: needs a shipping data-centre accelerator with performance of at least ${int(o.minPerf)}${bestDc ? ` (your best: ${esc(bestDc.name)}, ${int(bestDc.metrics.perfSeg)})` : ' (you have none yet: start one in the Design suite)'}.`
+    : delivered ? 'The contract has ended.' : 'The offer has lapsed.';
+  return `<section class="panel" aria-labelledby="meta-h" style="margin:12px 0 18px;padding:12px 14px;border:1px solid var(--line,#2b4a6b);border-radius:8px">
+    <h3 id="meta-h" style="margin-top:0">Scenario: supplying Meta with our GPUs</h3>
+    <p class="small"><b>A hypothetical teaching scenario.</b> Meta's figures are its reported results (${esc(F.source)}); the offer, its terms and what happens next are invented for the game and describe no real agreement.</p>
+    <p>${status}</p>
+    <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Meta, fiscal 2025 (reported)</th><th scope="col">USD</th></tr></thead><tbody>
+      <tr><th scope="row">Revenue</th><td>${money(F.revenue)}</td></tr><tr><th scope="row">Operating income</th><td>${money(F.operatingIncome)}</td></tr>
+      <tr><th scope="row">Depreciation and amortization</th><td>${money(F.da)}</td></tr><tr><th scope="row">Purchases of property and equipment</th><td>${money(F.capexPPE)}</td></tr>
+      <tr><th scope="row">Property and equipment, net</th><td>${money(F.ppeNet)}</td></tr>
+      <tr><th scope="row">Server and network useful life</th><td>${F.priorServerLifeYears} → ${F.serverLifeYears} years (2025 depreciation about ${money(F.lifeChangeSaving2025)} lower)</td></tr>
+    </tbody></table></div>
+    <h4>Your deliveries on Meta's books</h4>
+    <p class="small">Delivered so far: ${int(delivered)} accelerators, ${money(value)}. Each delivery is your revenue and Meta's capital expenditure; Meta then spreads its cost over the useful life it chooses. Your income statement is the same whatever life Meta picks.</p>
+    ${yrs.length ? `<div class="scroll"><table class="tbl"><thead><tr><th scope="col">Calendar year</th><th scope="col">Meta capex with you</th>${cd.lives.map((L) => `<th scope="col">Depreciation, ${L}-year life${L === F.serverLifeYears ? ' (Meta policy)' : ''}</th>`).join('')}</tr></thead><tbody>
+      ${yrs.map((y) => { const i = cd.years.indexOf(y); return `<tr><th scope="row">${y}</th><td>${money(cd.capex[i])}</td>${cd.lives.map((L) => `<td>${money(cd.dep[L][i])}</td>`).join('')}</tr>`; }).join('')}
+    </tbody></table></div><p class="small">Against Meta's 2025 operating income of ${money(F.operatingIncome)}, a shorter life moves earnings forward into expense; it does not change the cash Meta paid you.</p>` : '<p class="small">No deliveries yet.</p>'}
+    ${econ != null ? `<p class="acctnote">Economic life: ${esc(bestDc.name)} falls to half the performance of the rival accelerator in about <b>${econ.toFixed(1)} years</b> (rival performance grows ${pct(SEGMENTS.dc.perfGrowth, 0)} a year), against Meta's ${F.serverLifeYears}-year accounting life. When the economic life is shorter, the depreciation schedule overstates what the asset is still worth, and an impairment test may follow.</p>` : ''}
+  </section>`;
+}
 const VIEWS = {
   briefing() {
     const h = last(), p0 = st.history[st.history.length - 2], H = st.history.slice(-36);
@@ -338,7 +367,7 @@ const VIEWS = {
   // -------------------------------------------------------------- market and OEMs
   market() {
     const h = last();
-    return `<h2>Market and OEMs</h2>
+    return `<h2>Market and OEMs</h2>${st.scenario?.key === 'meta' ? metaPanel() : ''}
       <p class="lead">Market sizes start from NVIDIA's and AMD's latest reported segment revenue, annualised, and grow from there. Your share depends on performance, price and brand. Brand grows with marketing, shipments and (in the data centre) the software ecosystem.</p>
       <div class="scroll"><table class="tbl"><thead><tr><th scope="col">Market</th><th scope="col">Size, annual</th><th scope="col">Rival product</th><th scope="col">Your brand</th><th scope="col">Your unit share last month</th><th scope="col">Your products</th></tr></thead><tbody>
         ${Object.entries(SEGMENTS).map(([k, s]) => { const r = S.segmentRef(st, k); return `<tr><th scope="row">${s.label}</th><td>${money(st.tam[k])}</td><td>${perf(r.perf)} perf at ${usd(r.price)}</td><td>${st.brand[k].toFixed(2)}</td><td>${h ? pct(h.kpi.segShare[k] || 0, 2) : '–'}</td><td>${esc(st.products.filter((p) => p.segment === k && p.status === 'production').map((p) => p.name).join(', ') || '–')}</td></tr>`; }).join('')}
@@ -351,7 +380,7 @@ const VIEWS = {
           return `<tr><th scope="row"><b>${esc(o.oem)}</b><br><span class="small">${SEG[o.segment]} · answer by ${S.monthLabel(o.expires - 1)}</span></th><td>${int(o.units)} a month for ${o.months} months</td><td>${usd(o.price)}<br><span class="small">${money(o.units * o.price / 1e6)} a month</span></td><td>${o.minPerf}</td><td>${pct(o.penalty, 0)} of price per missing unit</td>
             <td>${ok.length ? `<select id="of-${o.id}" aria-label="Product for ${esc(o.oem)}">${ok.map((p) => `<option value="${p.id}">${esc(p.name)} (cost ${usd(unitCost(p))})</option>`).join('')}</select>` : '<span class="small">No shipping product qualifies</span>'}</td>
             <td>${queued ? '<span class="small">Queued</span>' : `${ok.length ? `<button type="button" class="b sm" data-act="accept:${o.id}">Accept</button> ` : ''}<button type="button" class="b sm ghost" data-act="decline:${o.id}">Decline</button>`}</td></tr>`;
-        }).join('')}</tbody></table></div><p class="acctnote">${esc(S.ACTION_HELP.acceptOffer)} Contract units are delivered before channel sales.</p>` : '<p class="small">No offers this month. OEMs send new ones most months.</p>'}
+        }).join('')}</tbody></table></div><p class="acctnote">${esc(S.ACTION_HELP.acceptOffer)} Contract units are delivered before channel sales.${st.offers.some((o) => o.prepay > 0) ? ' A deposit is booked as cash and a customer-deposit liability on signing, and moves to revenue only as units are delivered.' : ''}</p>` : '<p class="small">No offers this month. OEMs send new ones most months.</p>'}
       <h3>Contracts</h3>
       ${st.contracts.length ? `<div class="scroll"><table class="tbl"><thead><tr><th scope="col">OEM</th><th scope="col">Product</th><th scope="col">Units a month</th><th scope="col">Price</th><th scope="col">Months left</th></tr></thead><tbody>${st.contracts.map((c) => `<tr><th scope="row">${esc(c.oem)}</th><td>${esc(prod(c.pid)?.name)}</td><td>${int(c.units)}</td><td>${usd(c.price)}</td><td>${c.left}</td></tr>`).join('')}</tbody></table></div>` : '<p class="small">No contracts running.</p>'}`;
   },
@@ -555,14 +584,14 @@ const BS_ROWS = [
   ['sub', 'Inventories', 'inventory', 'inv'], ['sub', 'Total current assets', 'current', 'ca'],
   ['ind', 'Fab buildings and equipment', 'ppe_fab'], ['ind', 'Data-centre buildings, power and cooling', 'ppe_dc'], ['ind', 'GPUs in own data centres', 'ppe_gpu'], ['ind', 'Construction in progress', 'cip'], ['ind', 'Accumulated depreciation', 'accdep'],
   ['sub', 'Property, plant and equipment, net', 'ppeNet', 'ppe'], ['tot', 'Total assets', 'totalAssets', 'ta'],
-  ['h', 'Liabilities'], ['ind', 'Accounts payable', 'ap', 'ap'], ['ind', 'Accrued liabilities', 'accrued'], ['ind', 'Warranty reserve', 'warranty'], ['ind', 'Income taxes payable', 'taxpay'], ['ind', 'Revolving credit facility', 'revolver'],
+  ['h', 'Liabilities'], ['ind', 'Accounts payable', 'ap', 'ap'], ['ind', 'Accrued liabilities', 'accrued'], ['ind', 'Customer deposits (contract liabilities)', 'custdep'], ['ind', 'Warranty reserve', 'warranty'], ['ind', 'Income taxes payable', 'taxpay'], ['ind', 'Revolving credit facility', 'revolver'],
   ['sub', 'Total current liabilities', 'curLiab', 'cl'], ['ind', 'Term loans', 'term'], ['sub', 'Total liabilities', 'liab', 'liab'],
   ['h', 'Shareholders’ equity'], ['ind', 'Common stock and paid-in capital', 'paidin'], ['ind', 'Retained earnings (deficit)', 'retained'], ['sub', 'Total equity', 'equity', 'eq'], ['tot', 'Total liabilities and equity', 'totalLE', 'ta'],
 ];
 const BS_BENCH = (s) => { const ta = s.totalAssets; return { cash: s.cashAndSecurities / ta, ar: s.ar / ta, inv: s.inventory / ta, ca: s.currentAssets / ta, ppe: s.ppe / ta, ta: 1, ap: s.ap / ta, cl: s.currentLiabilities / ta, liab: (ta - s.equity) / ta, eq: s.equity / ta }; };
 const CF_ROWS = [
   ['h', 'Operating activities'], ['ind', 'Net income', 'net'], ['ind', 'Depreciation', 'da', 'da'], ['ind', 'Stock-based compensation', 'sbc', 'sbc'], ['ind', 'Change in receivables', 'ar'], ['ind', 'Change in inventories', 'inventory'],
-  ['ind', 'Change in payables', 'ap'], ['ind', 'Change in accrued liabilities, warranty and tax', 'accrued'], ['sub', 'Net cash from operating activities', 'cfo', 'cfo'],
+  ['ind', 'Change in payables', 'ap'], ['ind', 'Change in customer deposits', 'deposits'], ['ind', 'Change in accrued liabilities, warranty and tax', 'accrued'], ['sub', 'Net cash from operating activities', 'cfo', 'cfo'],
   ['h', 'Investing activities'], ['ind', 'Fab construction', 'capexFab'], ['ind', 'Data-centre construction', 'capexDc'], ['sub', 'Net cash from investing activities', 'cfi', 'cfi'],
   ['h', 'Financing activities'], ['ind', 'Borrowings', 'debtIn'], ['ind', 'Repayments', 'debtOut'], ['ind', 'Shares issued', 'equityIn'], ['ind', 'Share repurchases', 'buybacks'], ['ind', 'Dividends', 'dividends'], ['sub', 'Net cash from financing activities', 'cff', 'cff'],
   ['tot', 'Net change in cash', 'change'], ['ind', 'Cash at the beginning', 'begin'], ['sub', 'Cash at the end', 'end'],
@@ -738,7 +767,7 @@ $('#new-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (st.history.length && !(await ask('Start a new game? The current game in this browser is replaced (download or copy a save file first to keep it).', { ok: 'Start a new game' }))) return;
   const seed = clamp(parseInt($('#new-seed').value, 10) || 2027, 1, 999999), name = $('#new-name').value.trim().slice(0, 40) || 'Index Manufacturing';
-  st = S.newGame(seed, name); draft = { ...S.DEFAULT_SPEC, ...PRESETS['Gaming, mid-range'], name: nextName('gaming') };
+  st = S.newGame(seed, name, $('#new-scenario')?.value || null); draft = { ...S.DEFAULT_SPEC, ...PRESETS['Gaming, mid-range'], name: nextName('gaming') };
   persist(true); $('#menu').open = false; go('briefing'); announce('New game started.');
 });
 
@@ -786,7 +815,7 @@ document.addEventListener('click', (e) => {
       try { navigator.clipboard.writeText(S.save(st)).then(done, () => tell('Copying was blocked here. Use Download save file instead.')); } catch { tell('Copying is not available here. Use Download save file instead.'); }
       return;
     }
-    case 'newsame': { ask('Start a new game with the next seed?', { ok: 'Start a new game' }).then((y) => { if (!y) return; st = S.newGame(st.seed + 1, st.name); pv = null; persist(true); go('briefing'); }); return; }
+    case 'newsame': { ask('Start a new game with the next seed?', { ok: 'Start a new game' }).then((y) => { if (!y) return; st = S.newGame(st.seed + 1, st.name, st.scenario?.key || null); pv = null; persist(true); go('briefing'); }); return; }
     default:
   }
 });
@@ -800,5 +829,6 @@ function closeMonth() {
   announce(`${label} closed. ${st.over ? st.over.reason : `Net income ${money(last().is.net)}, cash ${money(st.bal.cash)}.`}`);
 }
 
+if (SCN && $("#new-scenario")) $("#new-scenario").value = SCN;
 render();
 window.__game = { get state() { return st; }, close: closeMonth, go, ready: true };

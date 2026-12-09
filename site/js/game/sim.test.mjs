@@ -37,8 +37,8 @@ function check(st, tag) {
 // 3. a sensible strategy: data-centre accelerator on N3 with HBM4, fab loaded with foundry work, own cloud
 const DC = { name: 'Index A1', segment: 'dc', node: 'N3', dies: 2, clusters: 220, spare: 6, lanes: 64, mu: 4, ghz: 2.0, mem: 'HBM4', stacks: 8, gbPer: 36, pkg: 'cowos' };
 const GAME = { name: 'Index G2', segment: 'gaming', node: 'N5', dies: 1, clusters: 120, spare: 4, lanes: 128, mu: 1, ghz: 2.6, mem: 'GDDR7', bus: 256, gbPer: 2, pkg: 'fcbga' };
-function play(seed, months, log = false) {
-  const st = S.newGame(seed);
+function play(seed, months, log = false, scenario = null) {
+  const st = S.newGame(seed, 'Index Manufacturing', scenario);
   st.plan.service.N7 = 1500;
   for (let m = 0; m < months; m++) {
     if (m === 6) S.queue(st, { type: 'design', spec: DC });
@@ -161,3 +161,27 @@ for (const seed of [21, 22, 23]) {
   assert.ok(!S.designMetrics({ ...DC, pkg: 'fcbga' }, 0).ok, 'HBM needs an interposer');
 }
 console.log('game simulation checks passed');
+
+// 9. scenario: supplying Meta (hypothetical). The deposit is a liability until deliveries earn it; Meta's depreciation
+// of what it bought depends on the life it picks, never on our books.
+{
+  const g = S.newGame(5, 'Index Manufacturing', 'meta');
+  assert.equal(g.scenario.key, 'meta');
+  const o = g.offers.find((x) => x.anchor);
+  assert.ok(o && o.prepay === S.META_TERMS.prepay && o.minPerf === S.META_TERMS.minPerf, 'the anchor offer is on the table at the start');
+  const m = play(5, 60, false, 'meta');
+  assert.ok(m.scenario.deliveries.length > 0, 'accelerators were delivered to the anchor customer');
+  const delivered = m.scenario.deliveries.reduce((s, x) => s + x.value, 0);
+  assert.ok(delivered > S.META_TERMS.prepay, `deliveries ${delivered.toFixed(0)} exceed the deposit`);
+  assert.ok(m.bal.custdep <= 1e-9 && m.bal.custdep >= -S.META_TERMS.prepay - 1e-9, 'customer deposits are a credit no larger than the deposit');
+  const cd = S.customerDepreciation(m);
+  for (const L of cd.lives) { const tot = cd.dep[L].reduce((a, b) => a + b, 0); assert.ok(tot <= delivered + 1e-6, `depreciation at ${L} years never exceeds cost`); }
+  near(cd.capex.reduce((a, b) => a + b, 0), delivered, 1e-6, 'Meta capex with us equals our contract revenue');
+  const y = cd.years.findIndex((_, i) => cd.dep[2][i] > 0);
+  assert.ok(cd.dep[2][y + 1] > cd.dep[5.5][y + 1], 'a shorter life brings depreciation forward');
+  const any = m.products.find((p) => p.segment === 'dc' && p.status === 'production');
+  assert.ok(S.economicLifeYears(m, any.metrics.perfSeg) >= 0);
+  // an old save without the new account still loads
+  const old = JSON.parse(S.save(S.newGame(3))); delete old.bal.custdep; assert.equal(S.load(JSON.stringify(old)).bal.custdep, 0);
+  console.log('meta scenario: delivered', delivered.toFixed(0), 'M; deposit left', (-m.bal.custdep).toFixed(1), 'M; renewals', m.scenario.renewals);
+}

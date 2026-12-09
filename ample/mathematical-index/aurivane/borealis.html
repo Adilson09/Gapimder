@@ -263,10 +263,19 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 <footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. The Saguenay and the Borealis S1 are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
 
+<script>
+// If the 3D build cannot start (no WebGL, a script that did not load), show the car as drawn on the sheet instead of a stalled stage.
+function borealisFallback(why) {
+  const l = document.getElementById('loading'); if (!l || l.dataset.failed) return; l.dataset.failed = '1';
+  l.innerHTML = '<div style="max-width:min(560px,92%)"><img src="data/borealis/Borealis_S1_Presentation.png" alt="Borealis S1 presentation sheet" style="width:100%;border-radius:8px;display:block"><p style="margin:10px 0 0;color:#cfd6da;font-size:14px">The particle model could not start on this device (' + String(why).replace(/[<&]/g, '') + '). The sheet above shows the car; the drawings and tables below still work.</p><button class="btn" type="button" onclick="location.reload()" style="margin-top:10px">Try again</button></div>';
+}
+addEventListener('error', e => { if (e.target && e.target !== window && e.target.tagName !== 'SCRIPT') return; borealisFallback(e.message || 'a script did not load'); }, true);
+addEventListener('unhandledrejection', e => borealisFallback((e.reason && e.reason.message) || 'unknown error'));
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { loadPackage, chassisTargets, toScene, settle, bodyModel, BODY, TYRE, CABIN, KIND, shade, lifted, wheelPoints } from './js/borealis/chassis.js';
+import { loadPackage, chassisTargets, toScene, settle, bodyModel, BODY, TYRE, CABIN, KIND, shade, lifted, wheelPoints } from './js/borealis/chassis.js?v=20261209b';
 
 const $ = id => document.getElementById(id), fmt = (v, d = 0) => Number(v).toLocaleString('en-CA', { maximumFractionDigits: d, minimumFractionDigits: d });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -380,7 +389,8 @@ $('pkg-details').addEventListener('toggle', function once(e) {
 });
 
 // ---------- 3D: the particle rebuild ----------
-const stage = $('stage'), R = new THREE.WebGLRenderer({ antialias: !small, powerPreference: 'high-performance' });
+const stage = $('stage');
+let R; try { R = new THREE.WebGLRenderer({ antialias: !small, powerPreference: 'high-performance' }); } catch (e) { borealisFallback('WebGL is not available'); throw e; }
 R.setPixelRatio(Math.min(devicePixelRatio, small ? 1.75 : 2)); stage.prepend(R.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e10);
 const cam = new THREE.PerspectiveCamera(38, 1, 0.05, 100);
@@ -456,8 +466,8 @@ $('load-bar').style.width = '100%'; $('loading').remove(); $('legend').hidden = 
 let last = performance.now(), roT = 0, visible = true;
 new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(stage);
 R.setAnimationLoop(now => {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (!visible || document.hidden) return;
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+  // the build keeps settling while the stage is off-screen, so the car is finished when it is scrolled into view
   if (build && build.sim.locked < build.sim.n) {
     // as many fixed 120 Hz steps as fit in about 12 ms of this frame
     build.acc += dt; const h = 1 / 120, t0 = performance.now(); let k = 0;
@@ -466,6 +476,7 @@ R.setAnimationLoop(now => {
     build.chassisObj.geometry.attributes.position.needsUpdate = true; build.bodyObj.geometry.attributes.position.needsUpdate = true;
   }
   roT += dt; if (roT > 0.25) { roT = 0; readouts(); }
+  if (!visible || document.hidden) return;
   ctl.update(); R.render(scene, cam);
 });
 readouts();

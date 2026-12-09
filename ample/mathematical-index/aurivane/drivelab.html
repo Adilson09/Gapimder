@@ -459,7 +459,7 @@ function look(){if(!car)return;const c=LAB.cfg,fin={gloss:[.22,.1],metallic:[.32
  const dh=c.rideH/1000;car.root.position.y=car.y0+dh;car.ws.forEach(w=>w.w.position.copy(w.p0).addScaledVector(w.up,-dh))}
 LAB.on(look);
 let carKey='particle';
-async function loadCar(key){$('load').hidden=false;try{if(!cache[key]&&CARS[key].build){$('lb').textContent='building from the package';const{buildDrivable}=await import('./js/borealis/chassis.js');cache[key]=prep(await buildDrivable(THREE))}
+async function loadCar(key){$('load').hidden=false;try{if(!cache[key]&&CARS[key].build){$('lb').textContent='building from the package';const{buildDrivable}=await import('./js/borealis/chassis.js?v=20261209b');cache[key]=prep(await buildDrivable(THREE))}
  if(!cache[key])cache[key]=prep(await new Promise(async(res,rej)=>{try{let buf=null,err=null;for(const f of CARS[key].files){try{buf=await fetchBuf(f);break}catch(e){err=e}}if(!buf)throw err;loader.parse(buf,'',res,rej)}catch(e){rej(e)}}))}
  catch(e){$('load').firstElementChild.textContent='Could not load '+CARS[key].label+': '+e.message;return}
  if(car)carRoot.remove(car.obj);car=cache[key];carKey=key;carRoot.add(car.obj);wheels=car.ws;look();$('load').hidden=true;
@@ -561,7 +561,7 @@ const fmtT=t=>t===null?'–':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();const d=Math.min(devicePixelRatio,2);ov.width=w*d;ov.height=h*d}
 new ResizeObserver(resize).observe(stage);addEventListener('labresize',resize);
 let last=performance.now(),histT=0;reset();
-R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;readInputs();
+R.setAnimationLoop(now=>{const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;readInputs();
  const n=Math.ceil(dt/(1/240));for(let i=0;i<n;i++)step(dt/n);
  const gp=LAB.gpu();lidarT+=dt;if(lidarT>1/gp.mapHz){lidarT=0;scan()}trajT+=dt;if(trajT>.25){trajT=0;const tr=LAB.map.traj;tr.push([S.x,S.z]);if(tr.length>4000)tr.shift()}
  histT+=dt;if(histT>.1){histT=0;const hh=LAB.tel.hist;hh.push(Math.abs(S.vx)*3.6);if(hh.length>300)hh.shift()}

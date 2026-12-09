@@ -478,6 +478,20 @@
     "ipc": null,
     "check": "no result"
    }
+  },
+  "game_index_g1_opening_product": {
+   "reduce": {
+    "kernel": "reduce",
+    "size": 4194304,
+    "rc": 0,
+    "wall_s": 191.9,
+    "cycles": 72226,
+    "ipc": 461.6239,
+    "check": "ok",
+    "seconds": 3.4393333333333335e-05,
+    "gbs": 487.804303159527,
+    "gflops": 121.95107578988176
+   }
   }
  },
  "sizes": {

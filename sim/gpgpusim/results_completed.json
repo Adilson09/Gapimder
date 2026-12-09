@@ -1,0 +1,659 @@
+{
+ "game_index_g1_opening_product": {
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 72226,
+   "gbs": 487.8,
+   "gflops": 121.95,
+   "from_log": "rundesigns.log"
+  },
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 200395,
+   "gbs": 527.44,
+   "gflops": 87.91,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 310060,
+   "gbs": 21.31,
+   "gflops": 1818.08,
+   "from_log": "rundesigns.log"
+  }
+ },
+ "game_edge_module": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 313671,
+   "gbs": 240.69,
+   "gflops": 40.11,
+   "from_log": "rundesigns.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 150918,
+   "gbs": 166.75,
+   "gflops": 41.69,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 906967,
+   "gbs": 5.2,
+   "gflops": 443.96,
+   "from_log": "runall.log"
+  }
+ },
+ "ref_SM6_TITANX": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 194579,
+   "gbs": 366.53,
+   "gflops": 61.09,
+   "from_log": "runall.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 59266,
+   "gbs": 401.13,
+   "gflops": 100.28,
+   "from_log": "runall.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 415992,
+   "gbs": 10.72,
+   "gflops": 914.38,
+   "from_log": "runall.log"
+  }
+ },
+ "ref_SM75_RTX2060": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 222591,
+   "gbs": 308.65,
+   "gflops": 51.44,
+   "from_log": "runall.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 81056,
+   "gbs": 282.53,
+   "gflops": 70.63,
+   "from_log": "runall.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 521695,
+   "gbs": 8.23,
+   "gflops": 702.35,
+   "from_log": "runall.log"
+  }
+ },
+ "ref_SM75_RTX2060_S": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 223049,
+   "gbs": 429.87,
+   "gflops": 71.64,
+   "from_log": "runall.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 82555,
+   "gbs": 387.14,
+   "gflops": 96.79,
+   "from_log": "runall.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 415104,
+   "gbs": 14.44,
+   "gflops": 1231.91,
+   "from_log": "runall.log"
+  }
+ },
+ "ref_SM7_GV100": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 100835,
+   "gbs": 722.27,
+   "gflops": 120.38,
+   "from_log": "runall.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 34717,
+   "gbs": 699.27,
+   "gflops": 174.82,
+   "from_log": "runall.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1430.2,
+   "cycles": 181889,
+   "ipc": 2957.4053,
+   "check": "ok",
+   "seconds": 0.00012570076019350381,
+   "gbs": 25.025528844515062,
+   "gflops": 2135.511794731952
+  }
+ },
+ "ref_SM7_QV100": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 80176,
+   "gbs": 710.63,
+   "gflops": 118.44,
+   "from_log": "runall.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 28846,
+   "gbs": 658.39,
+   "gflops": 164.6,
+   "from_log": "runall.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1392.1,
+   "cycles": 181889,
+   "ipc": 2957.4053,
+   "check": "ok",
+   "seconds": 0.00016067932862190814,
+   "gbs": 19.57767702279962,
+   "gflops": 1670.6284392789007
+  }
+ },
+ "ref_SM2_GTX480": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 396067,
+   "gbs": 88.96,
+   "gflops": 14.83,
+   "from_log": "runold.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 931911,
+   "gbs": 2.36,
+   "gflops": 201.63,
+   "from_log": "runold.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 138255,
+   "gbs": 84.94,
+   "gflops": 21.24,
+   "from_log": "runold.log"
+  }
+ },
+ "ref_SM3_KEPLER_TITAN": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 178636,
+   "gbs": 235.83,
+   "gflops": 39.3,
+   "from_log": "runold.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 903965,
+   "gbs": 2.91,
+   "gflops": 248.55,
+   "from_log": "runold.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 89840,
+   "gbs": 156.31,
+   "gflops": 39.08,
+   "from_log": "runold.log"
+  }
+ },
+ "atc1_cgpu_revA": {
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 16489,
+   "gbs": 0.1,
+   "gflops": 0.02,
+   "from_log": "rundesigns.log"
+  },
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 20835,
+   "gbs": 0.24,
+   "gflops": 0.04,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 42574,
+   "gbs": 0.06,
+   "gflops": 0.62,
+   "from_log": "rundesigns.log"
+  }
+ },
+ "atc1c_cgpu2_revB": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 25429,
+   "gbs": 0.19,
+   "gflops": 0.03,
+   "from_log": "rundesigns.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 20876,
+   "gbs": 0.08,
+   "gflops": 0.02,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 59173,
+   "gbs": 0.04,
+   "gflops": 0.44,
+   "from_log": "rundesigns.log"
+  }
+ },
+ "cgpu_sec7": {
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 44893,
+   "gbs": 934.29,
+   "gflops": 233.57,
+   "from_log": "rundesigns.log"
+  },
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 113416,
+   "gbs": 1109.45,
+   "gflops": 184.91,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 185114,
+   "gbs": 42.48,
+   "gflops": 3625.27,
+   "from_log": "rundesigns.log"
+  }
+ },
+ "game_gaming_mid_range": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 147825,
+   "gbs": 851.2,
+   "gflops": 141.87,
+   "from_log": "rundesigns.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 52131,
+   "gbs": 804.57,
+   "gflops": 201.14,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 203369,
+   "gbs": 38.67,
+   "gflops": 3299.86,
+   "from_log": "rundesigns.log"
+  }
+ },
+ "game_gaming_flagship": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 100571,
+   "gbs": 1351.24,
+   "gflops": 225.21,
+   "from_log": "rundesigns.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 40332,
+   "gbs": 1123.14,
+   "gflops": 280.79,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 183901,
+   "gbs": 46.18,
+   "gflops": 3941.12,
+   "from_log": "rundesigns.log"
+  }
+ },
+ "game_workstation": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 86698,
+   "gbs": 1335.24,
+   "gflops": 222.54,
+   "from_log": "rundesigns.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 36035,
+   "gbs": 1070.84,
+   "gflops": 267.71,
+   "from_log": "rundesigns.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 184162,
+   "gbs": 39.29,
+   "gflops": 3352.49,
+   "from_log": "rundesigns.log"
+  }
+ },
+ "ref_SM7_TITANV": {
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 49951,
+   "gbs": 403.05,
+   "gflops": 100.76,
+   "from_log": "runrest.log"
+  },
+  "triad": {
+   "kernel": "triad",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 814.6,
+   "cycles": 166505,
+   "ipc": 291.8528,
+   "check": "ok",
+   "seconds": 0.00013875416666666665,
+   "gbs": 362.7397231314375,
+   "gflops": 60.45662052190626
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1470.3,
+   "cycles": 181832,
+   "ipc": 2958.3323,
+   "check": "ok",
+   "seconds": 0.00015152666666666667,
+   "gbs": 20.760227022746275,
+   "gflops": 1771.5393726076818
+  }
+ },
+ "ref_SM80_A100": {
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 36358,
+   "gbs": 1951.91,
+   "gflops": 325.32,
+   "from_log": "runrest1.log"
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 121.0,
+   "cycles": 18178,
+   "ipc": 2107.9133,
+   "check": "ok",
+   "seconds": 1.2892198581560283e-05,
+   "gbs": 1301.3463835405435,
+   "gflops": 325.33659588513586
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1842.9,
+   "cycles": 191467,
+   "ipc": 2809.4631,
+   "check": "ok",
+   "seconds": 0.00013579219858156027,
+   "gbs": 23.16574908469867,
+   "gflops": 1976.8105885609534
+  }
+ },
+ "game_data_centre_accelerator": {
+  "reduce": {
+   "kernel": "reduce",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 12433,
+   "gbs": 2968.7,
+   "gflops": 742.18,
+   "from_log": "runrest.log"
+  },
+  "triad": {
+   "kernel": "triad",
+   "rc": 0,
+   "check": "ok",
+   "cycles": 10928,
+   "gbs": 10132.65,
+   "gflops": 1688.78,
+   "from_log": "runrest.log"
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1693.4,
+   "cycles": 75498,
+   "ipc": 7124.9502,
+   "check": "ok",
+   "seconds": 3.431727272727273e-05,
+   "gbs": 91.66602559008184,
+   "gflops": 7822.167517020318
+  }
+ },
+ "ref_SM86_RTX3070": {
+  "triad": {
+   "kernel": "triad",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 277.6,
+   "cycles": 143260,
+   "ipc": 331.9172,
+   "check": "ok",
+   "seconds": 0.0001265547703180212,
+   "gbs": 397.7064465726651,
+   "gflops": 66.28440776211085
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 98.2,
+   "cycles": 56607,
+   "ipc": 586.0648,
+   "check": "ok",
+   "seconds": 5.000618374558304e-05,
+   "gbs": 335.50282671754377,
+   "gflops": 83.87570667938594
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1428.3,
+   "cycles": 310866,
+   "ipc": 1730.3903,
+   "check": "ok",
+   "seconds": 0.0002746166077738516,
+   "gbs": 11.454980911389473,
+   "gflops": 977.4917044385685
+  }
+ },
+ "ref_SM90_H100": {
+  "triad": {
+   "kernel": "triad",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 366.9,
+   "cycles": 26116,
+   "ipc": 1921.9016,
+   "check": "ok",
+   "seconds": 1.318989898989899e-05,
+   "gbs": 3815.9236881605148,
+   "gflops": 635.9872813600858
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 138.6,
+   "cycles": 20940,
+   "ipc": 1924.9384,
+   "check": "ok",
+   "seconds": 1.0575757575757577e-05,
+   "gbs": 1586.3843209169054,
+   "gflops": 396.59608022922635
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1580.8,
+   "cycles": 95359,
+   "ipc": 5640.9932,
+   "check": "ok",
+   "seconds": 4.816111111111111e-05,
+   "gbs": 65.31676548621525,
+   "gflops": 5573.697321490368
+  }
+ },
+ "ref_SM90_H200": {
+  "triad": {
+   "kernel": "triad",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 345.6,
+   "cycles": 23084,
+   "ipc": 2174.3364,
+   "check": "ok",
+   "seconds": 1.1658585858585858e-05,
+   "gbs": 4317.131478080056,
+   "gflops": 719.5219130133427
+  },
+  "reduce": {
+   "kernel": "reduce",
+   "size": 4194304,
+   "rc": 0,
+   "wall_s": 119.1,
+   "cycles": 20881,
+   "ipc": 1930.3773,
+   "check": "ok",
+   "seconds": 1.0545959595959596e-05,
+   "gbs": 1590.8667056175468,
+   "gflops": 397.7166764043867
+  },
+  "sgemm": {
+   "kernel": "sgemm",
+   "size": 512,
+   "rc": 0,
+   "wall_s": 1629.8,
+   "cycles": 95494,
+   "ipc": 5633.0186,
+   "check": "ok",
+   "seconds": 4.822929292929293e-05,
+   "gbs": 65.22442708442415,
+   "gflops": 5565.8177778708605
+  }
+ }
+}

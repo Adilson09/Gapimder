@@ -1,0 +1,3726 @@
+{
+ "schema": 2,
+ "note": "Additions to the Mathematical Index. lineages.json and time.json are the original records, unchanged. Topics here use the same record shape (title, aliases, steps, coverage, readings) plus optional exhibits. explain holds the plain-terms account for every indexed topic.",
+ "order": [
+  "Hyperbolic geometry",
+  "Reverse mathematics",
+  "Population dynamics and projections",
+  "Algebra: equations and structures",
+  "Number theory: arithmetic to ideals",
+  "Proof and mathematical foundations",
+  "Real numbers and analysis",
+  "Computability and the limits of procedure",
+  "General equilibrium and computable general equilibrium",
+  "Measurement of time",
+  "Game theory",
+  "Horology",
+  "Digital Conductor",
+  "Algorithmic Finance",
+  "Scientific management",
+  "Film production: story boarding and cinematography",
+  "Transistors",
+  "Arithmetica Universalis: from universal arithmetic to arithmetic processors",
+  "The Art of Computer Programming"
+ ],
+ "book": {
+  "title": "Mathematics: Its Content, Methods and Meaning",
+  "editors": "A. D. Aleksandrov, A. N. Kolmogorov, M. A. Lavrent’ev (eds.)",
+  "edition": "English translation edited by S. H. Gould, American Mathematical Society / MIT Press, three volumes, 1963–1964",
+  "chapters": {
+   "I": [
+    "A General View of Mathematics",
+    "A. D. Aleksandrov",
+    1,
+    "1–64"
+   ],
+   "II": [
+    "Analysis",
+    "M. A. Lavrent’ev and S. M. Nikol’skii",
+    1,
+    "65–180"
+   ],
+   "IV": [
+    "Algebra: Theory of Algebraic Equations",
+    "B. N. Delone",
+    1,
+    "261–309"
+   ],
+   "V": [
+    "Ordinary Differential Equations",
+    "I. G. Petrovskii",
+    1,
+    "311–356"
+   ],
+   "VI": [
+    "Partial Differential Equations",
+    "S. L. Sobolev and O. A. Ladyzhenskaya",
+    2,
+    "3–54"
+   ],
+   "VIII": [
+    "The Calculus of Variations",
+    "V. I. Krylov",
+    2,
+    "119–138"
+   ],
+   "X": [
+    "Prime Numbers",
+    "K. K. Mardzhanishvili and A. G. Postnikov",
+    2,
+    "199–228"
+   ],
+   "XI": [
+    "The Theory of Probability",
+    "A. N. Kolmogorov",
+    2,
+    "229–264"
+   ],
+   "XII": [
+    "Approximations of Functions",
+    "S. M. Nikol’skii",
+    2,
+    "265–302"
+   ],
+   "XIII": [
+    "Approximation Methods and Computing Techniques",
+    "V. I. Krylov",
+    2,
+    "303–329"
+   ],
+   "XIV": [
+    "Electronic Computing Machines",
+    "S. A. Lebedev and L. V. Kantorovich",
+    2,
+    "331–374"
+   ],
+   "XV": [
+    "Theory of Functions of a Real Variable",
+    "S. B. Stechkin",
+    3,
+    "3–36"
+   ],
+   "XVI": [
+    "Linear Algebra",
+    "D. K. Faddeev",
+    3,
+    "37–95"
+   ],
+   "XVII": [
+    "Non-Euclidean Geometry",
+    "A. D. Aleksandrov",
+    3,
+    "97–189"
+   ],
+   "XVIII": [
+    "Topology",
+    "P. S. Aleksandrov",
+    3,
+    "193–224"
+   ],
+   "XX": [
+    "Groups and Other Algebraic Systems",
+    "A. I. Mal’cev",
+    3,
+    "263–351"
+   ]
+  }
+ },
+ "patches": {
+  "General equilibrium and computable general equilibrium": {
+   "exhibits": [
+    {
+     "label": "CGE country films and linked scholars",
+     "url": "https://mathematical-knowledge-index.adilsoncandundo.chatgpt.site/cge.html",
+     "note": "The original film archive and intellectual lineage."
+    },
+    {
+     "label": "CGE Observatory · World Atlas",
+     "url": "https://cge-observatory-atlas.adilsoncandundo.chatgpt.site",
+     "note": "Economies on a globe, 1950–2026 comparisons, and a three-sector scenario studio."
+    },
+    {
+     "label": "Equilibrium Atlas · Neural CGE Lab",
+     "url": "https://equilibrium-atlas-neural.adilsoncandundo.chatgpt.site",
+     "note": "80 economies, 50 industries, neural previews checked against the CGE solver."
+    }
+   ]
+  },
+  "Measurement of time": {
+   "exhibits": [
+    {
+     "label": "Wisemen · The mathematics of a watch",
+     "url": "https://wisemen-watch-lab-oscillator.adilsoncandundo.chatgpt.site",
+     "note": "The oscillator that drives the gear wall behind this page."
+    }
+   ]
+  }
+ },
+ "topics": [
+  {
+   "title": "Game theory",
+   "aliases": [
+    "games",
+    "Nash equilibrium",
+    "minimax",
+    "strategy",
+    "mechanism design",
+    "auctions",
+    "bargaining",
+    "Shapley value",
+    "evolutionary games",
+    "prisoner's dilemma",
+    "coordination",
+    "von Neumann",
+    "Nash"
+   ],
+   "coverage": "This trail follows three questions. What should one player do when the result depends on another’s choice? When can a group share what it creates? How can rules be written so that self-interested play produces the outcome the designer wants? An equilibrium describes choices that are stable against one player changing course. It does not say the outcome is good, and it does not say real players will reach it.",
+   "exhibits": [
+    {
+     "label": "The energy foundry",
+     "url": "#foundry",
+     "note": "An unmanned steel plant on this page, read as a coordination game among machines."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2009",
+     "who": "Constantinos Daskalakis, Paul Goldberg and Christos Papadimitriou",
+     "claim": "Finding a Nash equilibrium is complete for the class PPAD. An equilibrium always exists, yet no efficient general method for computing one is known. The result separates the existence of a solution from the ability of players, or machines, to find it.",
+     "url": "https://doi.org/10.1137/070699652"
+    },
+    {
+     "date": "1999",
+     "who": "Elias Koutsoupias and Christos Papadimitriou",
+     "claim": "Worst-case equilibria compares the cost of selfish routing with the cost a central planner could achieve. The ratio, later called the price of anarchy, measures how much efficiency equilibrium behaviour can lose.",
+     "url": "https://doi.org/10.1007/3-540-49116-3_38"
+    },
+    {
+     "date": "1981",
+     "who": "Roger Myerson",
+     "claim": "Optimal auction design characterises the selling rule that maximises expected revenue and proves revenue equivalence for a wide class of auctions. The argument rests on the revelation principle: any outcome a mechanism can reach can be reached by one in which telling the truth is an equilibrium.",
+     "url": "https://doi.org/10.1287/moor.6.1.58"
+    },
+    {
+     "date": "1981",
+     "who": "Robert Axelrod and William Hamilton",
+     "claim": "The evolution of cooperation studies the repeated prisoner’s dilemma. Reciprocal strategies can sustain cooperation when the same players expect to meet again often enough.",
+     "url": "https://doi.org/10.1126/science.7466396"
+    },
+    {
+     "date": "1975",
+     "who": "Reinhard Selten",
+     "claim": "A re-examination of perfectness requires an equilibrium to survive small mistakes by every player. This removes equilibria that rest on threats no one would carry out.",
+     "url": "https://doi.org/10.1007/BF01766400"
+    },
+    {
+     "date": "1974",
+     "who": "Robert Aumann",
+     "claim": "Subjectivity and correlation in randomized strategies lets players condition on a shared signal. Correlated equilibria include every Nash equilibrium and can achieve outcomes no independent randomisation can.",
+     "url": "https://doi.org/10.1016/0304-4068(74)90037-8"
+    },
+    {
+     "date": "1973",
+     "who": "John Maynard Smith and George Price",
+     "claim": "The logic of animal conflict defines an evolutionarily stable strategy: one that, once common, cannot be displaced by a rare alternative. Rational choice is replaced by differential reproduction.",
+     "url": "https://doi.org/10.1038/246015a0"
+    },
+    {
+     "date": "1967",
+     "who": "John Harsanyi",
+     "claim": "Games with incomplete information recasts uncertainty about other players as a move by chance that assigns each player a private type. A game nobody fully knows becomes a game of imperfect information that can be solved.",
+     "url": "https://doi.org/10.1287/mnsc.14.3.159"
+    },
+    {
+     "date": "1962",
+     "who": "David Gale and Lloyd Shapley",
+     "claim": "College admissions and the stability of marriage proves that a stable matching always exists and gives the deferred-acceptance procedure that finds one.",
+     "url": "https://doi.org/10.2307/2312726"
+    },
+    {
+     "date": "1961",
+     "who": "William Vickrey",
+     "claim": "Counterspeculation, auctions, and competitive sealed tenders shows that when the highest bidder pays the second-highest bid, bidding one’s true value is a dominant strategy.",
+     "url": "https://doi.org/10.1111/j.1540-6261.1961.tb02789.x"
+    },
+    {
+     "date": "1953",
+     "who": "Lloyd Shapley",
+     "claim": "A value for n-person games assigns each player the average of their marginal contributions over every order in which a coalition could form. It is the only division satisfying efficiency, symmetry, the dummy property and additivity.",
+     "url": "https://doi.org/10.1515/9781400881970-018"
+    },
+    {
+     "date": "1950",
+     "who": "John Nash",
+     "claim": "Equilibrium points in n-person games proves that every finite game has a profile of mixed strategies from which no single player gains by deviating. The proof applies a fixed-point theorem to the best-reply map.",
+     "url": "https://doi.org/10.1073/pnas.36.1.48",
+     "alsoRead": [
+      {
+       "label": "Non-cooperative games (1951)",
+       "url": "https://doi.org/10.2307/1969529"
+      },
+      {
+       "label": "The bargaining problem (1950)",
+       "url": "https://doi.org/10.2307/1907266"
+      }
+     ]
+    },
+    {
+     "date": "1944",
+     "who": "John von Neumann and Oskar Morgenstern",
+     "claim": "Theory of Games and Economic Behavior sets out the extensive and normal forms, coalitional games, and the expected-utility axioms that let payoffs under risk be compared.",
+     "url": ""
+    },
+    {
+     "date": "1928",
+     "who": "John von Neumann",
+     "claim": "Zur Theorie der Gesellschaftsspiele proves the minimax theorem. In a finite two-player zero-sum game, the most one player can guarantee equals the least the other can hold them to.",
+     "url": "https://doi.org/10.1007/BF01448847"
+    },
+    {
+     "date": "1913",
+     "who": "Ernst Zermelo",
+     "claim": "An address on chess argues that in a finite game of perfect information one of three things holds: White can force a win, Black can, or both can force at least a draw. Reasoning backward from the end of the game becomes a method.",
+     "url": ""
+    },
+    {
+     "date": "1838",
+     "who": "Antoine Augustin Cournot",
+     "claim": "Recherches sur les principes mathématiques de la théorie des richesses analyses two sellers who each choose output given the other’s. The resting point is a Nash equilibrium found more than a century before the general definition.",
+     "url": ""
+    }
+   ],
+   "readings": [
+    {
+     "label": "The Princeton Companion to Mathematics",
+     "url": "https://press.princeton.edu/books/hardcover/9780691118802/the-princeton-companion-to-mathematics"
+    },
+    {
+     "label": "The Princeton Companion to Applied Mathematics",
+     "url": "https://press.princeton.edu/books/hardcover/9780691150390/the-princeton-companion-to-applied-mathematics"
+    }
+   ]
+  },
+  {
+   "title": "Horology",
+   "aliases": [
+    "watchmaking",
+    "escapement",
+    "balance wheel",
+    "hairspring",
+    "gear train",
+    "Saunier",
+    "Wisemen",
+    "mechanical watch",
+    "chronometer"
+   ],
+   "coverage": "This trail follows the mechanical watch as a working argument: a power source, a regulator that sets the rhythm, an escapement that joins them, and a train that counts. Measurement of time, the neighbouring topic, asks what the second is. Horology asks how a machine keeps it.",
+   "exhibits": [
+    {
+     "label": "Watch Repair Shop",
+     "url": "repair.html",
+     "note": "Run a repair bench: read the clues, diagnose the fault, choose the repair, and learn what a master would have done. Tools appear in the shop as you buy them."
+    },
+    {
+     "label": "Wisemen W01 · Particle Movement",
+     "url": "https://claude.ai/artifact/GRatvshsjbM5eJ7wFJaWfM",
+     "note": "All 809 parts of the W01 as 147,456 particles simulated on the GPU. The train, escapement, hands, rotor and calendar each do their own work."
+    },
+    {
+     "label": "Swiss Watch Manufacturing · The Wisemen Atelier",
+     "url": "watchmaking/index.html",
+     "note": "The atelier: the watchmaker at the bench, with the machines and the smelting kept at a distance."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2026",
+     "who": "Wisemen — A Journal of Horology",
+     "claim": "A modern editorial edition re-examines Saunier’s handbook with materials guides, worked mathematics and interactive mechanisms beside the original pages.",
+     "url": "https://wisemen-horology-journal.adilsoncandundo.chatgpt.site"
+    },
+    {
+     "date": "1881",
+     "who": "Claudius Saunier",
+     "claim": "The Watchmakers’ Hand-Book appears in English. It collects workshop practice on materials, gearing, escapements and adjustment for the working watchmaker.",
+     "url": ""
+    },
+    {
+     "date": "1759",
+     "who": "John Harrison",
+     "claim": "The fourth marine timekeeper, H4, is completed. On its Atlantic trials it keeps time well enough to fix longitude at sea, which turns an astronomical problem into a mechanical one.",
+     "url": ""
+    },
+    {
+     "date": "c. 1755",
+     "who": "Thomas Mudge",
+     "claim": "The detached lever escapement lets the balance swing free for most of each oscillation and touches it only to unlock and to give impulse. It becomes the standard escapement of the mechanical watch.",
+     "url": ""
+    },
+    {
+     "date": "1675",
+     "who": "Christiaan Huygens",
+     "claim": "A spiral spring is attached to the balance. The balance now has its own restoring torque and its own period, which makes a portable timekeeper accurate to minutes a day instead of hours.",
+     "url": ""
+    },
+    {
+     "date": "1673",
+     "who": "Christiaan Huygens",
+     "claim": "Horologium Oscillatorium treats the pendulum clock mathematically. It proves that the cycloid is the curve of equal-time descent and introduces the centre of oscillation.",
+     "url": ""
+    },
+    {
+     "date": "c. 1300",
+     "who": "Unnamed European clockmakers",
+     "claim": "Weight-driven clocks with a verge escapement and foliot appear in monasteries and towns. The idea of releasing a train one tooth at a time is in place before any accurate oscillator exists.",
+     "url": ""
+    }
+   ],
+   "readings": [
+    {
+     "label": "Wisemen — A Journal of Horology",
+     "url": "https://wisemen-horology-journal.adilsoncandundo.chatgpt.site"
+    },
+    {
+     "label": "The Princeton Companion to Applied Mathematics · §IV.2 and §IV.19",
+     "url": "https://assets.press.princeton.edu/chapters/c10592.pdf"
+    }
+   ]
+  },
+  {
+   "title": "Digital Conductor",
+   "aliases": [
+    "music",
+    "orchestral score",
+    "notation",
+    "conducting",
+    "tempo",
+    "meter",
+    "harmony",
+    "MusicXML",
+    "Star Wars Suite",
+    "orchestra"
+   ],
+   "coverage": "This trail treats an orchestral score as a mathematical object: pitch as frequency, rhythm as counted time, and the full score as many functions on one clock. A digital edition can preserve and index a performance plan. It does not replace the composer who chose the notes or the players who give them breath and time.",
+   "exhibits": [
+    {
+     "label": "Music Entrepreneur Simulator",
+     "url": "music.html",
+     "note": "Run a music business from a basement studio: tender for advertising, film and event commissions, chase stardom and a personal brand, and teach lessons. A problem arrives every week."
+    },
+    {
+     "label": "Game Studio",
+     "url": "gamestudio.html",
+     "note": "A game designer’s production game: sign projects, read what players and data say, and make the calls that decide whether a game ships well."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2026",
+     "who": "Digital Conductor",
+     "claim": "An interactive edition lets a reader hear a recovered orchestral score, follow each part, isolate an instrument and learn to read pitch, meter and expression from the page.",
+     "url": "https://digital-conductor-addy.adilsoncandundo.chatgpt.site"
+    },
+    {
+     "date": "2021",
+     "who": "W3C Music Notation Community Group",
+     "claim": "MusicXML 4.0 is published. The format records each note’s pitch, duration, voice and notation in a form that different programs can exchange.",
+     "url": "https://www.w3.org/2021/06/musicxml40/"
+    },
+    {
+     "date": "1983",
+     "who": "MIDI Manufacturers Association",
+     "claim": "The MIDI 1.0 specification encodes performance as timed events: which key, how hard, when released. Sound is separated from the instruction to make it.",
+     "url": ""
+    },
+    {
+     "date": "1815",
+     "who": "Johann Nepomuk Maelzel",
+     "claim": "The metronome is patented. Tempo can be written as a number of beats per minute, so a composer’s speed can be reproduced without the composer.",
+     "url": ""
+    },
+    {
+     "date": "1722",
+     "who": "Jean-Philippe Rameau",
+     "claim": "Traité de l’harmonie derives chords and their progressions from the overtones of a sounding body. Harmony is argued from acoustics.",
+     "url": ""
+    },
+    {
+     "date": "1636",
+     "who": "Marin Mersenne",
+     "claim": "Harmonie universelle states how a string’s frequency depends on its length, tension and mass. Pitch becomes a measurable quantity.",
+     "url": ""
+    },
+    {
+     "date": "c. 1026",
+     "who": "Guido of Arezzo",
+     "claim": "Micrologus and related writings teach singers to read pitch from lines and spaces. Height on the page stands for height of pitch, the principle of every later staff.",
+     "url": ""
+    },
+    {
+     "date": "6th century BCE",
+     "who": "Pythagorean tradition",
+     "claim": "Later sources credit the Pythagoreans with the observation that strings in the ratios 2:1, 3:2 and 4:3 sound the octave, fifth and fourth. The attribution is traditional and the surviving evidence is much later.",
+     "url": ""
+    }
+   ],
+   "readings": [
+    {
+     "label": "MusicXML 4.0 specification",
+     "url": "https://www.w3.org/2021/06/musicxml40/"
+    },
+    {
+     "label": "Verovio music engraving library",
+     "url": "https://www.verovio.org"
+    }
+   ]
+  },
+  {
+   "title": "Algorithmic Finance",
+   "aliases": [
+    "finance",
+    "financial theory",
+    "portfolio",
+    "option pricing",
+    "Black-Scholes",
+    "market microstructure",
+    "algorithmic trading",
+    "derivatives",
+    "CAPM",
+    "random walk",
+    "Atlas of Financial Theory"
+   ],
+   "coverage": "This trail follows four ideas: prices as a random process, risk as a quantity that can be traded off against return, replication as a way to price a contract, and execution as an optimisation problem. Each model is conditional on its assumptions, and none of this is investment advice.",
+   "exhibits": [
+    {
+     "label": "Atlas of Financial Theory",
+     "url": "https://claude.ai/artifact/1yuCCV44twYJRfYSbovhYB",
+     "note": "Pricing, portfolios, derivatives, markets, microstructure and algorithms, with each model drawn live. Private to its owner until shared."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2026",
+     "who": "Atlas of Financial Theory",
+     "claim": "A companion atlas sets out pricing, portfolio, derivatives, market, microstructure and algorithmic models, one theory to a page, with equations and live geometric models.",
+     "url": "https://claude.ai/artifact/1yuCCV44twYJRfYSbovhYB"
+    },
+    {
+     "date": "2001",
+     "who": "Robert Almgren and Neil Chriss",
+     "claim": "Optimal execution of portfolio transactions treats the sale of a large position as a trade-off. Selling fast moves the price; selling slowly leaves the seller exposed to it. The best schedule minimises a weighted sum of expected cost and its variance.",
+     "url": "https://doi.org/10.21314/JOR.2001.041"
+    },
+    {
+     "date": "1985",
+     "who": "Albert Kyle",
+     "claim": "Continuous auctions and insider trading models a market as a game between an informed trader, noise traders and a market maker. Price impact arises in equilibrium because orders carry information.",
+     "url": "https://doi.org/10.2307/1913210"
+    },
+    {
+     "date": "1973",
+     "who": "Fischer Black and Myron Scholes",
+     "claim": "The pricing of options and corporate liabilities prices an option by constructing a continuously adjusted portfolio of stock and cash that reproduces its payoff. The option’s price must equal the cost of that portfolio.",
+     "url": "https://doi.org/10.1086/260062",
+     "alsoRead": [
+      {
+       "label": "Merton, Theory of rational option pricing (1973)",
+       "url": "https://doi.org/10.2307/3003143"
+      }
+     ]
+    },
+    {
+     "date": "1970",
+     "who": "Eugene Fama",
+     "claim": "Efficient capital markets reviews the hypothesis that prices reflect available information, and sorts tests by the information set they assume.",
+     "url": "https://doi.org/10.2307/2325486"
+    },
+    {
+     "date": "1964",
+     "who": "William Sharpe",
+     "claim": "Capital asset prices derives an equilibrium in which only the risk an asset shares with the whole market earns a premium. Risk that diversification removes earns none.",
+     "url": "https://doi.org/10.1111/j.1540-6261.1964.tb02865.x"
+    },
+    {
+     "date": "1952",
+     "who": "Harry Markowitz",
+     "claim": "Portfolio selection measures risk by variance and shows that the investor’s problem is a choice among portfolios, where covariances between assets matter as much as the assets themselves.",
+     "url": "https://doi.org/10.1111/j.1540-6261.1952.tb01525.x"
+    },
+    {
+     "date": "1900",
+     "who": "Louis Bachelier",
+     "claim": "Théorie de la spéculation models price changes on the Paris exchange as a random walk and derives the diffusion of probability five years before Einstein’s paper on Brownian motion.",
+     "url": "https://doi.org/10.24033/asens.476"
+    }
+   ],
+   "readings": [
+    {
+     "label": "Atlas of Financial Theory",
+     "url": "https://claude.ai/artifact/1yuCCV44twYJRfYSbovhYB"
+    },
+    {
+     "label": "The Princeton Companion to Applied Mathematics",
+     "url": "https://press.princeton.edu/books/hardcover/9780691150390/the-princeton-companion-to-applied-mathematics"
+    }
+   ]
+  },
+  {
+   "title": "Scientific management",
+   "aliases": [
+    "Taylorism",
+    "Frederick Taylor",
+    "time and motion study",
+    "industrial organization",
+    "Porter",
+    "five forces",
+    "value chain",
+    "competitive strategy",
+    "competitive advantage",
+    "lean production",
+    "Toyota Production System",
+    "Carnegie Steel",
+    "cost accounting",
+    "linear programming",
+    "operations research",
+    "management",
+    "Steel Works"
+   ],
+   "coverage": "This trail follows the idea that work, and then competition, can be measured and designed. It runs from the cost sheet and the stopwatch to the moving line, statistical control, the multidivisional firm, planning as optimisation, and Michael Porter’s three books on the industry, the firm and the nation. The industrial organizations named are Carnegie Steel, Midvale Steel, Bethlehem Steel, United States Steel, Ford, DuPont, General Motors, Western Electric and Toyota. A measure changes the behaviour it measures, so every entry should be read with the people in view.",
+   "exhibits": [
+    {
+     "label": "Steel Works · Andrew Carnegie Foundry Simulator",
+     "url": "#foundry",
+     "note": "Set the pace of six stations and watch output, waiting and unit cost respond."
+    },
+    {
+     "label": "Steelworks Crater Maker",
+     "url": "https://claude.ai/artifact/9DvAUoZfEm2E4kXh2GLirc",
+     "note": "A companion steelworks exhibit."
+    }
+   ],
+   "steps": [
+    {
+     "date": "1990",
+     "who": "Michael Porter · third book of the trilogy",
+     "claim": "The Competitive Advantage of Nations asks why particular industries cluster in particular countries. Its diamond names four conditions: factors of production, home demand, related and supporting industries, and the strategy, structure and rivalry of firms.",
+     "url": ""
+    },
+    {
+     "date": "1988",
+     "who": "Taiichi Ohno · Toyota",
+     "claim": "The English edition of Toyota Production System describes production pulled by demand, parts arriving just in time, machines that stop themselves when something is wrong, and the removal of waste. The pace of the whole plant is set by the rate of sales.",
+     "url": ""
+    },
+    {
+     "date": "1985",
+     "who": "Michael Porter · second book of the trilogy",
+     "claim": "Competitive Advantage introduces the value chain. A firm is divided into the activities it performs, and cost and differentiation are traced to those activities and the links between them.",
+     "url": ""
+    },
+    {
+     "date": "1980",
+     "who": "Michael Porter · first book of the trilogy",
+     "claim": "Competitive Strategy sets out five forces that determine how much profit an industry can keep: rivalry among existing firms, the threat of entrants, the threat of substitutes, and the bargaining power of buyers and of suppliers. It names three generic strategies: cost leadership, differentiation and focus.",
+     "url": ""
+    },
+    {
+     "date": "1977",
+     "who": "Alfred Chandler",
+     "claim": "The Visible Hand argues that in railroads, steel, oil and chemicals, salaried managers came to coordinate the flow of goods that markets had coordinated before. Carnegie’s works are a central case of throughput managed by cost data.",
+     "url": ""
+    },
+    {
+     "date": "1962",
+     "who": "Alfred Chandler",
+     "claim": "Strategy and Structure studies DuPont, General Motors, Standard Oil of New Jersey and Sears. Each adopted a multidivisional structure after its strategy outgrew a single functional hierarchy.",
+     "url": ""
+    },
+    {
+     "date": "1947",
+     "who": "George Dantzig",
+     "claim": "The simplex method gives a practical procedure for maximising a linear objective under linear constraints. Planning problems with thousands of variables become computable.",
+     "url": ""
+    },
+    {
+     "date": "1939",
+     "who": "Leonid Kantorovich",
+     "claim": "Mathematical Methods of Organizing and Planning Production begins from a plywood trust’s question of how to assign machines to tasks, and formulates what became linear programming. Kantorovich is a co-author of the computing chapter in the book this index uses for its plain accounts.",
+     "url": ""
+    },
+    {
+     "date": "1931",
+     "who": "Walter Shewhart · Western Electric and Bell Laboratories",
+     "claim": "Economic Control of Quality of Manufactured Product introduces the control chart. Every process varies, and limits set from the data separate ordinary variation from a change that needs a cause.",
+     "url": ""
+    },
+    {
+     "date": "1924–1932",
+     "who": "Hawthorne Works, Western Electric",
+     "claim": "Experiments on lighting, rest and pay at the Hawthorne plant found that output responded to attention and group norms as well as to physical conditions. The studies turned management research toward the social side of work.",
+     "url": ""
+    },
+    {
+     "date": "1920s",
+     "who": "General Motors and DuPont · Alfred Sloan and Donaldson Brown",
+     "claim": "General Motors is organised as divisions with their own operations under central financial control. Return on investment, decomposed into margin and turnover, becomes the common measure for comparing them.",
+     "url": ""
+    },
+    {
+     "date": "1916",
+     "who": "Henri Fayol",
+     "claim": "Administration industrielle et générale describes management as planning, organising, commanding, coordinating and controlling, and treats administration as a subject that can be taught.",
+     "url": ""
+    },
+    {
+     "date": "1913",
+     "who": "Ford Motor Company, Highland Park",
+     "claim": "The moving assembly line brings the work to the worker at a fixed pace. The time to assemble a chassis falls from about twelve and a half hours to about an hour and a half.",
+     "url": ""
+    },
+    {
+     "date": "1911",
+     "who": "Frederick Winslow Taylor",
+     "claim": "The Principles of Scientific Management states four duties of management: develop a science for each element of work, select and train workers scientifically, cooperate with them so the work follows that science, and divide responsibility between managers and workers. Taylor had begun timing work at Midvale Steel around 1881 and continued at Bethlehem Steel from 1898.",
+     "url": "https://www.gutenberg.org/ebooks/6435"
+    },
+    {
+     "date": "1901",
+     "who": "United States Steel Corporation",
+     "claim": "J. P. Morgan combines Carnegie Steel with its rivals. The new firm is the first corporation capitalised at more than a billion dollars.",
+     "url": ""
+    },
+    {
+     "date": "1875",
+     "who": "Andrew Carnegie · Edgar Thomson Works",
+     "claim": "The Bessemer rail mill at Braddock, Pennsylvania opens. Carnegie runs it on detailed cost sheets for every operation and reinvests in whatever lowers cost per ton.",
+     "url": ""
+    },
+    {
+     "date": "1494",
+     "who": "Luca Pacioli",
+     "claim": "Summa de arithmetica prints the first full account of double-entry bookkeeping. Every transaction is entered twice so that the books check themselves.",
+     "url": ""
+    }
+   ],
+   "readings": [
+    {
+     "label": "Taylor, The Principles of Scientific Management (1911), Project Gutenberg",
+     "url": "https://www.gutenberg.org/ebooks/6435"
+    },
+    {
+     "label": "The Princeton Companion to Applied Mathematics",
+     "url": "https://press.princeton.edu/books/hardcover/9780691150390/the-princeton-companion-to-applied-mathematics"
+    }
+   ]
+  },
+  {
+   "title": "Film production: story boarding and cinematography",
+   "aliases": [
+    "film production",
+    "Film production: storyboarding and cinematography",
+    "storyboard",
+    "storyboards",
+    "storyboarding",
+    "story boarding",
+    "cinematography",
+    "cinematographer",
+    "shot list",
+    "film directing",
+    "Film Directing Shot by Shot",
+    "shot by shot",
+    "Katz",
+    "Steven D. Katz",
+    "previsualization",
+    "previsualisation",
+    "previs",
+    "180-degree rule",
+    "depth of field",
+    "angle of view",
+    "StareDecisisArts"
+   ],
+   "coverage": "This trail follows how films came to be planned shot by shot: the pinhole image and linear perspective, the projective geometry that explains them, the first film cameras and frame rates, the storyboard, the manuals of directing and cinematography, previsualisation on computers, and virtual production. Steven D. Katz’s Film Directing Shot by Shot is the anchor of the reading list.",
+   "exhibits": [
+    {
+     "label": "StareDecisisArts · a film and game studio simulator",
+     "url": "staredecisisarts/index.html",
+     "note": "Ten people at ten computers make one film or one game. Sell as many copies as you can without overspending, missing the quality bar or breaking the team."
+    },
+    {
+     "label": "StareDecisisArts on the home page",
+     "url": "#staredecisisarts",
+     "note": "The studio in 3D, with its measured plan."
+    },
+    {
+     "label": "The production record",
+     "url": "staredecisisarts/progress.html",
+     "note": "What is built, what the tests measured and what is still open."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2026",
+     "who": "StareDecisisArts",
+     "claim": "A studio simulator on this Index plans a film or a game the way this trail describes: script, storyboards and previsualisation before production, with the costs of skipping them.",
+     "url": ""
+    },
+    {
+     "date": "2019–2022",
+     "who": "Industry estimate (Epic Games, reported by The Hollywood Reporter)",
+     "claim": "LED-volume stages grew from about three in 2019 to about 300 by October 2022.",
+     "url": "https://en.wikipedia.org/wiki/On-set_virtual_production"
+    },
+    {
+     "date": "2019",
+     "who": "Industrial Light & Magic, with Epic Games (Unreal Engine)",
+     "claim": "StageCraft surrounds actors with large LED walls showing real-time game-engine backgrounds that move with the camera, so set extensions are photographed in camera instead of composited later. It was built for a 2019 Disney+ series.",
+     "url": "https://en.wikipedia.org/wiki/StageCraft"
+    },
+    {
+     "date": "April 2010",
+     "who": "Arri",
+     "claim": "The Arri Alexa digital cinema camera was introduced; its Log-C output let digital images be graded like scanned film negative.",
+     "url": "https://en.wikipedia.org/wiki/Arri_Alexa"
+    },
+    {
+     "date": "2009",
+     "who": "Academy of Motion Picture Arts and Sciences",
+     "claim": "Slumdog Millionaire became the first film shot mainly on digital to win the Academy Award for Best Cinematography.",
+     "url": "https://en.wikipedia.org/wiki/Digital_cinematography"
+    },
+    {
+     "date": "2000–2002",
+     "who": "Sony (HDW-F900 CineAlta), Pitof, and a major studio feature",
+     "claim": "Vidocq began shooting in May 2000 entirely on the Sony HDW-F900 and is listed by Guinness as the first full-length feature filmed in digital high resolution; in 2002 a major studio feature shot entirely on a Panavision-adapted F900 was released.",
+     "url": "https://en.wikipedia.org/wiki/Digital_cinematography"
+    },
+    {
+     "date": "1995",
+     "who": "Colin Green",
+     "claim": "Pixel Liberation Front, described as the first company dedicated to previsualisation, was founded after Green’s previs department on a 1995 feature.",
+     "url": "https://en.wikipedia.org/wiki/Previsualization"
+    },
+    {
+     "date": "1993",
+     "who": "Steven D. Katz, for producer Ralph Singleton",
+     "claim": "A fully animated digital animatic of a seven-minute sequence was made for a feature when its Mexican location fell through; Wikipedia calls it the first fully produced computer previs made for a director outside a visual-effects department.",
+     "url": "https://en.wikipedia.org/wiki/Previsualization"
+    },
+    {
+     "date": "1991",
+     "who": "Steven D. Katz",
+     "claim": "Film Directing Shot by Shot: Visualizing from Concept to Screen is published by Michael Wiese Productions, with Focal Press. It teaches staging, coverage and camera movement through storyboards, and it outlines how a personal computer can plan sequences, with 2D moving storyboards and 3D scene design.",
+     "url": "https://en.wikipedia.org/wiki/Previsualization",
+     "alsoRead": [
+      {
+       "label": "Library record",
+       "url": "https://catalog.freelibrary.org/Record/2642990"
+      }
+     ]
+    },
+    {
+     "date": "1982",
+     "who": "Francis Ford Coppola",
+     "claim": "For One from the Heart, actors’ radio-style readings were cut to more than 1,800 storyboard frames recorded on videodisc, making an animatic the basis of the whole film (‘electronic cinema’).",
+     "url": "https://en.wikipedia.org/wiki/Previsualization"
+    },
+    {
+     "date": "1975–1976",
+     "who": "Garrett Brown; Cinema Products Corporation",
+     "claim": "The Steadicam stabiliser is introduced in 1975 after a 1974 demo reel; Bound for Glory (1976) is its first use, though two other 1976 features shot with it were released earlier. Brown received an Academy Award of Merit for it in 1978.",
+     "url": "https://en.wikipedia.org/wiki/Steadicam"
+    },
+    {
+     "date": "1953",
+     "who": "Hollywood studios; 20th Century Fox",
+     "claim": "Masked ‘flat’ widescreen arrives in April 1953, and 20th Century Fox releases The Robe, the first CinemaScope film, the same year. Within months the Academy ratio is obsolete for studio features. Today 1.85:1 is the predominant flat ratio, and anamorphic films are usually projected at 2.39:1.",
+     "url": "https://en.wikipedia.org/wiki/Widescreen",
+     "alsoRead": [
+      {
+       "label": "Academy ratio",
+       "url": "https://en.wikipedia.org/wiki/Academy_ratio"
+      },
+      {
+       "label": "CinemaScope",
+       "url": "https://en.wikipedia.org/wiki/CinemaScope"
+      }
+     ]
+    },
+    {
+     "date": "1942",
+     "who": "Sergei Eisenstein (ed. Jay Leyda)",
+     "claim": "The Film Sense, edited and translated by Jay Leyda, is published in New York. It prints Eisenstein’s diagrams of vertical montage for Alexander Nevsky, which set the shots, the music and the movement of the eye in one score.",
+     "url": "https://en.wikipedia.org/wiki/Soviet_montage_theory",
+     "alsoRead": [
+      {
+       "label": "Sergei Eisenstein",
+       "url": "https://en.wikipedia.org/wiki/Sergei_Eisenstein"
+      },
+      {
+       "label": "Library record",
+       "url": "https://libcat.library.tamu.edu/Record/in00000650246/Description"
+      }
+     ]
+    },
+    {
+     "date": "1941",
+     "who": "Orson Welles and Gregg Toland",
+     "claim": "Citizen Kane makes extended use of deep focus. Bordwell argues the film invented none of its techniques but combined them; some apparent deep-focus shots were optical-printer composites.",
+     "url": "https://en.wikipedia.org/wiki/Citizen_Kane"
+    },
+    {
+     "date": "1939",
+     "who": "William Cameron Menzies, for David O. Selznick",
+     "claim": "Gone with the Wind is one of the first live-action films to be storyboarded completely: Selznick hires Menzies to design every shot. The title ‘production designer’ is said to have been coined for him, and on 29 February 1940 he receives an honorary Academy Award for the film’s use of colour.",
+     "url": "https://en.wikipedia.org/wiki/William_Cameron_Menzies",
+     "alsoRead": [
+      {
+       "label": "Storyboard",
+       "url": "https://en.wikipedia.org/wiki/Storyboard"
+      }
+     ]
+    },
+    {
+     "date": "1938",
+     "who": "Sergei Eisenstein and Sergei Prokofiev",
+     "claim": "Alexander Nevsky is released in December 1938. Some of it was shot to Prokofiev’s music, and some of the music was composed to Eisenstein’s footage.",
+     "url": "https://en.wikipedia.org/wiki/Alexander_Nevsky_(film)"
+    },
+    {
+     "date": "Early 1930s",
+     "who": "Walt Disney Productions; Webb Smith credited; Ted Sears also claimed",
+     "claim": "The storyboard in its modern form, panels pinned to boards in sequence, was developed at Disney in the early 1930s. Finch (1995) reports that Disney credited Webb Smith; Diane Disney Miller (1956) says the first complete storyboards were for Three Little Pigs (1933); Dick Huemer credited Ted Sears; Canemaker traces it to 1920s story sketches. The credit to Smith is a studio tradition, not a dated record.",
+     "url": "https://en.wikipedia.org/wiki/Storyboard"
+    },
+    {
+     "date": "9 May 1932",
+     "who": "Academy of Motion Picture Arts and Sciences; SMPE",
+     "claim": "The 1.375:1 ‘Academy ratio’ (projector aperture 0.825 × 0.600 in) is adopted; studio 35 mm films use it from 1932 to 1952.",
+     "url": "https://en.wikipedia.org/wiki/Academy_ratio"
+    },
+    {
+     "date": "16 May 1929",
+     "who": "William Cameron Menzies",
+     "claim": "At the first Academy Awards Menzies wins the first award for art direction, for The Dove and Tempest.",
+     "url": "https://en.wikipedia.org/wiki/William_Cameron_Menzies"
+    },
+    {
+     "date": "Late 1920s",
+     "who": "Film industry",
+     "claim": "With sound film, projection speed had to be fixed, and 24 frames per second became the standard as a compromise between the 22 to 26 fps used for silent films.",
+     "url": "https://en.wikipedia.org/wiki/Frame_rate"
+    },
+    {
+     "date": "1924",
+     "who": "F. W. Murnau and Karl Freund",
+     "claim": "The Last Laugh (Der letzte Mann) uses the ‘entfesselte Kamera’ (unchained camera): the camera rides a bicycle, an elevator and a wire, and the film has almost no intertitles.",
+     "url": "https://en.wikipedia.org/wiki/The_Last_Laugh_(1924_film)"
+    },
+    {
+     "date": "1908–1913",
+     "who": "D. W. Griffith and G. W. ‘Billy’ Bitzer",
+     "claim": "Bitzer’s collaboration with Griffith at Biograph begins in 1908, and he becomes Griffith’s regular cinematographer. Before they leave Biograph in 1913 he pioneers matte photography and makes use of new lighting techniques, close-ups and iris shots.",
+     "url": "https://en.wikipedia.org/wiki/Billy_Bitzer"
+    },
+    {
+     "date": "28 December 1895",
+     "who": "Auguste and Louis Lumière",
+     "claim": "First paid public screening of the Cinématographe at the Salon Indien du Grand Café, Paris, for about 40 paying visitors. Their patent was filed on 13 February 1895 and the first projection to an invited audience was on 22 March 1895.",
+     "url": "https://en.wikipedia.org/wiki/Lumi%C3%A8re_brothers"
+    },
+    {
+     "date": "1822",
+     "who": "Jean-Victor Poncelet",
+     "claim": "Publishes the foundational treatise of projective geometry, studying properties unchanged by central projection.",
+     "url": "https://en.wikipedia.org/wiki/Projective_geometry"
+    },
+    {
+     "date": "1639",
+     "who": "Girard Desargues",
+     "claim": "Brouillon project d’une atteinte aux evenemens des rencontres du cone avec un plan, a treatise on the conic sections, treats them through projection and brings points at infinity into geometry. It was ignored until Michel Chasles found a handwritten copy in 1845.",
+     "url": "https://en.wikipedia.org/wiki/1639_in_science",
+     "alsoRead": [
+      {
+       "label": "Projective geometry",
+       "url": "https://en.wikipedia.org/wiki/Projective_geometry"
+      },
+      {
+       "label": "MacTutor biography",
+       "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Desargues/"
+      }
+     ]
+    },
+    {
+     "date": "1604",
+     "who": "Johannes Kepler",
+     "claim": "First use of the term ‘camera obscura’, in Ad Vitellionem paralipomena.",
+     "url": "https://en.wikipedia.org/wiki/Camera_obscura"
+    },
+    {
+     "date": "1545",
+     "who": "Gemma Frisius",
+     "claim": "Oldest known published drawing of a camera obscura, used to observe the solar eclipse of 24 January 1544. Della Porta later proposed a lens (1589) and a drawing aid.",
+     "url": "https://en.wikipedia.org/wiki/Camera_obscura"
+    },
+    {
+     "date": "1435–1436",
+     "who": "Leon Battista Alberti",
+     "claim": "De pictura is composed in Latin in 1435, with a version in Italian, Della pittura, in 1435–1436. It gives the first written description of linear perspective; Alberti credits the discovery to Brunelleschi and dedicates the work to him.",
+     "url": "https://en.wikipedia.org/wiki/De_pictura"
+    },
+    {
+     "date": "c. 1415–1420",
+     "who": "Filippo Brunelleschi",
+     "claim": "According to his biographer Manetti, Brunelleschi painted perspective views of the Florence Baptistery and Palazzo Vecchio and checked one against the real building with a peephole and a mirror.",
+     "url": "https://en.wikipedia.org/wiki/Filippo_Brunelleschi"
+    },
+    {
+     "date": "1011–1021",
+     "who": "Ibn al-Haytham (Alhazen)",
+     "claim": "The Book of Optics argues that light travels in straight lines and describes the camera obscura. It is noted for its early use of the scientific method.",
+     "url": "https://en.wikipedia.org/wiki/Book_of_Optics"
+    },
+    {
+     "date": "4th century BCE",
+     "who": "Mohist school (text ascribed to Mozi)",
+     "claim": "One of the earliest written records of a pinhole image, noting that the image is inverted.",
+     "url": "https://en.wikipedia.org/wiki/Camera_obscura"
+    }
+   ],
+   "readings": [
+    {
+     "label": "Steven D. Katz · Film Directing Shot by Shot: Visualizing from Concept to Screen",
+     "url": "https://catalog.freelibrary.org/Record/2642990"
+    },
+    {
+     "label": "Steven D. Katz · Film Directing: Cinematic Motion",
+     "url": "https://catalog.lib.msu.edu/Record/folio.in00001518317/Description"
+    },
+    {
+     "label": "Daniel Arijon · Grammar of the Film Language",
+     "url": "https://www.silmanjamespress.com/grammar-of-the-film-language"
+    },
+    {
+     "label": "Joseph V. Mascelli · The Five C’s of Cinematography: Motion Picture Filming Techniques",
+     "url": "https://www.silmanjamespress.com/shop/filmmaking-directing/the-five-cs-of-cinematography/"
+    },
+    {
+     "label": "Blain Brown · Cinematography: Theory and Practice",
+     "url": "https://www.routledge.com/Cinematography-Theory-and-Practice-For-Cinematographers-and-Directors/Brown/p/book/9780367373450"
+    },
+    {
+     "label": "Bruce Block · The Visual Story",
+     "url": "https://www.routledge.com/The-Visual-Story/Block/p/book/9781138014152"
+    },
+    {
+     "label": "Gustavo Mercado · The Filmmaker’s Eye: Learning (and Breaking) the Rules of Cinematic Composition",
+     "url": "https://shop.elsevier.com/books/the-filmmakers-eye/mercado/9780240812175"
+    },
+    {
+     "label": "Christopher Kenworthy · Master Shots: 100 Advanced Camera Techniques to Get an Expensive Look on Your Low-Budget Movie",
+     "url": "https://www.schweitzer-online.de/en/buch/Kenworthy/Master-Shots/9781932907513/A40925457/"
+    },
+    {
+     "label": "Jennifer Van Sijll · Cinematic Storytelling: The 100 Most Powerful Film Conventions Every Filmmaker Must Know",
+     "url": "https://libcat.library.tamu.edu/Record/in00002077485"
+    },
+    {
+     "label": "Mark Simon · Storyboards: Motion in Art",
+     "url": "https://shop.elsevier.com/books/storyboards-motion-in-art/simon/978-0-240-80805-5"
+    },
+    {
+     "label": "John Hart · The Art of the Storyboard",
+     "url": "https://shop.elsevier.com/books/the-art-of-the-storyboard/hart/9780240809601"
+    },
+    {
+     "label": "Giuseppe Cristiano · The Storyboard Design Course",
+     "url": "https://search.library.uitm.edu.my/Record/wils-432659"
+    },
+    {
+     "label": "Francis Glebas · Directing the Story: Professional Storytelling and Storyboarding Techniques for Live Action and Animation",
+     "url": "https://www.routledge.com/Directing-the-Story-Professional-Storytelling-and-Storyboarding-Techniques/Glebas/p/book/9780240810768"
+    },
+    {
+     "label": "John Canemaker · Paper Dreams: The Art and Artists of Disney Storyboards",
+     "url": "https://libcat.library.tamu.edu/Record/in00001508841/Description"
+    },
+    {
+     "label": "Walter Murch · In the Blink of an Eye: A Perspective on Film Editing",
+     "url": "https://www.silmanjamespress.com/in-the-blink-of-an-eye2nd-edition"
+    },
+    {
+     "label": "Karel Reisz and Gavin Millar · The Technique of Film Editing",
+     "url": "https://www.oreilly.com/library/view/technique-of-film/9780240521855/"
+    },
+    {
+     "label": "Sergei Eisenstein · The Film Sense (edited and translated by Jay Leyda)",
+     "url": "https://libcat.library.tamu.edu/Record/in00000650246/Description"
+    },
+    {
+     "label": "Sergei Eisenstein · Film Form: Essays in Film Theory (edited and translated by Jay Leyda)",
+     "url": "https://www.mtsu.edu/english/archive/record/841/Film+Form:+Essays+in+Film+Theory"
+    },
+    {
+     "label": "V. I. Pudovkin · On Film Technique: Three Essays and an Address (translated by Ivor Montagu)",
+     "url": "https://catalogue.etoncollege.com/B53243"
+    },
+    {
+     "label": "David Bordwell and Kristin Thompson · Film Art: An Introduction",
+     "url": "https://www.mheducation.com/highered/product/film-art-introduction-thompson-bordwell/M9781264296095.html"
+    },
+    {
+     "label": "David Bordwell · On the History of Film Style",
+     "url": "https://www.davidbordwell.net/books/onthehistory.php"
+    },
+    {
+     "label": "François Truffaut with Helen G. Scott · Hitchcock (Le Cinéma selon Alfred Hitchcock)",
+     "url": "https://en.wikipedia.org/wiki/Hitchcock/Truffaut"
+    },
+    {
+     "label": "Sidney Lumet · Making Movies",
+     "url": "https://discover.library.unt.edu/catalog/b1976280"
+    },
+    {
+     "label": "Alexander Mackendrick · On Film-making: An Introduction to the Craft of the Director (edited by Paul Cronin)",
+     "url": "https://bampfa.org/oskicat/film-making-introduction-craft-director"
+    },
+    {
+     "label": "Néstor Almendros · A Man with a Camera",
+     "url": "https://catalog.lib.ecu.edu/catalog/253597"
+    },
+    {
+     "label": "American Society of Cinematographers · American Cinematographer Manual",
+     "url": "https://theasc.com/news/announcing-new-edition-of-american-cinematographer-manual"
+    },
+    {
+     "label": "Vittorio Storaro · Writing with Light, Vol. 1: The Light",
+     "url": "https://www.schweitzer-online.de/en/buch/Storaro/Writing-Light-La-Luce-Light-Vol-1/9781931788038/A28286696/"
+    },
+    {
+     "label": "John Alton · Painting with Light",
+     "url": "https://www.ucpress.edu/books/painting-with-light-2/paper"
+    }
+   ]
+  },
+  {
+   "title": "Transistors",
+   "aliases": [
+    "transistor",
+    "transistors",
+    "MOSFET",
+    "CMOS",
+    "FinFET",
+    "gate-all-around",
+    "nanosheet",
+    "integrated circuit",
+    "switching circuits",
+    "switching algebra",
+    "Boolean algebra",
+    "logic gates",
+    "Claude Shannon",
+    "Shannon",
+    "Bardeen",
+    "Brattain",
+    "Shockley",
+    "Kilby",
+    "Noyce",
+    "Kahng",
+    "Atalla",
+    "Moore's law",
+    "Dennard scaling",
+    "semiconductor",
+    "VLSI",
+    "dark silicon",
+    "circuit complexity",
+    "Bell Labs"
+   ],
+   "coverage": "This trail starts at the switch as an algebraic object, in Claude Shannon’s 1938 paper, and follows the physical switch that made the algebra fast: the point-contact and junction transistors at Bell Labs, the integrated circuit, the MOSFET, CMOS, the scaling rules of Moore and Dennard, and the FinFET and gate-all-around devices in today’s GPUs. It is read backwards. Each entry names what it needed from the entries beneath it, so reading down the list reduces a modern device to the smallest set of earlier results it depends on, the way reverse mathematics reduces a theorem to the axioms it needs. Shannon is the root chosen for this trail, not the beginning of the subject. Before him lie Boole’s algebra of logic (1854), Charles Peirce’s 1886 remark that logic could be done with electrical switches, Ferdinand Braun’s rectifying crystal contact (1874), Julius Lilienfeld’s field-effect patents (1925–1930) and Akira Nakashima’s switching theory, developed in Japan in the same years as Shannon’s. Patents are linked where the invention was first disclosed in a patent. The line before Shannon, from the deus ex machina through Archimedes, Babbage and De Morgan, is traced under Arithmetica Universalis.",
+   "exhibits": [
+    {
+     "label": "Nand to Tetris · every chip from one gate",
+     "url": "nandtotetris/index.html#nand",
+     "note": "Build NOT, AND, OR and the rest from NAND, the gate CMOS makes with four transistors."
+    },
+    {
+     "label": "Gates and the engineering of a GPU",
+     "url": "nandtotetris/index.html#gates",
+     "note": "From the gate to the processor, with the figures for transistor count, die area and yield."
+    },
+    {
+     "label": "GPU theory · the ADAPT and CGPU lineage",
+     "url": "nandtotetris/theory.html",
+     "note": "The architecture papers that put billions of these switches to work in parallel."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2020",
+     "who": "Charles Leiserson, Neil Thompson and colleagues · Science",
+     "claim": "There’s Plenty of Room at the Top argues that once transistors stop getting cheaper, speed must come from software, algorithms and hardware architecture. It turns the question of the trail around: not what the switch can do, but how well the switches already made are used.",
+     "url": "https://doi.org/10.1126/science.aam9744"
+    },
+    {
+     "date": "2018",
+     "who": "Julien Ryckaert and colleagues · imec, VLSI Symposium",
+     "claim": "The complementary FET stacks the n-type and p-type transistor on top of each other, so a CMOS pair takes the footprint of one device. It needs the stacked nanosheet below it and the CMOS pairing of 1963.",
+     "url": "https://doi.org/10.1109/VLSIT.2018.8510618"
+    },
+    {
+     "date": "2017",
+     "who": "Nicolas Loubet and colleagues · IBM, VLSI Symposium",
+     "claim": "Stacked nanosheets wrap the gate around the channel on all four sides, the gate-all-around transistor that followed the FinFET into production. Full control of the channel is the answer to the leakage that ended Dennard scaling.",
+     "url": "https://doi.org/10.23919/VLSIT.2017.7998183",
+     "alsoRead": [
+      {
+       "label": "Theis & Wong, The End of Moore’s Law (2017)",
+       "url": "https://doi.org/10.1109/MCSE.2017.29"
+      }
+     ]
+    },
+    {
+     "date": "2012",
+     "who": "Kelin Kuhn · Intel, IEEE Transactions on Electron Devices",
+     "claim": "Considerations for Ultimate CMOS Scaling lists what is left to shrink and what resists shrinking: gate leakage, variability from a countable number of dopant atoms, contact resistance, and the wires.",
+     "url": "https://doi.org/10.1109/TED.2012.2193129"
+    },
+    {
+     "date": "2011",
+     "who": "Hadi Esmaeilzadeh and colleagues · ISCA",
+     "claim": "Dark Silicon and the End of Multicore Scaling computes that, with voltage no longer falling, much of a chip must stay switched off at any moment for power to stay within limits. This is the arithmetic behind specialised accelerators such as GPUs.",
+     "url": "https://doi.org/10.1145/2000064.2000108"
+    },
+    {
+     "date": "2011",
+     "who": "Branimir Radisavljevic, Andras Kis and colleagues · Nature Nanotechnology",
+     "claim": "Single-layer MoS₂ transistors show a working switch whose channel is three atoms thick. Two-dimensional semiconductors are one candidate for the channel after silicon.",
+     "url": "https://doi.org/10.1038/nnano.2010.279",
+     "alsoRead": [
+      {
+       "label": "Ionescu & Riel, tunnel FETs (2011)",
+       "url": "https://doi.org/10.1038/nature10679"
+      },
+      {
+       "label": "Ferain, Pawlak & Colinge, multigate transistors (2011)",
+       "url": "https://doi.org/10.1038/nature10676"
+      }
+     ]
+    },
+    {
+     "date": "2007",
+     "who": "Kaizad Mistry and colleagues · Intel, IEDM",
+     "claim": "A 45 nm technology with high-k dielectric and metal gate replaces the silicon dioxide that Atalla grew in 1959. The oxide had become a few atoms thick and electrons tunnelled through it.",
+     "url": "https://doi.org/10.1109/IEDM.2007.4418914",
+     "alsoRead": [
+      {
+       "label": "Bohr, 30-year retrospective on Dennard scaling (2007)",
+       "url": "https://doi.org/10.1109/N-SSC.2007.4785534"
+      }
+     ]
+    },
+    {
+     "date": "2004",
+     "who": "Scott Thompson and colleagues · Intel, IEEE Transactions on Electron Devices",
+     "claim": "A 90 nm logic technology uses strained silicon: stretching or squeezing the crystal makes carriers move faster. When geometry alone stopped paying, the material itself was engineered.",
+     "url": "https://doi.org/10.1109/TED.2004.836648"
+    },
+    {
+     "date": "2001",
+     "who": "David Frank, Robert Dennard, Edward Nowak, Paul Solomon, Yuan Taur and H.-S. Philip Wong · Proceedings of the IEEE",
+     "claim": "Device Scaling Limits of Si MOSFETs measures how far the 1974 scaling rules still hold and where tunnelling, thermal voltage and atomic graininess break them.",
+     "url": "https://doi.org/10.1109/5.915374"
+    },
+    {
+     "date": "2000",
+     "who": "Digh Hisamoto, Chenming Hu and colleagues · IEEE Transactions on Electron Devices",
+     "claim": "FinFET: a self-aligned double-gate MOSFET scalable to 20 nm. The channel becomes a vertical fin gated from both sides, the device that carried logic from 22 nm to 3 nm. It descends from Hisamoto’s DELTA transistor of 1989.",
+     "url": "https://doi.org/10.1109/16.887014",
+     "alsoRead": [
+      {
+       "label": "Hisamoto et al., DELTA (IEDM 1989)",
+       "url": "https://doi.org/10.1109/IEDM.1989.74182"
+      }
+     ]
+    },
+    {
+     "date": "1990",
+     "who": "Carver Mead · Proceedings of the IEEE",
+     "claim": "Neuromorphic Electronic Systems uses transistors below threshold, where current is exponential in voltage, to compute the way nerve cells do. The same physics that leaks in a digital switch becomes the computation.",
+     "url": "https://doi.org/10.1109/5.58356"
+    },
+    {
+     "date": "1988",
+     "who": "Chih-Tang Sah · Proceedings of the IEEE",
+     "claim": "Evolution of the MOS Transistor, from Conception to VLSI, is a participant’s history of the field-effect line, from Lilienfeld’s patents through Kahng and Atalla to very-large-scale integration.",
+     "url": "https://doi.org/10.1109/5.16328"
+    },
+    {
+     "date": "1987",
+     "who": "Bing Sheu, Donald Scharfetter, Ping-Keung Ko and Min-Chie Jeng · IEEE Journal of Solid-State Circuits",
+     "claim": "BSIM, the Berkeley short-channel IGFET model, gives circuit simulators equations for a transistor too short for the textbook square law. Every chip since is designed against a model in this family.",
+     "url": "https://doi.org/10.1109/JSSC.1987.1052773"
+    },
+    {
+     "date": "1980",
+     "who": "Carver Mead and Lynn Conway · Addison-Wesley",
+     "claim": "Introduction to VLSI Systems separates design from fabrication with simple geometric rules in units of λ, so that a programmer can lay out a chip. Scaling rules make the design portable from one process to the next.",
+     "url": ""
+    },
+    {
+     "date": "1976",
+     "who": "Dawon Kahng, Jack Kilby and William Shockley · IEEE Transactions on Electron Devices, bicentennial issue",
+     "claim": "Three inventors write their own histories: Kahng on the MOS transistor, Kilby on the integrated circuit, Shockley on the path to the junction transistor. Primary testimony, to be read against the papers below.",
+     "url": "https://doi.org/10.1109/T-ED.1976.18468",
+     "alsoRead": [
+      {
+       "label": "Kilby, Invention of the integrated circuit",
+       "url": "https://doi.org/10.1109/T-ED.1976.18467"
+      },
+      {
+       "label": "Shockley, The path to the conception of the junction transistor",
+       "url": "https://doi.org/10.1109/T-ED.1976.18463"
+      }
+     ]
+    },
+    {
+     "date": "1975",
+     "who": "Gordon Moore · IEDM · and Robert Keyes · Proceedings of the IEEE",
+     "claim": "Moore revises his forecast to a doubling every two years and splits the gain into smaller features, larger dies and cleverer layout. Keyes asks what physics will finally stop the switch: heat, noise and the energy of a single transition.",
+     "url": "https://doi.org/10.1109/N-SSC.2006.4804410",
+     "alsoRead": [
+      {
+       "label": "Keyes, Physical limits in digital electronics",
+       "url": "https://doi.org/10.1109/PROC.1975.9825"
+      }
+     ]
+    },
+    {
+     "date": "1974",
+     "who": "Robert Dennard, Fritz Gaensslen, Hwa-Nien Yu, V. Leo Rideout, Ernest Bassous and Andre LeBlanc · IEEE JSSC",
+     "claim": "Design of ion-implanted MOSFETs with very small physical dimensions. Shrink every length and the voltage by a factor κ and raise the doping by κ: the transistor is κ times faster, uses κ² less power, and power per area stays constant. This rule is what made Moore’s doubling free, until voltage could fall no further.",
+     "url": "https://doi.org/10.1109/JSSC.1974.1050511",
+     "alsoRead": [
+      {
+       "label": "Hoeneisen & Mead, Fundamental limitations in microelectronics (1972)",
+       "url": "https://doi.org/10.1016/0038-1101(72)90103-7"
+      }
+     ]
+    },
+    {
+     "date": "1966",
+     "who": "H. C. Pao and Chih-Tang Sah · Solid-State Electronics",
+     "claim": "The Pao–Sah model includes diffusion as well as drift current in the MOS channel and remains the exact long-channel reference from which compact models are simplified.",
+     "url": "https://doi.org/10.1016/0038-1101(66)90068-2"
+    },
+    {
+     "date": "1965",
+     "who": "Gordon Moore · Electronics",
+     "claim": "Cramming More Components onto Integrated Circuits observes that the number of components at minimum cost per component had doubled every year, and projects it ten years ahead. An economic observation, not a law of physics.",
+     "url": "https://doi.org/10.1109/JPROC.1998.658762"
+    },
+    {
+     "date": "1964",
+     "who": "Hermann Gummel · IEEE Transactions on Electron Devices",
+     "claim": "A self-consistent iterative scheme for transistor calculations solves the semiconductor equations numerically. Device simulation by computer begins here: transistors designing the next transistors.",
+     "url": "https://doi.org/10.1109/T-ED.1964.15364"
+    },
+    {
+     "date": "1963",
+     "who": "Frank Wanlass and Chih-Tang Sah · Fairchild, ISSCC",
+     "claim": "Nanowatt logic pairs an n-channel and a p-channel MOS transistor so that one is always off. The pair draws power only while switching. This is CMOS, and it is Shannon’s series–parallel duality built in silicon: the pull-down network is the series form, the pull-up the parallel form.",
+     "url": "https://doi.org/10.1109/ISSCC.1963.1157450",
+     "alsoRead": [
+      {
+       "label": "Wanlass, US patent 3,356,858",
+       "url": "https://patents.google.com/patent/US3356858A"
+      }
+     ]
+    },
+    {
+     "date": "1961",
+     "who": "Rolf Landauer · IBM Journal of Research and Development",
+     "claim": "Irreversibility and Heat Generation in the Computing Process: erasing one bit must release at least kT ln 2 of heat. It sets a floor under the energy of a switch that no transistor design can pass while it computes irreversibly.",
+     "url": "https://doi.org/10.1147/rd.53.0183"
+    },
+    {
+     "date": "1960",
+     "who": "Dawon Kahng and Mohamed Atalla · Bell Labs",
+     "claim": "The first working metal–oxide–semiconductor field-effect transistor, reported at the 1960 Solid-State Device Research Conference. A voltage on the gate, insulated by grown oxide, opens or closes the channel: the switch of Shannon’s algebra, controlled without current.",
+     "url": "https://patents.google.com/patent/US3102230A",
+     "alsoRead": [
+      {
+       "label": "Kahng, historical perspective (1976)",
+       "url": "https://doi.org/10.1109/T-ED.1976.18468"
+      }
+     ]
+    },
+    {
+     "date": "1960",
+     "who": "Jean Hoerni · Fairchild, IEDM",
+     "claim": "Planar Silicon Diodes and Transistors: diffuse junctions under a protective oxide and leave the surface flat. Flat surfaces can carry printed wiring, which is what made Noyce’s monolithic circuit possible.",
+     "url": "https://doi.org/10.1109/IEDM.1960.187178",
+     "alsoRead": [
+      {
+       "label": "Hoerni, US patent 3,025,589",
+       "url": "https://patents.google.com/patent/US3025589A"
+      }
+     ]
+    },
+    {
+     "date": "1959",
+     "who": "Robert Noyce · Fairchild",
+     "claim": "The monolithic integrated circuit: planar transistors connected by aluminium deposited over the oxide, all on one piece of silicon.",
+     "url": "https://patents.google.com/patent/US2981877A"
+    },
+    {
+     "date": "1959",
+     "who": "Mohamed Atalla, E. Tannenbaum and E. J. Scheibner · Bell System Technical Journal",
+     "claim": "Stabilization of Silicon Surfaces by Thermally Grown Oxides. A layer of silicon dioxide calms the surface states that had defeated every field-effect attempt since 1947. The MOSFET and the planar process both rest on it.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1959.tb03907.x"
+    },
+    {
+     "date": "1958",
+     "who": "Jack Kilby · Texas Instruments",
+     "claim": "The first integrated circuit: transistor, resistors and capacitor formed in one bar of germanium, demonstrated in September 1958 and patented as miniaturized electronic circuits.",
+     "url": "https://patents.google.com/patent/US3138743A",
+     "alsoRead": [
+      {
+       "label": "Kilby, Invention of the integrated circuit (1976)",
+       "url": "https://doi.org/10.1109/T-ED.1976.18467"
+      }
+     ]
+    },
+    {
+     "date": "1957",
+     "who": "Chih-Tang Sah, Robert Noyce and William Shockley · Proceedings of the IRE",
+     "claim": "Carrier generation and recombination in p–n junctions corrects the ideal diode law for real silicon, where carriers are created and lost in the depletion region.",
+     "url": "https://doi.org/10.1109/JRPROC.1957.278528"
+    },
+    {
+     "date": "1956",
+     "who": "Edward Moore and Claude Shannon · Journal of the Franklin Institute",
+     "claim": "Reliable Circuits Using Less Reliable Relays proves that series–parallel redundancy can make a network as reliable as wanted from parts that each fail. Shannon’s switching algebra meets his probability: the same question now asked of transistors at atomic scale.",
+     "url": "https://doi.org/10.1016/0016-0032(56)90559-2"
+    },
+    {
+     "date": "1955",
+     "who": "George Mealy · Bell System Technical Journal",
+     "claim": "A Method for Synthesizing Sequential Circuits: circuits with memory, whose outputs depend on state as well as input. With Huffman’s 1954 paper it extends Shannon’s algebra from combinations to machines.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1955.tb03788.x",
+     "alsoRead": [
+      {
+       "label": "Huffman, The synthesis of sequential switching circuits (1954)",
+       "url": "https://doi.org/10.1016/0016-0032(54)90574-8"
+      }
+     ]
+    },
+    {
+     "date": "1953",
+     "who": "Maurice Karnaugh · Transactions of the AIEE",
+     "claim": "The Map Method for Synthesis of Combinational Logic Circuits arranges a truth table so that terms differing in one variable sit side by side, and a designer minimises by eye.",
+     "url": "https://doi.org/10.1109/TCE.1953.6371932"
+    },
+    {
+     "date": "1952",
+     "who": "Willard Van Orman Quine · American Mathematical Monthly",
+     "claim": "The Problem of Simplifying Truth Functions: how to find the shortest sum of products for a Boolean function. A logician’s problem, which Shannon’s thesis had turned into the problem of using the fewest contacts.",
+     "url": "https://doi.org/10.2307/2308219"
+    },
+    {
+     "date": "1952",
+     "who": "William Shockley · Proceedings of the IRE",
+     "claim": "A Unipolar “Field-Effect” Transistor gives the theory of the junction FET, where a field narrows a conducting channel. It is the field-effect idea Bell Labs had chased since 1945, made to work without a surface.",
+     "url": "https://doi.org/10.1109/JRPROC.1952.273964"
+    },
+    {
+     "date": "1951",
+     "who": "William Shockley, Morgan Sparks and Gordon Teal · Physical Review",
+     "claim": "p–n Junction Transistors reports working junction transistors grown from single crystals. Teal’s crystal growing made the device reproducible enough to manufacture.",
+     "url": "https://doi.org/10.1103/PhysRev.83.151",
+     "alsoRead": [
+      {
+       "label": "Teal, Sparks & Buehler, Growth of germanium single crystals (1951)",
+       "url": "https://doi.org/10.1103/PhysRev.81.637"
+      }
+     ]
+    },
+    {
+     "date": "1950",
+     "who": "William Shockley · Electrons and Holes in Semiconductors",
+     "claim": "The textbook that taught a generation the physics of the transistor: bands, holes, drift and diffusion, and p–n junctions.",
+     "url": "https://doi.org/10.1063/1.3066656"
+    },
+    {
+     "date": "1949",
+     "who": "Claude Shannon · Bell System Technical Journal",
+     "claim": "The Synthesis of Two-Terminal Switching Circuits counts Boolean functions and shows that almost all of them need about 2ⁿ/n switches, far more than any formula one could write down. The first lower bound in circuit complexity, and still the reason most functions are hard.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1949.tb03624.x"
+    },
+    {
+     "date": "1949",
+     "who": "William Shockley · Bell System Technical Journal",
+     "claim": "The Theory of p–n Junctions in Semiconductors and p–n Junction Transistors. Shockley’s junction transistor, conceived in January 1948, injects carriers across a junction instead of a point contact. This is the device that could be manufactured.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1949.tb03645.x",
+     "alsoRead": [
+      {
+       "label": "Bardeen & Brattain, Physical principles involved in transistor action (1949)",
+       "url": "https://doi.org/10.1103/PhysRev.75.1208"
+      }
+     ]
+    },
+    {
+     "date": "1948",
+     "who": "John Bardeen and Walter Brattain · Physical Review",
+     "claim": "The Transistor, A Semi-Conductor Triode. Two gold contacts on germanium, demonstrated on 23 December 1947: a small current at one controls a larger current at the other. An amplifier, and therefore a switch, made of a crystal.",
+     "url": "https://doi.org/10.1103/PhysRev.74.230",
+     "alsoRead": [
+      {
+       "label": "Brattain & Bardeen, Nature of the forward current in germanium point contacts",
+       "url": "https://doi.org/10.1103/PhysRev.74.231"
+      },
+      {
+       "label": "Ross, The invention of the transistor (1998)",
+       "url": "https://doi.org/10.1109/5.658752"
+      }
+     ]
+    },
+    {
+     "date": "1948",
+     "who": "Claude Shannon · Bell System Technical Journal",
+     "claim": "A Mathematical Theory of Communication defines information in bits, a unit the transistor would make cheap to store and move. The paper names the bit and credits the word to John Tukey.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+    },
+    {
+     "date": "1947",
+     "who": "John Bardeen · Physical Review",
+     "claim": "Surface States and Rectification at a Metal Semi-Conductor Contact explains why the field-effect amplifiers tried at Bell Labs failed: electrons trapped at the surface screen the field. Studying that failure led to the point-contact transistor.",
+     "url": "https://doi.org/10.1103/PhysRev.71.717"
+    },
+    {
+     "date": "1942",
+     "who": "John Riordan and Claude Shannon · Journal of Mathematics and Physics",
+     "claim": "The Number of Two-Terminal Series-Parallel Networks counts the circuits that series and parallel connection can build, the combinatorics behind Shannon’s switching algebra.",
+     "url": "https://doi.org/10.1002/sapm194221183"
+    },
+    {
+     "date": "1938",
+     "who": "Claude Shannon · Transactions of the AIEE, from his MIT master’s thesis",
+     "claim": "A Symbolic Analysis of Relay and Switching Circuits. Write 0 for a closed contact and 1 for an open one. Contacts in series then add, contacts in parallel multiply, and the circuit obeys Boole’s algebra of logic. Any circuit can be simplified with algebra, and any logical or arithmetic statement can be built from switches. Every transistor above is a faster switch for this algebra.",
+     "url": "https://doi.org/10.1109/T-AIEE.1938.5057767",
+     "alsoRead": [
+      {
+       "label": "MIT thesis, DSpace",
+       "url": "https://dspace.mit.edu/handle/1721.1/11173"
+      }
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "label": "Boole, An Investigation of the Laws of Thought (1854), Project Gutenberg",
+     "url": "https://www.gutenberg.org/ebooks/15114"
+    },
+    {
+     "label": "Lilienfeld, US patent 1,745,175, method and apparatus for controlling electric currents (1930)",
+     "url": "https://patents.google.com/patent/US1745175A"
+    },
+    {
+     "label": "Shannon, A Symbolic Analysis of Relay and Switching Circuits, MIT master’s thesis, DSpace",
+     "url": "https://dspace.mit.edu/handle/1721.1/11173"
+    },
+    {
+     "label": "Computer History Museum, The Silicon Engine: a timeline of semiconductors in computers",
+     "url": "https://www.computerhistory.org/siliconengine/"
+    },
+    {
+     "label": "Nisan & Schocken, The Elements of Computing Systems (Nand to Tetris)",
+     "url": "https://www.nand2tetris.org/"
+    }
+   ]
+  },
+  {
+   "title": "Arithmetica Universalis: from universal arithmetic to arithmetic processors",
+   "aliases": [
+    "NandtoTetris",
+    "Arithmetica Universalis",
+    "universal arithmetic",
+    "Universal Arithmetick",
+    "Isaac Newton",
+    "Newton",
+    "Herbert Simon",
+    "Simon",
+    "Allen Newell",
+    "Newell",
+    "J. C. Shaw",
+    "Logic Theory Machine",
+    "bounded rationality",
+    "Sciences of the Artificial",
+    "physical symbol system",
+    "Nand to Tetris",
+    "nand2tetris",
+    "NAND",
+    "NAND gate",
+    "Sheffer stroke",
+    "Hack computer",
+    "The Elements of Computing Systems",
+    "Nisan",
+    "Schocken",
+    "computer architecture",
+    "from first principles",
+    "De Morgan",
+    "De Morgan's laws",
+    "Boole",
+    "Babbage",
+    "Charles Babbage",
+    "Analytical Engine",
+    "Difference Engine",
+    "Ada Lovelace",
+    "Lovelace",
+    "Leibniz",
+    "binary arithmetic",
+    "Antikythera",
+    "Archimedes",
+    "law of the lever",
+    "Aristotle",
+    "Euripides",
+    "deus ex machina",
+    "mechane",
+    "Libra",
+    "scales",
+    "balance",
+    "Justitia",
+    "GPU",
+    "graphics processor",
+    "ADAPT",
+    "CGPU",
+    "gpgpu-sim",
+    "Index Manufacturing"
+   ],
+   "coverage": "Arithmetica Universalis is Newton’s name for algebra as universal arithmetic: one set of rules that works for every quantity. This trail follows that idea to the processors that carry such rules out, and to a second idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, through Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra (Charles Peirce had found it in 1880 but did not publish), Herbert Simon and his colleagues on symbols, search and hierarchy, Boole and De Morgan’s algebra of logic, Babbage’s engines, Newton’s universal arithmetic, Leibniz’s binary arithmetic, the Antikythera gears and Archimedes’ balance. The source is the deus ex machina of Greek theatre, the god lowered by crane to settle what the plot could not. The symbol of the topic is a woman holding the scales: Libra, the balance, whose two pans are the first two-state device and whose equilibrium Archimedes made a theorem. The physical gate has its own trail, under Transistors.",
+   "exhibits": [
+    {
+     "label": "Open the NandtoTetris section",
+     "url": "nandtotetris/index.html",
+     "note": "One NAND gate to a GPU, with the engineering numbers and the simulator results."
+    },
+    {
+     "label": "GPU theory index",
+     "url": "nandtotetris/theory.html",
+     "note": "The architecture papers, the ADAPT dataflow model and the CGPU layers."
+    },
+    {
+     "label": "Index Manufacturing · the company game",
+     "url": "nandtotetris/index.html#game",
+     "note": "Run the firm that makes the chips, month by month, with full financial statements."
+    },
+    {
+     "label": "Transistors · the switch under the gate",
+     "url": "#t-transistors",
+     "note": "From Shannon’s switching algebra to the gate-all-around transistor."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2026",
+     "who": "This index · the NandtoTetris section",
+     "claim": "Climbs from one NAND gate to a graphics processor: gate counts, die area and yield, a chronological index of GPU theory, designs run through the gpgpu-sim simulator, and a month-by-month company game. It needs every entry below.",
+     "url": "https://mathematical-index.ample.run/nandtotetris/index.html",
+     "alsoRead": [
+      {
+       "label": "GPU theory index",
+       "url": "https://mathematical-index.ample.run/nandtotetris/theory.html"
+      },
+      {
+       "label": "Index Manufacturing game",
+       "url": "https://mathematical-index.ample.run/nandtotetris/game/game.html"
+      }
+     ]
+    },
+    {
+     "date": "2024",
+     "who": "Shimon Schocken and Noam Nisan · ACM",
+     "claim": "Nand to Tetris: Building a Modern Computer System from First Principles reviews two decades of the course: one primitive gate, twelve projects, and a working computer that runs a game at the end.",
+     "url": "https://doi.org/10.1145/3626513"
+    },
+    {
+     "date": "2021",
+     "who": "Noam Nisan and Shimon Schocken · MIT Press, second edition",
+     "claim": "The second edition of The Elements of Computing Systems keeps the climb (gates, ALU, memory, CPU, assembler, virtual machine, compiler, operating system) and rewrites the software half.",
+     "url": "https://www.nand2tetris.org/"
+    },
+    {
+     "date": "2019",
+     "who": "John Hennessy and David Patterson · Communications of the ACM",
+     "claim": "A New Golden Age for Computer Architecture: with Dennard scaling over, performance must come from domain-specific architectures such as GPUs and tensor processors. It is the reason this section climbs past the CPU to a GPU.",
+     "url": "https://doi.org/10.1145/3282307"
+    },
+    {
+     "date": "2009",
+     "who": "Shimon Schocken, Noam Nisan and Michal Armoni · SIGCSE",
+     "claim": "A Synthesis Course in Hardware Architecture, Compilers, and Software Engineering reports the course in the classroom: students build each layer themselves, tested against the layer above.",
+     "url": "https://doi.org/10.1145/1539024.1509021"
+    },
+    {
+     "date": "2005",
+     "who": "Noam Nisan and Shimon Schocken · MIT Press",
+     "claim": "The Elements of Computing Systems: Building a Modern Computer from First Principles. Begin with NAND as the only given, build every other gate, then the Hack computer and its software.",
+     "url": "https://www.nand2tetris.org/"
+    },
+    {
+     "date": "2004",
+     "who": "Shimon Schocken and Noam Nisan · Frontiers in Education",
+     "claim": "From NAND to Tetris in 12 Easy Steps, the first public account of the course and the source of its name.",
+     "url": "https://doi.org/10.1109/FIE.2004.1408798"
+    },
+    {
+     "date": "1980",
+     "who": "Carver Mead and Lynn Conway · Addison-Wesley",
+     "claim": "Introduction to VLSI Systems lets a designer lay out a whole chip from simple rules, so that the layers from gate to processor can be designed by one person or one class.",
+     "url": ""
+    },
+    {
+     "date": "1976",
+     "who": "Allen Newell and Herbert Simon · Communications of the ACM, Turing Award lecture",
+     "claim": "Computer Science as Empirical Inquiry: Symbols and Search states the physical symbol system hypothesis: a system that stores and transforms symbols has the necessary and sufficient means for general intelligent action. The gate, the processor and the program are one such system.",
+     "url": "https://doi.org/10.1145/360018.360022"
+    },
+    {
+     "date": "1969",
+     "who": "Herbert Simon · The Sciences of the Artificial",
+     "claim": "A science of designed things. An artifact is an interface between an inner environment and an outer one, and design is search among alternatives under bounded resources. This is the stance of the whole climb from NAND to a working machine.",
+     "url": "https://doi.org/10.7551/mitpress/12107.001.0001"
+    },
+    {
+     "date": "1966",
+     "who": "MIT Instrumentation Laboratory · Apollo Guidance Computer, Block II",
+     "claim": "A flight computer built almost entirely from one kind of integrated circuit, a dual three-input NOR gate. NOR, like NAND, is enough for everything. Eldon Hall tells the story.",
+     "url": "https://doi.org/10.2514/4.868023"
+    },
+    {
+     "date": "1962",
+     "who": "Herbert Simon · The Architecture of Complexity",
+     "claim": "Complex systems that evolve or are built are hierarchic and nearly decomposable: they are made of subsystems that interact strongly inside and weakly between. Simon’s parable of two watchmakers shows why assembly from stable sub-assemblies wins. It is the reason a computer can be built in layers at all.",
+     "url": "https://doi.org/10.1007/978-1-4899-0718-9_31"
+    },
+    {
+     "date": "1958",
+     "who": "Allen Newell, J. C. Shaw and Herbert Simon · Psychological Review",
+     "claim": "Elements of a Theory of Human Problem Solving proposes that a program is a theory: if a program solves a problem the way a person does, it explains how the person does it. The same group wrote on chess programs and on heuristic search in operations research, and Edward Feigenbaum’s EPAM, written with Simon, modelled memory.",
+     "url": "https://doi.org/10.1037/h0048495",
+     "alsoRead": [
+      {
+       "label": "Newell, Shaw & Simon, Chess-playing programs (1958)",
+       "url": "https://doi.org/10.1147/rd.24.0320"
+      },
+      {
+       "label": "Simon & Newell, Heuristic problem solving (1958)",
+       "url": "https://doi.org/10.1287/opre.6.1.1"
+      },
+      {
+       "label": "Feigenbaum & Simon, EPAM reading task",
+       "url": "https://doi.org/10.1002/bs.3830080109"
+      }
+     ]
+    },
+    {
+     "date": "1956",
+     "who": "Allen Newell and Herbert Simon, with J. C. Shaw · IRE Transactions on Information Theory",
+     "claim": "The Logic Theory Machine proves theorems of Whitehead and Russell’s Principia Mathematica by heuristic search, the first program to do mathematics. Boole’s algebra, run on a processor, reasons back about logic.",
+     "url": "https://doi.org/10.1109/TIT.1956.1056797",
+     "alsoRead": [
+      {
+       "label": "Newell, Shaw & Simon, Empirical explorations of the logic theory machine (1957)",
+       "url": "https://doi.org/10.1145/1455567.1455605"
+      }
+     ]
+    },
+    {
+     "date": "1955",
+     "who": "Herbert Simon · Quarterly Journal of Economics",
+     "claim": "A Behavioral Model of Rational Choice replaces the all-knowing optimiser with a chooser who has limited information and limited computation, and who stops at a good enough answer. Bounded rationality treats a mind, or a firm, as a processor with finite capacity.",
+     "url": "https://doi.org/10.2307/1884852"
+    },
+    {
+     "date": "1949",
+     "who": "Claude Shannon · Bell System Technical Journal",
+     "claim": "The Synthesis of Two-Terminal Switching Circuits shows that almost every Boolean function needs about 2ⁿ/n switches. A computer is possible because the functions we want are the rare cheap ones, built in layers.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1949.tb03624.x"
+    },
+    {
+     "date": "1946",
+     "who": "Arthur Burks, Herman Goldstine and John von Neumann · Institute for Advanced Study",
+     "claim": "Preliminary Discussion of the Logical Design of an Electronic Computing Instrument specifies a binary, parallel, stored-program machine in enough detail to build. The Hack computer of Nand to Tetris is a small descendant.",
+     "url": "https://doi.org/10.1007/978-3-642-61812-3_32"
+    },
+    {
+     "date": "1945",
+     "who": "John von Neumann · First Draft of a Report on the EDVAC",
+     "claim": "Program and data share one memory, and the machine is described in idealised logical elements rather than tubes. Design by layers of abstraction starts here.",
+     "url": "https://doi.org/10.1109/85.238389"
+    },
+    {
+     "date": "1943",
+     "who": "Warren McCulloch and Walter Pitts · Bulletin of Mathematical Biophysics",
+     "claim": "A Logical Calculus of the Ideas Immanent in Nervous Activity models a neuron as a threshold gate and shows that nets of them compute logical expressions. Von Neumann borrowed their notation for the EDVAC.",
+     "url": "https://doi.org/10.1007/BF02478259"
+    },
+    {
+     "date": "1938",
+     "who": "Claude Shannon · Transactions of the AIEE",
+     "claim": "A Symbolic Analysis of Relay and Switching Circuits: circuits of switches obey Boole’s algebra, and any logical function can be built from switches. NAND is one such circuit.",
+     "url": "https://doi.org/10.1109/T-AIEE.1938.5057767",
+     "alsoRead": [
+      {
+       "label": "Transistors · the full trail from Shannon",
+       "url": "https://mathematical-index.ample.run/#t-transistors"
+      }
+     ]
+    },
+    {
+     "date": "1936",
+     "who": "Alan Turing · Proceedings of the London Mathematical Society",
+     "claim": "On Computable Numbers defines the machine that every layer of the climb implements: a finite control reading and writing a memory. A universal machine can run any other, which is why the top of the stack is software.",
+     "url": "https://doi.org/10.1112/plms/s2-42.1.230"
+    },
+    {
+     "date": "1913",
+     "who": "Henry Sheffer · Transactions of the American Mathematical Society",
+     "claim": "A Set of Five Independent Postulates for Boolean Algebras shows that a single operation, “not both”, now written NAND and called the Sheffer stroke, is enough to define all of Boolean algebra. The first step of Nand to Tetris is this theorem.",
+     "url": "https://doi.org/10.2307/1988701"
+    },
+    {
+     "date": "1854",
+     "who": "George Boole · An Investigation of the Laws of Thought",
+     "claim": "Logic becomes algebra. A class is a symbol x, “and” is multiplication, and x·x = x holds because the only numbers obeying it are 0 and 1. The two values Shannon later gave to a closed and an open contact are already here.",
+     "url": "https://doi.org/10.5962/bhl.title.29413",
+     "alsoRead": [
+      {
+       "label": "Cambridge reissue",
+       "url": "https://doi.org/10.1017/CBO9780511693090"
+      }
+     ]
+    },
+    {
+     "date": "1847",
+     "who": "Augustus De Morgan · Formal Logic, or the Calculus of Inference",
+     "claim": "De Morgan states the laws that carry his name: the negation of “x and y” is “not x or not y”, and the negation of “x or y” is “not x and not y”. They are why NAND alone gives OR, and why CMOS can build the pull-up network as the dual of the pull-down. Boole’s Mathematical Analysis of Logic appeared the same year.",
+     "url": "https://doi.org/10.1017/CBO9781107280991"
+    },
+    {
+     "date": "1843",
+     "who": "Ada Lovelace · notes to Menabrea’s Sketch of the Analytical Engine",
+     "claim": "Lovelace’s notes give a full program for the Engine, computing Bernoulli numbers, and say the machine could act on any symbols whose relations can be expressed, music included. It is the first statement that a calculating machine is a general symbol machine.",
+     "url": "https://doi.org/10.1145/2809523.2809528"
+    },
+    {
+     "date": "1837",
+     "who": "Charles Babbage · On the Mathematical Powers of the Calculating Engine",
+     "claim": "The Analytical Engine: a store for numbers, a mill that operates on them, punched cards for the program taken from Jacquard’s loom, and the conditional jump. Memory, processor and program are separated for the first time, the layout of the Hack computer a century and a half later.",
+     "url": "https://doi.org/10.1007/978-3-642-61812-3_2",
+     "alsoRead": [
+      {
+       "label": "Babbage, Passages from the Life of a Philosopher (1864)",
+       "url": "https://doi.org/10.1017/CBO9781139103671"
+      }
+     ]
+    },
+    {
+     "date": "1822",
+     "who": "Charles Babbage · the Difference Engine",
+     "claim": "A machine to compute and print mathematical tables by the method of differences, so that a polynomial is evaluated with additions alone. Babbage reported the plan in a letter to Humphry Davy and in the Philosophical Magazine.",
+     "url": "https://doi.org/10.1080/14786442508628423"
+    },
+    {
+     "date": "1707",
+     "who": "Isaac Newton · Arithmetica Universalis",
+     "claim": "Newton’s Cambridge lectures on algebra, published by William Whiston in 1707 and in English as Universal Arithmetick in 1720. Algebra is arithmetic done with letters: the same rules of operation hold for any quantity, so one procedure serves every case. The book gives Newton’s identities for the sums of powers of the roots of an equation and his rule for counting imaginary roots. A rule that works the same for every input is what a processor carries out. Helena Pycior traces the book’s legacy.",
+     "url": "https://doi.org/10.1017/CBO9780511895470.008"
+    },
+    {
+     "date": "1703",
+     "who": "Gottfried Wilhelm Leibniz · Explication de l’arithmétique binaire",
+     "claim": "Every number can be written with 0 and 1 alone, and arithmetic in base two needs only the simplest rules. The memoir appeared in the proceedings of the Paris Academy of Sciences.",
+     "url": "https://doi.org/10.1002/phbl.19700260603"
+    },
+    {
+     "date": "c. 100 BC",
+     "who": "The Antikythera mechanism · read by Tony Freeth and colleagues in 2006",
+     "claim": "A geared bronze calculator from a shipwreck off Antikythera. Its trains of wheels compute the positions of the Sun and Moon, the phase of the Moon and eclipse cycles. Arithmetic is embodied in a mechanism, the oldest surviving instance.",
+     "url": "https://doi.org/10.1038/nature05357"
+    },
+    {
+     "date": "c. 250 BC",
+     "who": "Archimedes · On the Equilibrium of Planes and The Sand-Reckoner",
+     "claim": "The law of the lever: magnitudes balance at distances inversely proportional to their weights. The balance becomes a theorem, proved from postulates. The Sand-Reckoner builds a system of orders of numbers large enough to count the grains of sand that would fill the universe. The balance with its two pans, at rest or tipped, is the symbol of this topic.",
+     "url": "https://doi.org/10.1017/CBO9780511695124"
+    },
+    {
+     "date": "c. 335 BC",
+     "who": "Aristotle · Poetics",
+     "claim": "Aristotle names the device and criticises it: the resolution of a plot should arise from the plot itself, not from the machine (apo mēchanēs). Logic, in his Prior Analytics, is also where the line from syllogism to Boole’s algebra begins.",
+     "url": "https://doi.org/10.4159/dlcl.aristotle-poetics.1995"
+    },
+    {
+     "date": "431 BC",
+     "who": "Euripides · Medea, at the Theatre of Dionysus in Athens",
+     "claim": "The source of this trail. At the end of the play Medea is lifted above the stage in the chariot of the Sun on the mēchanē, the theatre’s crane. A god, or a power like one, arrives by machine and settles what people could not: deus ex machina. Everything above it on this list is an attempt to put the machine inside the plot, so that the answer follows from rules anyone can check.",
+     "url": "https://doi.org/10.1017/CBO9780511806223",
+     "alsoRead": [
+      {
+       "label": "Mastronarde, Actors on high: the skene roof, the crane and the gods in Attic drama (1990)",
+       "url": "https://doi.org/10.2307/25010931"
+      }
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "label": "Nand to Tetris, course site and free materials",
+     "url": "https://www.nand2tetris.org/"
+    },
+    {
+     "label": "Boole, An Investigation of the Laws of Thought (1854), Project Gutenberg",
+     "url": "https://www.gutenberg.org/ebooks/15114"
+    }
+   ]
+  },
+  {
+   "title": "The Art of Computer Programming",
+   "aliases": [
+    "TAOCP",
+    "Knuth",
+    "Donald Knuth",
+    "algorithms",
+    "algorithm",
+    "analysis of algorithms",
+    "sorting",
+    "searching",
+    "seminumerical algorithms",
+    "combinatorial algorithms",
+    "MIX",
+    "MMIX",
+    "TeX",
+    "literate programming",
+    "dancing links",
+    "Knuth-Morris-Pratt",
+    "LR parsing",
+    "alpha-beta",
+    "pigeonhole",
+    "syllogism",
+    "Euclid's algorithm",
+    "al-Khwarizmi"
+   ],
+   "coverage": "Donald Knuth’s series and the works it organises, 84 entries from Fascicle 7 (2025) back to Old Babylonian tablets. Each entry is filed in one of 15 pigeonholes, mapped by subject to the volume of the series that treats it, and stated three ways: a categorical sentence, a condition (if the task is this, the method is that), and a conclusion set as interface. The 55 candidate works of the supplied ledger are all here; their dates and sources were checked against Crossref, and Ershov’s paper is dated 1958, its year of publication. Subject filing is by theme. It does not claim that TAOCP cites a given work.",
+   "exhibits": [
+    {
+     "label": "Arithmetica Universalis",
+     "url": "#t-arithmetica-universalis-from-universal-arithmetic-to-arithmetic-processors",
+     "note": "The processor these algorithms run on, built up from one gate."
+    },
+    {
+     "label": "Index Manufacturing · decide by the numbers",
+     "url": "nandtotetris/game/game.html",
+     "note": "Alpha–beta and expected value at work: choose prices, capacity and designs month by month."
+    },
+    {
+     "label": "Serious Computerists and the Common Laws of Artificial Systems",
+     "url": "common-laws/index.html",
+     "note": "Ten organising principles and twenty-three subjects, each as problem, method and application, with a recursive ledger and demonstrations."
+    },
+    {
+     "label": "Software capitalization",
+     "url": "nandtotetris/capitalization.html",
+     "note": "When the cost of writing software becomes an asset, stated as premises and conclusions."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2025",
+     "who": "Donald Knuth · TAOCP Volume 4, Fascicle 7: Constraint Satisfaction",
+     "claim": "Fascicle 7 opens Volume 4C with constraint satisfaction.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4C",
+      "if": "satisfy many constraints over finite domains at once",
+      "then": "propagation, backtracking and dancing links",
+      "result": "the first instalment of Volume 4C",
+      "use": "puzzles, scheduling and design"
+     }
+    },
+    {
+     "date": "2023",
+     "who": "Donald Knuth · TAOCP Volume 4B: Combinatorial Algorithms, Part 2",
+     "claim": "Volume 4B collects backtracking, dancing links and satisfiability.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "search enormous combinatorial spaces exactly",
+      "then": "backtrack programming, dancing links and SAT solvers",
+      "result": "the second book of Volume 4",
+      "use": "exact cover, satisfiability and puzzles"
+     }
+    },
+    {
+     "date": "2011",
+     "who": "Donald Knuth · TAOCP Volume 4A: Combinatorial Algorithms, Part 1",
+     "claim": "Volume 4A covers Boolean functions and the generation of tuples, permutations, combinations, partitions and trees.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "generate and represent every combinatorial object of a kind",
+      "then": "bitwise tricks, binary decision diagrams and generation algorithms",
+      "result": "the first book of Volume 4",
+      "use": "testing, enumeration and design"
+     }
+    },
+    {
+     "date": "2005",
+     "who": "Donald Knuth · TAOCP Volume 1, Fascicle 1: MMIX",
+     "claim": "MMIX is the series’ machine for the new century.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "Machines",
+      "vol": "Vol. 1",
+      "if": "describe algorithms for a modern machine",
+      "then": "MMIX, a 64-bit RISC computer defined for the series",
+      "result": "the replacement for the 1960s MIX",
+      "use": "every machine-level example in the series"
+     }
+    },
+    {
+     "date": "2000",
+     "who": "Donald Knuth · Dancing Links",
+     "claim": "Dancing links makes backtracking over exact cover fast.",
+     "url": "https://arxiv.org/abs/cs/0011047",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "undo and redo choices quickly during backtracking",
+      "then": "unlinking a node from a doubly linked list and relinking it later",
+      "result": "Algorithm X with dancing links",
+      "use": "exact cover, Sudoku, pentominoes and queens"
+     }
+    },
+    {
+     "date": "1999",
+     "who": "J. P. Marques-Silva and K. A. Sakallah · GRASP: A Search Algorithm for Propositional Satisfiability",
+     "claim": "GRASP learns a clause from every conflict.",
+     "url": "https://doi.org/10.1109/12.769433",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "decide satisfiability for large industrial formulas",
+      "then": "conflict analysis and non-chronological backtracking",
+      "result": "clause learning",
+      "use": "hardware and software verification"
+     }
+    },
+    {
+     "date": "1997",
+     "who": "Donald Knuth · TAOCP third editions: Volumes 1 and 2 (1997), second edition of Volume 3 (1998)",
+     "claim": "The three foundational volumes were revised in 1997–1998.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "keep the foundations current",
+      "then": "revision of text, exercises and answers",
+      "result": "the editions in print today",
+      "use": "study and reference"
+     }
+    },
+    {
+     "date": "1992",
+     "who": "Donald Knuth · Two Notes on Notation",
+     "claim": "Good notation shortens proofs.",
+     "url": "https://doi.org/10.2307/2325085",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "write sums and combinatorial numbers without ambiguity",
+      "then": "Iverson’s bracket and Stirling-number notation",
+      "result": "notation used throughout concrete mathematics",
+      "use": "proofs about algorithms"
+     }
+    },
+    {
+     "date": "1991",
+     "who": "R. Cytron, J. Ferrante, B. Rosen, M. Wegman and K. Zadeck · Efficiently Computing Static Single Assignment Form and the Control Dependence Graph",
+     "claim": "SSA form is computed from dominance frontiers.",
+     "url": "https://doi.org/10.1145/115372.115320",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "give every variable exactly one definition",
+      "then": "dominance frontiers",
+      "result": "efficient SSA construction",
+      "use": "optimising compilers"
+     }
+    },
+    {
+     "date": "1989",
+     "who": "Donald Knuth · The Errors of TeX",
+     "claim": "Every error in TeX was recorded and classified.",
+     "url": "https://doi.org/10.1002/spe.4380190702",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "learn from every error in a large program",
+      "then": "a dated log of 850 changes, each classified",
+      "result": "a taxonomy of programming errors",
+      "use": "software engineering"
+     }
+    },
+    {
+     "date": "1986",
+     "who": "R. E. Bryant · Graph-Based Algorithms for Boolean Function Manipulation",
+     "claim": "An ordered BDD is canonical.",
+     "url": "https://doi.org/10.1109/TC.1986.1676819",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "represent and combine Boolean functions compactly",
+      "then": "reduced ordered binary decision diagrams",
+      "result": "a canonical form for a fixed variable order",
+      "use": "circuit verification"
+     }
+    },
+    {
+     "date": "1986",
+     "who": "L. Blum, M. Blum and M. Shub · A Simple Unpredictable Pseudo-Random Number Generator",
+     "claim": "Predicting this generator is as hard as factoring.",
+     "url": "https://doi.org/10.1137/0215025",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "generate bits no efficient observer can predict",
+      "then": "repeated squaring modulo a product of two primes",
+      "result": "the Blum–Blum–Shub generator",
+      "use": "cryptography"
+     }
+    },
+    {
+     "date": "1984",
+     "who": "Donald Knuth · Literate Programming",
+     "claim": "A program is written for people first.",
+     "url": "https://doi.org/10.1093/comjnl/27.2.97",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "make a program readable as a work of literature",
+      "then": "WEB: one source that yields both a typeset document and a compilable program",
+      "result": "literate programming",
+      "use": "TeX, METAFONT and documented software"
+     }
+    },
+    {
+     "date": "1981",
+     "who": "Donald Knuth and Michael Plass · Breaking Paragraphs into Lines",
+     "claim": "The best line breaks are found for the whole paragraph at once.",
+     "url": "https://doi.org/10.1002/spe.4380111102",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "break a paragraph into lines of even spacing",
+      "then": "dynamic programming over all feasible breakpoints, minimising total badness",
+      "result": "the Knuth–Plass algorithm",
+      "use": "TeX and modern typesetting"
+     }
+    },
+    {
+     "date": "1981",
+     "who": "A. P. Ershov and Donald Knuth, eds. · Algorithms in Modern Mathematics and Computer Science (Urgench)",
+     "claim": "The word algorithm comes from al-Khwārizmī.",
+     "url": "https://doi.org/10.1007/3-540-11157-3",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "honour the origin of the word algorithm",
+      "then": "a symposium in al-Khwārizmī’s home region",
+      "result": "a history of algorithms from al-Khwārizmī",
+      "use": "the history of the subject"
+     }
+    },
+    {
+     "date": "1979",
+     "who": "Donald Knuth · Mathematical Typography",
+     "claim": "TeX was written to typeset this series.",
+     "url": "https://doi.org/10.1090/S0273-0979-1979-14598-1",
+     "form": {
+      "hole": "Typography",
+      "vol": "Computers & Typesetting",
+      "if": "typeset mathematics by computer at the quality of hand composition",
+      "then": "TeX for layout and METAFONT for letterforms",
+      "result": "Computers & Typesetting",
+      "use": "every later volume of the series"
+     }
+    },
+    {
+     "date": "1978",
+     "who": "L. J. Guibas and R. Sedgewick · A Dichromatic Framework for Balanced Trees",
+     "claim": "Two colours keep a tree balanced.",
+     "url": "https://doi.org/10.1109/SFCS.1978.3",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "keep search trees balanced with simple rules",
+      "then": "colouring nodes red or black",
+      "result": "red–black trees",
+      "use": "library maps and sets"
+     }
+    },
+    {
+     "date": "1977",
+     "who": "Donald Knuth, James Morris and Vaughan Pratt · Fast Pattern Matching in Strings",
+     "claim": "KMP never rereads a character of the text.",
+     "url": "https://doi.org/10.1137/0206024",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "find a pattern in a text without backing up",
+      "then": "a failure function computed from the pattern",
+      "result": "the Knuth–Morris–Pratt algorithm, linear time",
+      "use": "text search and bioinformatics"
+     }
+    },
+    {
+     "date": "1977",
+     "who": "A. K. Mackworth · Consistency in Networks of Relations",
+     "claim": "Arc consistency removes values that cannot appear in any solution.",
+     "url": "https://doi.org/10.1016/0004-3702(77)90007-8",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "prune impossible values before search",
+      "then": "arc consistency",
+      "result": "constraint propagation",
+      "use": "constraint solvers"
+     }
+    },
+    {
+     "date": "1976",
+     "who": "Donald Knuth · Big Omicron and Big Omega and Big Theta",
+     "claim": "O bounds from above, Ω from below, Θ from both.",
+     "url": "https://doi.org/10.1145/1008328.1008329",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "state upper, lower and exact growth rates",
+      "then": "O, Ω and Θ with precise definitions",
+      "result": "the standard asymptotic notation",
+      "use": "every analysis of running time"
+     }
+    },
+    {
+     "date": "1975",
+     "who": "Donald Knuth and Ronald Moore · An Analysis of Alpha-Beta Pruning",
+     "claim": "Alpha–beta finds the minimax move while skipping branches that cannot matter.",
+     "url": "https://doi.org/10.1016/0004-3702(75)90019-3",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "choose the best move in a game tree without searching all of it",
+      "then": "alpha–beta bounds on minimax values",
+      "result": "a proof of correctness and the best-case cost of alpha–beta",
+      "use": "chess programs and game decision-making"
+     }
+    },
+    {
+     "date": "1975",
+     "who": "Donald Knuth · Estimating the Efficiency of Backtrack Programs",
+     "claim": "A few random paths estimate the whole tree.",
+     "url": "https://doi.org/10.1090/S0025-5718-1975-0373371-6",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "predict the size of a search tree before running it",
+      "then": "random probes down the tree",
+      "result": "an unbiased estimate of tree size",
+      "use": "planning long computations"
+     }
+    },
+    {
+     "date": "1974",
+     "who": "Donald Knuth · Computer Programming as an Art (Turing Award lecture)",
+     "claim": "Programming is an art because it is craft guided by taste.",
+     "url": "https://doi.org/10.1145/361604.361612",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "say what makes a program good",
+      "then": "the comparison of programming with art and craft",
+      "result": "the title and aim of the series",
+      "use": "the series as a whole"
+     }
+    },
+    {
+     "date": "1974",
+     "who": "Donald Knuth · Structured Programming with go to Statements",
+     "claim": "Structure is a discipline of thought, not a ban on one statement.",
+     "url": "https://doi.org/10.1145/356635.356640",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "write efficient programs that stay clear",
+      "then": "disciplined use of go to and program transformations",
+      "result": "a balanced view of structured programming",
+      "use": "program design"
+     }
+    },
+    {
+     "date": "1973",
+     "who": "J. Hopcroft and R. Tarjan · Algorithm 447: Efficient Algorithms for Graph Manipulation",
+     "claim": "Depth-first search solves connectivity in linear time.",
+     "url": "https://doi.org/10.1145/362248.362272",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "find components of a graph in linear time",
+      "then": "depth-first search",
+      "result": "linear-time graph algorithms",
+      "use": "networks and compilers"
+     }
+    },
+    {
+     "date": "1973",
+     "who": "Donald Knuth · TAOCP Volume 3: Sorting and Searching",
+     "claim": "Volume 3 analyses sorting and searching in full.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "put records in order and find them again",
+      "then": "internal and external sorting, trees, hashing and digital search",
+      "result": "the third volume",
+      "use": "databases and file systems"
+     }
+    },
+    {
+     "date": "1972",
+     "who": "Donald Knuth · Ancient Babylonian Algorithms",
+     "claim": "Babylonian scribes wrote algorithms as worked examples.",
+     "url": "https://doi.org/10.1145/361454.361514",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "read Old Babylonian tablets as procedures",
+      "then": "translation of worked examples into step-by-step algorithms",
+      "result": "the oldest known written algorithms",
+      "use": "the history of the subject"
+     }
+    },
+    {
+     "date": "1972",
+     "who": "Richard Karp · Reducibility Among Combinatorial Problems",
+     "claim": "Twenty-one classic problems are NP-complete.",
+     "url": "https://doi.org/10.1007/978-1-4684-2001-2_9",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "show that many problems are equally hard",
+      "then": "polynomial-time reductions from satisfiability",
+      "result": "twenty-one NP-complete problems",
+      "use": "deciding when to seek approximations"
+     }
+    },
+    {
+     "date": "1972",
+     "who": "R. Bayer and E. McCreight · Organization and Maintenance of Large Ordered Indexes",
+     "claim": "B-trees keep disk searches short.",
+     "url": "https://doi.org/10.1007/978-3-642-48354-7_3",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "search large indexes on disk",
+      "then": "balanced trees with many keys per node",
+      "result": "B-trees",
+      "use": "databases and file systems"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "Stephen Cook · The Complexity of Theorem-Proving Procedures",
+     "claim": "Satisfiability is NP-complete.",
+     "url": "https://doi.org/10.1145/800157.805047",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "classify problems by how hard they are to solve",
+      "then": "polynomial-time reduction to satisfiability",
+      "result": "NP-completeness of SAT",
+      "use": "complexity theory"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "A. Schönhage and V. Strassen · Schnelle Multiplikation großer Zahlen",
+     "claim": "Large integers multiply in nearly linear time.",
+     "url": "https://doi.org/10.1007/BF02242355",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "multiply very large integers fast",
+      "then": "fast Fourier transforms over suitable rings",
+      "result": "O(n log n log log n) multiplication",
+      "use": "computer algebra and cryptography"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "Donald Knuth · Optimum Binary Search Trees",
+     "claim": "The optimal search tree is found in quadratic time.",
+     "url": "https://doi.org/10.1007/BF00264289",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "build the search tree with least expected cost",
+      "then": "dynamic programming with a monotone root property",
+      "result": "an O(n²) construction",
+      "use": "dictionaries with known access frequencies"
+     }
+    },
+    {
+     "date": "1971",
+     "who": "Donald Knuth · An Empirical Study of FORTRAN Programs",
+     "claim": "Measure programs before optimising them.",
+     "url": "https://doi.org/10.1002/spe.4380010203",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "learn what real programs do",
+      "then": "static and dynamic counts over a sample of programs",
+      "result": "most time is spent in a few simple statements",
+      "use": "compiler optimisation"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Frances Allen · Control Flow Analysis",
+     "claim": "Control flow analysis makes optimisation systematic.",
+     "url": "https://doi.org/10.1145/800028.808479",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "find the structure of a program’s control flow",
+      "then": "intervals and dominance in the flow graph",
+      "result": "foundations of optimisation",
+      "use": "optimising compilers"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Jay Earley · An Efficient Context-Free Parsing Algorithm",
+     "claim": "Earley parses every context-free grammar in at most cubic time.",
+     "url": "https://doi.org/10.1145/362007.362035",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "parse any context-free grammar",
+      "then": "dynamic programming over item sets",
+      "result": "Earley’s algorithm",
+      "use": "natural-language and general parsing"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "B. H. Bloom · Space/Time Trade-offs in Hash Coding with Allowable Errors",
+     "claim": "A Bloom filter trades rare false positives for space.",
+     "url": "https://doi.org/10.1145/362686.362692",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "test set membership in little space",
+      "then": "several hash functions setting bits, with false positives allowed",
+      "result": "Bloom filters",
+      "use": "caches and databases"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Donald Knuth and Peter Bendix · Simple Word Problems in Universal Algebras",
+     "claim": "Completion turns equations into a decision procedure.",
+     "url": "https://doi.org/10.1016/B978-0-08-012975-4.50028-X",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "decide equality in an algebra given by equations",
+      "then": "orient equations into rewrite rules and complete them",
+      "result": "the Knuth–Bendix completion procedure",
+      "use": "theorem provers and computer algebra"
+     }
+    },
+    {
+     "date": "1970",
+     "who": "Donald Knuth · Von Neumann’s First Computer Program",
+     "claim": "The first stored program was a sort.",
+     "url": "https://doi.org/10.1145/356580.356581",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "recover the earliest stored-program code",
+      "then": "reading von Neumann’s 1945 merge-sort manuscript",
+      "result": "the first program written for a stored-program computer",
+      "use": "the history of the subject"
+     }
+    },
+    {
+     "date": "1969",
+     "who": "Donald Knuth · TAOCP Volume 2: Seminumerical Algorithms",
+     "claim": "Volume 2 joins random numbers with arithmetic.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "compute with numbers exactly and generate randomness",
+      "then": "random number generation and testing, and arithmetic of all kinds",
+      "result": "the second volume",
+      "use": "simulation and scientific computing"
+     }
+    },
+    {
+     "date": "1968",
+     "who": "Donald Knuth · TAOCP Volume 1: Fundamental Algorithms",
+     "claim": "Volume 1 begins with Euclid’s algorithm.",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html",
+     "form": {
+      "hole": "The series",
+      "vol": "Vols. 1–4B",
+      "if": "state what an algorithm is and how to analyse one",
+      "then": "mathematical preliminaries, MIX, and information structures",
+      "result": "the first volume",
+      "use": "the whole of programming"
+     }
+    },
+    {
+     "date": "1968",
+     "who": "Donald Knuth · Semantics of Context-Free Languages",
+     "claim": "Attributes give a grammar its meaning.",
+     "url": "https://doi.org/10.1007/BF01692511",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "give meaning to the phrases of a grammar",
+      "then": "synthesised and inherited attributes",
+      "result": "attribute grammars",
+      "use": "compilers and language tools"
+     }
+    },
+    {
+     "date": "1965",
+     "who": "Donald Knuth · On the Translation of Languages from Left to Right",
+     "claim": "LR(k) grammars parse in one pass without backtracking.",
+     "url": "https://doi.org/10.1016/S0019-9958(65)90426-2",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "parse deterministically in one left-to-right pass",
+      "then": "LR(k) items and state machines",
+      "result": "LR parsing",
+      "use": "parser generators such as yacc"
+     }
+    },
+    {
+     "date": "1965",
+     "who": "J. W. Cooley and J. W. Tukey · An Algorithm for the Machine Calculation of Complex Fourier Series",
+     "claim": "The FFT computes n-point transforms in n log n steps.",
+     "url": "https://doi.org/10.1090/S0025-5718-1965-0178586-1",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "compute a discrete Fourier transform quickly",
+      "then": "recursive splitting of the transform",
+      "result": "the fast Fourier transform, O(n log n)",
+      "use": "signal processing and fast multiplication"
+     }
+    },
+    {
+     "date": "1964",
+     "who": "J. W. J. Williams · Algorithm 232: Heapsort",
+     "claim": "A heap sorts in place in n log n time.",
+     "url": "https://doi.org/10.1145/512274.3734138",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort in place with a guaranteed bound",
+      "then": "a binary heap in an array",
+      "result": "heapsort, O(n log n) worst case",
+      "use": "priority queues"
+     }
+    },
+    {
+     "date": "1964",
+     "who": "G. M. Amdahl, G. A. Blaauw and F. P. Brooks Jr. · Architecture of the IBM System/360",
+     "claim": "Architecture is the interface, not the implementation.",
+     "url": "https://doi.org/10.1147/rd.82.0087",
+     "form": {
+      "hole": "Machines",
+      "vol": "Vol. 1",
+      "if": "run one program on machines of different sizes",
+      "then": "separating architecture from implementation",
+      "result": "a compatible computer family",
+      "use": "every later instruction-set architecture"
+     }
+    },
+    {
+     "date": "1963",
+     "who": "S. M. Johnson · Generation of Permutations by Adjacent Transposition",
+     "claim": "Each permutation differs from the last by one adjacent swap.",
+     "url": "https://doi.org/10.1090/S0025-5718-1963-0159764-2",
+     "form": {
+      "hole": "Generation",
+      "vol": "Vol. 4A",
+      "if": "list all permutations with minimal change",
+      "then": "swapping adjacent elements",
+      "result": "the Steinhaus–Johnson–Trotter order",
+      "use": "exhaustive testing"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "M. Held and R. M. Karp · A Dynamic Programming Approach to Sequencing Problems",
+     "claim": "Dynamic programming over subsets solves sequencing exactly.",
+     "url": "https://doi.org/10.1137/0110015",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "solve the travelling salesman problem exactly",
+      "then": "dynamic programming over subsets",
+      "result": "an O(n²2ⁿ) algorithm",
+      "use": "scheduling and routing"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "M. Davis, G. Logemann and D. Loveland · A Machine Program for Theorem-Proving",
+     "claim": "DPLL branches and propagates.",
+     "url": "https://doi.org/10.1145/368273.368557",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "decide satisfiability with little memory",
+      "then": "branching with unit propagation",
+      "result": "the DPLL procedure",
+      "use": "every modern SAT solver"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "G. M. Adelson-Velsky and E. M. Landis · An Algorithm for the Organization of Information",
+     "claim": "AVL trees keep search logarithmic.",
+     "url": "",
+     "form": {
+      "hole": "Searching",
+      "vol": "Vol. 3",
+      "if": "keep a binary search tree balanced under insertion",
+      "then": "height-balance rotations",
+      "result": "AVL trees",
+      "use": "in-memory dictionaries"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "C. A. R. Hoare · Quicksort",
+     "claim": "Quicksort partitions and recurses.",
+     "url": "https://doi.org/10.1093/comjnl/5.1.10",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort quickly on average",
+      "then": "partition around a pivot and recurse",
+      "result": "quicksort, O(n log n) expected",
+      "use": "standard library sorts"
+     }
+    },
+    {
+     "date": "1962",
+     "who": "A. Karatsuba and Yu. Ofman · Multiplication of Multidigit Numbers on Automata",
+     "claim": "Three multiplications do the work of four.",
+     "url": "",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "multiply n-digit numbers in fewer than n² steps",
+      "then": "three half-size products instead of four",
+      "result": "O(n^1.585) multiplication",
+      "use": "computer algebra"
+     }
+    },
+    {
+     "date": "1961",
+     "who": "Y. Bar-Hillel, M. Perles and E. Shamir · On Formal Properties of Simple Phrase Structure Grammars",
+     "claim": "Long context-free strings can be pumped.",
+     "url": "https://doi.org/10.1524/stuf.1961.14.14.143",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "state what context-free languages can and cannot do",
+      "then": "the pumping lemma and closure properties",
+      "result": "structural limits of context-free languages",
+      "use": "language design"
+     }
+    },
+    {
+     "date": "1960",
+     "who": "M. Davis and H. Putnam · A Computing Procedure for Quantification Theory",
+     "claim": "Eliminate one variable at a time.",
+     "url": "https://doi.org/10.1145/321033.321034",
+     "form": {
+      "hole": "Backtracking and satisfiability",
+      "vol": "Vol. 4B",
+      "if": "decide satisfiability of propositional formulas",
+      "then": "resolution-based variable elimination",
+      "result": "the Davis–Putnam procedure",
+      "use": "theorem proving"
+     }
+    },
+    {
+     "date": "1960",
+     "who": "John McCarthy · Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I",
+     "claim": "Lisp computes with lists by recursion.",
+     "url": "https://doi.org/10.1145/367177.367199",
+     "form": {
+      "hole": "Information structures",
+      "vol": "Vol. 1",
+      "if": "compute with symbols and lists",
+      "then": "recursive functions over S-expressions",
+      "result": "Lisp",
+      "use": "symbolic computation and AI"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "Michael Rabin and Dana Scott · Finite Automata and Their Decision Problems",
+     "claim": "Every nondeterministic automaton has a deterministic equivalent.",
+     "url": "https://doi.org/10.1147/rd.32.0114",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "decide questions about finite machines",
+      "then": "nondeterministic automata and the subset construction",
+      "result": "determinisation and decision results",
+      "use": "lexers and pattern matching"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "John Backus · The Syntax and Semantics of the Proposed International Algebraic Language",
+     "claim": "Syntax can be defined by formulas.",
+     "url": "",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "define a language’s syntax exactly",
+      "then": "metalinguistic formulas",
+      "result": "the precursor of Backus–Naur form",
+      "use": "every programming-language definition"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "D. L. Shell · A High-Speed Sorting Procedure",
+     "claim": "Shellsort sorts by diminishing increments.",
+     "url": "https://doi.org/10.1145/368370.368387",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort faster than insertion sort with little code",
+      "then": "insertion sorts over shrinking gaps",
+      "result": "Shellsort",
+      "use": "small and embedded sorts"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "E. W. Dijkstra · A Note on Two Problems in Connexion with Graphs",
+     "claim": "Shortest paths grow outward from the source.",
+     "url": "https://doi.org/10.1007/BF01386390",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "find shortest paths and minimum spanning trees",
+      "then": "grow a settled set greedily",
+      "result": "Dijkstra’s algorithm",
+      "use": "routing and navigation"
+     }
+    },
+    {
+     "date": "1959",
+     "who": "Donald Knuth · RUNCIBLE: Algebraic Translation on a Limited Computer",
+     "claim": "Knuth began with a compiler.",
+     "url": "https://doi.org/10.1145/368481.368507",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "compile algebraic formulas on a small machine",
+      "then": "a compact translator for the IBM 650",
+      "result": "Knuth’s first published computing paper",
+      "use": "early compilers"
+     }
+    },
+    {
+     "date": "1958",
+     "who": "A. P. Ershov · On Programming of Arithmetic Operations",
+     "claim": "Expression trees determine register needs.",
+     "url": "https://doi.org/10.1145/368892.368907",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "evaluate expressions with fewest working registers",
+      "then": "labelling expression trees by need",
+      "result": "register requirements of expressions",
+      "use": "code generation"
+     }
+    },
+    {
+     "date": "1957",
+     "who": "J. W. Backus and colleagues · The FORTRAN Automatic Coding System",
+     "claim": "FORTRAN made compiled code competitive.",
+     "url": "https://doi.org/10.1145/1455567.1455599",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "translate formulas into efficient machine code",
+      "then": "an optimising compiler",
+      "result": "the first practical high-level language compiler",
+      "use": "scientific computing"
+     }
+    },
+    {
+     "date": "1956",
+     "who": "Noam Chomsky · Three Models for the Description of Language",
+     "claim": "Grammars form a hierarchy of power.",
+     "url": "https://doi.org/10.1109/TIT.1956.1056813",
+     "form": {
+      "hole": "Languages and compilers",
+      "vol": "Vols. 5–7, planned",
+      "if": "classify the grammars of languages",
+      "then": "finite-state, phrase-structure and transformational models",
+      "result": "the Chomsky hierarchy",
+      "use": "parsing theory"
+     }
+    },
+    {
+     "date": "1956",
+     "who": "L. R. Ford Jr. and D. R. Fulkerson · Maximal Flow Through a Network",
+     "claim": "Maximum flow equals minimum cut.",
+     "url": "https://doi.org/10.4153/CJM-1956-045-5",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "send the most flow from source to sink",
+      "then": "augmenting paths",
+      "result": "max-flow equals min-cut",
+      "use": "transport and matching"
+     }
+    },
+    {
+     "date": "1955",
+     "who": "H. W. Kuhn · The Hungarian Method for the Assignment Problem",
+     "claim": "The assignment problem has a polynomial algorithm.",
+     "url": "https://doi.org/10.1002/nav.3800020109",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "assign workers to jobs at least cost",
+      "then": "dual adjustments on a cost matrix",
+      "result": "the Hungarian algorithm",
+      "use": "assignment and matching"
+     }
+    },
+    {
+     "date": "1953",
+     "who": "F. Gray · Pulse Code Communication (US patent 2,632,058)",
+     "claim": "Successive Gray codes differ in one bit.",
+     "url": "https://patents.google.com/patent/US2632058A",
+     "form": {
+      "hole": "Generation",
+      "vol": "Vol. 4A",
+      "if": "encode numbers so that successive codes differ in one bit",
+      "then": "reflected binary code",
+      "result": "the Gray code",
+      "use": "encoders and combinatorial generation"
+     }
+    },
+    {
+     "date": "1953",
+     "who": "N. Metropolis, A. Rosenbluth, M. Rosenbluth, A. Teller and E. Teller · Equation of State Calculations by Fast Computing Machines",
+     "claim": "Random moves accepted by rule sample the target distribution.",
+     "url": "https://doi.org/10.1063/1.1699114",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "sample from a complicated distribution",
+      "then": "accept or reject random moves by an energy rule",
+      "result": "the Metropolis algorithm",
+      "use": "physics and Bayesian statistics"
+     }
+    },
+    {
+     "date": "1951",
+     "who": "D. H. Lehmer · Mathematical Methods in Large-Scale Computing Units",
+     "claim": "A linear congruence generates pseudo-random numbers.",
+     "url": "",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "generate random-looking numbers by a deterministic rule",
+      "then": "the linear congruential method",
+      "result": "Lehmer’s generator",
+      "use": "simulation"
+     }
+    },
+    {
+     "date": "1949",
+     "who": "Nicholas Metropolis and Stanislaw Ulam · The Monte Carlo Method",
+     "claim": "Random samples estimate what cannot be computed exactly.",
+     "url": "https://doi.org/10.1080/01621459.1949.10483310",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "estimate quantities too complex to compute directly",
+      "then": "random sampling",
+      "result": "the Monte Carlo method",
+      "use": "simulation"
+     }
+    },
+    {
+     "date": "1946",
+     "who": "John Mauchly · Sorting and Collating (Moore School lectures)",
+     "claim": "Sorting was among the first tasks given to electronic computers.",
+     "url": "",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "sort data on an electronic computer",
+      "then": "merging and distribution methods",
+      "result": "early electronic sorting methods",
+      "use": "data processing"
+     }
+    },
+    {
+     "date": "1945",
+     "who": "John von Neumann · First Draft of a Report on the EDVAC",
+     "claim": "Instructions and data share one memory.",
+     "url": "https://doi.org/10.1109/85.238389",
+     "form": {
+      "hole": "Machines",
+      "vol": "Vol. 1",
+      "if": "design a general-purpose electronic computer",
+      "then": "one memory for instructions and data",
+      "result": "the stored-program design",
+      "use": "every later computer"
+     }
+    },
+    {
+     "date": "1938",
+     "who": "Claude Shannon · A Symbolic Analysis of Relay and Switching Circuits",
+     "claim": "Switching circuits obey Boolean algebra.",
+     "url": "https://doi.org/10.1109/T-AIEE.1938.5057767",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "design switching circuits systematically",
+      "then": "Boolean algebra applied to contacts",
+      "result": "logic circuit synthesis",
+      "use": "digital hardware"
+     }
+    },
+    {
+     "date": "1936",
+     "who": "Alonzo Church · An Unsolvable Problem of Elementary Number Theory",
+     "claim": "Some problems have no algorithm.",
+     "url": "https://doi.org/10.2307/2371045",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "say what effectively calculable means",
+      "then": "λ-definability",
+      "result": "an unsolvable problem",
+      "use": "the limits of algorithms"
+     }
+    },
+    {
+     "date": "1936",
+     "who": "Alan Turing · On Computable Numbers, with an Application to the Entscheidungsproblem",
+     "claim": "A universal machine can compute whatever any machine can.",
+     "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "define computation precisely",
+      "then": "an abstract machine reading and writing a tape",
+      "result": "the Turing machine and the halting problem",
+      "use": "the theory of computation"
+     }
+    },
+    {
+     "date": "1890",
+     "who": "Herman Hollerith · An Electric Tabulating System",
+     "claim": "Punched cards made data machine-sortable.",
+     "url": "https://doi.org/10.1016/S0016-0032(90)90161-B",
+     "form": {
+      "hole": "Sorting",
+      "vol": "Vol. 3",
+      "if": "tabulate a national census quickly",
+      "then": "punched cards read electrically",
+      "result": "mechanised data processing",
+      "use": "censuses and business records"
+     }
+    },
+    {
+     "date": "1889",
+     "who": "Giuseppe Peano · Arithmetices principia, nova methodo exposita",
+     "claim": "Induction is an axiom of arithmetic.",
+     "url": "",
+     "form": {
+      "hole": "Computability",
+      "vol": "Vol. 1",
+      "if": "found arithmetic on axioms",
+      "then": "successor axioms and induction",
+      "result": "formal arithmetic",
+      "use": "proofs that loops terminate"
+     }
+    },
+    {
+     "date": "1854",
+     "who": "George Boole · An Investigation of the Laws of Thought",
+     "claim": "Logic is an algebra on 0 and 1.",
+     "url": "https://doi.org/10.5962/bhl.title.29413",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "reduce reasoning to calculation",
+      "then": "an algebra of classes with values 0 and 1",
+      "result": "the Boolean calculus",
+      "use": "logic circuits and programs"
+     }
+    },
+    {
+     "date": "1847",
+     "who": "George Boole · The Mathematical Analysis of Logic",
+     "claim": "Inference can be written as algebra.",
+     "url": "https://doi.org/10.1017/CBO9780511701337",
+     "form": {
+      "hole": "Boolean logic",
+      "vol": "Vol. 4A",
+      "if": "formalise inference",
+      "then": "algebraic operations on classes",
+      "result": "symbolic logic",
+      "use": "logic and computing"
+     }
+    },
+    {
+     "date": "1801",
+     "who": "Carl Friedrich Gauss · Disquisitiones Arithmeticae",
+     "claim": "Integers can be computed modulo m.",
+     "url": "https://doi.org/10.1016/B978-044450871-3/50103-0",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "systematise the arithmetic of integers",
+      "then": "congruences",
+      "result": "modular arithmetic",
+      "use": "hashing, random numbers and cryptography"
+     }
+    },
+    {
+     "date": "1736",
+     "who": "Leonhard Euler · Solutio problematis ad geometriam situs pertinentis",
+     "claim": "A connected graph has an Euler path only if at most two vertices have odd degree.",
+     "url": "https://doi.org/10.1090/spec/098/33",
+     "form": {
+      "hole": "Graphs and optimisation",
+      "vol": "Vol. 4C+",
+      "if": "decide whether the bridges of Königsberg can each be crossed once",
+      "then": "abstract the city into vertices and edges",
+      "result": "the criterion for an Eulerian path",
+      "use": "graph theory"
+     }
+    },
+    {
+     "date": "1713",
+     "who": "Jacob Bernoulli · Ars Conjectandi",
+     "claim": "Frequencies converge to probabilities.",
+     "url": "https://doi.org/10.1016/B978-044450871-3/50087-5",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "relate observed frequencies to probabilities",
+      "then": "combinatorial probability",
+      "result": "the law of large numbers",
+      "use": "Monte Carlo methods"
+     }
+    },
+    {
+     "date": "1654",
+     "who": "Blaise Pascal and Pierre de Fermat · Correspondence on the problem of points",
+     "claim": "Fair shares follow from counting outcomes.",
+     "url": "https://doi.org/10.1002/9781118839539.app1",
+     "form": {
+      "hole": "Randomness",
+      "vol": "Vol. 2",
+      "if": "divide the stakes of an unfinished game fairly",
+      "then": "count the ways the game could end",
+      "result": "the foundations of probability",
+      "use": "expected value and simulation"
+     }
+    },
+    {
+     "date": "c. 825",
+     "who": "Muḥammad ibn Mūsā al-Khwārizmī · On Calculation with Hindu Numerals",
+     "claim": "Algorithm is al-Khwārizmī’s name.",
+     "url": "https://doi.org/10.1007/3-540-11157-3",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "calculate with positional decimal numerals",
+      "then": "written procedures for each operation",
+      "result": "the word algorithm, from his name",
+      "use": "all arithmetic by rule"
+     }
+    },
+    {
+     "date": "c. 300 BC",
+     "who": "Euclid · Elements, Book VII, propositions 1–2",
+     "claim": "The oldest nontrivial algorithm still in use is Euclid’s.",
+     "url": "",
+     "form": {
+      "hole": "Arithmetic",
+      "vol": "Vol. 2",
+      "if": "find the greatest common divisor of two numbers",
+      "then": "repeated subtraction, that is, division with remainder",
+      "result": "Euclid’s algorithm, Algorithm E of Volume 1",
+      "use": "fractions, cryptography and the definition of an algorithm"
+     }
+    },
+    {
+     "date": "c. 1800 BC",
+     "who": "Old Babylonian scribes · Mathematical tablets",
+     "claim": "The first algorithms were written on clay.",
+     "url": "https://doi.org/10.1145/361454.361514",
+     "form": {
+      "hole": "Analysis of algorithms",
+      "vol": "Vol. 1",
+      "if": "teach calculation by worked example",
+      "then": "step-by-step procedures in sexagesimal numbers",
+      "result": "the founding written algorithms",
+      "use": "the origin of the subject"
+     }
+    }
+   ],
+   "readings": [
+    {
+     "label": "Knuth, The Art of Computer Programming: the series page",
+     "url": "https://cs.stanford.edu/~knuth/taocp.html"
+    },
+    {
+     "label": "Knuth, Computer Programming as an Art (1974)",
+     "url": "https://doi.org/10.1145/361604.361612"
+    }
+   ]
+  }
+ ],
+ "explain": {
+  "Hyperbolic geometry": {
+   "figure": "klein",
+   "lead": "Keep every rule of Euclid but one. Through a point off a line, allow more than one line that never meets it.",
+   "body": [
+    "The book explains this with a picture you can check yourself. Draw a circle and agree that the only points are those inside it and the only “lines” are its chords. Two points still determine one line. Pick a chord and a point off it: many chords pass through the point without touching the first. Every other axiom of Euclid can be verified in this small world, so the parallel postulate cannot be a consequence of the others.",
+    "Distance must be measured differently for the model to work: a ruler shrinks as it nears the rim, so the rim is infinitely far away. In this geometry the angles of a triangle sum to less than two right angles, and the shortfall grows with the triangle’s area. There are no scale models. Two triangles with the same angles are the same size.",
+    "The method matters more than the result. A geometry is a set of assumptions, and a model shows they are consistent. That step opened the road to curved spaces and to the geometry of relativity."
+   ],
+   "method": "Test an axiom by building a model in which the others hold and it fails.",
+   "book": [
+    [
+     "XVII",
+     "§2–§4, the solution of Lobachevskii and the real meaning of his geometry"
+    ],
+    [
+     "I",
+     "§1, how abstraction and proof work together"
+    ]
+   ]
+  },
+  "Reverse mathematics": {
+   "figure": "rungs",
+   "lead": "Ordinary mathematics asks what follows from the axioms. Reverse mathematics runs the question backward and asks which axioms a theorem needs.",
+   "body": [
+    "Picture a scale with five standard weights, each a system of axioms about numbers and sets of numbers, from light to heavy. Put a theorem on the pan. First show a weight is enough to prove it. Then do the reversal: assume the theorem, over the lightest base system, and derive the weight. When both directions work the theorem and the axiom are the same strength.",
+    "The surprise is how often this happens. The statement that every bounded sequence of real numbers has a convergent subsequence is exactly as strong as arithmetical comprehension. The statement that a continuous function on a closed interval is bounded is exactly as strong as weak König’s lemma. Most theorems of ordinary analysis land on one of the five.",
+    "The book was written before this programme existed, so it has no chapter on it. Its chapter on real functions does the classical version of the same exercise when it shows that the several ways of saying the number line has no gaps can each be derived from the others."
+   ],
+   "method": "Fix a weak base theory, then prove theorem from axiom and axiom from theorem.",
+   "book": [
+    [
+     "XV",
+     "§3, real numbers and the equivalent forms of continuity"
+    ],
+    [
+     "I",
+     "§1, the role of proof"
+    ]
+   ]
+  },
+  "Population dynamics and projections": {
+   "figure": "pyramid",
+   "lead": "A population is a quantity that feeds its own change. The more there are, the more are born and the more die.",
+   "body": [
+    "Start with one number. If the yearly change is proportional to the population, the equation is the one the book writes for radioactive decay with the sign reversed, and the solution is exponential growth or decline.",
+    "Real populations have ages. Sort people into age classes and write the counts as a column. One year later, each class has moved up by its survival rate and the youngest class has been refilled by births. That whole step is multiplication by one matrix. The book’s chapter on linear algebra shows what repeated multiplication does: one direction comes to dominate. Its growth factor is the long-run growth rate and its shape is the stable age distribution.",
+    "A life table is a list of observed frequencies. The law of large numbers explains why those frequencies are steady enough to compute with when the population is large. A projection is the result of applying stated rates. It is conditional on them and is not a forecast."
+   ],
+   "method": "Turn a yearly bookkeeping rule into a linear map and read its dominant eigenvalue.",
+   "book": [
+    [
+     "V",
+     "§1–§2, first equations of growth and decay"
+    ],
+    [
+     "XVI",
+     "§4 and §6, linear transformations and powers of matrices"
+    ],
+    [
+     "XI",
+     "§3, the law of large numbers"
+    ]
+   ]
+  },
+  "Algebra: equations and structures": {
+   "figure": "cubic",
+   "lead": "Algebra began as the art of undoing a calculation to find the number it hid, and became the study of the operations themselves.",
+   "body": [
+    "A quadratic is solved by completing a square, and for the Babylonian scribes it was a real square of land. The cubic and quartic fell in sixteenth-century Italy to formulas built from roots. For the fifth degree no such formula exists.",
+    "The book explains why through symmetry. The roots of an equation can be shuffled among themselves without disturbing any algebraic relation between them. Those shuffles form a group. A formula in radicals peels the problem apart one layer at a time, and that is possible only when the group can be taken apart the same way. For the general fifth-degree equation it cannot.",
+    "A root still exists. The fundamental theorem of algebra guarantees that every polynomial of degree n has n roots among the complex numbers, and the chapter shows how to locate and approximate them. Existence, location and formula are three different questions. Once letters no longer have to stand for numbers, the same rules describe rotations, permutations and matrices, which is the subject of groups, rings and fields."
+   ],
+   "method": "Study the symmetries of the unknowns instead of the unknowns.",
+   "book": [
+    [
+     "IV",
+     "§2–§5, solution by radicals, the fundamental theorem, location and approximation of roots"
+    ],
+    [
+     "XX",
+     "§5, Galois groups"
+    ]
+   ]
+  },
+  "Number theory: arithmetic to ideals": {
+   "figure": "gauss",
+   "lead": "Primes are the atoms of multiplication. Number theory asks how they are scattered and whether breaking a number into atoms always gives the same answer.",
+   "body": [
+    "Among whole numbers the answer is yes: 60 is 2 × 2 × 3 × 5 however you factor it. Euclid proved the primes never run out, and Chebyshev pinned their density between fixed multiples of x divided by its logarithm.",
+    "Now enlarge the numbers. The book adds the square root of minus one and studies the complex integers a + bi as points of a square grid. Here 5 splits as (2 + i)(2 − i) while 3 stays prime. Unique factorisation survives, and it delivers a classical fact for free: a prime is a sum of two squares exactly when it is 2 or leaves remainder 1 on division by 4.",
+    "In other grids uniqueness breaks. With the square root of minus five, 6 equals 2 × 3 and also (1 + √−5)(1 − √−5), and none of the four factors splits further. The repair is to factor into ideals, sets of numbers that behave like the missing common divisors. Uniqueness returns at that level."
+   ],
+   "method": "Move an arithmetic question into a larger number system where it becomes geometry.",
+   "book": [
+    [
+     "X",
+     "§2–§5, primes, Chebyshev’s method, and complex integers"
+    ],
+    [
+     "XX",
+     "§14, rings and ideals"
+    ]
+   ]
+  },
+  "Proof and mathematical foundations": {
+   "figure": "meno",
+   "lead": "A proof is a chain you can inspect link by link. Foundations ask what the first link hangs from.",
+   "body": [
+    "Socrates’ square is the model case. To double a square, doubling the side fails: the area quadruples. Build the new square on the diagonal and count: the old square holds two of the triangles the diagonal cuts, the new one holds four. You now see why, and no authority is needed.",
+    "The book’s opening chapter describes mathematics by three traits that depend on one another: abstraction, proof, and breadth of application. Euclid arranged geometry so that each statement rests on earlier ones and finally on postulates. When Lobachevskii replaced one postulate and no contradiction followed, axioms stopped being self-evident truths and became assumptions to be checked against models.",
+    "Two properties of an axiom system are then worth stating exactly. It is consistent if it never proves a statement and its negation. It is complete if it settles every statement in its language. Gödel showed in 1931 that a consistent system able to express arithmetic, with axioms a machine could list, cannot be complete and cannot prove its own consistency."
+   ],
+   "method": "Reduce what is claimed to what was assumed, and then examine the assumptions.",
+   "book": [
+    [
+     "I",
+     "§1 and §3, abstraction, proof and the origin of geometry"
+    ],
+    [
+     "XVII",
+     "§5, the axioms of geometry and their verification"
+    ]
+   ]
+  },
+  "Real numbers and analysis": {
+   "figure": "riemann",
+   "lead": "Analysis is the mathematics of change, and it needs a number line with no holes in it.",
+   "body": [
+    "The book builds the two central ideas from motion. Speed at an instant is what average speed approaches as the time interval shrinks: the derivative. Distance travelled is what you get by adding speed × time over many short intervals: the integral. Each undoes the other, which is why one calculation of an area can replace an infinite sum.",
+    "Both rest on limits, and limits need the line to be complete. The side and diagonal of a square have no common measure, so √2 is not a fraction. The fractions below it and above it close in on one place with nothing there. Dedekind’s cut says the place itself is the number. With that, every bounded increasing sequence has a limit and the theorems of calculus hold.",
+    "Two later steps changed the subject. Cantor showed the real numbers cannot be written in a list, so there are more of them than fractions. Lebesgue measured sets by covering them with intervals and integrated by slicing a function’s values instead of its domain, which lets limits pass through integrals."
+   ],
+   "method": "Replace an infinite process by the single number it closes in on.",
+   "book": [
+    [
+     "II",
+     "§3, §5 and §10, limit, derivative and integral"
+    ],
+    [
+     "XV",
+     "§3, §5 and §6, real numbers, measure and the Lebesgue integral"
+    ]
+   ]
+  },
+  "Computability and the limits of procedure": {
+   "figure": "tape",
+   "lead": "A procedure is a finite list of instructions that can be followed without insight. Computability asks which questions any such list can settle.",
+   "body": [
+    "The book’s chapter on electronic computers gives the practical half. Any calculation is broken into elementary operations, and a stored program tells the machine which to do next, including when to jump back and repeat. Because the program is itself data, one machine can carry out any procedure.",
+    "Turing made this exact in 1936 with a machine that reads and writes symbols on a tape. He then asked whether some program could inspect any other program and say whether it eventually stops. Suppose it could. Build a program that asks the inspector about itself and does the opposite. It stops if and only if it does not. So no such inspector exists.",
+    "This is the same diagonal argument Cantor used on the real numbers, turned on machines. Two famous questions fall with it: there is no procedure that decides whether a statement of first-order logic is valid, and none that decides whether a polynomial equation has a whole-number solution. The limit is not speed. More computing power does not help."
+   ],
+   "method": "Assume a universal decider exists and feed it a description of itself.",
+   "book": [
+    [
+     "XIV",
+     "§1–§2, principles of operation and programming"
+    ],
+    [
+     "XIII",
+     "§1, numerical methods as finite procedures"
+    ],
+    [
+     "XV",
+     "§2, sets and Cantor’s argument"
+    ]
+   ]
+  },
+  "General equilibrium and computable general equilibrium": {
+   "figure": "market",
+   "lead": "An economy is in general equilibrium when one list of prices clears every market at the same time.",
+   "body": [
+    "One market is easy to picture: the price rises when buyers want more than sellers offer and falls when they want less. Markets are linked. The price of steel changes the demand for coal, wages change the demand for everything. The unknown is a whole list of prices and there is one balance equation for each good.",
+    "Why should a solution exist? Treat a price list as a point. The rule “raise what is scarce, lower what is in glut” moves each point to another. The book’s topology chapter states the principle that applies: a continuous map of a solid region into itself must leave some point where it is. A fixed point is a price list that no market wants to change.",
+    "Finding it is a computation. Linear input–output relations give a system of linear equations, and nonlinear ones are solved by successive approximation, both treated in the book. A computable model is calibrated to one year’s accounts, given a shock, and solved again. The answer is a counterfactual that depends on the equations chosen. It is not a forecast."
+   ],
+   "method": "Prove an equilibrium exists by a fixed-point argument, then compute it by iteration.",
+   "book": [
+    [
+     "XVIII",
+     "fixed points of continuous maps"
+    ],
+    [
+     "XVI",
+     "§3, systems of linear equations"
+    ],
+    [
+     "XIII",
+     "§1, the method of successive approximations"
+    ]
+   ]
+  },
+  "Measurement of time": {
+   "figure": "phase",
+   "lead": "To measure time, find something that repeats and count it.",
+   "body": [
+    "A balance wheel on a spring is pulled back with a torque proportional to how far it has turned. The book solves that equation early in its chapter on differential equations: the motion is a pure oscillation whose period depends on the wheel’s inertia and the spring’s stiffness and not on the size of the swing. That independence is what makes it a clock.",
+    "Friction drains the swing, so an escapement gives the wheel a small push each time it passes centre. The book’s qualitative theory describes the outcome with a picture. Plot angle against speed. Without friction the point circles forever. With friction it spirals inward. With friction and the push, every spiral, from inside or outside, winds onto one closed loop. Start the watch with a weak swing or a strong one and it settles to the same beat.",
+    "The gear train only counts. The modern second is defined the same way: 9,192,631,770 periods of a particular radiation of the caesium atom. The oscillator changed. The method did not."
+   ],
+   "method": "Write the restoring force as an equation and study where every solution ends up.",
+   "book": [
+    [
+     "V",
+     "§2, linear equations with constant coefficients, and §7, qualitative theory and limit cycles"
+    ],
+    [
+     "II",
+     "§5, the derivative as a rate"
+    ]
+   ]
+  },
+  "Game theory": {
+   "figure": "pennies",
+   "lead": "A game is any situation in which the result of my choice depends on yours. Game theory looks for choices that remain sensible when everyone reasons this way.",
+   "body": [
+    "Take matching pennies: I win if our coins match, you win if they differ. Any fixed habit of mine can be exploited. If I mix heads and tails evenly, nothing you do gains on average. The book’s probability chapter supplies the tool, mathematical expectation, and von Neumann’s 1928 theorem says such an unexploitable mix always exists when one side’s gain is the other’s loss. It is a statement about systems of linear inequalities.",
+    "When interests are not opposed, ask of each player: given what the others do, what is my best reply? An equilibrium is a set of choices that are best replies to one another. Nash proved one always exists with the fixed-point principle from topology, the same step that gives a market-clearing price list.",
+    "The book’s methods also cover what happens over time. If a population shifts toward strategies that do better, the shares obey a differential equation, and the equilibria that attract nearby states are the stable ones. The book appeared before game theory entered general courses and has no chapter on it."
+   ],
+   "method": "Describe each player’s best reply, then look for a point that the joint reply leaves fixed.",
+   "book": [
+    [
+     "XI",
+     "§2–§3, probability and expectation"
+    ],
+    [
+     "XVI",
+     "§3, linear systems and inequalities"
+    ],
+    [
+     "XVIII",
+     "fixed points of continuous maps"
+    ],
+    [
+     "V",
+     "§7, stability and qualitative theory"
+    ]
+   ]
+  },
+  "Horology": {
+   "figure": "balance",
+   "lead": "A watch is a differential equation with a counter attached.",
+   "body": [
+    "It has four organs. The mainspring stores energy. The balance and hairspring set the rhythm, with a period fixed by inertia and stiffness. The escapement connects the two: it lets one tooth of the train escape per swing and uses that motion to return the energy friction took. The train of wheels counts.",
+    "Counting is multiplication of ratios. On the wall behind this page the balance makes four beats a second. A 20-tooth escape wheel passes one tooth every two beats and turns once in ten seconds. Its 10-leaf pinion drives a 60-tooth wheel, which therefore turns once a minute. Two more stages of 7.5 and 8 make 60, so the next arbor turns once an hour, and a 3 × 4 reduction gives the twelve-hour wheel.",
+    "The book’s chapter on differential equations explains why the beat is stable: friction and impulse together pull every motion onto one closed cycle. Its chapter on approximation explains the adjuster’s arithmetic. A rate error of one second a day is about 11.6 parts in a million, the size of the change a watchmaker makes when moving a regulating screw."
+   ],
+   "method": "Model the regulator as an oscillator, then count its beats with whole-number ratios.",
+   "book": [
+    [
+     "V",
+     "§2 and §7, oscillations, damping and limit cycles"
+    ],
+    [
+     "XII",
+     "§1, approximating one number by another"
+    ]
+   ]
+  },
+  "Digital Conductor": {
+   "figure": "string",
+   "lead": "A score is a graph. Time runs left to right, pitch runs bottom to top, and every instrument is a function on the same clock.",
+   "body": [
+    "Pitch is frequency. Doubling the frequency raises a note by an octave, and the twelve equal steps inside an octave each multiply it by the twelfth root of two, about 1.0595. With A set at 440 vibrations a second, every other note follows.",
+    "The book derives what a string can do from the wave equation. Fixed at both ends, it can only hold a whole number of half-waves, so it sounds a fundamental and overtones at two, three, four times its frequency. A trumpet and a violin playing the same note differ in the strengths of those overtones. The book’s chapter on approximation shows that any periodic vibration is a sum of such simple ones.",
+    "Rhythm is counting. A meter fixes the beats in a bar and a tempo fixes beats per minute, so at 104 beats a minute a quarter note lasts 60 ÷ 104 seconds. The conductor is the clock the players lock to. A digital score stores each note as a start, a length, a pitch and a part, which is what lets a reader ask for bar 40 of the horns and get it."
+   ],
+   "method": "Decompose a sound into simple vibrations and a piece into events on a common clock.",
+   "book": [
+    [
+     "VI",
+     "§2, the equation of the vibrating string"
+    ],
+    [
+     "XII",
+     "§7, Fourier series"
+    ]
+   ]
+  },
+  "Algorithmic Finance": {
+   "figure": "walk",
+   "lead": "A price moves like a walk whose next step cannot be told from the last. Finance is the mathematics of deciding well under that uncertainty.",
+   "body": [
+    "Add up many small independent steps. The book’s probability chapter shows the total spreads in proportion to the square root of the number of steps, and that the spread takes the bell shape whatever the steps look like. This is why risk grows with the square root of time and why the same diffusion describes pollen in water and prices on an exchange.",
+    "Hold several assets and the risk of the mix is a quadratic form in the weights. The book’s linear algebra describes such forms, and minimising one at a given expected return traces the efficient frontier. An option is priced by a different idea. Build a portfolio of stock and cash, adjusted continuously, that ends with the same payoff. Its cost is the price, and that cost obeys the heat equation treated in the book’s chapter on mathematical physics.",
+    "An algorithm that sells a large holding faces a trade-off: sell fast and move the price, or sell slowly and bear the risk. Choosing the best path through time is a problem in the calculus of variations. Every one of these results is conditional on its assumptions about how prices move."
+   ],
+   "method": "Model the price as a random process and optimise a decision against it.",
+   "book": [
+    [
+     "XI",
+     "§3 and §5–§6, limit theorems and random processes"
+    ],
+    [
+     "XVI",
+     "§5, quadratic forms"
+    ],
+    [
+     "VI",
+     "§2, the equation of heat conduction"
+    ],
+    [
+     "VIII",
+     "§1–§2, extremal problems"
+    ]
+   ]
+  },
+  "Scientific management": {
+   "figure": "forces",
+   "lead": "Scientific management treats work as something that can be measured and then designed.",
+   "body": [
+    "Taylor’s method is arithmetic applied with patience. Break a job into its motions, time each one, discard the wasted ones, and fix a standard from the average of many observations. The book’s probability chapter explains why averages of many trials can be trusted and how far a single trial may stray. Shewhart turned that into the control chart: a process is left alone while its measurements stay within limits set by its own variation.",
+    "A line of stations moves at the pace of the slowest. Making one station faster than the rest adds cost and no output, which is the coordination game played in the Steel Works simulator on this page. Choosing how to assign machines, materials and hours is a harder problem. Kantorovich, a co-author of the book’s chapter on computing machines, showed in 1939 that it means maximising a linear function under linear inequalities, the subject the book’s linear algebra prepares.",
+    "Porter moved the measuring stick outward in three books. Five forces fix the profit an industry can keep. The value chain locates where inside a firm cost and advantage arise. The diamond describes why a nation’s firms lead in some industries. People are not machine parts. They respond to whatever is counted, and that is where game theory enters."
+   ],
+   "method": "Measure, find the constraint, and optimise against it.",
+   "book": [
+    [
+     "XI",
+     "§3, averages, deviations and the law of large numbers"
+    ],
+    [
+     "XVI",
+     "§3, linear systems and inequalities"
+    ],
+    [
+     "XIV",
+     "§4, uses of computing machines in planning"
+    ],
+    [
+     "XIII",
+     "§1, approximate and numerical methods"
+    ]
+   ]
+  },
+  "Film production: story boarding and cinematography": {
+   "figure": "frustum",
+   "lead": "A film is planned as a sequence of central projections: each shot fixes where the camera stands, where it looks and how wide it sees.",
+   "body": [
+    "Steven D. Katz’s Film Directing Shot by Shot (1991) teaches a director to see the film before shooting it. The script is broken into shots, the shots are drawn as storyboards, and staging, coverage and camera movement are worked out on paper, where a change costs nothing. Its worked examples set different shot plans for the same scene side by side. The storyboard came from Disney’s story department in the early 1930s as panels pinned to boards in sequence. Previsualisation carries the same idea into the computer.",
+    "Every shot is a central projection. A pinhole camera sends each point of the scene along a straight line to the image plane, so straight lines stay straight and parallel lines meet at vanishing points. The lens sets how wide the view is: across a 36 mm frame a 50 mm lens sees 2·atan(36/100) = 39.6° and a 24 mm lens 73.7°. Depth of field follows from the thin-lens equation; for a 50 mm lens at f/8 with a 0.03 mm circle of confusion the hyperfocal distance is about 10.5 m. At 24 frames a second, a 180° shutter exposes each frame for 1/48 s.",
+    "The 180-degree rule is a statement about orientation. Draw the line through two players. Cameras on one side of it see the two in the same left-to-right order, so cuts between them keep screen direction; a camera across the line swaps them. The book’s chapter on linear algebra (Ch. XVI) gives the matrices of linear transformations, the algebra by which a camera is turned and aimed, and its chapter on analysis (Ch. II) gives the first-order approximations behind the depth-of-field rule of thumb. The book has no chapter on optics, lenses, photography or cinema."
+   ],
+   "method": "Fix the line of action, then place each camera by central projection: where it stands, where it looks and its focal length decide what it sees.",
+   "book": [
+    [
+     "XVI",
+     "matrices and linear transformations, the algebra of turning and aiming a camera"
+    ],
+    [
+     "II",
+     "derivatives and series: the small-angle form of the angle of view and the depth-of-field rule of thumb are first-order expansions"
+    ]
+   ]
+  },
+  "Transistors": {
+   "figure": "switches",
+   "lead": "A transistor is a switch that another switch can open. Shannon showed in 1938 that switches obey an algebra, so a machine built from them can compute anything that can be written in logic.",
+   "body": [
+    "Shannon’s step was a translation. Two contacts in series conduct only if both are closed: that is AND. Two in parallel conduct if either is closed: that is OR. A contact that opens when a relay is energised is NOT. So any circuit can be written as a formula, simplified by Boole’s rules, and built again with fewer parts. The book’s chapter on electronic computing machines shows the same rules turning arithmetic into gates.",
+    "The algebra did not care what the switch was made of. Relays switched in milliseconds and vacuum tubes in microseconds but burned out. The transistor of 1947, and then the MOSFET, made a switch that a voltage controls, that uses almost no power while it rests, and that can be printed by the billion. CMOS pairs two of them so that one is always off: the series half and the parallel half of Shannon’s algebra, built in silicon. Four transistors make a NAND, and NAND alone makes every other gate.",
+    "Shannon also showed the limit of the algebra. In 1949 he counted the Boolean functions of n inputs against the circuits of a given size and found that almost every function needs about 2ⁿ/n switches. Cheaper switches did not make that number smaller; they made it affordable. Dennard’s rules said how to make each switch smaller and faster at constant power density, and Moore’s observation said how quickly the count would grow. The newest entries ask what comes when the switch stops shrinking."
+   ],
+   "method": "Translate the circuit into algebra, simplify the formula, and translate it back into fewer switches.",
+   "book": [
+    [
+     "XIV",
+     "how a machine carries out arithmetic and logic with two-state elements"
+    ],
+    [
+     "XX",
+     "algebraic systems defined by their operations, of which Boolean algebra is one"
+    ],
+    [
+     "XI",
+     "probability, which Moore and Shannon used to build reliable circuits from unreliable switches"
+    ],
+    [
+     "I",
+     "how abstraction turns a physical arrangement into a mathematical object"
+    ]
+   ]
+  },
+  "Arithmetica Universalis: from universal arithmetic to arithmetic processors": {
+   "figure": "libra",
+   "lead": "Arithmetic made universal becomes a processor. From one NAND gate you can build every other gate, then the processor, then the software that runs on it.",
+   "body": [
+    "NAND outputs 0 only when both inputs are 1. Tie its two inputs together and it is NOT. Follow it with NOT and it is AND. Put NOT on both inputs and it is OR, by De Morgan’s law. Since AND, OR and NOT express every truth table, NAND does too. Sheffer proved this in 1913; the book’s chapter on algebraic systems explains how one operation can generate a whole algebra.",
+    "The climb then repeats one move: take a layer as given, build the next from it, and test it before going on. Gates make an adder and an ALU, flip-flops make memory, and these make a CPU. An assembler, a virtual machine, a compiler and an operating system follow, until a game runs. Nothing is taken on trust except NAND itself.",
+    "Newton called algebra universal arithmetic: rules that hold for any number, applied the same way every time. A processor is that idea in hardware. Herbert Simon and his colleagues took the next step: a machine that manipulates symbols by rules can solve problems, and complex systems can be built from nearly independent layers.",
+    "Read to its end, the trail reaches the deus ex machina, the god a crane lowered onto the Greek stage to end a plot by decree. Aristotle objected that an answer should follow from what came before. Every entry above it is that objection carried out: Archimedes proves the balance instead of trusting it, Newton makes arithmetic universal, Babbage mechanises the table, Boole and De Morgan reduce reasoning to rules, and NAND reduces the rules to one gate. The woman with the scales stands for the same demand: weigh, do not decree.",
+    "This index carries the climb one step further, to a graphics processor: thousands of simple cores that run the same instruction on different data. It then asks what such a chip costs to make and sell. Read the trail backwards and each layer reduces to the one below, the same direction as the rest of this index."
+   ],
+   "method": "Take one primitive as given, build each layer from the one below, and test it before climbing.",
+   "book": [
+    [
+     "XX",
+     "how one operation generates an algebraic system"
+    ],
+    [
+     "XIV",
+     "the logical design of a computing machine, from elements to arithmetic"
+    ],
+    [
+     "I",
+     "abstraction as the step from one layer to the next, and the Greek origin of proof"
+    ]
+   ]
+  },
+  "The Art of Computer Programming": {
+   "figure": "holes",
+   "lead": "An algorithm is a finite, definite, effective procedure with input and output. Knuth’s series files every such procedure by the problem it solves and proves what it costs.",
+   "body": [
+    "Each entry below is a syllogism compressed. The pigeonhole is the major premise: every work filed under Sorting puts records in order. The entry is the minor premise: this work is filed under Sorting. The conclusion follows and is shown as interface, not prose: the result line, the chips, and the volume where the subject is treated.",
+    "Three forms carry the reading. A categorical statement becomes one sentence. A condition becomes one paragraph: if the task is this, then that method gives this result. A conclusion becomes an element you can see and use: chips to filter by pigeonhole, and a cabinet of pigeonholes set in type.",
+    "The proof is in the count. The supplied ledger states 55 works in 1,770 lines and 6,695 words across twelve files. Here those works and Knuth’s own, 84 in all, take 2,061 words, because what every entry in a pigeonhole shares is said once, by the pigeonhole. Nothing the ledger asserted about a work is dropped: its topic, problem, method, result and application each have a fixed place."
+   ],
+   "method": "File, state, condition, conclude: one pigeonhole, one sentence, one if–then, one result.",
+   "book": [
+    [
+     "XIV",
+     "how machines carry out procedures step by step"
+    ],
+    [
+     "XIII",
+     "approximate and numerical methods, the matter of Volume 2"
+    ],
+    [
+     "XI",
+     "probability, which governs the average-case analysis of algorithms"
+    ],
+    [
+     "I",
+     "abstraction: a procedure stated once serves every case"
+    ]
+   ]
+  }
+ },
+ "principles": [
+  {
+   "group": "What a game is",
+   "items": [
+    {
+     "name": "Players, strategies, payoffs",
+     "says": "A game is fixed by who chooses, what each may do, what each knows, and what each receives for every combination of choices.",
+     "reach": "Any interaction with interdependent outcomes: firms, voters, bidders, genes, routers. The theory is only as good as the payoffs written down."
+    },
+    {
+     "name": "Expected utility",
+     "says": "If preferences over risky prospects obey a few consistency axioms, they can be represented by a number whose expected value the player maximises.",
+     "reach": "Makes mixed strategies and risk comparable. People violate the axioms in systematic ways, which is the starting point of behavioural game theory."
+    },
+    {
+     "name": "Common knowledge of rationality",
+     "says": "Each player is rational, knows the others are, knows that they know, and so on without end.",
+     "reach": "Justifies removing dominated strategies round after round. Real reasoning runs a few steps deep, so predictions that need many rounds are fragile."
+    }
+   ]
+  },
+  {
+   "group": "Solving a game",
+   "items": [
+    {
+     "name": "Dominance",
+     "says": "Never play a strategy that is worse than another whatever the others do. Delete it and repeat.",
+     "reach": "When it leaves one outcome the prediction is very robust. Most games are not solved this way."
+    },
+    {
+     "name": "Best reply and Nash equilibrium",
+     "says": "A profile of strategies is an equilibrium when each is a best reply to the others, so no one gains by changing alone.",
+     "reach": "Exists in every finite game once mixing is allowed. There may be many, they may be inefficient, and the definition does not say how players get there."
+    },
+    {
+     "name": "Minimax",
+     "says": "In a two-player zero-sum game the most I can guarantee equals the least you can hold me to.",
+     "reach": "Complete for strictly opposed interests: board games, pursuit, worst-case design. It does not extend to games where both can gain."
+    },
+    {
+     "name": "Mixed strategies",
+     "says": "Choosing at random, with the right probabilities, makes a player unpredictable and leaves the opponent indifferent.",
+     "reach": "Penalty kicks, audits, patrols, bluffing. In equilibrium the mix is determined by the other player’s payoffs, not one’s own."
+    },
+    {
+     "name": "Correlated equilibrium",
+     "says": "A shared signal, like a traffic light, can coordinate choices so that obeying it is each player’s best reply.",
+     "reach": "Wider than Nash equilibrium and easier to compute. Simple learning rules converge to it."
+    }
+   ]
+  },
+  {
+   "group": "Time and commitment",
+   "items": [
+    {
+     "name": "Backward induction and subgame perfection",
+     "says": "Solve the last decision first and work back. A plan is credible only if it is an equilibrium from every point onward.",
+     "reach": "Removes empty threats in bargaining, entry and negotiation. Long chains of reasoning, as in the centipede game, predict poorly."
+    },
+    {
+     "name": "Commitment",
+     "says": "A player who can bind their own future choice, and be seen to, changes what others do.",
+     "reach": "First-mover advantage, deterrence, central-bank rules. It works only if the commitment is observable and hard to undo."
+    },
+    {
+     "name": "Repeated play and the folk theorem",
+     "says": "When players meet again and care enough about the future, cooperation can be an equilibrium, enforced by the threat of withdrawing it.",
+     "reach": "Explains cartels, trade relations and reciprocity. It also supports almost any outcome, so it explains more than it predicts."
+    }
+   ]
+  },
+  {
+   "group": "Information",
+   "items": [
+    {
+     "name": "Bayesian games",
+     "says": "Model what others do not know about you as a private type drawn by chance, and require best replies given beliefs updated by Bayes’ rule.",
+     "reach": "Auctions, negotiation, contracts. Results depend on the assumed prior, which is rarely observable."
+    },
+    {
+     "name": "Signalling and screening",
+     "says": "A costly action can reveal a hidden type when it is cheaper for one type than another. An uninformed party can offer a menu that makes types sort themselves.",
+     "reach": "Education, warranties, insurance deductibles, pricing tiers. Signals can be pure waste from society’s point of view."
+    },
+    {
+     "name": "Adverse selection and moral hazard",
+     "says": "Hidden information can drive good quality from a market. Hidden action means the party who bears no cost takes less care.",
+     "reach": "Used-goods and credit markets, insurance, employment. The remedies are verification, reputation and incentive pay."
+    }
+   ]
+  },
+  {
+   "group": "Cooperation and division",
+   "items": [
+    {
+     "name": "The core",
+     "says": "A division of the gains is stable if no group can do better by breaking away.",
+     "reach": "Coalitions, cost sharing, exchange economies. The core can be empty or very large."
+    },
+    {
+     "name": "Shapley value",
+     "says": "Pay each player their average marginal contribution over all orders in which the group could assemble.",
+     "reach": "Cost allocation, voting power, attribution in machine learning. It is fair by axiom and need not be stable."
+    },
+    {
+     "name": "Nash bargaining",
+     "says": "Two parties who can agree on anything in a set should pick the point that maximises the product of their gains over disagreement.",
+     "reach": "Wage and trade negotiation. The outcome is driven by each side’s fallback."
+    }
+   ]
+  },
+  {
+   "group": "Designing the rules",
+   "items": [
+    {
+     "name": "Mechanism design and the revelation principle",
+     "says": "Choose the rules so that the equilibrium is the outcome you want. Anything achievable by some mechanism is achievable by one where telling the truth is optimal.",
+     "reach": "Auctions, voting, regulation, allocation of spectrum and organs. Impossibility theorems limit what any rule can achieve."
+    },
+    {
+     "name": "Auctions and revenue equivalence",
+     "says": "With independent private values and risk-neutral bidders, every auction that gives the object to the highest value yields the same expected revenue.",
+     "reach": "A benchmark for design. It fails with risk aversion, collusion, correlated values or budget limits, which is where design matters."
+    },
+    {
+     "name": "Stable matching",
+     "says": "Deferred acceptance always finds a matching with no pair who would both rather have each other.",
+     "reach": "Medical residencies, school places, kidney exchange. The proposing side cannot gain by misreporting; the other side sometimes can."
+    }
+   ]
+  },
+  {
+   "group": "Populations, networks and computation",
+   "items": [
+    {
+     "name": "Evolutionary stability",
+     "says": "A strategy is stable if, once common, it earns more than any rare alternative. Shares grow in proportion to relative success.",
+     "reach": "Animal behaviour, social norms, learning. No rationality is assumed."
+    },
+    {
+     "name": "Potential and congestion games",
+     "says": "If every unilateral change moves one shared function the same way, improvement steps must stop at an equilibrium in pure strategies.",
+     "reach": "Traffic, networks, load balancing. The equilibrium reached can be worse than the planned optimum."
+    },
+    {
+     "name": "Price of anarchy",
+     "says": "Compare the worst equilibrium with the best achievable outcome. The ratio is the cost of leaving choices decentralised.",
+     "reach": "Network routing and platform design. A small ratio means incentives need little correction."
+    },
+    {
+     "name": "Learning and no-regret play",
+     "says": "Players who adapt so that, in hindsight, no fixed action would have done better drive average play toward equilibrium sets.",
+     "reach": "The basis of modern game-playing programs and online markets. Convergence to Nash equilibrium is guaranteed only in special classes."
+    },
+    {
+     "name": "Computational limits",
+     "says": "An equilibrium exists in every finite game, but computing one is believed to be hard in general.",
+     "reach": "If machines cannot find an equilibrium quickly, it is doubtful that people or markets always do."
+    }
+   ]
+  }
+ ]
+}

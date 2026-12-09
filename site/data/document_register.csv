@@ -1,0 +1,31 @@
+ID,Document,Status,Location
+GPU-001,Product requirements,Rev A specified (ATC-1 for manufacture; production as reference),specs/02_requirements_and_architecture.md §1
+GPU-002,System architecture,Rev A specified (ATC-1 for manufacture; production as reference),specs/02_requirements_and_architecture.md §2
+GPU-003,ISA specification,Rev A specified (ATC-1 for manufacture; production as reference),specs/03_isa_logic_rtl_arithmetic.md §1–3
+GPU-004,Microarchitecture,Rev A specified (ATC-1 for manufacture; production as reference),specs/02_requirements_and_architecture.md §3
+GPU-005,Logic design,Rev A specified (ATC-1 for manufacture; production as reference),specs/03_isa_logic_rtl_arithmetic.md §4
+GPU-006,RTL source,Rev A specified; RTL implementation pending,"specs/03_isa_logic_rtl_arithmetic.md §5 (structure, parameters, top level; RTL itself is a programme deliverable)"
+GPU-007,Arithmetic design,Rev A specified (ATC-1 for manufacture; production as reference),specs/03_isa_logic_rtl_arithmetic.md §7
+GPU-008,Memory architecture,Rev A specified (ATC-1 for manufacture; production as reference),specs/02_requirements_and_architecture.md §4
+GPU-009,Graphics pipeline,Rev A specified (ATC-1 for manufacture; production as reference),specs/02_requirements_and_architecture.md §5
+GPU-010,Ray tracing architecture,Rev A specified (ATC-1 for manufacture; production as reference),specs/02_requirements_and_architecture.md §6
+GPU-011,Interconnect design,Rev A specified (ATC-1 for manufacture; production as reference),specs/02_requirements_and_architecture.md §7
+GPU-012,Clock architecture,Rev A specified (ATC-1 for manufacture; production as reference),specs/04_clock_power_transistor.md §1
+GPU-013,Power architecture,Rev A specified (ATC-1 for manufacture; production as reference),specs/04_clock_power_transistor.md §2
+GPU-014,Transistor-level design,Rev A specified (no custom transistor circuits on ATC-1 by policy),specs/04_clock_power_transistor.md §3
+GPU-015,Physical design,Rev A specified (ATC-1 for manufacture; production as reference),specs/05_physical_design_timing_pdk_masks.md §2
+GPU-016,Timing specification,Rev A specified (ATC-1 for manufacture; production as reference),specs/05_physical_design_timing_pdk_masks.md §3
+GPU-017,Process design kit,Rev A specified (ATC-1 for manufacture; production as reference),specs/05_physical_design_timing_pdk_masks.md §1
+GPU-018,Mask layout,Rev A specified (ATC-1 for manufacture; production as reference),specs/05_physical_design_timing_pdk_masks.md §5
+GPU-019,Fabrication specification,Rev A specified (ATC-1 for manufacture; production as reference),specs/06_fabrication_packaging.md §1–2
+GPU-020,Packaging design,Rev A specified (ATC-1 for manufacture; production as reference),specs/06_fabrication_packaging.md §3–4
+GPU-021,PCB engineering,Rev A specified (ATC-1 for manufacture; production as reference),specs/07_pcb_bom_thermal.md §1–2
+GPU-022,Bill of materials,Rev A specified (ATC-1 for manufacture; production as reference),specs/07_pcb_bom_thermal.md §3
+GPU-023,Thermal engineering,Rev A specified (ATC-1 for manufacture; production as reference),specs/07_pcb_bom_thermal.md §4
+GPU-024,Firmware,Rev A specified (ATC-1 for manufacture; production as reference),specs/08_firmware_driver_compiler.md §2
+GPU-025,Driver architecture,Rev A specified (ATC-1 for manufacture; production as reference),specs/08_firmware_driver_compiler.md §3–5
+GPU-026,Verification,Rev A specified (ATC-1 for manufacture; production as reference),specs/09_verification_test_yield_reliability.md §1–2
+GPU-027,Manufacturing testing,Rev A specified (ATC-1 for manufacture; production as reference),specs/09_verification_test_yield_reliability.md §3
+GPU-028,Yield engineering,Rev A specified (ATC-1 for manufacture; production as reference),specs/09_verification_test_yield_reliability.md §4
+GPU-029,Reliability engineering,Rev A specified (ATC-1 for manufacture; production as reference),specs/09_verification_test_yield_reliability.md §5
+GPU-030,Production economics,Rev A specified (ATC-1 for manufacture; production as reference),specs/10_production_economics.md

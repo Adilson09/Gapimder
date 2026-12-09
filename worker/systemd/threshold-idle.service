@@ -1,0 +1,7 @@
+[Unit]
+Description=Power off the Threshold worker when idle
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/threshold-idle
+ExecStart=/opt/threshold/bin/idle-shutdown

@@ -1,0 +1,24 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the worker's toolchain (same apt packages as the VM)
+        run: |
+          sudo apt-get update -q
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends \
+            shellcheck blender python3-numpy python3-pytest
+          sudo npm install -g --no-fund --no-audit @opencode/cli@2.5.0
+      - name: Offline test suite
+        env:
+          OPENCODE_BIN_REAL: /usr/local/bin/opencode
+        run: |
+          git config --global user.name ci && git config --global user.email ci@example.invalid
+          tests/run-all.sh

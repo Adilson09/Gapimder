@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Drive Lab · Aurivane</title>
 <meta name="claude:search" content="Part of the Aurivane pages: one app for an SUV rebuilt in Blender from particles: drive it on a kerbed circuit with an on-screen joystick, gas and brake buttons, keyboard or game controller; configure every system from drivetrain, steering and suspension to speakers and the infotainment screen; use an in-car console with a live 3D lidar map, simulated computer vision, telemetry and a fictional GPU compute module; and see the build's bill of materials flow through a value-chain accounting cycle. Like a car configurator, racing game and business simulation in one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +20,7 @@
 .sub-nav{border-bottom:1px solid var(--line);padding:0 var(--gutter)}.sub-nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;align-items:center}
 .sub-nav a{flex:none;min-height:44px;display:flex;align-items:center;padding:6px 12px;color:var(--muted);text-decoration:none;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}
 .sub-nav a:hover{color:var(--ink)}.sub-nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
-.lab-title{margin:0 12px 0 0;font-size:15px;font-stretch:125%;white-space:nowrap}
+.lab-title{margin:0 6px 0 0;padding-right:12px;border-right:1px solid var(--line);font-size:15px;font-stretch:125%;white-space:nowrap;flex:none}
 button{font:600 14px var(--text);min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed}
@@ -55,7 +55,8 @@ kbd{font:600 13px var(--text);border:1px solid var(--line);border-bottom-width:2
 #load .p{width:min(320px,70vw);height:6px;background:#273342;border-radius:3px;margin:10px auto 0;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--acc)}
 .tool{display:flex;flex-wrap:wrap;gap:8px;padding:10px max(3vw,14px);border-bottom:1px solid var(--line);align-items:center}
 .tool .mut{margin-left:auto}
-@media(max-width:700px){#speed b{font-size:40px}#tower{font-size:13px;min-width:130px}#mini{left:auto;right:12px;bottom:auto;top:96px;transform:none;max-width:46vw}.joy{width:116px;height:116px}#gas{width:72px;height:104px}#brk{width:72px;height:80px}}
+@media(max-width:700px){#speed b{font-size:40px}#tower{font-size:13px;min-width:130px}#mini{left:auto;right:12px;bottom:auto;top:96px;transform:none;max-width:46vw}.tool{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px 14px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.tool::-webkit-scrollbar{display:none}.tool button{flex:none}.tool .mut{display:none}#stage{height:calc(100vh - 150px);height:calc(100svh - 150px);min-height:420px;max-height:760px}.hud{padding:6px 9px}#tower{font-size:12px;min-width:118px;left:8px;top:8px}#speed{right:8px;top:8px;min-width:0}#speed span{font-size:12px}#mini{top:84px;right:8px;padding:6px;max-width:42vw}#mini .tabs{flex-wrap:wrap}#mini .tabs button{min-height:30px;padding:0 7px;font-size:11.5px}#miniTxt{font-size:12px}.sub-nav .wrap{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}#pedals{right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.joy{left:max(14px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom))}.joy{width:116px;height:116px}#gas{width:72px;height:104px}#brk{width:72px;height:80px}}
+@media(max-height:520px) and (orientation:landscape){.tool{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:6px 14px}.tool::-webkit-scrollbar{display:none}.tool button{flex:none;min-height:40px}.tool .mut{display:none}#stage{height:calc(100vh - var(--nav-h) - 8px);height:calc(100svh - var(--nav-h) - 8px);min-height:280px}.hud{padding:5px 8px}#tower{font-size:12px;min-width:118px}#speed b{font-size:36px}#speed span{font-size:12px}#mini{display:none}.joy{width:104px;height:104px;left:max(14px,env(safe-area-inset-left))}#gas{width:66px;height:96px}#brk{width:66px;height:74px}#pedals{right:max(12px,env(safe-area-inset-right))}}
 /* configure */
 .cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
 @media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}}
@@ -123,7 +124,7 @@ table.t thead th{background:var(--panel-2);color:var(--ink);font-weight:600}
     <button data-car="particle" aria-pressed="true">Particle-built car</button>
     <button data-car="detailed" aria-pressed="false">Detailed particle car</button>
     <button data-car="concept" aria-pressed="false">Original concept</button>
-    <button data-car="borealis" aria-pressed="false">Borealis S1 chassis</button>
+    <button data-car="borealis" aria-pressed="false">Borealis S1</button>
     <button id="cam">Camera: chase</button><button id="rst">Reset</button>
     <span class="mut" id="inputSrc">Input: keyboard, joystick and buttons · no controller</span>
   </div>
@@ -249,7 +250,7 @@ const ENG={v6:{p:[150,240,210],t:[300,400,352]},i4t:{p:[160,260,200],t:[350,450,
 const PRESETS={comfort:{finish:'metallic',rideH:10,springF:32,springR:30,damp:35,arbF:40,arbR:30,adaptive:true,assist:'electric',assistLv:85,ratio:17,tyre:'allseason',seats:'leather',speakers:'19s',amp:900,screen:'12.3',rear:true},
  trail:{rideH:60,layout:'awd',split:50,cdiff:'locked',rdiff:'locking',low:true,tyre:'allterrain',width:285,springF:38,springR:36,arbF:20,arbR:15,damp:45,assist:'hydraulic',ratio:18},
  track:{engine:'i4t',power:260,torque:450,gearbox:'6mt',final:3.9,layout:'rwd',rdiff:'lsd',tc:false,rideH:-40,springF:85,springR:80,damp:85,arbF:75,arbR:55,tyre:'performance',width:305,brakes:'performance',bias:62,assist:'variable',assistLv:40,ratio:13,seats:'sport'},
- borealis:{engine:'bev',power:500,torque:820,gearbox:'1sp',final:3.2,layout:'awd',split:45,cdiff:'open',rdiff:'lsd',tyre:'performance',width:245,rideH:-65,ratio:14.5,assist:'electric',assistLv:60,brakes:'performance',bias:64,springF:55,springR:52,arbF:60,arbR:50,adaptive:true,paint:'#2a2f34',finish:'metallic'},
+ borealis:{engine:'bev',power:500,torque:820,gearbox:'1sp',final:3.2,layout:'awd',split:45,cdiff:'open',rdiff:'lsd',tyre:'performance',width:275,rideH:50,ratio:14.5,assist:'electric',assistLv:60,brakes:'performance',bias:64,springF:55,springR:52,arbF:60,arbR:50,adaptive:true,paint:'#2a2f34',finish:'metallic'},
  eco:{engine:'bev',power:280,torque:520,gearbox:'1sp',layout:'awd',split:35,final:3.2,tyre:'allseason',width:245,rideH:-10,speakers:'6',amp:200,cu:96,clock:2.4,bw:768}};
 let cfg={...DEF};try{Object.assign(cfg,JSON.parse(localStorage.getItem('drivelab-cfg-v1')||'{}'))}catch(e){}
 const subs=[];
@@ -397,7 +398,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 {
 const LAB=window.LAB,$=id=>document.getElementById(id);
 // each car: hosted asset first, then the file beside this page (repo copy)
-const CARS={particle:{files:['../drivelab/particle_car.glb'],label:'Particle-built car'},detailed:{files:['../drivelab/particle_car_detailed.glb'],label:'Detailed particle car'},concept:{files:['../drivelab/concept_car.glb'],label:'Original concept'},borealis:{build:true,label:'Borealis S1 particle chassis'}};
+const CARS={particle:{files:['../drivelab/particle_car.glb'],label:'Particle-built car'},detailed:{files:['../drivelab/particle_car_detailed.glb'],label:'Detailed particle car'},concept:{files:['../drivelab/concept_car.glb'],label:'Original concept'},borealis:{build:true,label:'Borealis S1 particle car'}};
 const stage=$('stage'),ov=$('ov'),ox=ov.getContext('2d');
 const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.ACESFilmicToneMapping;stage.prepend(R.domElement);
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xbcd3e6,180,900);scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),0.04).texture;
@@ -463,7 +464,7 @@ async function loadCar(key){$('load').hidden=false;try{if(!cache[key]&&CARS[key]
  catch(e){$('load').firstElementChild.textContent='Could not load '+CARS[key].label+': '+e.message;return}
  if(car)carRoot.remove(car.obj);car=cache[key];carKey=key;carRoot.add(car.obj);wheels=car.ws;look();$('load').hidden=true;
  document.querySelectorAll('[data-car]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.car===key));
- $('carinfo').textContent=`${CARS[key].label}: ${car.tris?Math.round(car.tris).toLocaleString()+' triangles':'points only'}, wheelbase ${car.wb.toFixed(2)} m, tyre radius ${car.rad.toFixed(3)} m. `+(key==='borealis'?`Rebuilt from its hard-point schedule and general-arrangement drawing: ${car.root.userData.particles.toLocaleString()} particles. A rolling chassis with a sparse body envelope; the driving model uses the lab's own geometry, not the Borealis wheelbase.`:key==='concept'?'The model you supplied, loaded unchanged.':key==='detailed'?'Detailed build: 6 mm target, 1.96 M particles, 3.18 M-face polished skin (decimated for real time).':'Standard build: 10 mm target, 712k particles, 1.47 M-face polished skin (decimated for real time).')+' Paint, glass, wheels and ride height follow the Configure tab.'}
+ $('carinfo').textContent=`${CARS[key].label}: ${car.tris?Math.round(car.tris).toLocaleString()+' triangles':'points only'}, wheelbase ${car.wb.toFixed(2)} m, tyre radius ${car.rad.toFixed(3)} m. `+(key==='borealis'?`The whole seven-seat SUV as ${car.root.userData.particles.toLocaleString()} particles: body from the presentation sheet, suspension and battery from the package hard points. The driving model uses the lab's own geometry, not the Borealis wheelbase.`:key==='concept'?'The model you supplied, loaded unchanged.':key==='detailed'?'Detailed build: 6 mm target, 1.96 M particles, 3.18 M-face polished skin (decimated for real time).':'Standard build: 10 mm target, 712k particles, 1.47 M-face polished skin (decimated for real time).')+' Paint, glass, wheels and ride height follow the Configure tab.'}
 // ---------- inputs: keyboard, joystick + buttons, gamepad ----------
 const S={x:0,z:0,h:0,vx:0,vy:0,r:0,steer:0,spin:0,idx:0,lap:0,t0:null,last:null,best:null,half:false,hits:0,pitch:0,roll:0,ax:0,ay:0,axF:0,ayF:0};
 const reset=()=>{const k=S.idx;Object.assign(S,{x:P[k].x,z:P[k].z,h:Math.atan2(T[k].x,T[k].z),vx:0,vy:0,r:0,steer:0})};
@@ -546,7 +547,7 @@ function vision(){const W=ov.width,H=ov.height,dpr=ov.width/ov.clientWidth||1;ox
  if(LAB.overlay&&LAB.view==='drive'){ox.lineWidth=2*dpr;ox.font=`${12*dpr}px var(--text)`;
   for(const sd of[1,-1]){ox.strokeStyle='rgba(64,220,255,.85)';ox.beginPath();let n=0;for(let k=2;k<70;k++){const i=(S.idx+k)%N,w=sd*HW,q=proj(P[i].x+Lv[i].x*w,.05,P[i].z+Lv[i].z*w);if(!q)continue;n++?ox.lineTo(q[0],q[1]):ox.moveTo(q[0],q[1])}ox.stroke();if(n>5)lanes++}
   dets.forEach(o=>{const[x,y,w,h]=o.box;ox.strokeStyle='#ffd166';ox.strokeRect(x,y,w,h);const t=`${o.cls} ${(o.conf*100).toFixed(0)}% ${o.dist.toFixed(0)}m`,tw=ox.measureText(t).width+8*dpr;ox.fillStyle='rgba(10,18,28,.8)';ox.fillRect(x,y-16*dpr,tw,15*dpr);ox.fillStyle='#ffd166';ox.fillText(t,x+4*dpr,y-4*dpr)});
-  ox.fillStyle='rgba(10,18,28,.7)';ox.fillRect(W/2-120*dpr,8*dpr,240*dpr,20*dpr);ox.fillStyle='#fff';ox.textAlign='center';ox.fillText(`Vision ${LAB.gpu().visFps.toFixed(0)} fps · ${dets.length} objects · lanes ${lanes}`,W/2,22*dpr);ox.textAlign='start'}
+  if(W/dpr>=600&&ox.canvas.height/dpr>=480){ox.fillStyle='rgba(10,18,28,.7)';ox.fillRect(W/2-120*dpr,8*dpr,240*dpr,20*dpr);ox.fillStyle='#fff';ox.textAlign='center';ox.fillText(`Vision ${LAB.gpu().visFps.toFixed(0)} fps · ${dets.length} objects · lanes ${lanes}`,W/2,22*dpr)}ox.textAlign='start'}
  else{for(let k=2;k<70;k+=30)lanes=2}LAB.vision.lanes=lanes}
 // ---------- cameras ----------
 const CAMS=['chase','cockpit','orbit','top'];let camMode=0,orb={a:.6,e:.35,d:9},drag=null;const camPos=new THREE.Vector3(0,5,-12);

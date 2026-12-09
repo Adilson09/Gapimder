@@ -1,7 +1,7 @@
 {
  "schema": "drivelab-configuration/1",
  "label": "Factory default",
- "generated": "2026-12-09T11:04:27.227Z",
+ "generated": "2026-12-09T11:16:51.042Z",
  "config": {
   "paint": "#aeb7bf",
   "finish": "metallic",
@@ -35,7 +35,7 @@
   "bias": 65,
   "abs": true,
   "seats": "leather",
-  "ambient": "#ff5a1f",
+  "ambient": "#c81e2c",
   "speakers": "9s",
   "amp": 500,
   "bass": 2,
@@ -666,8 +666,8 @@
     {
      "key": "ambient",
      "label": "Ambient lighting",
-     "value": "#ff5a1f",
-     "display": "#ff5a1f",
+     "value": "#c81e2c",
+     "display": "#c81e2c",
      "unit": null,
      "cost_cad": 0,
      "mass_kg": 0

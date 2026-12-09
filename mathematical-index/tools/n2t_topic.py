@@ -51,12 +51,45 @@ nsteps = [
  s('1913', 'Henry Sheffer · Transactions of the American Mathematical Society',
    'A Set of Five Independent Postulates for Boolean Algebras shows that a single operation, “not both”, now written NAND and called the Sheffer stroke, is enough to define all of Boolean algebra. The first step of Nand to Tetris is this theorem.',
    D('10.2307/1988701')),
+ s('1854', 'George Boole · An Investigation of the Laws of Thought',
+   'Logic becomes algebra. A class is a symbol x, “and” is multiplication, and x·x = x holds because the only numbers obeying it are 0 and 1. The two values Shannon later gave to a closed and an open contact are already here.',
+   D('10.5962/bhl.title.29413'),
+   [('Cambridge reissue', D('10.1017/CBO9780511693090'))]),
+ s('1847', 'Augustus De Morgan · Formal Logic, or the Calculus of Inference',
+   'De Morgan states the laws that carry his name: the negation of “x and y” is “not x or not y”, and the negation of “x or y” is “not x and not y”. They are why NAND alone gives OR, and why CMOS can build the pull-up network as the dual of the pull-down. Boole’s Mathematical Analysis of Logic appeared the same year.',
+   D('10.1017/CBO9781107280991')),
+ s('1843', 'Ada Lovelace · notes to Menabrea’s Sketch of the Analytical Engine',
+   'Lovelace’s notes give a full program for the Engine, computing Bernoulli numbers, and say the machine could act on any symbols whose relations can be expressed, music included. It is the first statement that a calculating machine is a general symbol machine.',
+   D('10.1145/2809523.2809528')),
+ s('1837', 'Charles Babbage · On the Mathematical Powers of the Calculating Engine',
+   'The Analytical Engine: a store for numbers, a mill that operates on them, punched cards for the program taken from Jacquard’s loom, and the conditional jump. Memory, processor and program are separated for the first time, the layout of the Hack computer a century and a half later.',
+   D('10.1007/978-3-642-61812-3_2'),
+   [('Babbage, Passages from the Life of a Philosopher (1864)', D('10.1017/CBO9781139103671'))]),
+ s('1822', 'Charles Babbage · the Difference Engine',
+   'A machine to compute and print mathematical tables by the method of differences, so that a polynomial is evaluated with additions alone. Babbage reported the plan in a letter to Humphry Davy and in the Philosophical Magazine.',
+   D('10.1080/14786442508628423')),
+ s('1703', 'Gottfried Wilhelm Leibniz · Explication de l’arithmétique binaire',
+   'Every number can be written with 0 and 1 alone, and arithmetic in base two needs only the simplest rules. The memoir appeared in the proceedings of the Paris Academy of Sciences.',
+   D('10.1002/phbl.19700260603')),
+ s('c. 100 BC', 'The Antikythera mechanism · read by Tony Freeth and colleagues in 2006',
+   'A geared bronze calculator from a shipwreck off Antikythera. Its trains of wheels compute the positions of the Sun and Moon, the phase of the Moon and eclipse cycles. Arithmetic is embodied in a mechanism, the oldest surviving instance.',
+   D('10.1038/nature05357')),
+ s('c. 250 BC', 'Archimedes · On the Equilibrium of Planes and The Sand-Reckoner',
+   'The law of the lever: magnitudes balance at distances inversely proportional to their weights. The balance becomes a theorem, proved from postulates. The Sand-Reckoner builds a system of orders of numbers large enough to count the grains of sand that would fill the universe. The balance with its two pans, at rest or tipped, is the symbol of this topic.',
+   D('10.1017/CBO9780511695124')),
+ s('c. 335 BC', 'Aristotle · Poetics',
+   'Aristotle names the device and criticises it: the resolution of a plot should arise from the plot itself, not from the machine (apo mēchanēs). Logic, in his Prior Analytics, is also where the line from syllogism to Boole’s algebra begins.',
+   D('10.4159/dlcl.aristotle-poetics.1995')),
+ s('431 BC', 'Euripides · Medea, at the Theatre of Dionysus in Athens',
+   'The source of this trail. At the end of the play Medea is lifted above the stage in the chariot of the Sun on the mēchanē, the theatre’s crane. A god, or a power like one, arrives by machine and settles what people could not: deus ex machina. Everything above it on this list is an attempt to put the machine inside the plot, so that the answer follows from rules anyone can check.',
+   D('10.1017/CBO9780511806223'),
+   [('Mastronarde, Actors on high: the skene roof, the crane and the gods in Attic drama (1990)', D('10.2307/25010931'))]),
 ]
 ntopic = {
  'title': 'NandtoTetris',
  'aliases': ['Nand to Tetris', 'nand2tetris', 'NAND', 'NAND gate', 'Sheffer stroke', 'Hack computer', 'The Elements of Computing Systems', 'Nisan', 'Schocken',
-             'computer architecture', 'from first principles', 'GPU', 'graphics processor', 'ADAPT', 'CGPU', 'gpgpu-sim', 'Index Manufacturing'],
- 'coverage': 'This trail follows one idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, ending at Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra. Charles Peirce had found the same fact in 1880 but did not publish it. The physical gate has its own trail, under Transistors.',
+             'computer architecture', 'from first principles', 'De Morgan', 'De Morgan\'s laws', 'Boole', 'Babbage', 'Charles Babbage', 'Analytical Engine', 'Difference Engine', 'Ada Lovelace', 'Lovelace', 'Leibniz', 'binary arithmetic', 'Antikythera', 'Archimedes', 'law of the lever', 'Aristotle', 'Euripides', 'deus ex machina', 'mechane', 'Libra', 'scales', 'balance', 'Justitia', 'GPU', 'graphics processor', 'ADAPT', 'CGPU', 'gpgpu-sim', 'Index Manufacturing'],
+ 'coverage': 'This trail follows one idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, through Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra (Charles Peirce had found it in 1880 but did not publish), Boole and De Morgan’s algebra of logic, Babbage’s engines, Leibniz’s binary arithmetic, the Antikythera gears and Archimedes’ balance. The source is the deus ex machina of Greek theatre, the god lowered by crane to settle what the plot could not. The symbol of the topic is a woman holding the scales: Libra, the balance, whose two pans are the first two-state device and whose equilibrium Archimedes made a theorem. The physical gate has its own trail, under Transistors.',
  'exhibits': [
    {'label': 'Open the NandtoTetris section', 'url': 'nandtotetris/index.html', 'note': 'One NAND gate to a GPU, with the engineering numbers and the simulator results.'},
    {'label': 'GPU theory index', 'url': 'nandtotetris/theory.html', 'note': 'The architecture papers, the ADAPT dataflow model and the CGPU layers.'},
@@ -70,7 +103,7 @@ ntopic = {
  ],
 }
 nexplain = {
- 'figure': 'stack',
+ 'figure': 'libra',
  'lead': 'One gate is enough. From NAND alone you can build every other gate, then a processor, then the software that runs on it.',
  'body': [
    'NAND outputs 0 only when both inputs are 1. Tie its two inputs together and it is NOT. Follow it with NOT and it is AND. Put NOT on both inputs and it is OR, by De Morgan’s law. Since AND, OR and NOT express every truth table, NAND does too. Sheffer proved this in 1913; the book’s chapter on algebraic systems explains how one operation can generate a whole algebra.',
@@ -81,22 +114,27 @@ nexplain = {
  'book': [
    ['XX', 'how one operation generates an algebraic system'],
    ['XIV', 'the logical design of a computing machine, from elements to arithmetic'],
-   ['I', 'abstraction as the step from one layer to the next'],
+   ['I', 'abstraction as the step from one layer to the next, and the Greek origin of proof'],
  ],
 }
 A['topics'] = [t for t in A['topics'] if t['title'] != 'NandtoTetris'] + [ntopic]
 if 'NandtoTetris' not in A['order']: A['order'].append('NandtoTetris')
 A['explain']['NandtoTetris'] = nexplain
-nd = [int(x['date']) for x in nsteps]; assert nd == sorted(nd, reverse=True), nd
+import re
+yr = lambda d: -int(re.findall(r'\d+', d)[0]) if 'BC' in d else int(re.findall(r'\d+', d)[0])
+nd = [yr(x['date']) for x in nsteps]; assert nd == sorted(nd, reverse=True), nd
 json.dump(A, open(OUT + 'data/additions.json', 'w'), ensure_ascii=False, indent=1)
 
-FIG2 = r"""  stack(c, w, h) { const L8 = ['NAND', 'gates', 'ALU · memory', 'CPU', 'assembler · VM', 'compiler · OS', 'Tetris', 'GPU'], n = L8.length, rh = (h - 40) / n, bw = Math.min(w * .62, 260), x0 = (w - bw) / 2;
-    L8.forEach((s, i) => { const y = h - 18 - (i + 1) * rh, last = i === n - 1, first = !i; c.fillStyle = first ? 'rgba(226,88,106,.28)' : last ? 'rgba(134,187,216,.22)' : `rgba(111,143,224,${.1 + i * .035})`; c.fillRect(x0 + (last ? 18 : 0), y + 2, bw - (last ? 36 : 0), rh - 4);
-      txt(c, s, w / 2, y + rh / 2 + 4, first ? RUBY : last ? STEEL : INK, 11, 'center'); });
-    txt(c, 'built upward ↑', 8, 14, DIM, 10, 'left');     txt(c, 'read downward ↓', w - 8, h - 4, DIM, 10, 'right'); },
+FIG2 = r"""  libra(c, w, h) { const cx = w * .5, hy = h * .2, k = Math.min(1, h / 270), hx = cx + 36 * k, by = h * .08 + 4, a = -.08, B = 86 * k;
+    const robe = [[cx - 15 * k, hy + 18 * k], [cx + 15 * k, hy + 18 * k], [cx + 44 * k, h - 30], [cx - 44 * k, h - 30]]; c.beginPath(); robe.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.closePath(); c.fillStyle = 'rgba(111,143,224,.22)'; c.fill(); L(c, robe, BRASS, 1.4, true);
+    L(c, [[cx - 15 * k, hy + 19 * k], [cx - 26 * k, hy + 52 * k], [cx - 22 * k, h * .6]], BRASS, 2); L(c, [[cx + 15 * k, hy + 19 * k], [hx, by + 22 * k]], BRASS, 2.2); L(c, [[hx, by + 22 * k], [hx, by]], INK, 1.6); L(c, [[cx, hy + 11 * k], [cx, hy + 18 * k]], BRASS, 2);
+    c.beginPath(); c.arc(cx, hy, 11 * k, 0, 7); c.fillStyle = '#0d141c'; c.fill(); c.strokeStyle = INK; c.lineWidth = 1.6; c.stroke(); L(c, [[cx - 12 * k, hy - 2], [cx + 12 * k, hy - 2]], STEEL, 2.4);
+    const e = s => [hx + s * B * Math.cos(a), by + s * B * Math.sin(a)]; L(c, [e(-1), e(1)], INK, 2.2); dot(c, hx, by, 3, INK);
+    for (const [s, lab, col] of [[-1, '0', STEEL], [1, '1', RUBY]]) { const [x, y] = e(s), py = y + 44 * k, r = 18 * k; L(c, [[x, y], [x - r, py]], DIM, 1); L(c, [[x, y], [x + r, py]], DIM, 1); c.beginPath(); c.arc(x, py, r, 0, Math.PI); c.strokeStyle = col; c.lineWidth = 2; c.stroke(); txt(c, lab, x, py + 13 * k, col, 13, 'center'); }
+    txt(c, 'weigh, do not decree', w / 2, h - 10, DIM, 10.5, 'center'); },
 """
 js = open(OUT + 'index.js').read()
-if 'stack(c, w, h)' not in js: js = js.replace('  // sda:fig-begin\n', FIG2 + '  // sda:fig-begin\n')
+if 'libra(c, w, h)' not in js: js = js.replace('  // sda:fig-begin\n', FIG2 + '  // sda:fig-begin\n')
 open(OUT + 'index.js', 'w').write(js)
 
 H = open(SRC + 'index.html').read()

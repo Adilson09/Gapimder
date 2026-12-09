@@ -1132,7 +1132,7 @@
     "circuit complexity",
     "Bell Labs"
    ],
-   "coverage": "This trail starts at the switch as an algebraic object, in Claude Shannon’s 1938 paper, and follows the physical switch that made the algebra fast: the point-contact and junction transistors at Bell Labs, the integrated circuit, the MOSFET, CMOS, the scaling rules of Moore and Dennard, and the FinFET and gate-all-around devices in today’s GPUs. It is read backwards. Each entry names what it needed from the entries beneath it, so reading down the list reduces a modern device to the smallest set of earlier results it depends on, the way reverse mathematics reduces a theorem to the axioms it needs. Shannon is the root chosen for this trail, not the beginning of the subject. Before him lie Boole’s algebra of logic (1854), Charles Peirce’s 1886 remark that logic could be done with electrical switches, Ferdinand Braun’s rectifying crystal contact (1874), Julius Lilienfeld’s field-effect patents (1925–1930) and Akira Nakashima’s switching theory, developed in Japan in the same years as Shannon’s. Patents are linked where the invention was first disclosed in a patent.",
+   "coverage": "This trail starts at the switch as an algebraic object, in Claude Shannon’s 1938 paper, and follows the physical switch that made the algebra fast: the point-contact and junction transistors at Bell Labs, the integrated circuit, the MOSFET, CMOS, the scaling rules of Moore and Dennard, and the FinFET and gate-all-around devices in today’s GPUs. It is read backwards. Each entry names what it needed from the entries beneath it, so reading down the list reduces a modern device to the smallest set of earlier results it depends on, the way reverse mathematics reduces a theorem to the axioms it needs. Shannon is the root chosen for this trail, not the beginning of the subject. Before him lie Boole’s algebra of logic (1854), Charles Peirce’s 1886 remark that logic could be done with electrical switches, Ferdinand Braun’s rectifying crystal contact (1874), Julius Lilienfeld’s field-effect patents (1925–1930) and Akira Nakashima’s switching theory, developed in Japan in the same years as Shannon’s. Patents are linked where the invention was first disclosed in a patent. The line before Shannon, from the deus ex machina through Archimedes, Babbage and De Morgan, is traced under NandtoTetris.",
    "exhibits": [
     {
      "label": "Nand to Tetris · every chip from one gate",
@@ -1549,6 +1549,28 @@
     "Schocken",
     "computer architecture",
     "from first principles",
+    "De Morgan",
+    "De Morgan's laws",
+    "Boole",
+    "Babbage",
+    "Charles Babbage",
+    "Analytical Engine",
+    "Difference Engine",
+    "Ada Lovelace",
+    "Lovelace",
+    "Leibniz",
+    "binary arithmetic",
+    "Antikythera",
+    "Archimedes",
+    "law of the lever",
+    "Aristotle",
+    "Euripides",
+    "deus ex machina",
+    "mechane",
+    "Libra",
+    "scales",
+    "balance",
+    "Justitia",
     "GPU",
     "graphics processor",
     "ADAPT",
@@ -1556,7 +1578,7 @@
     "gpgpu-sim",
     "Index Manufacturing"
    ],
-   "coverage": "This trail follows one idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, ending at Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra. Charles Peirce had found the same fact in 1880 but did not publish it. The physical gate has its own trail, under Transistors.",
+   "coverage": "This trail follows one idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, through Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra (Charles Peirce had found it in 1880 but did not publish), Boole and De Morgan’s algebra of logic, Babbage’s engines, Leibniz’s binary arithmetic, the Antikythera gears and Archimedes’ balance. The source is the deus ex machina of Greek theatre, the god lowered by crane to settle what the plot could not. The symbol of the topic is a woman holding the scales: Libra, the balance, whose two pans are the first two-state device and whose equilibrium Archimedes made a theorem. The physical gate has its own trail, under Transistors.",
    "exhibits": [
     {
      "label": "Open the NandtoTetris section",
@@ -1691,6 +1713,84 @@
      "who": "Henry Sheffer · Transactions of the American Mathematical Society",
      "claim": "A Set of Five Independent Postulates for Boolean Algebras shows that a single operation, “not both”, now written NAND and called the Sheffer stroke, is enough to define all of Boolean algebra. The first step of Nand to Tetris is this theorem.",
      "url": "https://doi.org/10.2307/1988701"
+    },
+    {
+     "date": "1854",
+     "who": "George Boole · An Investigation of the Laws of Thought",
+     "claim": "Logic becomes algebra. A class is a symbol x, “and” is multiplication, and x·x = x holds because the only numbers obeying it are 0 and 1. The two values Shannon later gave to a closed and an open contact are already here.",
+     "url": "https://doi.org/10.5962/bhl.title.29413",
+     "alsoRead": [
+      {
+       "label": "Cambridge reissue",
+       "url": "https://doi.org/10.1017/CBO9780511693090"
+      }
+     ]
+    },
+    {
+     "date": "1847",
+     "who": "Augustus De Morgan · Formal Logic, or the Calculus of Inference",
+     "claim": "De Morgan states the laws that carry his name: the negation of “x and y” is “not x or not y”, and the negation of “x or y” is “not x and not y”. They are why NAND alone gives OR, and why CMOS can build the pull-up network as the dual of the pull-down. Boole’s Mathematical Analysis of Logic appeared the same year.",
+     "url": "https://doi.org/10.1017/CBO9781107280991"
+    },
+    {
+     "date": "1843",
+     "who": "Ada Lovelace · notes to Menabrea’s Sketch of the Analytical Engine",
+     "claim": "Lovelace’s notes give a full program for the Engine, computing Bernoulli numbers, and say the machine could act on any symbols whose relations can be expressed, music included. It is the first statement that a calculating machine is a general symbol machine.",
+     "url": "https://doi.org/10.1145/2809523.2809528"
+    },
+    {
+     "date": "1837",
+     "who": "Charles Babbage · On the Mathematical Powers of the Calculating Engine",
+     "claim": "The Analytical Engine: a store for numbers, a mill that operates on them, punched cards for the program taken from Jacquard’s loom, and the conditional jump. Memory, processor and program are separated for the first time, the layout of the Hack computer a century and a half later.",
+     "url": "https://doi.org/10.1007/978-3-642-61812-3_2",
+     "alsoRead": [
+      {
+       "label": "Babbage, Passages from the Life of a Philosopher (1864)",
+       "url": "https://doi.org/10.1017/CBO9781139103671"
+      }
+     ]
+    },
+    {
+     "date": "1822",
+     "who": "Charles Babbage · the Difference Engine",
+     "claim": "A machine to compute and print mathematical tables by the method of differences, so that a polynomial is evaluated with additions alone. Babbage reported the plan in a letter to Humphry Davy and in the Philosophical Magazine.",
+     "url": "https://doi.org/10.1080/14786442508628423"
+    },
+    {
+     "date": "1703",
+     "who": "Gottfried Wilhelm Leibniz · Explication de l’arithmétique binaire",
+     "claim": "Every number can be written with 0 and 1 alone, and arithmetic in base two needs only the simplest rules. The memoir appeared in the proceedings of the Paris Academy of Sciences.",
+     "url": "https://doi.org/10.1002/phbl.19700260603"
+    },
+    {
+     "date": "c. 100 BC",
+     "who": "The Antikythera mechanism · read by Tony Freeth and colleagues in 2006",
+     "claim": "A geared bronze calculator from a shipwreck off Antikythera. Its trains of wheels compute the positions of the Sun and Moon, the phase of the Moon and eclipse cycles. Arithmetic is embodied in a mechanism, the oldest surviving instance.",
+     "url": "https://doi.org/10.1038/nature05357"
+    },
+    {
+     "date": "c. 250 BC",
+     "who": "Archimedes · On the Equilibrium of Planes and The Sand-Reckoner",
+     "claim": "The law of the lever: magnitudes balance at distances inversely proportional to their weights. The balance becomes a theorem, proved from postulates. The Sand-Reckoner builds a system of orders of numbers large enough to count the grains of sand that would fill the universe. The balance with its two pans, at rest or tipped, is the symbol of this topic.",
+     "url": "https://doi.org/10.1017/CBO9780511695124"
+    },
+    {
+     "date": "c. 335 BC",
+     "who": "Aristotle · Poetics",
+     "claim": "Aristotle names the device and criticises it: the resolution of a plot should arise from the plot itself, not from the machine (apo mēchanēs). Logic, in his Prior Analytics, is also where the line from syllogism to Boole’s algebra begins.",
+     "url": "https://doi.org/10.4159/dlcl.aristotle-poetics.1995"
+    },
+    {
+     "date": "431 BC",
+     "who": "Euripides · Medea, at the Theatre of Dionysus in Athens",
+     "claim": "The source of this trail. At the end of the play Medea is lifted above the stage in the chariot of the Sun on the mēchanē, the theatre’s crane. A god, or a power like one, arrives by machine and settles what people could not: deus ex machina. Everything above it on this list is an attempt to put the machine inside the plot, so that the answer follows from rules anyone can check.",
+     "url": "https://doi.org/10.1017/CBO9780511806223",
+     "alsoRead": [
+      {
+       "label": "Mastronarde, Actors on high: the skene roof, the crane and the gods in Attic drama (1990)",
+       "url": "https://doi.org/10.2307/25010931"
+      }
+     ]
     }
    ],
    "readings": [
@@ -2091,7 +2191,7 @@
    ]
   },
   "NandtoTetris": {
-   "figure": "stack",
+   "figure": "libra",
    "lead": "One gate is enough. From NAND alone you can build every other gate, then a processor, then the software that runs on it.",
    "body": [
     "NAND outputs 0 only when both inputs are 1. Tie its two inputs together and it is NOT. Follow it with NOT and it is AND. Put NOT on both inputs and it is OR, by De Morgan’s law. Since AND, OR and NOT express every truth table, NAND does too. Sheffer proved this in 1913; the book’s chapter on algebraic systems explains how one operation can generate a whole algebra.",
@@ -2110,7 +2210,7 @@
     ],
     [
      "I",
-     "abstraction as the step from one layer to the next"
+     "abstraction as the step from one layer to the next, and the Greek origin of proof"
     ]
    ]
   }

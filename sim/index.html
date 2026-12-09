@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Particle Car Driving Sim</title>
-<meta name="claude:search" content="A browser driving simulator for an SUV that was rebuilt in Blender from particles, with the original concept model to compare. Drive laps of a kerbed circuit, knock over cones, drift with the handbrake and switch between chase, cockpit, orbit and top cameras. A second tab holds a three-year cloud infrastructure pro forma with live, editable formulas. Like a small racing game or car configurator.">
+<meta name="claude:search" content="A browser driving simulator for an SUV that was rebuilt in Blender from particles, with the original concept model to compare. Drive laps of a kerbed circuit, knock over cones, drift with the handbrake and switch between chase, cockpit, orbit and top cameras. Like a small racing game or car configurator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -12,18 +12,16 @@
    IDEA: the pit-wall monitor: live car on circuit, timing tower, telemetry strip
    PICTURE: the 3D circuit and car fill the first screen; HUD sits on it like broadcast graphics
    COLOUR and TYPE: asphalt charcoal, signal orange #ff5a1f accent, white; Barlow Condensed figures, Inter text
-   LAYOUT: thin header with tabs, full-bleed canvas, info band below; pro forma is a clean ledger */
+   LAYOUT: thin header, full-bleed canvas, info band below */
 :root{color-scheme:light dark;--bg:light-dark(#f4f4f2,#121416);--ink:light-dark(#15181b,#eef0f2);--mut:light-dark(#5c636b,#9aa3ad);--line:light-dark(#d9dbdd,#2a2f34);--card:light-dark(#fff,#1a1d21);--acc:#ff5a1f;--hud:rgba(14,16,18,.78)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;padding:10px max(3vw,14px);border-bottom:1px solid var(--line)}
 h1{font:700 26px/1.05 "Barlow Condensed",sans-serif;margin:0;letter-spacing:.2px}
-nav{display:flex;gap:6px;margin-left:auto}
 button,.seg button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-button[aria-pressed=true],nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
-nav a{font:600 14px Inter;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:8px;color:var(--ink);text-decoration:none;border:1px solid var(--line)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
 #stage{position:relative;height:min(78vh,780px);min-height:420px;background:#0d0f11;overflow:hidden;touch-action:none}
 #stage canvas{display:block;width:100%;height:100%}
 .hud{position:absolute;color:#fff;background:var(--hud);border-radius:10px;padding:8px 12px;font:500 15px "Barlow Condensed",sans-serif;pointer-events:none}
@@ -49,25 +47,14 @@ nav a{font:600 14px Inter;display:inline-flex;align-items:center;min-height:44px
 .card h3{font:700 22px/1.1 "Barlow Condensed";margin:0 0 6px}
 kbd{font:600 13px Inter;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card)}
 .mut{color:var(--mut);font-size:14px}
-h2{font:700 clamp(30px,4vw,44px)/1.05 "Barlow Condensed";margin:0 0 6px;text-wrap:balance}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;white-space:normal}
-tr.tot td{font-weight:600;border-top:2px solid var(--ink)}
-td input{width:9.5em;font:16px Inter;text-align:right;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-.scroll{overflow-x:auto}
-.bars{display:grid;gap:10px}.bars .r{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center}
-.bars .t{position:relative;height:22px;background:light-dark(#ececea,#22262b);border-radius:4px}.bars .t i{position:absolute;top:0;bottom:0;border-radius:4px}
-.kpi{font:700 clamp(30px,4vw,46px)/1 "Barlow Condensed";font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
-@media(max-width:600px){h1{font-size:22px}#speed b{font-size:46px}#map{display:none}#tower{font-size:14px}table{font-size:13px}}
+@media(max-width:600px){h1{font-size:22px}#speed b{font-size:46px}#map{display:none}#tower{font-size:14px}}
 </style>
 </head>
 <body>
 <header>
   <h1>Particle Car Driving Sim</h1>
-  <nav><a href="#drive" id="t-drive">Drive</a><a href="#proforma" id="t-pro">Pro forma</a></nav>
-</header>
+  </header>
 
 <main id="v-drive">
   <div id="stage">
@@ -100,50 +87,8 @@ td input{width:9.5em;font:16px Inter;text-align:right;padding:6px 8px;border:1px
   </section>
 </main>
 
-<main id="v-pro" hidden>
-  <section class="band">
-    <h2>Global hyperscale AI cloud: 3-year pro forma</h2>
-    <p class="mut">From cloud_infrastructure_proforma.xlsx, with the workbook's formulas recomputed live. Edit any blue-bordered input.</p>
-    <div class="grid" style="margin:18px 0">
-      <div class="card"><div class="mut">Initial CapEx</div><div class="kpi" id="k-capex"></div></div>
-      <div class="card"><div class="mut">3-year EBITDA</div><div class="kpi" id="k-ebitda"></div></div>
-      <div class="card"><div class="mut">3-year operating income</div><div class="kpi" id="k-ebit"></div></div>
-    </div>
-    <div class="card" style="margin-bottom:18px"><h3>EBITDA and operating income by year</h3><div class="bars" id="bars"></div><p class="mut" style="margin:8px 0 0">Bars share one scale. Orange: EBITDA. Dark: operating income after depreciation (CapEx ÷ 3).</p></div>
-    <div class="card scroll" style="margin-bottom:18px"><h3>Initial capital expenditure</h3><table id="capex"></table></div>
-    <div class="card scroll"><h3>Operating pro forma</h3><table id="ops"></table></div>
-  </section>
-</main>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script>
-{ // ---------- routing + pro forma (plain script: works even if WebGL fails) ----------
-  const route=()=>{const pro=location.hash==='#proforma';document.getElementById('v-drive').hidden=pro;document.getElementById('v-pro').hidden=!pro;
-    document.getElementById('t-drive').toggleAttribute('aria-current',!pro);document.getElementById('t-pro').toggleAttribute('aria-current',pro);
-    if(!pro)document.getElementById('t-drive').setAttribute('aria-current','page');else document.getElementById('t-pro').setAttribute('aria-current','page');
-    window.dispatchEvent(new Event('simresize'));};
-  addEventListener('hashchange',route);route();
-  const capex=[['Compute Nodes (NVIDIA GB200 NVL72 Racks)',455,4000000],['InfiniBand/Ultra Ethernet Networking Infrastructure',1,150000000],['Tier-III Data Center Facility (120MW Shell, Power & CDUs)',1,850000000],['Storage Tier (NVMe-oF Distributed Parallel File System)',1,100000000]];
-  const rev=[1097957376,1262650982,1452048630];
-  const opex=[['Power & Utilities Cost (120MW @ 1.2 PUE, $0.07/kWh)',[88300800,90950000,93678000]],['Data Center Engineering & Operational Staff',[40000000,42000000,44100000]],['Network & Hardware Maintenance Agreements',[30000000,31500000,33075000]],['Facility Insurance, Taxes & Security',[50000000,51500000,53045000]]];
-  const $=id=>document.getElementById(id);
-  const fm=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString('en-US',{maximumFractionDigits:0});
-  const fb=v=>(v<0?'−$':'$')+(Math.abs(v)/1e9).toFixed(2)+'B';
-  const inp=(id,v)=>`<input id="${id}" inputmode="numeric" value="${v}" aria-label="${id}" style="border-color:#3b82f6">`;
-  $('capex').innerHTML='<tr><th>Component</th><th>Unit qty</th><th>Cost per unit ($)</th><th>Total cost ($)</th></tr>'+capex.map((r,i)=>`<tr><td>${r[0]}</td><td>${inp('q'+i,r[1])}</td><td>${inp('c'+i,r[2])}</td><td id="ct${i}"></td></tr>`).join('')+'<tr class="tot"><td>Total initial CapEx</td><td></td><td></td><td id="ctot"></td></tr>';
-  const yr=[0,1,2];
-  $('ops').innerHTML='<tr><th>Financial metric</th><th>Year 1</th><th>Year 2</th><th>Year 3</th></tr>'+`<tr><td>Gross revenue (AI infrastructure compute rental)</td>${yr.map(y=>`<td>${inp('r'+y,rev[y])}</td>`).join('')}</tr>`+
-   '<tr><td colspan="4"><b>Operating expenses</b></td></tr>'+opex.map((r,i)=>`<tr><td>${r[0]}</td>${yr.map(y=>`<td>${inp('o'+i+y,r[1][y])}</td>`).join('')}</tr>`).join('')+
-   ['Total OpEx','EBITDA','Depreciation & amortization (3-year hardware cycle)','Operating income (EBIT)'].map((l,k)=>`<tr class="${k%2?'tot':''}"><td>${l}</td>${yr.map(y=>`<td id="x${k}${y}"></td>`).join('')}</tr>`).join('');
-  const num=id=>+String($(id).value).replace(/[^0-9.\-]/g,'')||0;
-  const calc=()=>{let tot=0;capex.forEach((r,i)=>{const t=num('q'+i)*num('c'+i);tot+=t;$('ct'+i).textContent=fm(t)});$('ctot').textContent=fm(tot);
-    let se=0,sb=0;const rows=yr.map(y=>{const ox=opex.reduce((s,r,i)=>s+num('o'+i+y),0),e=num('r'+y)-ox,d=tot/3,b=e-d;[ox,e,d,b].forEach((v,k)=>$('x'+k+y).textContent=fm(v));se+=e;sb+=b;return[e,b]});
-    $('k-capex').textContent=fb(tot);$('k-ebitda').textContent=fb(se);$('k-ebit').textContent=fb(sb);
-    const mx=Math.max(...rows.flat().map(Math.abs))||1,mn=Math.min(0,...rows.flat()),z=-mn/(mx-mn)*100,sc=v=>Math.abs(v)/(mx-mn)*100;
-    $('bars').innerHTML=rows.map((r,y)=>r.map((v,k)=>`<div class="r"><span class="mut">Year ${y+1}${k?' EBIT':''}</span><div class="t" title="${fm(v)}"><i style="left:${v<0?z-sc(v):z}%;width:${sc(v)}%;background:${k?'light-dark(#2b3138,#c9ced3)':'#ff5a1f'}"></i></div></div>`).join('')).join('');};
-  document.getElementById('v-pro').addEventListener('input',calc);calc();
-}
-</script>
 <script type="module">
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
@@ -213,7 +158,7 @@ async function loadCar(key){$('load').hidden=false;try{if(!cache[key])cache[key]
 const S={x:0,z:0,h:0,vx:0,vy:0,r:0,steer:0,spin:0,idx:0,lap:0,t0:null,last:null,best:null,half:false,hits:0,pitch:0,roll:0,ax:0,ay:0};
 const reset=()=>{const k=S.idx;Object.assign(S,{x:P[k].x,z:P[k].z,h:Math.atan2(T[k].x,T[k].z),vx:0,vy:0,r:0,steer:0})};
 const keys={};const map={KeyW:'gas',ArrowUp:'gas',KeyS:'brake',ArrowDown:'brake',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'hb'};
-addEventListener('keydown',e=>{if(location.hash==='#proforma'||e.target.tagName==='INPUT')return;if(map[e.code]){keys[map[e.code]]=1;e.preventDefault()}if(e.code==='KeyR')reset();if(e.code==='KeyC')cycleCam();startAudio()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(map[e.code]){keys[map[e.code]]=1;e.preventDefault()}if(e.code==='KeyR')reset();if(e.code==='KeyC')cycleCam();startAudio()});
 addEventListener('keyup',e=>{if(map[e.code])keys[map[e.code]]=0});
 document.querySelectorAll('#touch button').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{keys[k]=1;b.setPointerCapture(e.pointerId);startAudio()});['pointerup','pointercancel'].forEach(t=>b.addEventListener(t,()=>keys[k]=0))});
 const M=2200,IZ=3600,A=1.46,B=1.46,CF=95000,CR=105000,G=9.81;
@@ -261,9 +206,9 @@ function drawMap(){mm.clearRect(0,0,300,300);mm.lineWidth=10;mm.strokeStyle='#6b
 // ---------- loop ----------
 const fmt=t=>t===null?'–':`${Math.floor(t/60)}:${(t%60).toFixed(2).padStart(5,'0')}`;
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(stage);addEventListener('simresize',resize);
+new ResizeObserver(resize).observe(stage);
 let last=performance.now(),mapT=0;reset();
-R.setAnimationLoop(now=>{let dt=Math.min(0.05,(now-last)/1000);last=now;if(location.hash==='#proforma')return;
+R.setAnimationLoop(now=>{let dt=Math.min(0.05,(now-last)/1000);last=now;
  const n=Math.ceil(dt/(1/240));for(let i=0;i<n;i++)step(dt/n);
  carRoot.position.set(S.x,0,S.z);carRoot.rotation.y=S.h;
  S.pitch+=((-S.ax*0.0045)-S.pitch)*Math.min(1,6*dt);S.roll+=((S.ay*0.006)-S.roll)*Math.min(1,6*dt);

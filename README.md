@@ -11,7 +11,7 @@ This project builds a complete SUV in **Blender 5.3** from the *Grand Cherokeeâ€
 
 ![convergence](output/renders/Particle_Convergence.png)
 
-**Drive it:** `sim/index.html` is a browser driving simulator, also published as a Claude artifact. It has both cars (the particle-built one and the original concept), a kerbed circuit, cones, lap timing and four cameras, plus a tab with the cloud-infrastructure pro forma. **Rebuild it:** one command, `tools/build_car.py --profile preview|standard|detailed`. The rules behind every stage are in [HEURISTICS.md](HEURISTICS.md), and the repo's Claude Code skill `particle-car` (`.claude/skills/particle-car/`) runs it all.
+**Drive it:** `sim/index.html` is a browser driving simulator, also published as a Claude artifact. It has both cars (the particle-built one and the original concept), a kerbed circuit, cones lap timing and four cameras. **Rebuild it:** one command, `tools/build_car.py --profile preview|standard|detailed`. The rules behind every stage are in [HEURISTICS.md](HEURISTICS.md), and the repo's Claude Code skill `particle-car` (`.claude/skills/particle-car/`) runs it all.
 
 ## Deliverables (`output/`)
 
@@ -104,7 +104,6 @@ $PY blender/sim_export.py                                  # game-ready GLBs for
 - **Cars.** `sim_export.py` flattens a car into one merged body and four wheels pivoted at their hubs, in a common frame. On the particle car the skin is decimated to 8 % and the polish bevels are left off, giving 546k triangles in 13 MB. The original concept GLB is loaded unchanged. The page finds wheels by name and infers which way a car faces from the wheel positions, so any GLB with `Wheel_FL`-style nodes drops in.
 - **Physics.** A dynamic bicycle model at 240 Hz: 2,200 kg, 2.91 m wheelbase, 220 kW, linear tyre slip with friction limits. Grass grip is 0.5 against 1.0 on tarmac, and the handbrake lowers rear grip for drifts. Below 2.5 m/s it switches to a kinematic model, where slip angles are undefined. The body pitches and rolls with acceleration.
 - **Track.** A closed Catmull-Rom circuit, 14 m wide, with kerbs, a start gantry and 27 cones that can be knocked over. Lap timing with a halfway checkpoint, a minimap, and chase, cockpit, orbit and top cameras. Touch pedals appear on phones.
-- **Pro forma tab** (`#proforma`). `cloud_infrastructure_proforma.xlsx` with its formulas recomputed live (CapEx totals, OpEx, EBITDA, depreciation = CapEx Ã· 3, EBIT). Every input can be edited.
 
 Tunables (environment variables): `CAR_VOXEL` (target voxel, default 0.010 m), `CAR_N0` (seed particles), `CAR_MOL_FRAMES`, `CAR_SURF_SPACING`, `CAR_SKIN_VOXEL`, `CAR_SKIN_MEAN`, `CAR_SKIN_FILLET` and `CAR_SAMPLES`.
 

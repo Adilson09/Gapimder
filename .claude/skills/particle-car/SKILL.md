@@ -11,7 +11,7 @@ changing any stage; every rule there came from a failed or improved build.
 ## 0. Environment (once per machine, ~3 min)
 
 ```bash
-python3 -m venv $VENV && $VENV/bin/pip install bpy==5.3.0 numpy scipy scikit-image numba openpyxl
+python3 -m venv $VENV && $VENV/bin/pip install bpy==5.3.0 numpy scipy scikit-image numba
 export PY=$VENV/bin/python BLENDER_USER_SCRIPTS=$PWD/work/blender_scripts
 PY=$PY tools/fetch_addons.sh "$BLENDER_USER_SCRIPTS"     # 12 add-ons, Rigacar patched, Molecular+ core built
 export CAR_SOURCE_BLEND=/path/Grand_Cherokee_Inspired_Neural_Concept.blend
@@ -46,8 +46,7 @@ $PY blender/sim_export.py                           # <out>/sim/particle_car.glb
 $PY blender/sim_export.py --blend <out>/Particle_Car.blend --out <out>/sim/x.glb --skin-ratio 0.08
 ```
 
-The simulator is `sim/index.html` (three.js, bicycle-model physics, laps, cones, 4 cameras,
-pro-forma tab). It finds wheels by name (`wheel_FL`, `Wheel_FL`, `Wheel.Ft.L`) and infers each
+The simulator is `sim/index.html` (three.js, bicycle-model physics, laps, cones, 4 cameras). It finds wheels by name (`wheel_FL`, `Wheel_FL`, `Wheel.Ft.L`) and infers each
 car's facing from the wheel positions, so **any** car exported by `sim_export.py`, or any GLB
 with those wheel nodes, drops in by adding one entry to `CARS`.
 

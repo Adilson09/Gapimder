@@ -483,3 +483,13 @@ if 'common-laws/index.html' not in H:
     assert 'common-laws/index.html' in H
     open(OUT + 'index.html', 'w').write(H)
 print('records', len(ledger), 'subjects', len(S), 'principles', len(PRINCIPLES))
+
+# A topic named in the address (#t-… or ?topic=) is opened and scrolled into view.
+J = open(OUT + 'index.js').read()
+old_boot = "  trace(fromAddress() || library[0].title, true);"
+old_hash = "if (q && norm(q) !== norm($('query').value)) trace(q, true); });"
+if old_boot in J:
+    J = J.replace(old_boot, "  { const asked = fromAddress(); trace(asked || library[0].title, !asked); }", 1)
+    J = J.replace(old_hash, "if (q && norm(q) !== norm($('query').value)) trace(q); });", 1)
+    assert 'const asked = fromAddress()' in J and 'trace(q); });' in J
+    open(OUT + 'index.js', 'w').write(J)

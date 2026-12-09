@@ -58,7 +58,7 @@ Base **RV32IMF** (F used for FP32 compare/convert only) + Vortex SIMT extensions
 
 | Custom op | Semantics |
 |---|---|
-| `fma.bf16 rd, rs1, rs2, rs3` | rd(FP32) = rs1[15:0](BF16) × rs2[15:0](BF16) + rs3(FP32), one rounding |
+| `fma.bf16 rd, rs1, rs2, rs3` | rd(FP32) = rs1[15:0] (BF16) × rs2[15:0] (BF16) + rs3(FP32), one rounding |
 | `mm.issue rs1, rs2` | enqueue 4 × 4 BF16 tile pair to the pair's matrix unit |
 | `mm.read rd, idx` | read FP32 accumulator element |
 | `rt.box rd, rs1` / `rt.tri rd, rs1` | submit ray/node record at LDS address rs1 to the pair's intersection pipe; rd ← hit mask/t |

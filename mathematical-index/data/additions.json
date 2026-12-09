@@ -18,7 +18,9 @@
   "Algorithmic Finance",
   "Scientific management",
   "Film production: story boarding and cinematography",
-  "Value chain and the accounting cycle"
+  "Value chain and the accounting cycle",
+  "Transistors",
+  "NandtoTetris"
  ],
  "book": {
   "title": "Mathematics: Its Content, Methods and Meaning",
@@ -1183,6 +1185,710 @@
      "url": "https://www.jstor.org/stable/247421"
     }
    ]
+  },
+  {
+   "title": "Transistors",
+   "aliases": [
+    "transistor",
+    "transistors",
+    "MOSFET",
+    "CMOS",
+    "FinFET",
+    "gate-all-around",
+    "nanosheet",
+    "integrated circuit",
+    "switching circuits",
+    "switching algebra",
+    "Boolean algebra",
+    "logic gates",
+    "Claude Shannon",
+    "Shannon",
+    "Bardeen",
+    "Brattain",
+    "Shockley",
+    "Kilby",
+    "Noyce",
+    "Kahng",
+    "Atalla",
+    "Moore's law",
+    "Dennard scaling",
+    "semiconductor",
+    "VLSI",
+    "dark silicon",
+    "circuit complexity",
+    "Bell Labs"
+   ],
+   "coverage": "This trail starts at the switch as an algebraic object, in Claude Shannon’s 1938 paper, and follows the physical switch that made the algebra fast: the point-contact and junction transistors at Bell Labs, the integrated circuit, the MOSFET, CMOS, the scaling rules of Moore and Dennard, and the FinFET and gate-all-around devices in today’s GPUs. It is read backwards. Each entry names what it needed from the entries beneath it, so reading down the list reduces a modern device to the smallest set of earlier results it depends on, the way reverse mathematics reduces a theorem to the axioms it needs. Shannon is the root chosen for this trail, not the beginning of the subject. Before him lie Boole’s algebra of logic (1854), Charles Peirce’s 1886 remark that logic could be done with electrical switches, Ferdinand Braun’s rectifying crystal contact (1874), Julius Lilienfeld’s field-effect patents (1925–1930) and Akira Nakashima’s switching theory, developed in Japan in the same years as Shannon’s. Patents are linked where the invention was first disclosed in a patent. The line before Shannon, from the deus ex machina through Archimedes, Babbage and De Morgan, is traced under NandtoTetris.",
+   "exhibits": [
+    {
+     "label": "Nand to Tetris · every chip from one gate",
+     "url": "nandtotetris/index.html#nand",
+     "note": "Build NOT, AND, OR and the rest from NAND, the gate CMOS makes with four transistors."
+    },
+    {
+     "label": "Gates and the engineering of a GPU",
+     "url": "nandtotetris/index.html#gates",
+     "note": "From the gate to the processor, with the figures for transistor count, die area and yield."
+    },
+    {
+     "label": "GPU theory · the ADAPT and CGPU lineage",
+     "url": "nandtotetris/theory.html",
+     "note": "The architecture papers that put billions of these switches to work in parallel."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2020",
+     "who": "Charles Leiserson, Neil Thompson and colleagues · Science",
+     "claim": "There’s Plenty of Room at the Top argues that once transistors stop getting cheaper, speed must come from software, algorithms and hardware architecture. It turns the question of the trail around: not what the switch can do, but how well the switches already made are used.",
+     "url": "https://doi.org/10.1126/science.aam9744"
+    },
+    {
+     "date": "2018",
+     "who": "Julien Ryckaert and colleagues · imec, VLSI Symposium",
+     "claim": "The complementary FET stacks the n-type and p-type transistor on top of each other, so a CMOS pair takes the footprint of one device. It needs the stacked nanosheet below it and the CMOS pairing of 1963.",
+     "url": "https://doi.org/10.1109/VLSIT.2018.8510618"
+    },
+    {
+     "date": "2017",
+     "who": "Nicolas Loubet and colleagues · IBM, VLSI Symposium",
+     "claim": "Stacked nanosheets wrap the gate around the channel on all four sides, the gate-all-around transistor that followed the FinFET into production. Full control of the channel is the answer to the leakage that ended Dennard scaling.",
+     "url": "https://doi.org/10.23919/VLSIT.2017.7998183",
+     "alsoRead": [
+      {
+       "label": "Theis & Wong, The End of Moore’s Law (2017)",
+       "url": "https://doi.org/10.1109/MCSE.2017.29"
+      }
+     ]
+    },
+    {
+     "date": "2012",
+     "who": "Kelin Kuhn · Intel, IEEE Transactions on Electron Devices",
+     "claim": "Considerations for Ultimate CMOS Scaling lists what is left to shrink and what resists shrinking: gate leakage, variability from a countable number of dopant atoms, contact resistance, and the wires.",
+     "url": "https://doi.org/10.1109/TED.2012.2193129"
+    },
+    {
+     "date": "2011",
+     "who": "Hadi Esmaeilzadeh and colleagues · ISCA",
+     "claim": "Dark Silicon and the End of Multicore Scaling computes that, with voltage no longer falling, much of a chip must stay switched off at any moment for power to stay within limits. This is the arithmetic behind specialised accelerators such as GPUs.",
+     "url": "https://doi.org/10.1145/2000064.2000108"
+    },
+    {
+     "date": "2011",
+     "who": "Branimir Radisavljevic, Andras Kis and colleagues · Nature Nanotechnology",
+     "claim": "Single-layer MoS₂ transistors show a working switch whose channel is three atoms thick. Two-dimensional semiconductors are one candidate for the channel after silicon.",
+     "url": "https://doi.org/10.1038/nnano.2010.279",
+     "alsoRead": [
+      {
+       "label": "Ionescu & Riel, tunnel FETs (2011)",
+       "url": "https://doi.org/10.1038/nature10679"
+      },
+      {
+       "label": "Ferain, Pawlak & Colinge, multigate transistors (2011)",
+       "url": "https://doi.org/10.1038/nature10676"
+      }
+     ]
+    },
+    {
+     "date": "2007",
+     "who": "Kaizad Mistry and colleagues · Intel, IEDM",
+     "claim": "A 45 nm technology with high-k dielectric and metal gate replaces the silicon dioxide that Atalla grew in 1959. The oxide had become a few atoms thick and electrons tunnelled through it.",
+     "url": "https://doi.org/10.1109/IEDM.2007.4418914",
+     "alsoRead": [
+      {
+       "label": "Bohr, 30-year retrospective on Dennard scaling (2007)",
+       "url": "https://doi.org/10.1109/N-SSC.2007.4785534"
+      }
+     ]
+    },
+    {
+     "date": "2004",
+     "who": "Scott Thompson and colleagues · Intel, IEEE Transactions on Electron Devices",
+     "claim": "A 90 nm logic technology uses strained silicon: stretching or squeezing the crystal makes carriers move faster. When geometry alone stopped paying, the material itself was engineered.",
+     "url": "https://doi.org/10.1109/TED.2004.836648"
+    },
+    {
+     "date": "2001",
+     "who": "David Frank, Robert Dennard, Edward Nowak, Paul Solomon, Yuan Taur and H.-S. Philip Wong · Proceedings of the IEEE",
+     "claim": "Device Scaling Limits of Si MOSFETs measures how far the 1974 scaling rules still hold and where tunnelling, thermal voltage and atomic graininess break them.",
+     "url": "https://doi.org/10.1109/5.915374"
+    },
+    {
+     "date": "2000",
+     "who": "Digh Hisamoto, Chenming Hu and colleagues · IEEE Transactions on Electron Devices",
+     "claim": "FinFET: a self-aligned double-gate MOSFET scalable to 20 nm. The channel becomes a vertical fin gated from both sides, the device that carried logic from 22 nm to 3 nm. It descends from Hisamoto’s DELTA transistor of 1989.",
+     "url": "https://doi.org/10.1109/16.887014",
+     "alsoRead": [
+      {
+       "label": "Hisamoto et al., DELTA (IEDM 1989)",
+       "url": "https://doi.org/10.1109/IEDM.1989.74182"
+      }
+     ]
+    },
+    {
+     "date": "1990",
+     "who": "Carver Mead · Proceedings of the IEEE",
+     "claim": "Neuromorphic Electronic Systems uses transistors below threshold, where current is exponential in voltage, to compute the way nerve cells do. The same physics that leaks in a digital switch becomes the computation.",
+     "url": "https://doi.org/10.1109/5.58356"
+    },
+    {
+     "date": "1988",
+     "who": "Chih-Tang Sah · Proceedings of the IEEE",
+     "claim": "Evolution of the MOS Transistor, from Conception to VLSI, is a participant’s history of the field-effect line, from Lilienfeld’s patents through Kahng and Atalla to very-large-scale integration.",
+     "url": "https://doi.org/10.1109/5.16328"
+    },
+    {
+     "date": "1987",
+     "who": "Bing Sheu, Donald Scharfetter, Ping-Keung Ko and Min-Chie Jeng · IEEE Journal of Solid-State Circuits",
+     "claim": "BSIM, the Berkeley short-channel IGFET model, gives circuit simulators equations for a transistor too short for the textbook square law. Every chip since is designed against a model in this family.",
+     "url": "https://doi.org/10.1109/JSSC.1987.1052773"
+    },
+    {
+     "date": "1980",
+     "who": "Carver Mead and Lynn Conway · Addison-Wesley",
+     "claim": "Introduction to VLSI Systems separates design from fabrication with simple geometric rules in units of λ, so that a programmer can lay out a chip. Scaling rules make the design portable from one process to the next.",
+     "url": ""
+    },
+    {
+     "date": "1976",
+     "who": "Dawon Kahng, Jack Kilby and William Shockley · IEEE Transactions on Electron Devices, bicentennial issue",
+     "claim": "Three inventors write their own histories: Kahng on the MOS transistor, Kilby on the integrated circuit, Shockley on the path to the junction transistor. Primary testimony, to be read against the papers below.",
+     "url": "https://doi.org/10.1109/T-ED.1976.18468",
+     "alsoRead": [
+      {
+       "label": "Kilby, Invention of the integrated circuit",
+       "url": "https://doi.org/10.1109/T-ED.1976.18467"
+      },
+      {
+       "label": "Shockley, The path to the conception of the junction transistor",
+       "url": "https://doi.org/10.1109/T-ED.1976.18463"
+      }
+     ]
+    },
+    {
+     "date": "1975",
+     "who": "Gordon Moore · IEDM · and Robert Keyes · Proceedings of the IEEE",
+     "claim": "Moore revises his forecast to a doubling every two years and splits the gain into smaller features, larger dies and cleverer layout. Keyes asks what physics will finally stop the switch: heat, noise and the energy of a single transition.",
+     "url": "https://doi.org/10.1109/N-SSC.2006.4804410",
+     "alsoRead": [
+      {
+       "label": "Keyes, Physical limits in digital electronics",
+       "url": "https://doi.org/10.1109/PROC.1975.9825"
+      }
+     ]
+    },
+    {
+     "date": "1974",
+     "who": "Robert Dennard, Fritz Gaensslen, Hwa-Nien Yu, V. Leo Rideout, Ernest Bassous and Andre LeBlanc · IEEE JSSC",
+     "claim": "Design of ion-implanted MOSFETs with very small physical dimensions. Shrink every length and the voltage by a factor κ and raise the doping by κ: the transistor is κ times faster, uses κ² less power, and power per area stays constant. This rule is what made Moore’s doubling free, until voltage could fall no further.",
+     "url": "https://doi.org/10.1109/JSSC.1974.1050511",
+     "alsoRead": [
+      {
+       "label": "Hoeneisen & Mead, Fundamental limitations in microelectronics (1972)",
+       "url": "https://doi.org/10.1016/0038-1101(72)90103-7"
+      }
+     ]
+    },
+    {
+     "date": "1966",
+     "who": "H. C. Pao and Chih-Tang Sah · Solid-State Electronics",
+     "claim": "The Pao–Sah model includes diffusion as well as drift current in the MOS channel and remains the exact long-channel reference from which compact models are simplified.",
+     "url": "https://doi.org/10.1016/0038-1101(66)90068-2"
+    },
+    {
+     "date": "1965",
+     "who": "Gordon Moore · Electronics",
+     "claim": "Cramming More Components onto Integrated Circuits observes that the number of components at minimum cost per component had doubled every year, and projects it ten years ahead. An economic observation, not a law of physics.",
+     "url": "https://doi.org/10.1109/JPROC.1998.658762"
+    },
+    {
+     "date": "1964",
+     "who": "Hermann Gummel · IEEE Transactions on Electron Devices",
+     "claim": "A self-consistent iterative scheme for transistor calculations solves the semiconductor equations numerically. Device simulation by computer begins here: transistors designing the next transistors.",
+     "url": "https://doi.org/10.1109/T-ED.1964.15364"
+    },
+    {
+     "date": "1963",
+     "who": "Frank Wanlass and Chih-Tang Sah · Fairchild, ISSCC",
+     "claim": "Nanowatt logic pairs an n-channel and a p-channel MOS transistor so that one is always off. The pair draws power only while switching. This is CMOS, and it is Shannon’s series–parallel duality built in silicon: the pull-down network is the series form, the pull-up the parallel form.",
+     "url": "https://doi.org/10.1109/ISSCC.1963.1157450",
+     "alsoRead": [
+      {
+       "label": "Wanlass, US patent 3,356,858",
+       "url": "https://patents.google.com/patent/US3356858A"
+      }
+     ]
+    },
+    {
+     "date": "1961",
+     "who": "Rolf Landauer · IBM Journal of Research and Development",
+     "claim": "Irreversibility and Heat Generation in the Computing Process: erasing one bit must release at least kT ln 2 of heat. It sets a floor under the energy of a switch that no transistor design can pass while it computes irreversibly.",
+     "url": "https://doi.org/10.1147/rd.53.0183"
+    },
+    {
+     "date": "1960",
+     "who": "Dawon Kahng and Mohamed Atalla · Bell Labs",
+     "claim": "The first working metal–oxide–semiconductor field-effect transistor, reported at the 1960 Solid-State Device Research Conference. A voltage on the gate, insulated by grown oxide, opens or closes the channel: the switch of Shannon’s algebra, controlled without current.",
+     "url": "https://patents.google.com/patent/US3102230A",
+     "alsoRead": [
+      {
+       "label": "Kahng, historical perspective (1976)",
+       "url": "https://doi.org/10.1109/T-ED.1976.18468"
+      }
+     ]
+    },
+    {
+     "date": "1960",
+     "who": "Jean Hoerni · Fairchild, IEDM",
+     "claim": "Planar Silicon Diodes and Transistors: diffuse junctions under a protective oxide and leave the surface flat. Flat surfaces can carry printed wiring, which is what made Noyce’s monolithic circuit possible.",
+     "url": "https://doi.org/10.1109/IEDM.1960.187178",
+     "alsoRead": [
+      {
+       "label": "Hoerni, US patent 3,025,589",
+       "url": "https://patents.google.com/patent/US3025589A"
+      }
+     ]
+    },
+    {
+     "date": "1959",
+     "who": "Robert Noyce · Fairchild",
+     "claim": "The monolithic integrated circuit: planar transistors connected by aluminium deposited over the oxide, all on one piece of silicon.",
+     "url": "https://patents.google.com/patent/US2981877A"
+    },
+    {
+     "date": "1959",
+     "who": "Mohamed Atalla, E. Tannenbaum and E. J. Scheibner · Bell System Technical Journal",
+     "claim": "Stabilization of Silicon Surfaces by Thermally Grown Oxides. A layer of silicon dioxide calms the surface states that had defeated every field-effect attempt since 1947. The MOSFET and the planar process both rest on it.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1959.tb03907.x"
+    },
+    {
+     "date": "1958",
+     "who": "Jack Kilby · Texas Instruments",
+     "claim": "The first integrated circuit: transistor, resistors and capacitor formed in one bar of germanium, demonstrated in September 1958 and patented as miniaturized electronic circuits.",
+     "url": "https://patents.google.com/patent/US3138743A",
+     "alsoRead": [
+      {
+       "label": "Kilby, Invention of the integrated circuit (1976)",
+       "url": "https://doi.org/10.1109/T-ED.1976.18467"
+      }
+     ]
+    },
+    {
+     "date": "1957",
+     "who": "Chih-Tang Sah, Robert Noyce and William Shockley · Proceedings of the IRE",
+     "claim": "Carrier generation and recombination in p–n junctions corrects the ideal diode law for real silicon, where carriers are created and lost in the depletion region.",
+     "url": "https://doi.org/10.1109/JRPROC.1957.278528"
+    },
+    {
+     "date": "1956",
+     "who": "Edward Moore and Claude Shannon · Journal of the Franklin Institute",
+     "claim": "Reliable Circuits Using Less Reliable Relays proves that series–parallel redundancy can make a network as reliable as wanted from parts that each fail. Shannon’s switching algebra meets his probability: the same question now asked of transistors at atomic scale.",
+     "url": "https://doi.org/10.1016/0016-0032(56)90559-2"
+    },
+    {
+     "date": "1955",
+     "who": "George Mealy · Bell System Technical Journal",
+     "claim": "A Method for Synthesizing Sequential Circuits: circuits with memory, whose outputs depend on state as well as input. With Huffman’s 1954 paper it extends Shannon’s algebra from combinations to machines.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1955.tb03788.x",
+     "alsoRead": [
+      {
+       "label": "Huffman, The synthesis of sequential switching circuits (1954)",
+       "url": "https://doi.org/10.1016/0016-0032(54)90574-8"
+      }
+     ]
+    },
+    {
+     "date": "1953",
+     "who": "Maurice Karnaugh · Transactions of the AIEE",
+     "claim": "The Map Method for Synthesis of Combinational Logic Circuits arranges a truth table so that terms differing in one variable sit side by side, and a designer minimises by eye.",
+     "url": "https://doi.org/10.1109/TCE.1953.6371932"
+    },
+    {
+     "date": "1952",
+     "who": "Willard Van Orman Quine · American Mathematical Monthly",
+     "claim": "The Problem of Simplifying Truth Functions: how to find the shortest sum of products for a Boolean function. A logician’s problem, which Shannon’s thesis had turned into the problem of using the fewest contacts.",
+     "url": "https://doi.org/10.2307/2308219"
+    },
+    {
+     "date": "1952",
+     "who": "William Shockley · Proceedings of the IRE",
+     "claim": "A Unipolar “Field-Effect” Transistor gives the theory of the junction FET, where a field narrows a conducting channel. It is the field-effect idea Bell Labs had chased since 1945, made to work without a surface.",
+     "url": "https://doi.org/10.1109/JRPROC.1952.273964"
+    },
+    {
+     "date": "1951",
+     "who": "William Shockley, Morgan Sparks and Gordon Teal · Physical Review",
+     "claim": "p–n Junction Transistors reports working junction transistors grown from single crystals. Teal’s crystal growing made the device reproducible enough to manufacture.",
+     "url": "https://doi.org/10.1103/PhysRev.83.151",
+     "alsoRead": [
+      {
+       "label": "Teal, Sparks & Buehler, Growth of germanium single crystals (1951)",
+       "url": "https://doi.org/10.1103/PhysRev.81.637"
+      }
+     ]
+    },
+    {
+     "date": "1950",
+     "who": "William Shockley · Electrons and Holes in Semiconductors",
+     "claim": "The textbook that taught a generation the physics of the transistor: bands, holes, drift and diffusion, and p–n junctions.",
+     "url": "https://doi.org/10.1063/1.3066656"
+    },
+    {
+     "date": "1949",
+     "who": "Claude Shannon · Bell System Technical Journal",
+     "claim": "The Synthesis of Two-Terminal Switching Circuits counts Boolean functions and shows that almost all of them need about 2ⁿ/n switches, far more than any formula one could write down. The first lower bound in circuit complexity, and still the reason most functions are hard.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1949.tb03624.x"
+    },
+    {
+     "date": "1949",
+     "who": "William Shockley · Bell System Technical Journal",
+     "claim": "The Theory of p–n Junctions in Semiconductors and p–n Junction Transistors. Shockley’s junction transistor, conceived in January 1948, injects carriers across a junction instead of a point contact. This is the device that could be manufactured.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1949.tb03645.x",
+     "alsoRead": [
+      {
+       "label": "Bardeen & Brattain, Physical principles involved in transistor action (1949)",
+       "url": "https://doi.org/10.1103/PhysRev.75.1208"
+      }
+     ]
+    },
+    {
+     "date": "1948",
+     "who": "John Bardeen and Walter Brattain · Physical Review",
+     "claim": "The Transistor, A Semi-Conductor Triode. Two gold contacts on germanium, demonstrated on 23 December 1947: a small current at one controls a larger current at the other. An amplifier, and therefore a switch, made of a crystal.",
+     "url": "https://doi.org/10.1103/PhysRev.74.230",
+     "alsoRead": [
+      {
+       "label": "Brattain & Bardeen, Nature of the forward current in germanium point contacts",
+       "url": "https://doi.org/10.1103/PhysRev.74.231"
+      },
+      {
+       "label": "Ross, The invention of the transistor (1998)",
+       "url": "https://doi.org/10.1109/5.658752"
+      }
+     ]
+    },
+    {
+     "date": "1948",
+     "who": "Claude Shannon · Bell System Technical Journal",
+     "claim": "A Mathematical Theory of Communication defines information in bits, a unit the transistor would make cheap to store and move. The paper names the bit and credits the word to John Tukey.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+    },
+    {
+     "date": "1947",
+     "who": "John Bardeen · Physical Review",
+     "claim": "Surface States and Rectification at a Metal Semi-Conductor Contact explains why the field-effect amplifiers tried at Bell Labs failed: electrons trapped at the surface screen the field. Studying that failure led to the point-contact transistor.",
+     "url": "https://doi.org/10.1103/PhysRev.71.717"
+    },
+    {
+     "date": "1942",
+     "who": "John Riordan and Claude Shannon · Journal of Mathematics and Physics",
+     "claim": "The Number of Two-Terminal Series-Parallel Networks counts the circuits that series and parallel connection can build, the combinatorics behind Shannon’s switching algebra.",
+     "url": "https://doi.org/10.1002/sapm194221183"
+    },
+    {
+     "date": "1938",
+     "who": "Claude Shannon · Transactions of the AIEE, from his MIT master’s thesis",
+     "claim": "A Symbolic Analysis of Relay and Switching Circuits. Write 0 for a closed contact and 1 for an open one. Contacts in series then add, contacts in parallel multiply, and the circuit obeys Boole’s algebra of logic. Any circuit can be simplified with algebra, and any logical or arithmetic statement can be built from switches. Every transistor above is a faster switch for this algebra.",
+     "url": "https://doi.org/10.1109/T-AIEE.1938.5057767",
+     "alsoRead": [
+      {
+       "label": "MIT thesis, DSpace",
+       "url": "https://dspace.mit.edu/handle/1721.1/11173"
+      }
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "label": "Boole, An Investigation of the Laws of Thought (1854), Project Gutenberg",
+     "url": "https://www.gutenberg.org/ebooks/15114"
+    },
+    {
+     "label": "Lilienfeld, US patent 1,745,175, method and apparatus for controlling electric currents (1930)",
+     "url": "https://patents.google.com/patent/US1745175A"
+    },
+    {
+     "label": "Shannon, A Symbolic Analysis of Relay and Switching Circuits, MIT master’s thesis, DSpace",
+     "url": "https://dspace.mit.edu/handle/1721.1/11173"
+    },
+    {
+     "label": "Computer History Museum, The Silicon Engine: a timeline of semiconductors in computers",
+     "url": "https://www.computerhistory.org/siliconengine/"
+    },
+    {
+     "label": "Nisan & Schocken, The Elements of Computing Systems (Nand to Tetris)",
+     "url": "https://www.nand2tetris.org/"
+    }
+   ]
+  },
+  {
+   "title": "NandtoTetris",
+   "aliases": [
+    "Nand to Tetris",
+    "nand2tetris",
+    "NAND",
+    "NAND gate",
+    "Sheffer stroke",
+    "Hack computer",
+    "The Elements of Computing Systems",
+    "Nisan",
+    "Schocken",
+    "computer architecture",
+    "from first principles",
+    "De Morgan",
+    "De Morgan's laws",
+    "Boole",
+    "Babbage",
+    "Charles Babbage",
+    "Analytical Engine",
+    "Difference Engine",
+    "Ada Lovelace",
+    "Lovelace",
+    "Leibniz",
+    "binary arithmetic",
+    "Antikythera",
+    "Archimedes",
+    "law of the lever",
+    "Aristotle",
+    "Euripides",
+    "deus ex machina",
+    "mechane",
+    "Libra",
+    "scales",
+    "balance",
+    "Justitia",
+    "GPU",
+    "graphics processor",
+    "ADAPT",
+    "CGPU",
+    "gpgpu-sim",
+    "Index Manufacturing"
+   ],
+   "coverage": "This trail follows one idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, through Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra (Charles Peirce had found it in 1880 but did not publish), Boole and De Morgan’s algebra of logic, Babbage’s engines, Leibniz’s binary arithmetic, the Antikythera gears and Archimedes’ balance. The source is the deus ex machina of Greek theatre, the god lowered by crane to settle what the plot could not. The symbol of the topic is a woman holding the scales: Libra, the balance, whose two pans are the first two-state device and whose equilibrium Archimedes made a theorem. The physical gate has its own trail, under Transistors.",
+   "exhibits": [
+    {
+     "label": "Open the NandtoTetris section",
+     "url": "nandtotetris/index.html",
+     "note": "One NAND gate to a GPU, with the engineering numbers and the simulator results."
+    },
+    {
+     "label": "GPU theory index",
+     "url": "nandtotetris/theory.html",
+     "note": "The architecture papers, the ADAPT dataflow model and the CGPU layers."
+    },
+    {
+     "label": "Index Manufacturing · the company game",
+     "url": "nandtotetris/index.html#game",
+     "note": "Run the firm that makes the chips, month by month, with full financial statements."
+    },
+    {
+     "label": "Transistors · the switch under the gate",
+     "url": "#t-transistors",
+     "note": "From Shannon’s switching algebra to the gate-all-around transistor."
+    }
+   ],
+   "steps": [
+    {
+     "date": "2026",
+     "who": "This index · the NandtoTetris section",
+     "claim": "Climbs from one NAND gate to a graphics processor: gate counts, die area and yield, a chronological index of GPU theory, designs run through the gpgpu-sim simulator, and a month-by-month company game. It needs every entry below.",
+     "url": "https://mathematical-index.ample.run/nandtotetris/index.html",
+     "alsoRead": [
+      {
+       "label": "GPU theory index",
+       "url": "https://mathematical-index.ample.run/nandtotetris/theory.html"
+      },
+      {
+       "label": "Index Manufacturing game",
+       "url": "https://mathematical-index.ample.run/nandtotetris/game/game.html"
+      }
+     ]
+    },
+    {
+     "date": "2024",
+     "who": "Shimon Schocken and Noam Nisan · ACM",
+     "claim": "Nand to Tetris: Building a Modern Computer System from First Principles reviews two decades of the course: one primitive gate, twelve projects, and a working computer that runs a game at the end.",
+     "url": "https://doi.org/10.1145/3626513"
+    },
+    {
+     "date": "2021",
+     "who": "Noam Nisan and Shimon Schocken · MIT Press, second edition",
+     "claim": "The second edition of The Elements of Computing Systems keeps the climb (gates, ALU, memory, CPU, assembler, virtual machine, compiler, operating system) and rewrites the software half.",
+     "url": "https://www.nand2tetris.org/"
+    },
+    {
+     "date": "2019",
+     "who": "John Hennessy and David Patterson · Communications of the ACM",
+     "claim": "A New Golden Age for Computer Architecture: with Dennard scaling over, performance must come from domain-specific architectures such as GPUs and tensor processors. It is the reason this section climbs past the CPU to a GPU.",
+     "url": "https://doi.org/10.1145/3282307"
+    },
+    {
+     "date": "2009",
+     "who": "Shimon Schocken, Noam Nisan and Michal Armoni · SIGCSE",
+     "claim": "A Synthesis Course in Hardware Architecture, Compilers, and Software Engineering reports the course in the classroom: students build each layer themselves, tested against the layer above.",
+     "url": "https://doi.org/10.1145/1539024.1509021"
+    },
+    {
+     "date": "2005",
+     "who": "Noam Nisan and Shimon Schocken · MIT Press",
+     "claim": "The Elements of Computing Systems: Building a Modern Computer from First Principles. Begin with NAND as the only given, build every other gate, then the Hack computer and its software.",
+     "url": "https://www.nand2tetris.org/"
+    },
+    {
+     "date": "2004",
+     "who": "Shimon Schocken and Noam Nisan · Frontiers in Education",
+     "claim": "From NAND to Tetris in 12 Easy Steps, the first public account of the course and the source of its name.",
+     "url": "https://doi.org/10.1109/FIE.2004.1408798"
+    },
+    {
+     "date": "1980",
+     "who": "Carver Mead and Lynn Conway · Addison-Wesley",
+     "claim": "Introduction to VLSI Systems lets a designer lay out a whole chip from simple rules, so that the layers from gate to processor can be designed by one person or one class.",
+     "url": ""
+    },
+    {
+     "date": "1966",
+     "who": "MIT Instrumentation Laboratory · Apollo Guidance Computer, Block II",
+     "claim": "A flight computer built almost entirely from one kind of integrated circuit, a dual three-input NOR gate. NOR, like NAND, is enough for everything. Eldon Hall tells the story.",
+     "url": "https://doi.org/10.2514/4.868023"
+    },
+    {
+     "date": "1949",
+     "who": "Claude Shannon · Bell System Technical Journal",
+     "claim": "The Synthesis of Two-Terminal Switching Circuits shows that almost every Boolean function needs about 2ⁿ/n switches. A computer is possible because the functions we want are the rare cheap ones, built in layers.",
+     "url": "https://doi.org/10.1002/j.1538-7305.1949.tb03624.x"
+    },
+    {
+     "date": "1946",
+     "who": "Arthur Burks, Herman Goldstine and John von Neumann · Institute for Advanced Study",
+     "claim": "Preliminary Discussion of the Logical Design of an Electronic Computing Instrument specifies a binary, parallel, stored-program machine in enough detail to build. The Hack computer of Nand to Tetris is a small descendant.",
+     "url": "https://doi.org/10.1007/978-3-642-61812-3_32"
+    },
+    {
+     "date": "1945",
+     "who": "John von Neumann · First Draft of a Report on the EDVAC",
+     "claim": "Program and data share one memory, and the machine is described in idealised logical elements rather than tubes. Design by layers of abstraction starts here.",
+     "url": "https://doi.org/10.1109/85.238389"
+    },
+    {
+     "date": "1943",
+     "who": "Warren McCulloch and Walter Pitts · Bulletin of Mathematical Biophysics",
+     "claim": "A Logical Calculus of the Ideas Immanent in Nervous Activity models a neuron as a threshold gate and shows that nets of them compute logical expressions. Von Neumann borrowed their notation for the EDVAC.",
+     "url": "https://doi.org/10.1007/BF02478259"
+    },
+    {
+     "date": "1938",
+     "who": "Claude Shannon · Transactions of the AIEE",
+     "claim": "A Symbolic Analysis of Relay and Switching Circuits: circuits of switches obey Boole’s algebra, and any logical function can be built from switches. NAND is one such circuit.",
+     "url": "https://doi.org/10.1109/T-AIEE.1938.5057767",
+     "alsoRead": [
+      {
+       "label": "Transistors · the full trail from Shannon",
+       "url": "https://mathematical-index.ample.run/#t-transistors"
+      }
+     ]
+    },
+    {
+     "date": "1936",
+     "who": "Alan Turing · Proceedings of the London Mathematical Society",
+     "claim": "On Computable Numbers defines the machine that every layer of the climb implements: a finite control reading and writing a memory. A universal machine can run any other, which is why the top of the stack is software.",
+     "url": "https://doi.org/10.1112/plms/s2-42.1.230"
+    },
+    {
+     "date": "1913",
+     "who": "Henry Sheffer · Transactions of the American Mathematical Society",
+     "claim": "A Set of Five Independent Postulates for Boolean Algebras shows that a single operation, “not both”, now written NAND and called the Sheffer stroke, is enough to define all of Boolean algebra. The first step of Nand to Tetris is this theorem.",
+     "url": "https://doi.org/10.2307/1988701"
+    },
+    {
+     "date": "1854",
+     "who": "George Boole · An Investigation of the Laws of Thought",
+     "claim": "Logic becomes algebra. A class is a symbol x, “and” is multiplication, and x·x = x holds because the only numbers obeying it are 0 and 1. The two values Shannon later gave to a closed and an open contact are already here.",
+     "url": "https://doi.org/10.5962/bhl.title.29413",
+     "alsoRead": [
+      {
+       "label": "Cambridge reissue",
+       "url": "https://doi.org/10.1017/CBO9780511693090"
+      }
+     ]
+    },
+    {
+     "date": "1847",
+     "who": "Augustus De Morgan · Formal Logic, or the Calculus of Inference",
+     "claim": "De Morgan states the laws that carry his name: the negation of “x and y” is “not x or not y”, and the negation of “x or y” is “not x and not y”. They are why NAND alone gives OR, and why CMOS can build the pull-up network as the dual of the pull-down. Boole’s Mathematical Analysis of Logic appeared the same year.",
+     "url": "https://doi.org/10.1017/CBO9781107280991"
+    },
+    {
+     "date": "1843",
+     "who": "Ada Lovelace · notes to Menabrea’s Sketch of the Analytical Engine",
+     "claim": "Lovelace’s notes give a full program for the Engine, computing Bernoulli numbers, and say the machine could act on any symbols whose relations can be expressed, music included. It is the first statement that a calculating machine is a general symbol machine.",
+     "url": "https://doi.org/10.1145/2809523.2809528"
+    },
+    {
+     "date": "1837",
+     "who": "Charles Babbage · On the Mathematical Powers of the Calculating Engine",
+     "claim": "The Analytical Engine: a store for numbers, a mill that operates on them, punched cards for the program taken from Jacquard’s loom, and the conditional jump. Memory, processor and program are separated for the first time, the layout of the Hack computer a century and a half later.",
+     "url": "https://doi.org/10.1007/978-3-642-61812-3_2",
+     "alsoRead": [
+      {
+       "label": "Babbage, Passages from the Life of a Philosopher (1864)",
+       "url": "https://doi.org/10.1017/CBO9781139103671"
+      }
+     ]
+    },
+    {
+     "date": "1822",
+     "who": "Charles Babbage · the Difference Engine",
+     "claim": "A machine to compute and print mathematical tables by the method of differences, so that a polynomial is evaluated with additions alone. Babbage reported the plan in a letter to Humphry Davy and in the Philosophical Magazine.",
+     "url": "https://doi.org/10.1080/14786442508628423"
+    },
+    {
+     "date": "1703",
+     "who": "Gottfried Wilhelm Leibniz · Explication de l’arithmétique binaire",
+     "claim": "Every number can be written with 0 and 1 alone, and arithmetic in base two needs only the simplest rules. The memoir appeared in the proceedings of the Paris Academy of Sciences.",
+     "url": "https://doi.org/10.1002/phbl.19700260603"
+    },
+    {
+     "date": "c. 100 BC",
+     "who": "The Antikythera mechanism · read by Tony Freeth and colleagues in 2006",
+     "claim": "A geared bronze calculator from a shipwreck off Antikythera. Its trains of wheels compute the positions of the Sun and Moon, the phase of the Moon and eclipse cycles. Arithmetic is embodied in a mechanism, the oldest surviving instance.",
+     "url": "https://doi.org/10.1038/nature05357"
+    },
+    {
+     "date": "c. 250 BC",
+     "who": "Archimedes · On the Equilibrium of Planes and The Sand-Reckoner",
+     "claim": "The law of the lever: magnitudes balance at distances inversely proportional to their weights. The balance becomes a theorem, proved from postulates. The Sand-Reckoner builds a system of orders of numbers large enough to count the grains of sand that would fill the universe. The balance with its two pans, at rest or tipped, is the symbol of this topic.",
+     "url": "https://doi.org/10.1017/CBO9780511695124"
+    },
+    {
+     "date": "c. 335 BC",
+     "who": "Aristotle · Poetics",
+     "claim": "Aristotle names the device and criticises it: the resolution of a plot should arise from the plot itself, not from the machine (apo mēchanēs). Logic, in his Prior Analytics, is also where the line from syllogism to Boole’s algebra begins.",
+     "url": "https://doi.org/10.4159/dlcl.aristotle-poetics.1995"
+    },
+    {
+     "date": "431 BC",
+     "who": "Euripides · Medea, at the Theatre of Dionysus in Athens",
+     "claim": "The source of this trail. At the end of the play Medea is lifted above the stage in the chariot of the Sun on the mēchanē, the theatre’s crane. A god, or a power like one, arrives by machine and settles what people could not: deus ex machina. Everything above it on this list is an attempt to put the machine inside the plot, so that the answer follows from rules anyone can check.",
+     "url": "https://doi.org/10.1017/CBO9780511806223",
+     "alsoRead": [
+      {
+       "label": "Mastronarde, Actors on high: the skene roof, the crane and the gods in Attic drama (1990)",
+       "url": "https://doi.org/10.2307/25010931"
+      }
+     ]
+    }
+   ],
+   "readings": [
+    {
+     "label": "Nand to Tetris, course site and free materials",
+     "url": "https://www.nand2tetris.org/"
+    },
+    {
+     "label": "Boole, An Investigation of the Laws of Thought (1854), Project Gutenberg",
+     "url": "https://www.gutenberg.org/ebooks/15114"
+    }
+   ]
   }
  ],
  "explain": {
@@ -1539,6 +2245,58 @@
     [
      "II",
      "derivatives and series: the small-angle form of the angle of view and the depth-of-field rule of thumb are first-order expansions"
+    ]
+   ]
+  },
+  "Transistors": {
+   "figure": "switches",
+   "lead": "A transistor is a switch that another switch can open. Shannon showed in 1938 that switches obey an algebra, so a machine built from them can compute anything that can be written in logic.",
+   "body": [
+    "Shannon’s step was a translation. Two contacts in series conduct only if both are closed: that is AND. Two in parallel conduct if either is closed: that is OR. A contact that opens when a relay is energised is NOT. So any circuit can be written as a formula, simplified by Boole’s rules, and built again with fewer parts. The book’s chapter on electronic computing machines shows the same rules turning arithmetic into gates.",
+    "The algebra did not care what the switch was made of. Relays switched in milliseconds and vacuum tubes in microseconds but burned out. The transistor of 1947, and then the MOSFET, made a switch that a voltage controls, that uses almost no power while it rests, and that can be printed by the billion. CMOS pairs two of them so that one is always off: the series half and the parallel half of Shannon’s algebra, built in silicon. Four transistors make a NAND, and NAND alone makes every other gate.",
+    "Shannon also showed the limit of the algebra. In 1949 he counted the Boolean functions of n inputs against the circuits of a given size and found that almost every function needs about 2ⁿ/n switches. Cheaper switches did not make that number smaller; they made it affordable. Dennard’s rules said how to make each switch smaller and faster at constant power density, and Moore’s observation said how quickly the count would grow. The newest entries ask what comes when the switch stops shrinking."
+   ],
+   "method": "Translate the circuit into algebra, simplify the formula, and translate it back into fewer switches.",
+   "book": [
+    [
+     "XIV",
+     "how a machine carries out arithmetic and logic with two-state elements"
+    ],
+    [
+     "XX",
+     "algebraic systems defined by their operations, of which Boolean algebra is one"
+    ],
+    [
+     "XI",
+     "probability, which Moore and Shannon used to build reliable circuits from unreliable switches"
+    ],
+    [
+     "I",
+     "how abstraction turns a physical arrangement into a mathematical object"
+    ]
+   ]
+  },
+  "NandtoTetris": {
+   "figure": "libra",
+   "lead": "One gate is enough. From NAND alone you can build every other gate, then a processor, then the software that runs on it.",
+   "body": [
+    "NAND outputs 0 only when both inputs are 1. Tie its two inputs together and it is NOT. Follow it with NOT and it is AND. Put NOT on both inputs and it is OR, by De Morgan’s law. Since AND, OR and NOT express every truth table, NAND does too. Sheffer proved this in 1913; the book’s chapter on algebraic systems explains how one operation can generate a whole algebra.",
+    "The climb then repeats one move: take a layer as given, build the next from it, and test it before going on. Gates make an adder and an ALU, flip-flops make memory, and these make a CPU. An assembler, a virtual machine, a compiler and an operating system follow, until a game runs. Nothing is taken on trust except NAND itself.",
+    "This index carries the climb one step further, to a graphics processor: thousands of simple cores that run the same instruction on different data. It then asks what such a chip costs to make and sell. Read the trail backwards and each layer reduces to the one below, the same direction as the rest of this index."
+   ],
+   "method": "Take one primitive as given, build each layer from the one below, and test it before climbing.",
+   "book": [
+    [
+     "XX",
+     "how one operation generates an algebraic system"
+    ],
+    [
+     "XIV",
+     "the logical design of a computing machine, from elements to arithmetic"
+    ],
+    [
+     "I",
+     "abstraction as the step from one layer to the next, and the Greek origin of proof"
     ]
    ]
   },

@@ -175,7 +175,7 @@ test('a wing bay needs a crew: capacity comes from bays and crews together', () 
   assert.equal(bayOnly.bays, 7); assert.equal(bayOnly.crews, 6); assert.equal(both.crews, 7);
   assert.ok(both.history[1].crews === 6 && both.history[2].crews === 7, 'a crew trains for two months');
   for (let m = 4; m <= 12; m++) assert.ok(both.history[m - 1].cap['Wing hall'] > bayOnly.history[m - 1].cap['Wing hall'], `month ${m}`);
-  near(bayOnly.history[5].cap['Wing hall'], 6 * B.A.perBay, 1e-9, 'an unmanned bay adds nothing');
+  near(bayOnly.history[5].cap['Wing hall'], B.play(28, {}, 6).history[5].cap['Wing hall'], 1e-9, 'an unmanned bay adds nothing');
   assert.ok(both.delivered > bayOnly.delivered && B.summary(both).net > B.summary(bayOnly).net);
 });
 
@@ -192,7 +192,7 @@ test('layoffs and overtime push union support up; settling ends the strike risk'
   }
   assert.ok(strikes > 20, 'holding out invites strikes');
   assert.equal(settledStrikes, 0);
-  const ot = B.play(28, B.policies['Wing overtime all year']);
+  const ot = B.play(28, B.policies['Wing overtime every month']);
   assert.notEqual(ot.union.status, 'organizing', 'a year of overtime certifies the union');
 });
 
@@ -222,10 +222,11 @@ test('every aircraft in work belongs to an open order, every month', () => {
   }
 });
 
-test('decisions never change the random orders another policy sees', () => {
-  const runs = Object.keys(B.policies).map(k => B.play(28, B.policies[k]));
-  const orders = runs.map(s => s.history.map(h => h.orders).join(','));
-  for (const o of orders) assert.equal(o, orders[0]);
+test('decisions never change the enquiries another policy sees', () => {
+  const runs = Object.keys(B.policies).map(k => B.play(28, B.policies[k], 36));
+  // A policy can end early in a default or a sale; compare the months it lived through.
+  const longest = runs.reduce((a, s) => s.history.length > a.history.length ? s : a).history.map(h => h.enquiries);
+  for (const s of runs) assert.deepEqual(s.history.map(h => h.enquiries), longest.slice(0, s.history.length));
 });
 
 test('elevating the constraint in order beats doing nothing across 100 seeds', () => {
@@ -234,6 +235,106 @@ test('elevating the constraint in order beats doing nothing across 100 seeds', (
   assert.ok(toc.mean > nothing.mean, 'net income');
   assert.ok(toc.onTime > nothing.onTime, 'on-time rate');
   assert.equal(toc.strikeRate, 0);
+});
+
+/* ---------- The open-ended game ---------- */
+const PACE = B.policies['Keep pace with the market'];
+// Replays a policy month by month, recording its decisions, until the first takeover offer.
+function untilOffer(seed, months) {
+  const s = B.create(seed), log = [];
+  while (!s.offer && !s.ended && s.month < months) { const d = PACE(s.month + 1, s); log.push(d); B.step(s, d); }
+  return { s, log };
+}
+let offered = null;
+for (let seed = 1; !offered && seed < 60; seed++) { const r = untilOffer(seed, 120); if (r.s.offer) offered = Object.assign({ seed }, r); }
+
+test('the game runs on past the first year and closes the books every year', () => {
+  const s = B.play(28, PACE, 36), L = s.ledger;
+  assert.equal(s.month, 36);
+  assert.equal(L.entries.filter(e => e.kind === 'closing').length, 3);
+  for (const t of [12, 24, 36]) {
+    const b = L.balances(t);
+    for (const a in B.chart) if (B.chart[a] === 'revenue' || B.chart[a] === 'expense') assert.equal(b[a], 0, `${a} at ${t}`);
+    const r = L.report(t - 12, t);
+    assert.ok(r.balanced && r.reconciles, `year to ${t}`);
+  }
+  assert.deepEqual(s.years.map(y => y.m), [12, 24, 36]);
+  const enq = s.history.map(h => h.enquiries).slice(24).reduce((a, b) => a + b, 0);
+  assert.ok(enq > 0 && s.history.every(h => h.orders <= h.enquiries), 'customers lost to long lead times never exceed enquiries');
+});
+
+test('running out of credit ends the game in default, with the books still balanced', () => {
+  const s = B.play(28, B.policies['Do nothing'], 240);
+  assert.equal(s.ended.type, 'bankrupt');
+  assert.ok(s.ended.m > 24 && s.ended.m < 120, `defaulted in month ${s.ended.m}`);
+  assert.equal(s.revolver, B.A.creditLimit, 'the credit line was fully drawn');
+  assert.ok(s.ended.shortfall > 0);
+  assert.ok(s.ledger.report(0, s.month).balanced);
+  assert.throws(() => B.step(s, {}), /ended/);
+  assert.equal(B.summary(s).ended.type, 'bankrupt');
+});
+
+test('two excellent years in a row bring a takeover offer from a fictional bank', () => {
+  assert.ok(offered, 'the market-pacing policy draws an offer on some seed within ten years');
+  const { s } = offered, o = s.offer, [y1, y2] = s.years.slice(-2);
+  assert.ok(y1.excellent && y2.excellent);
+  for (const y of [y1, y2]) assert.ok(y.onTime >= 0.95 && y.roe >= 0.18 && y.strikes === 0);
+  assert.equal(s.revolver, 0);
+  assert.ok(B.banks.includes(o.bank) && o.buyer === B.buyer);
+  assert.equal(o.price, Math.round(y2.net * B.A.pe));
+  assert.ok(o.premium > 0, 'the offer is above book value');
+  assert.equal(o.m, s.month);
+});
+
+test('accepting the offer sells the firm; declining it brings a better one later', () => {
+  const { seed, log } = offered;
+  const sold = B.play(seed, log.concat([{ offer: 'accept' }]), log.length + 1);
+  assert.equal(sold.ended.type, 'sold');
+  assert.equal(sold.month, log.length, 'accepting does not run another month');
+  assert.equal(sold.ended.price, B.play(seed, log, log.length).offer.price);
+  assert.equal(B.summary(sold).ended.price, sold.ended.price);
+  // Decline, keep managing the same way, and the bank comes back at a higher multiple if the next year is as good.
+  const s = B.play(seed, log, log.length);
+  B.step(s, PACE(s.month + 1, s));
+  assert.equal(s.offer, null); assert.equal(s.declined, 1);
+  while (!s.offer && !s.ended && s.month < log.length + 60) B.step(s, PACE(s.month + 1, s));
+  if (s.offer) assert.equal(s.offer.pe, B.A.pe + 1.5);
+});
+
+test('a strike or an unpaid credit line rules a year out', () => {
+  for (let seed = 1; seed < 15; seed++) {
+    const s = B.play(seed, PACE, 48);
+    s.years.forEach((y, i) => {
+      if (y.strikes) assert.equal(y.excellent, false, `seed ${seed} year ${y.y}`);
+      const rev = s.history[y.m - 1].revolver;
+      if (rev > 0) assert.equal(y.excellent, false, `seed ${seed} year ${y.y} with debt`);
+    });
+  }
+});
+
+test('the dividend comes out of retained earnings, not out of profit', () => {
+  let s = null;
+  for (let seed = 1; seed < 40 && !(s && s.years[0].dividend > 0); seed++) s = B.play(seed, PACE, 13);
+  const div = s.years[0].dividend;
+  assert.ok(div > 0, 'some year ends with more cash than the reserve');
+  near(div, Math.floor(s.ledger.balances(12).Cash / 100 - B.A.reserve), 1e-9, 'the sweep');
+  const r = s.ledger.report(12, 13);
+  const line = r.cash.lines.financing.find(x => x[0] === 'Dividends paid');
+  assert.equal(line[1], -div * 100);
+  assert.ok(!r.income.expense.some(x => /ividend/.test(x[0])), 'no dividend expense');
+  assert.equal(r.position.equity, r.prior.equity - div * 100 + r.income.net);
+  assert.ok(r.balanced && r.reconciles);
+});
+
+test('a line extension adds a quarter to its station after three months', () => {
+  const base = B.play(28, {}, 8), ext = B.play(28, m => ({ expand: m === 1 ? 'Interiors' : '' }), 8);
+  for (let m = 1; m <= 8; m++) {
+    const ratio = ext.history[m - 1].cap.Interiors / base.history[m - 1].cap.Interiors;
+    near(ratio, m < 1 + B.A.bayDelay ? 1 : 1 + B.A.lineStep, 1e-9, `month ${m}`);
+  }
+  assert.equal(ext.ledger.report(0, 8).cash.investing, -B.A.lineCost * 100);
+  const twice = B.play(28, m => ({ expand: 'Interiors' }), 6);
+  assert.equal(twice.lines.Interiors + twice.linePending.length, B.A.lineMax, 'at most two extensions a station');
 });
 
 test('the five properties of a wing bay move independently', () => {

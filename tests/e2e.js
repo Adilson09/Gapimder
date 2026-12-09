@@ -6,6 +6,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
+const B = require('../assets/models.js').bottleneck;
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = process.env.OUT || path.join(__dirname, 'out');
@@ -67,16 +68,17 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
     await ctx.close();
   }
 
-  // Play: budget before each month, statements only at the close, executives, the whole year, worker counterfactuals.
+  // Play: budget before each month, statements only at the close, executives, year ends without an end to the game.
   {
     const { ctx, page, errors } = await open(browser, base, 'play.html', { width: 1280, height: 900, scheme: 'light' });
     await page.waitForSelector('#run');
     check('play: no journal or trial balance on the board', await page.evaluate(() => !document.getElementById('jr') && !/trial balance|journal/i.test(document.querySelector('main').innerText)));
     check('play: opening position only before month 1', await page.evaluate(() => document.getElementById('per').options.length === 1 && /Opening/.test(document.getElementById('bsh1').textContent) && /Appears at the close/.test(document.getElementById('is').textContent)));
     const b0 = await page.textContent('#budis');
-    check('play: the CFO shows a budget for month 1', /Budgeted net income/.test(b0) && /Budget for month 1/.test(await page.textContent('#budh')), b0.slice(0, 60));
+    check('play: the CFO shows a budget for month 1', /Budgeted net income/.test(b0) && /Budget for year 1, month 1/.test(await page.textContent('#budh')), b0.slice(0, 60));
     await page.waitForSelector('.pop', { timeout: 5000 }).catch(() => {});
     check('play: executives pop in at the start', (await page.$$('.pop')).length > 0 && (await page.$$('#feed li')).length === 3);
+    check('play: the CFO explains the owners’ four tests at the start', /four tests/.test(await page.textContent('#feed')));
     await page.selectOption('#ot', 'Wing hall');
     await page.check('#bay');
     await page.click('#hi\\+');
@@ -86,26 +88,76 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
     const fs1 = await page.evaluate(() => ({ per: document.getElementById('per').value, is: document.getElementById('is').innerText, h: document.getElementById('ish').textContent }));
     check('play: month 1 statements show actual against budget', fs1.per === '1' && /Net income/.test(fs1.is) && /month 1/.test(fs1.h), fs1.h);
     const feed = await page.textContent('#feed');
-    check('play: COO, chief of staff and CFO report after the month', /Daniel Okafor/.test(feed) && /Margaux Bélanger/.test(feed) && /Month 1 is closed/.test(feed));
+    check('play: COO, chief of staff and CFO report after the month', /Daniel Okafor/.test(feed) && /Margaux Bélanger/.test(feed) && /Year 1, month 1 is closed/.test(feed));
     for (let i = 1; i < 12; i++) await page.click('#run');
-    await page.waitForFunction(() => /Worker|main thread/.test(document.getElementById('cfnote').textContent), null, { timeout: 30000 });
-    const note = await page.textContent('#cfnote'), rows = await page.$$eval('#cf tr', r => r.length);
-    check('play: year completes and counterfactuals run in a Web Worker', /Web Worker/.test(note), note.slice(0, 90));
-    check('play: six policies compared, including the player', rows === 6, `${rows} rows`);
+    await sleep(300);
     const yr = await page.evaluate(() => {
       const num = t => { t = t.trim(); const n = +t.replace(/[(),]/g, ''); return /^\(/.test(t) ? -n : n; };
       const bs = [...document.querySelectorAll('#bs tr')].map(r => [r.cells[0].textContent, r.cells[1] && r.cells[1].textContent]);
       const get = l => { const x = bs.find(r => r[0] === l); return x ? num(x[1]) : NaN; };
       return { per: document.getElementById('per').value, assets: get('Total assets'), le: get('Liabilities and equity'), budget: /Budget/.test(document.querySelector('#is').closest('table').tHead.textContent) };
     });
-    check('play: annual statements after the year-end close balance', yr.per === 'year' && Math.abs(yr.assets - yr.le) < 0.15 && yr.budget, JSON.stringify(yr));
-    check('play: replay fingerprint identical', /identical/.test(await page.textContent('#replay')));
+    check('play: annual statements after the year-end close balance', yr.per === 'y1' && Math.abs(yr.assets - yr.le) < 0.15 && yr.budget, JSON.stringify(yr));
+    check('play: the year ends but the game goes on', /Run month 1 of year 2/.test(await page.textContent('#run')) && await page.isHidden('#debrief') && await page.isHidden('#ending'));
+    check('play: the first annual review is on the board', (await page.$$('#years tr')).length === 1 && /Year 1 is closed too/.test(await page.textContent('#feed')));
+    await page.selectOption('#ext', 'Interiors');
+    check('play: a line extension is capital in the budget', /capital/.test(await page.textContent('#budsay')));
+    await page.click('#run'); await page.click('#run'); await sleep(200);
+    check('play: the extension is being built', /1 being built/.test(await page.textContent('#line')));
+    const groups = await page.$$eval('#per optgroup', g => g.map(x => x.label));
+    check('play: statements are grouped by year, newest first', groups.join() === 'Year 2,Year 1', groups.join());
+    check('play: history is newest first', /^Y2 M2/.test(await page.textContent('#hist tr td')));
     await page.reload(); await sleep(600);
-    check('play: versioned save restores month 12', /Month 12 of 12/.test(await page.textContent('#month')));
+    check('play: versioned save restores year 2, month 2', /Year 2 · month 2/.test(await page.textContent('#month')));
     await page.click('#undo'); await sleep(200);
-    check('play: undo returns to month 11', /Month 11 of 12/.test(await page.textContent('#month')));
+    check('play: undo returns to year 2, month 1', /Year 2 · month 1/.test(await page.textContent('#month')));
     check('play: no page errors during play', !errors.length, errors.join(' | '));
-    await page.screenshot({ path: path.join(OUT, 'play-debrief.png'), fullPage: true });
+    await page.screenshot({ path: path.join(OUT, 'play-year2.png'), fullPage: true });
+    await ctx.close();
+  }
+  // Play: the firm fails when cash runs out with the credit line exhausted.
+  {
+    const bust = B.play(28, {}, 240);
+    const { ctx, page, errors } = await open(browser, base, 'play.html', { width: 1280, height: 900, scheme: 'light',
+      init: d => { try { localStorage.setItem('au-bottleneck', d); } catch (e) {} }, arg: JSON.stringify({ v: 3, seed: 28, decisions: bust.decisions, ui: { pops: true } }) });
+    await page.waitForSelector('#run'); await sleep(400);
+    check('play default: the ending is shown', await page.isVisible('#ending') && /failed/.test(await page.textContent('#endh')) && /credit line drawn in full/.test(await page.textContent('#endp')));
+    check('play default: no more months can be run', await page.isDisabled('#run') && await page.isHidden('#fields'));
+    check('play default: the executives say goodbye', /creditor/.test(await page.textContent('#feed')) && (await page.$$('.pop')).length > 0);
+    await page.waitForFunction(() => /Worker|main thread/.test(document.getElementById('cfnote').textContent), null, { timeout: 60000 });
+    const note = await page.textContent('#cfnote'), rows = await page.$$eval('#cf tr', r => r.length);
+    check('play default: counterfactuals run in a Web Worker', /Web Worker/.test(note), note.slice(0, 90));
+    check('play default: seven policies compared, including the player', rows === 7, `${rows} rows`);
+    check('play default: the outcome column names the default', /Default, Y\d+ M\d+/.test(await page.textContent('#cf')));
+    check('play default: replay fingerprint identical', /identical/.test(await page.textContent('#replay')));
+    check('play default: no page errors', !errors.length, errors.join(' | '));
+    await page.screenshot({ path: path.join(OUT, 'play-default.png'), fullPage: true });
+    await ctx.close();
+  }
+  // Play: two excellent years bring a takeover offer from a fictional bank; accepting sells the firm.
+  {
+    const P = B.policies['Keep pace with the market'];
+    let seed = 0, log = null;
+    for (let k = 1; k < 60 && !log; k++) { const s = B.create(k), l = []; while (!s.offer && !s.ended && s.month < 120) { const d = P(s.month + 1, s); l.push(d); B.step(s, d); } if (s.offer) { seed = k; log = l; } }
+    const { ctx, page, errors } = await open(browser, base, 'play.html', { width: 1280, height: 900, scheme: 'dark',
+      init: d => { try { localStorage.setItem('au-bottleneck', d); } catch (e) {} }, arg: JSON.stringify({ v: 3, seed, decisions: log, ui: { pops: false } }) });
+    await page.waitForSelector('#run'); await sleep(300);
+    const bank = await page.textContent('#offerbank');
+    check('play offer: the letter comes from a fictional bank', await page.isVisible('#offer') && B.banks.includes(bank) && /billion|\$[\d,.]+M/.test(await page.textContent('#offerprice')), bank);
+    check('play offer: the buyer is the fictional holding company', /Calderwood Holdings/.test(await page.textContent('#offertext')));
+    await page.click('#decline'); await sleep(100);
+    check('play offer: declining waits for the next month', await page.isVisible('#offerno') && /Run month/.test(await page.textContent('#run')));
+    await page.click('#reconsider'); await page.click('#accept'); await sleep(400);
+    check('play offer: accepting sells the firm', await page.isVisible('#ending') && /sold to Calderwood/.test(await page.textContent('#endh')) && await page.isDisabled('#run'));
+    check('play offer: the CFO reports the proceeds', /closed at/.test(await page.textContent('#feed')));
+    await page.waitForFunction(() => /Worker|main thread/.test(document.getElementById('cfnote').textContent), null, { timeout: 60000 });
+    check('play offer: the outcome column shows sales', /Sold, Y\d+ M12/.test(await page.textContent('#cf')));
+    await page.screenshot({ path: path.join(OUT, 'play-sold.png'), fullPage: true });
+    await page.click('#endundo'); await sleep(200);
+    check('play offer: undo puts the letter back on the desk', await page.isVisible('#offer') && await page.isHidden('#ending'));
+    await page.click('#run'); await sleep(200);
+    check('play offer: running a month declines it', await page.isHidden('#offer') && /We declined the offer/.test(await page.textContent('#feed')));
+    check('play offer: no page errors', !errors.length, errors.join(' | '));
     await ctx.close();
   }
   // Play on a phone: one pop-in at a time, nothing overflows after a few months.

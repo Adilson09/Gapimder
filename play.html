@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Bottleneck</title>
-<meta name="claude:search" content="A playable twelve-month factory management scenario for the fictional Aurivane aircraft plant. Each month the player decides overtime, preventive maintenance, outsourcing, new wing bays, hiring, layoffs, raises and how to answer a union, after reading the chief financial officer's budget for the month. Three fictional executives pop in with updates: the CFO on budgets and results, the COO on production and the chief of staff on crews, morale, wages and the union. Financial statements appear only at each month end and for the year, with budget variances, and the game ends with a debrief comparing alternative policies on the same random seed. Like a business-school operations game or a tycoon game with real accounting and labour relations.">
+<meta name="claude:search" content="An open-ended factory management game for the fictional Aurivane aircraft plant. Each month the player decides overtime, preventive maintenance, outsourcing, new wing bays, line extensions, hiring, layoffs, raises and how to answer a union, after reading the chief financial officer's budget for the month. The game runs until the firm fails, when cash runs out with the credit line exhausted, or until two excellent years in a row bring a takeover offer from a fictional investment bank on behalf of a fictional holding company. Three fictional executives pop in with updates: the CFO on budgets and results, the COO on production and the chief of staff on crews, morale, wages and the union. Financial statements appear only at each month end and year end, with budget variances, and the game ends with a debrief comparing alternative policies on the same random seed. Like a business-school operations game or a tycoon game with real accounting and labour relations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
@@ -69,7 +69,24 @@
 .range{position:relative;height:14px;background:var(--soft);min-width:120px}
 .range i{position:absolute;top:0;bottom:0;background:var(--mute);opacity:.5}
 .range b{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red)}
-#debrief[hidden]{display:none}
+#debrief[hidden],.ending[hidden],.offer[hidden],.fields[hidden]{display:none}
+.offer{border:2px solid var(--ink);border-radius:6px;padding:14px;display:grid;gap:8px;background:var(--soft)}
+.offer .lh{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.offer h3{margin:0;font-size:19px;line-height:1.25}
+.offer p{margin:0;font-size:15px;max-width:none}
+.offer .price{font-stretch:112%;font-weight:800;font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}
+.offer .row .primary{width:auto;flex:1;min-height:48px}
+.ending{border-top:6px solid var(--ink);padding:16px 0 18px;margin:6px 0 24px;border-bottom:1px solid var(--hair)}
+.ending.bust{border-top-color:var(--red)}
+.ending .endk{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.ending.bust .endk{color:var(--redink)}
+.ending h2{margin:4px 0 8px;font-size:clamp(26px,3.4vw,38px)}
+.ending .kpis{margin:14px 0 16px}
+.hist{max-height:460px;overflow:auto}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 clamp(16px,2.4vw,32px)}
+.lessons h3{font-size:17px;margin:16px 0 4px}
+.lessons p{margin:0;max-width:none}
+.hist thead th{position:sticky;top:0;background:var(--bg)}
 .verdict{font-size:18px;font-weight:700;padding:12px 0;border-top:2px solid var(--rule);border-bottom:1px solid var(--hair);margin-bottom:14px;max-width:none}
 /* Executive pop-ins */
 .pops{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:16px;z-index:30;display:grid;gap:10px;width:min(400px,calc(100vw - 32px));pointer-events:none}
@@ -99,27 +116,46 @@
 <main class="band" style="padding-top:clamp(20px,3vw,36px)"><div class="wrap">
   <div class="ghead">
     <h1>The bottleneck</h1>
-    <div class="row"><span class="month" id="month">Month 0 of 12</span><label for="seed" class="mute" style="font-size:14px">Scenario seed</label><input id="seed" type="number" min="1" max="4294967295" style="width:8.5em"></div>
+    <div class="row"><span class="month" id="month">Year 1 · month 0</span><label for="seed" class="mute" style="font-size:14px">Scenario seed</label><input id="seed" type="number" min="1" max="4294967295" style="width:8.5em"></div>
   </div>
   <p class="lead" style="max-width:none">The wing hall is the constraint and orders rise from 130 to 150 a year in month 4. Contracts promise delivery four months after order, with a $0.25M penalty for each aircraft late at month end. Read the budget, decide, run the month, then read the statements. Your three executives will keep you posted.</p>
+  <p style="max-width:none">There is no last month. The game ends one of two ways: the firm runs out of cash with its credit line exhausted and fails, or you run it so well, two excellent years in a row, that an investment bank arrives with an offer to buy it.</p>
+
+  <section class="ending" id="ending" hidden aria-labelledby="endh">
+    <p class="endk" id="endk"></p>
+    <h2 id="endh"></h2>
+    <p id="endp" style="max-width:none"></p>
+    <div class="kpis" id="endkpis"></div>
+    <div class="row"><button type="button" id="endundo">Undo the last step</button><button type="button" id="endreplay">Replay this seed</button><button type="button" id="endnew">New scenario</button><a href="#debrief">Read the debrief</a></div>
+  </section>
 
   <div class="gwrap">
     <div>
       <div class="line" id="line" aria-label="Production line"></div>
       <div class="kpis" id="kpis" aria-live="polite"></div>
-      <div class="feedh"><h3>Briefings</h3><label class="opt" style="min-height:0;font-size:14px"><input type="checkbox" id="popsOn" checked><span>Pop-up briefings</span></label></div>
+      <div class="feedh"><div><h3>Briefings</h3><p class="note" id="feednote" style="margin:2px 0 0"></p></div><label class="opt" style="min-height:0;font-size:14px"><input type="checkbox" id="popsOn" checked><span>Pop-up briefings</span></label></div>
       <ol class="feed" id="feed" aria-label="Briefings from the executive team, newest first"></ol>
 
     </div>
 
     <aside class="panel dec" aria-label="Decisions for the coming month">
+      <div class="offer" id="offer" hidden aria-live="polite">
+        <p class="lh">A letter for the board</p>
+        <h3 id="offerbank"></h3>
+        <div class="price" id="offerprice"></div>
+        <p id="offertext"></p>
+        <div id="offerask"><p class="mute" style="font-size:14px">Accept and the game ends with the sale. Decline, or simply run another month, and you keep the firm; a bank that is turned down comes back only after another excellent year, at a higher price.</p>
+          <div class="row" style="margin-top:8px"><button type="button" class="primary" id="accept">Accept the offer</button><button type="button" id="decline">Decline</button></div></div>
+        <div id="offerno" hidden><p class="mute" style="font-size:14px">You will decline when you run the next month.</p><button type="button" id="reconsider">Reconsider</button></div>
+      </div>
       <h3 id="dech" style="margin:0">Decisions for month 1</h3>
-      <div class="fields">
+      <div class="fields" id="fields">
         <h4>Production</h4>
         <div class="field"><label for="ot">Overtime <span class="mute">$0.8M a month, +15% capacity</span></label><select id="ot" style="width:100%"><option value="none">None</option><option>Wing hall</option><option>Interiors</option><option>Fuselage</option><option>Final assembly</option></select></div>
         <label class="opt"><input type="checkbox" id="pm"><span>Preventive maintenance<small id="pmnote">$0.3M a month. Cuts wing hall breakdown risk and slows wear.</small></span></label>
         <div class="steps"><span>Outsource wing sets</span><div class="step"><button type="button" id="os-" aria-label="Fewer wing sets">−</button><output id="os">0</output><button type="button" id="os+" aria-label="More wing sets">+</button></div><small>$1.4M premium each, back in 2 months.</small></div>
         <label class="opt"><input type="checkbox" id="bay"><span>Build a wing bay<small id="baynote"></small></span></label>
+        <div class="field"><label for="ext">Extend a line <span class="mute">another station</span></label><select id="ext" style="width:100%"><option value="">None</option><option>Fabrication</option><option>Fuselage</option><option>Final assembly</option><option>Interiors</option><option>Paint</option><option>Flight test</option></select><small class="mute" id="extnote" style="display:block;font-size:13px;margin-top:4px"></small></div>
         <h4>Workforce</h4>
         <div class="steps"><span>Hire wing crews</span><div class="step"><button type="button" id="hi-" aria-label="Hire fewer crews">−</button><output id="hi">0</output><button type="button" id="hi+" aria-label="Hire more crews">+</button></div><small>$0.3M each to recruit, two months of training, $0.5M a month in wages.</small></div>
         <div class="steps"><span>Lay off crews</span><div class="step"><button type="button" id="lo-" aria-label="Lay off fewer crews">−</button><output id="lo">0</output><button type="button" id="lo+" aria-label="Lay off more crews">+</button></div><small>$0.6M severance each. Morale falls and union support rises.</small></div>
@@ -127,8 +163,8 @@
         <p class="ustat" id="ustat"></p>
         <fieldset class="union" id="unionBox" hidden><legend>Answer the union</legend>
           <label><input type="radio" name="union" value="hold"><span>Hold out<small>No raise. 35% chance of a strike this month.</small></span></label>
-          <label><input type="radio" name="union" value="offer"><span>Offer 2%<small>Even odds they accept; if not, 20% strike risk.</small></span></label>
-          <label><input type="radio" name="union" value="settle"><span>Settle at 4%<small>Contract signed, no strikes this year.</small></span></label>
+          <label><input type="radio" name="union" value="offer"><span>Offer 2%<small>Even odds they accept a three-year contract; if not, 20% strike risk.</small></span></label>
+          <label><input type="radio" name="union" value="settle"><span>Settle at 4%<small>A three-year contract, no strikes while it lasts.</small></span></label>
         </fieldset>
       </div>
       <div class="bud" id="bud" aria-live="polite">
@@ -153,29 +189,34 @@
     </div>
   </div>
 
-  <h3 style="margin-top:30px">Month by month</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>Month</th><th class="n">Orders</th><th class="n">Delivered</th><th class="n">On time</th><th class="n">Late, open</th><th class="n">Wing queue</th><th class="n">Bays</th><th class="n">Crews</th><th class="n">Morale</th><th class="n">Union support</th></tr></thead>
+  <div class="fs">
+    <h2 style="margin:0">Year by year</h2>
+    <p class="mute" id="yearsnote" style="max-width:none"></p>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Year</th><th class="n">Net income</th><th class="n">Return on equity</th><th class="n">On time</th><th class="n">Strikes</th><th class="n">Credit owed</th><th class="n">Dividend</th><th>The owners’ verdict</th></tr></thead>
+      <tbody id="years"></tbody>
+    </table></div>
+  </div>
+
+  <h3 style="margin-top:30px">Month by month <span class="mute" style="font-weight:400;font-size:15px">newest first</span></h3>
+  <div class="scroll hist"><table>
+    <thead><tr><th>Month</th><th class="n">Enquiries</th><th class="n">Orders</th><th class="n">Delivered</th><th class="n">On time</th><th class="n">Late, open</th><th class="n">Wing queue</th><th class="n">Bays</th><th class="n">Crews</th><th class="n">Morale</th><th class="n">Union support</th></tr></thead>
     <tbody id="hist"></tbody>
   </table></div>
-  <p class="note">Concept values for teaching: $21M price, 10% deposit, $15.5M of materials an aircraft bought when fabrication starts, $24M of wages and $14M of overhead a month. Work moves in half-month steps through seven stations; wings and fuselages are built in parallel and joined at final assembly. A wing bay runs only with a crew. Conversion costs are expensed as incurred, a simplification of absorption costing. The same seed and decisions always give the same year.</p>
+  <p class="note">Concept values for teaching: $21M price, 10% deposit, $15.5M of materials an aircraft bought when fabrication starts, $24M of wages and $14M of overhead a month. Work moves in half-month steps through seven stations; wings and fuselages are built in parallel and joined at final assembly. A wing bay runs only with a crew; a line extension brings its own staff. After the first year the market drifts by a growth rate drawn each year, market wages rise 2.5% a year, and customers walk away when the quoted lead time passes five months. Conversion costs are expensed as incurred, a simplification of absorption costing. The same seed and decisions always give the same game.</p>
 </div></main>
 
 <section class="band" id="debrief" hidden><div class="wrap">
   <h2>Debrief</h2>
   <p class="verdict" id="verdict"></p>
-  <div class="sec">
-    <div><div id="lessons"></div></div>
-    <div>
-      <h3>What the alternatives would have done</h3>
-      <p class="mute" id="cfnote">Each policy replays this exact year, then 200 other years, to show luck apart from judgement.</p>
-      <div class="scroll"><table class="stack">
-        <thead><tr><th>Policy</th><th class="n">This year’s net income</th><th class="n">Delivered</th><th class="n">On time</th><th class="n">Years with a strike</th><th>Spread over 200 years (P10 to P90, median)</th></tr></thead>
-        <tbody id="cf"><tr><td colspan="6" class="mute">Running the alternatives…</td></tr></tbody>
+  <div class="lessons" id="lessons"></div>
+  <h3 style="margin-top:30px">What the alternatives would have done</h3>
+  <p class="mute" id="cfnote" style="max-width:none">Each policy replays your seed, then many other seeds, to show luck apart from judgement.</p>
+  <div class="scroll"><table class="stack">
+        <thead><tr><th>Policy</th><th class="n">Net income on your seed</th><th class="n">Delivered</th><th class="n">On time</th><th>Outcome on your seed</th><th class="n" id="cfh5">Sold / failed in other runs</th><th>Spread of net income (P10 to P90, median)</th></tr></thead>
+        <tbody id="cf"><tr><td colspan="7" class="mute">Running the alternatives…</td></tr></tbody>
       </table></div>
-      <p class="note" id="replay"></p>
-    </div>
-  </div>
+  <p class="note" id="replay"></p>
 </div></section>
 
 <section class="band"><div class="wrap sec">
@@ -195,7 +236,7 @@
   </table></div>
 </div></section>
 
-<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Its executives, aircraft, customers, union and the Saguenay are invented; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="theory.html">Theory</a> · <a href="research.html">Research</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
+<footer class="band"><div class="wrap"><p>Aurivane is a fictional company. Its executives, aircraft, customers, union, bankers, buyer and the Saguenay are invented; figures are concept values.</p><p><a href="index.html">Home</a> · <a href="enterprise.html">Explore</a> · <a href="theory.html">Theory</a> · <a href="research.html">Research</a> · <a href="notes.html">Engineering notes</a></p></div></footer>
 
 <div class="pops" id="pops" aria-live="polite"></div>
 
@@ -214,53 +255,78 @@
   };
   const ORDER=['coo','cos','cfo'];
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const UI0={ot:'none',pm:false,os:0,bay:false,hire:0,lay:0,raise:0,union:'hold',pops:true,per:null};
-  let seed=28,decisions=[],s=null,ui=Object.assign({},UI0),worker=null,job=0;
+  const UI0={ot:'none',pm:false,os:0,bay:false,ext:'',hire:0,lay:0,raise:0,union:'hold',pops:true,per:null,declined:false};
+  let seed=28,decisions=[],s=null,ui=Object.assign({},UI0),worker=null,job=0,book0=0;
 
+  const Y=A.months,yr=m=>Math.ceil(m/Y),mo=m=>(m-1)%Y+1;
+  const lab=m=>`year ${yr(m)}, month ${mo(m)}`,Lab=m=>`Year ${yr(m)}, month ${mo(m)}`,short=m=>`Y${yr(m)} M${mo(m)}`;
   const money=x=>fmt.musd(x,1);
+  const big=x=>Math.abs(x)>=1000?(x<0?'−':'')+'$'+fmt.n(Math.abs(x)/1000,2)+' billion':money(x);
+  const bigK=x=>Math.abs(x)>=1000?'$'+fmt.n(x/1000,2)+'B':money(x);
   const acc=c=>{const x=c/100;return Math.abs(x)<0.05?'–':x<0?`(${fmt.n(-x,1)})`:fmt.n(x,1);};
   const signed=x=>(x>=0?'+':'−')+'$'+fmt.n(Math.abs(x),1)+'M';
   const pct=x=>fmt.pct(x);
+  const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+  const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+  const tenure=n=>{const y=Math.floor(n/Y),r=n%Y;return [y?plural(y,'year'):'',r?plural(r,'month'):''].filter(Boolean).join(' and ')||'no time';};
+  const cfLine=(r,sec,l)=>{const x=r.cash.lines[sec].find(z=>z[0]===l);return x?x[1]:0;};
 
   function load(data){
-    const d=data&&(data.v===1||data.v===2)?data:store.get(KEY);
-    if(d&&(d.v===1||d.v===2)&&Number.isFinite(d.seed)&&Array.isArray(d.decisions)){
-      seed=d.seed>>>0;decisions=d.decisions.slice(0,A.months).map(B.norm);
-      if(d.ui)ui=Object.assign({},UI0,d.ui);
-    }
+    const ok=d=>d&&[1,2,3].includes(d.v)&&Number.isFinite(d.seed)&&Array.isArray(d.decisions);
+    const d=ok(data)?data:store.get(KEY);
+    if(ok(d)){seed=d.seed>>>0;decisions=d.decisions.slice(0,1200).map(B.norm);if(d.ui)ui=Object.assign({},UI0,d.ui);}
   }
-  function save(){store.set(KEY,{v:2,seed,decisions,ui});}
-  function rebuild(){s=B.create(seed);for(const d of decisions)B.step(s,d,{budget:true});ui.per=null;render();save();}
-  function current(){return B.norm({overtime:ui.ot,pm:ui.pm,outsource:ui.os,bay:ui.bay&&s.bays+s.pending.length<A.maxBays,hire:ui.hire,layoff:ui.lay,raise:ui.raise,union:ui.union});}
+  function save(){store.set(KEY,{v:3,seed,decisions,ui});}
+  function rebuild(){
+    s=B.create(seed);book0=s.ledger.report(0,0).position.equity/100;
+    for(const d of decisions){if(s.ended)break;B.step(s,d,{budget:true});}
+    decisions=decisions.slice(0,s.decisions.length);
+    ui.per=null;render();save();
+  }
+  const canExt=k=>s.lines[k]+s.linePending.filter(x=>x.st===k).length<A.lineMax;
+  function current(){return B.norm({overtime:ui.ot,pm:ui.pm,outsource:ui.os,bay:ui.bay&&s.bays+s.pending.length<A.maxBays,expand:ui.ext&&canExt(ui.ext)?ui.ext:'',hire:ui.hire,layoff:ui.lay,raise:ui.raise,union:ui.union});}
+  /* The owners' four tests, and where a year fell short of them. */
+  function shortfalls(y){
+    const X=A.excellent,out=[];
+    if(y.onTime<X.onTime)out.push(`${pct(y.onTime)} on time`);
+    if(y.roe<X.roe)out.push(`a ${pct(y.roe)} return on equity`);
+    if(y.strikes)out.push(y.strikes>1?`${y.strikes} strikes`:'a strike');
+    if(y.revolver>0)out.push(`${money(y.revolver)} owed on the credit line`);
+    return out;
+  }
+  function dividendsPaid(){return -cfLine(s.ledger.report(0,s.month),'financing','Dividends paid')/100;}
 
   /* ---------- what each executive says ---------- */
   function said(m){
     const out={coo:[],cos:[],cfo:[]};
     if(m===0){
-      out.coo.push('The wing hall is our constraint: six bays, six crews, every hour used, eight wing sets waiting. From month 4 a fleet customer lifts orders from 130 to 150 a year. The hall is 60% worn, so expect a breakdown about one month in five.');
-      out.cos.push('Six wing crews, morale at 70%. A union drive is under way with about 42% support; at 50% it is certified and will bargain. Layoffs and long overtime push support up, raises pull it down. A new crew needs two months of training.');
-      out.cfo.push('Before each month I’ll put a budget in front of you, and after it I’ll close the books. You’ll see statements at each month end and for the year, nothing in between. We open with $180M of cash and a credit line behind it.');
+      out.coo.push('The wing hall is our constraint: six bays, six crews, every hour used, eight wing sets waiting. From month 4 a fleet customer lifts orders from 130 to 150 a year; after the first year the market moves on its own, and customers walk away when our quoted lead time runs past five months. The hall is 60% worn, so expect a breakdown about one month in five.');
+      out.cos.push('Six wing crews, morale at 70%. A union drive is under way with about 42% support; at 50% it is certified and will bargain. Layoffs and long overtime push support up, raises pull it down. Market wages rise about 2.5% a year and the crews notice when we fall behind. A new crew needs two months of training.');
+      out.cfo.push(`Before each month I’ll put a budget in front of you, and after it I’ll close the books: statements at each month end and year end, nothing in between. The owners judge every year on four tests: ${pct(A.excellent.onTime)} on time, a return on equity of ${pct(A.excellent.roe)}, no strikes, and nothing owed to the bank at year end. Pass them ${A.offerYears} years running and expect the investment banks to call with a buyer. The credit line stops at ${money(A.creditLimit)}; if we need more than that, we fail.`);
       return out;
     }
-    const h=s.history[m-1];
+    const h=s.history[m-1];if(!h)return out;
     const wu=Math.round(h.util['Wing hall']*100);
-    out.coo.push(`Month ${m}: ${h.delivered} delivered${h.late?`, ${h.late} of them late`:''}, ${h.orders} new orders. Wing hall at ${wu}% with ${h.wingWaiting} sets queued${h.lateOpen?`; ${h.lateOpen} aircraft are past their due date`:''}.`);
-    for(const e of h.events)if(e.who==='coo')out.coo.push(e.text);
-    for(const e of h.events)if(e.who==='cos')out.cos.push(e.text);
+    out.coo.push(`${Lab(m)}: ${h.delivered} delivered${h.late?`, ${h.late} of them late`:''}, ${h.orders} new orders. Wing hall at ${wu}% with ${h.wingWaiting} sets queued${h.lateOpen?`; ${h.lateOpen} aircraft are past their due date`:''}.`);
+    for(const e of h.events)out[e.who].push(e.text);
     const prev=m>1?s.history[m-2]:{morale:A.morale0,union:{support:A.support0,status:'organizing'}};
     if(!out.cos.length){
       const dm=h.morale-prev.morale,us=h.union.support;
       if(h.union.status==='bargaining')out.cos.push(`The union is still at the table asking for ${A.ask}%. Morale ${pct(h.morale)}.`);
       else if(h.union.status==='organizing'&&us>=0.45)out.cos.push(`Union support is ${pct(us)}, close to the 50% that certifies. Morale ${pct(h.morale)}${dm<-0.005?' and falling':''}.`);
       else if(Math.abs(dm)>=0.02)out.cos.push(`Morale ${dm>0?'up':'down'} to ${pct(h.morale)}. Union support ${pct(us)}.`);
+      else if(h.wage<h.market-0.01&&mo(m)===Y)out.cos.push(`Our wages are ${pct(1-h.wage/h.market)} behind the market now. The crews know it.`);
     }
     if(h.crews<h.bays&&!h.events.some(e=>/crews to run/.test(e.text)))out.coo.push(`${h.bays-h.crews} wing bay${h.bays-h.crews>1?'s':''} idle for want of a crew.`);
     out.cfo.push(cfoClose(m));
     return out;
   }
   function incomeOf(p){
-    if(p==='year'){const r=s.ledger.report(0,A.months),b={};for(let m=1;m<=A.months;m++){const x=s.budgets[m];if(!x)continue;for(const k of ['revenue','expense'])for(const [a,v] of x.report.income[k])b[a]=(b[a]||0)+v;}
-      const bn=Object.keys(b).reduce((t,a)=>t+(B.chart[a]==='revenue'?b[a]:-b[a]),0);return {r,b,bn};}
+    if(typeof p==='string'){
+      const y=+p.slice(1),t0=(y-1)*Y,t1=y*Y,r=s.ledger.report(t0,t1),b={};let bn=0;
+      for(let m=t0+1;m<=t1;m++){const x=s.budgets[m];if(!x)continue;bn+=x.report.income.net;for(const k of ['revenue','expense'])for(const [a,v] of x.report.income[k])b[a]=(b[a]||0)+v;}
+      return {r,b,bn};
+    }
     const r=s.ledger.report(p-1,p),x=s.budgets[p],b={};
     if(x)for(const k of ['revenue','expense'])for(const [a,v] of x.report.income[k])b[a]=v;
     return {r,b,bn:x?x.report.income.net:null};
@@ -276,15 +342,44 @@
   }
   function cfoClose(m){
     const {r,b,bn}=incomeOf(m),net=r.income.net,v=net-bn,dr=driver(r,b);
-    let t=`Month ${m} is closed. Net income ${money(net/100)} against a budget of ${money(bn/100)}`;
-    t+=Math.abs(v)<5?', on budget.':`: ${money(Math.abs(v)/100)} ${v>=0?'favourable':'unfavourable'}`+(dr?`, mostly ${/deliveries/.test(dr.a)?dr.a:dr.a.toLowerCase()} (${signed(dr.f/100)}${/deliveries/.test(dr.a)?' of margin':''}).`:'.');
+    const ye=m%Y===0&&s.years[yr(m)-1];
+    let t=`${Lab(m)} is closed. Net income ${money(net/100)} against a budget of ${money(bn/100)}`;
+    t+=Math.abs(v)<5?', on budget.':`: ${money(Math.abs(v)/100)} ${v>=0?'favourable':'unfavourable'}`+(dr&&!ye?`, mostly ${/deliveries/.test(dr.a)?dr.a:dr.a.toLowerCase()} (${signed(dr.f/100)}${/deliveries/.test(dr.a)?' of margin':''}).`:'.');
     t+=` Cash ${money(r.cash.close/100)}`;
-    const rv=s.history[m-1].revolver;
-    if(r.cash.financing>0)t+=`; we drew ${money(r.cash.financing/100)} on the credit line, ${money(rv)} outstanding`;
-    else if(r.cash.financing<0)t+=`; we repaid ${money(-r.cash.financing/100)} of the credit line`;
+    const rv=s.history[m-1].revolver,drawn=cfLine(r,'financing','Revolving credit drawn'),repaid=-cfLine(r,'financing','Revolving credit repaid');
+    if(drawn>0)t+=`; we drew ${money(drawn/100)} on the credit line, ${money(rv)} of ${money(A.creditLimit)} now used`;
+    else if(repaid>0)t+=`; we repaid ${money(repaid/100)} of the credit line`;
     t+='.';
-    if(m===A.months){const y=incomeOf('year');t+=` The year is closed too: ${money(y.r.income.net/100)} of net income against ${money(y.bn/100)} budgeted. The annual statements are on the board.`;}
+    if(drawn>0&&rv>=A.creditLimit*0.6&&!(s.ended&&s.ended.m===m))t+=' We are close to the end of the line. If cash keeps falling we will not be able to pay our bills.';
+    if(m%Y===0){
+      const y=s.years[yr(m)-1];
+      if(y){
+        const I=incomeOf('y'+y.y),miss=shortfalls(y);
+        t+=` Year ${y.y} is closed too: ${money(y.net)} of net income against ${money(I.bn/100)} budgeted, a ${pct(y.roe)} return on equity and ${pct(y.onTime)} of deliveries on time.`;
+        if(!y.excellent)t+=` By the owners’ four tests it fell short on ${list(miss)}.`;
+        else if(!y.offer)t+=` By the owners’ four tests it was an excellent year${y.streak>1?`, ${y.streak} in a row`:''}.${y.streak===A.offerYears-1?' One more like it and I expect the banks to call.':''}`;
+        if(y.dividend>0)t+=` The board will pay the ${money(y.dividend)} of cash above our ${money(A.reserve)} reserve to the shareholders next month.`;
+        if(y.offer)t+=` And there is news: ${y.offer.bank} has written to the board with an offer for the firm. The letter is on your desk.`;
+      }
+    }
     return t;
+  }
+  function farewell(){
+    const E=s.ended;
+    if(E.type==='sold'){
+      const div=dividendsPaid(),total=div+E.price;
+      return {
+        cfo:`The sale to Calderwood Holdings closed at ${big(E.price)}. Over your ${tenure(s.month)} the shareholders also took ${big(div)} in dividends: ${big(total)} in all, for a firm whose books showed ${big(book0)} of equity the day you arrived. It has been a pleasure closing the books for you.`,
+        coo:`Calderwood’s operations people walked the line today. They asked who sequenced the bays and the line extensions. I told them.`,
+        cos:`The crews held a send-off in the wing hall${s.union.status==='contract'?' and the union steward said a few words':''}. ${plural(s.crews,'crew')}, morale ${pct(s.morale)}. Calderwood has promised to keep everyone on.`
+      };
+    }
+    const dep=Math.abs(s.ledger.balance('Contract liability'))/100;
+    return {
+      cfo:`We could not meet this month’s payments: ${money(E.shortfall)} short with the ${money(A.creditLimit)} credit line drawn in full. The bank has called the loan and the board has filed for protection from creditors under the CCAA. A court-appointed monitor arrives on Monday.`,
+      coo:`The line is stopped with ${plural(s.orders.length,'aircraft')} in work. Customers’ ${money(dep)} of deposits are now claims in the proceedings.`.replace('aircrafts','aircraft'),
+      cos:`I’ve told the crews. The union has asked to meet the monitor about wages owed. Morale ${pct(s.morale)}, ${plural(s.crews,'crew')} still on the books.`
+    };
   }
 
   /* ---------- pop-ins ---------- */
@@ -308,10 +403,9 @@
       tid=setTimeout(close,left);
     },delay||0);
   }
-  function popMonth(m){
-    const w=said(m);let d=250;
-    for(const who of ORDER){if(!w[who].length)continue;pop(who,w[who].join(' '),d);d+=1100;}
-  }
+  function popAll(w){let d=250;for(const who of ORDER){if(!w[who].length)continue;pop(who,w[who].join(' '),d);d+=1100;}}
+  const popMonth=m=>popAll(said(m));
+  function popFarewell(){const f=farewell();popAll({coo:[f.coo],cos:[f.cos],cfo:[f.cfo]});}
   function clearPops(){while(live.length)live.shift().remove();}
 
   /* ---------- board ---------- */
@@ -319,12 +413,17 @@
   function station(name,q,extra){
     const h=s.history[s.history.length-1];
     const u=h?h.util[name]:BASE[name];
-    const cap=name==='Wing hall'?wingCap():A.cap[name];
+    const cap=name==='Wing hall'?wingCap():A.cap[name]*(1+A.lineStep*s.lines[name]);
+    if(name!=='Wing hall'){
+      const n=s.lines[name],p=s.linePending.filter(x=>x.st===name).length;
+      const e=[n?`${plural(n,'line extension')}`:'',p?`${p} being built`:''].filter(Boolean).join(', ');
+      extra=[extra,e].filter(Boolean).join('. ');
+    }
     return {name,q,u,cap:ui.ot===name?cap*(1+A.otBoost):cap,extra};
   }
   function render(){
-    const q=s.q,m=s.month,h=s.history[s.history.length-1],over=m>=A.months;
-    $('month').textContent=`Month ${m} of ${A.months}`;
+    const q=s.q,m=s.month,h=s.history[s.history.length-1],over=!!s.ended;
+    $('month').textContent=m?`Year ${yr(m)} · month ${mo(m)}`:'Year 1 · month 0';
     $('seed').value=seed;
     const transit=s.out.reduce((t,o)=>t+o.n,0);
     const cols=[[station('Fabrication',q.fab)],[station('Wing hall',q.wingQ,`${s.bays} bays, ${s.crews} crews${s.trainees.length?` (+${s.trainees.length} training)`:''}${transit?`. ${transit} outsourced in transit`:''}`),station('Fuselage',q.fusQ,`${q.fusDone} finished, waiting for wings`)],[station('Final assembly',Math.min(q.wingDone,q.fusDone))],[station('Interiors',q.int)],[station('Paint',q.paint)],[station('Flight test',q.test)]];
@@ -332,65 +431,122 @@
     $('line').innerHTML=cols.map(c=>`<div class="col">${c.map(x=>`<div class="st${x.u>=top-1e-9&&x.u>.97?' hot':''}"><h4>${x.name}</h4><div class="q">${x.q} <small>queued</small></div>${x.extra?`<div class="c" style="white-space:normal">${esc(x.extra)}</div>`:''}<div class="u" title="Utilization"><i style="width:${Math.round(x.u*100)}%"></i></div><div class="c"><span>${Math.round(x.u*100)}% used</span> <span>${fmt.n(x.cap,1)} a month</span></div></div>`).join('')}</div>`).join('');
     const late=s.orders.filter(o=>o.due<=m).length;
     const lead=m===0?131:(h.delivered?s.orders.length/h.delivered*30.4:null);
-    const k=[[fmt.n(s.delivered),'Delivered'],[s.delivered?pct(s.onTime/s.delivered):'—','On time'],[fmt.n(late),'Late, still open'],[fmt.n(s.orders.length),'Open orders'],[lead?fmt.n(lead)+' d':'—','Lead time'],[`${s.crews} / ${s.bays}`,'Wing crews / bays'],[pct(s.morale),'Morale'],[pct(s.wear),'Hall wear']];
+    const yH=m?s.history.slice((yr(m)-1)*Y):[],yD=yH.reduce((t,x)=>t+x.delivered,0),yO=yH.reduce((t,x)=>t+x.onTime,0);
+    const k=[[fmt.n(yD),'Delivered this year'],[yD?pct(yO/yD):'—','On time this year'],[fmt.n(late),'Late, still open'],[fmt.n(s.orders.length),'Open orders'],[lead?fmt.n(lead)+' d':'—','Lead time'],[`${s.crews} / ${s.bays}`,'Wing crews / bays'],[pct(s.morale),'Morale'],[pct(s.wear),'Hall wear'],[`${money(s.revolver)}`,`Credit used of ${money(A.creditLimit)}`]];
     $('kpis').innerHTML=k.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
     renderFeed();
-    $('hist').innerHTML=s.history.map(x=>`<tr><td>${x.m}</td><td class="n">${x.orders}</td><td class="n">${x.delivered}</td><td class="n">${x.onTime}</td><td class="n">${x.lateOpen}</td><td class="n">${x.wingWaiting}</td><td class="n">${x.bays}</td><td class="n">${x.crews}</td><td class="n">${pct(x.morale)}</td><td class="n">${x.union.status==='contract'?'Contract':x.union.status==='lapsed'?'Lapsed':pct(x.union.support)+(x.union.status==='bargaining'?', certified':'')}</td></tr>`).join('')||'<tr><td colspan="10" class="mute">No months run yet.</td></tr>';
-    renderStatements();
+    $('hist').innerHTML=s.history.slice().reverse().map(x=>`<tr><td>${short(x.m)}</td><td class="n">${x.enquiries}</td><td class="n">${x.orders}</td><td class="n">${x.delivered}</td><td class="n">${x.onTime}</td><td class="n">${x.lateOpen}</td><td class="n">${x.wingWaiting}</td><td class="n">${x.bays}</td><td class="n">${x.crews}</td><td class="n">${pct(x.morale)}</td><td class="n">${x.union.status==='contract'?'Contract':x.union.status==='lapsed'?'Lapsed':pct(x.union.support)+(x.union.status==='bargaining'?', certified':'')}</td></tr>`).join('')||'<tr><td colspan="11" class="mute">No months run yet.</td></tr>';
+    renderStatements();renderYears();renderOffer();renderEnding();
     // decisions
-    $('dech').textContent=over?'Year complete':`Decisions for month ${m+1}`;
-    $('run').textContent=over?'Year complete':`Run month ${m+1}`;
-    $('run').disabled=over;$('undo').disabled=m===0;
+    $('dech').textContent=over?'The game is over':`Decisions for ${lab(m+1)}`;
+    $('run').textContent=over?(s.ended.type==='sold'?'Sold':'In default'):s.offer&&!ui.declined?`Decline and run month ${mo(m+1)} of year ${yr(m+1)}`:`Run month ${mo(m+1)} of year ${yr(m+1)}`;
+    $('run').disabled=over;$('undo').disabled=m===0&&!over;
     $('ot').value=ui.ot;$('pm').checked=ui.pm;$('os').textContent=ui.os;$('bay').checked=ui.bay;
     $('hi').textContent=ui.hire;$('lo').textContent=ui.lay;$('raise').value=String(ui.raise);$('popsOn').checked=ui.pops;
     const room=s.bays+s.pending.length<A.maxBays;$('bay').disabled=!room||over;
     const need=s.bays+s.pending.length+1-s.crews-s.trainees.length;
-    $('baynote').textContent=room?`$12M of capital, online in 3 months, ${fmt.n(A.perBay,1)} wing sets a month once it has a crew.${need>0?' Hire one with it.':''}${s.pending.length?` ${s.pending.length} already on order.`:''}`:'The hall has no room for another bay.';
+    $('baynote').textContent=room?`$${A.bayCost}M of capital, online in ${A.bayDelay} months, ${fmt.n(A.perBay,1)} wing sets a month once it has a crew.${need>0?' Hire one with it.':''}${s.pending.length?` ${s.pending.length} already on order.`:''}`:'The hall has no room for another bay.';
+    for(const o of $('ext').options)if(o.value)o.disabled=!canExt(o.value);
+    if(ui.ext&&!canExt(ui.ext))ui.ext='';
+    $('ext').value=ui.ext;
+    const built=B.expandable.filter(x=>s.lines[x]).map(x=>`${x.toLowerCase()} ×${s.lines[x]}`);
+    $('extnote').textContent=`$${A.lineCost}M of capital, online in ${A.bayDelay} months: ${pct(A.lineStep)} more capacity at that station and $${fmt.n(A.lineStaff,1)}M a month more in wages. At most ${A.lineMax} a station.${built.length?` Built so far: ${list(built)}.`:''}`;
     $('pmnote').textContent=`$0.3M a month. Wing hall breakdown risk ${pct(B.pWing(s.wear,false))} a month without it, ${pct(B.pWing(s.wear,true))} with it; it also slows wear.`;
-    for(const id of ['ot','pm','os-','os+','hi-','hi+','lo-','lo+','raise'])$(id).disabled=over;
+    for(const id of ['ot','pm','os-','os+','hi-','hi+','lo-','lo+','raise','ext'])$(id).disabled=over;
     const U=s.union;
-    $('ustat').textContent=U.status==='organizing'?`Union drive: ${pct(U.support)} support, certified at 50%.`:U.status==='bargaining'?`The union is certified and asks for ${A.ask}%.`:U.status==='contract'?'Union contract signed: no strike risk this year.':'The union drive has lapsed.';
+    $('ustat').textContent=U.status==='organizing'?`Union drive: ${pct(U.support)} support, certified at 50%.`:U.status==='bargaining'?`The union is certified and asks for ${A.ask}%.`:U.status==='contract'?`Union contract signed: no strike risk until it expires after ${lab(U.until)}.`:'The union drive has lapsed.';
     $('unionBox').hidden=U.status!=='bargaining'||over;
     for(const r of document.querySelectorAll('input[name=union]'))r.checked=r.value===ui.union;
+    $('fields').hidden=over;
     budget();
-    if(over)debrief();else $('debrief').hidden=true;
+    if(over)debrief();else{$('debrief').hidden=true;job++;}
   }
   function renderFeed(){
     const items=[];
-    for(let m=s.month;m>=0;m--){const w=said(m);for(const who of ORDER.slice().reverse())for(const t of (w[who].length?[w[who].join(' ')]:[]))items.push({m,who,t});}
-    $('feed').innerHTML=items.map(x=>{const c=CAST[x.who];return `<li><svg class="av sm" aria-hidden="true"><use href="#${c.sym}"/></svg><div><span class="meta"><b style="color:var(--ink)">${esc(c.name)}</b> · ${esc(c.role)} · ${x.m?'after month '+x.m:'at the start'}</span><p>${esc(x.t)}</p></div></li>`;}).join('');
+    if(s.ended){const f=farewell();for(const who of ORDER.slice().reverse())items.push({m:-1,who,t:f[who]});}
+    for(let m=s.month;m>=Math.max(0,s.month-11);m--){const w=said(m);for(const who of ORDER.slice().reverse())if(w[who].length)items.push({m,who,t:w[who].join(' ')});}
+    $('feed').innerHTML=items.map(x=>{const c=CAST[x.who];return `<li><svg class="av sm" aria-hidden="true"><use href="#${c.sym}"/></svg><div><span class="meta"><b style="color:var(--ink)">${esc(c.name)}</b> · ${esc(c.role)} · ${x.m<0?(s.ended.type==='sold'?'after the sale':'after the default'):x.m?'after '+lab(x.m):'at the start'}</span><p>${esc(x.t)}</p></div></li>`;}).join('');
+    $('feednote').textContent=s.month>11?'The last twelve months of briefings. Older months are in the statements and the tables below.':'';
+  }
+
+  /* ---------- the takeover offer and the two endings ---------- */
+  function renderOffer(){
+    const o=s.offer,box=$('offer');
+    box.hidden=!o||!!s.ended;
+    if(!o)return;
+    $('offerbank').textContent=o.bank;
+    $('offerprice').textContent=big(o.price);
+    $('offertext').textContent=`On behalf of ${o.buyer}, for all the shares of Aurivane: ${fmt.n(o.pe,1)} times this year’s net income of ${money(o.net)}, and ${pct(o.premium)} above book equity of ${big(o.book)}. Calderwood buys businesses to keep them, and asks you to stay on through the handover.`;
+    $('offerask').hidden=ui.declined;$('offerno').hidden=!ui.declined;
+  }
+  function renderEnding(){
+    const E=s.ended,box=$('ending');
+    box.hidden=!E;if(!E)return;
+    box.classList.toggle('bust',E.type==='bankrupt');
+    const sm=B.summary(s);
+    if(E.type==='sold'){
+      const div=dividendsPaid(),exc=s.years.filter(y=>y.excellent).length;
+      $('endk').textContent=`Sold after ${tenure(s.month)}`;
+      $('endh').textContent=`Aurivane is sold to Calderwood Holdings for ${big(E.price)}`;
+      $('endp').textContent=`${E.bank} brought the offer after ${plural(exc,'excellent year')}, and you accepted: ${fmt.n(E.pe,1)} times earnings and ${pct(E.premium)} above book equity. Exceptional managers get to choose their exit; you chose this one. The bank and the buyer, like everyone else here, are fictional.`;
+      $('endkpis').innerHTML=[[bigK(E.price),'Sale price'],[bigK(div),'Dividends paid'],[bigK(div+E.price),'To shareholders in all'],[`${fmt.n((div+E.price)/book0,1)}×`,'Of the book equity you inherited'],[bigK(sm.net),'Net income, your tenure'],[pct(sm.onTimeRate),'Delivered on time']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+    }else{
+      $('endk').textContent=`Default in ${lab(E.m)}`;
+      $('endh').textContent='The firm has failed';
+      $('endp').textContent=`In ${lab(E.m)} the firm could not pay its bills: ${money(E.shortfall)} short with the ${money(A.creditLimit)} credit line drawn in full. The bank called the loan and the board filed for protection from creditors. A firm can be profitable on paper and still fail: it is cash, not income, that pays wages and suppliers.`;
+      const last=s.years.length?s.years[s.years.length-1]:null;
+      $('endkpis').innerHTML=[[tenure(s.month),'In charge'],[bigK(sm.net),'Net income, your tenure'],[bigK(dividendsPaid()),'Dividends paid'],[fmt.n(sm.lateOpen),'Aircraft late at the end'],[pct(sm.onTimeRate),'Delivered on time'],[last?pct(last.roe):'—','Last full year’s return on equity']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+    }
+  }
+  function renderYears(){
+    const X=A.excellent;
+    $('years').innerHTML=s.years.slice().reverse().map(y=>{
+      const miss=shortfalls(y);
+      return `<tr><td>Year ${y.y}</td><td class="n">${money(y.net)}</td><td class="n">${pct(y.roe)}</td><td class="n">${pct(y.onTime)}</td><td class="n">${y.strikes}</td><td class="n">${money(y.revolver)}</td><td class="n">${y.dividend>0?money(y.dividend):'–'}</td><td>${y.excellent?`<b>Excellent</b>${y.streak>1?` · ${y.streak} in a row`:''}${y.offer?` · offer from ${esc(y.offer.bank.split(/,| of /)[0])}`:''}`:`<span class="mute">Short: ${esc(list(miss))}</span>`}</td></tr>`;
+    }).join('')||`<tr><td colspan="8" class="mute">The first annual review comes at the close of year 1.</td></tr>`;
+    $('yearsnote').textContent=`An excellent year has at least ${pct(X.onTime)} of deliveries on time, a return on equity of at least ${pct(X.roe)} (net income over the equity the owners left in the firm), no strikes, and nothing owed on the credit line at year end. ${A.offerYears===2?"Two":A.offerYears} in a row bring an offer for the firm. Each year end, cash above a ${money(A.reserve)} reserve goes to the shareholders as a dividend if nothing is owed to the bank.`;
   }
 
   /* ---------- the CFO's budget for the coming month ---------- */
   function budget(){
     const box=$('bud');
-    if(s.month>=A.months){box.hidden=true;return;}
+    if(s.ended){box.hidden=true;return;}
     box.hidden=false;
     const d=current(),b=B.budget(s,d),base=B.budget(s,{}),r=b.report,I=r.income;
     const line=a=>{const x=I.expense.find(e=>e[0]===a);return x?x[1]:0;};
     const wages=line('Wages and salaries')+line('Overtime'),dep=line('Depreciation'),cos=line('Cost of sales');
     const other=I.exp-wages-dep-cos;
-    $('budh').textContent=`Budget for month ${b.m}`;
+    $('budh').textContent=`Budget for ${lab(b.m)}`;
     const dn=(I.net-base.report.income.net)/100,dc=(r.cash.close-base.report.cash.close)/100;
     let say=`${b.delivered} deliveries and ${b.orders} orders expected.`;
     if(Math.abs(dn)>=0.05||Math.abs(dc)>=0.05)say+=` Against doing nothing, your decisions move budgeted net income ${signed(dn)} and month-end cash ${signed(dc)}.`;
-    if(r.cash.financing>0)say+=` This plan draws ${money(r.cash.financing/100)} on the credit line.`;
-    if(d.bay)say+=' The bay is capital: cash now, only $0.1M a month of depreciation later.';
+    const div=-cfLine(r,'financing','Dividends paid'),drawn=cfLine(r,'financing','Revolving credit drawn');
+    if(div>0)say+=` The board pays its ${money(div/100)} dividend this month: cash out, but no expense.`;
+    if(drawn>0)say+=` This plan draws ${money(drawn/100)} on the credit line.`;
+    if(d.bay||d.expand)say+=' New capacity is capital: cash now, a little depreciation each month later.';
     if(d.union==='hold'&&s.union.status==='bargaining')say+=' I’ve budgeted for the strike risk.';
+    if(s.offer&&!ui.declined)say+=' If you accept the offer, there is no next month to budget.';
     $('budsay').textContent=say;
     $('budis').innerHTML=[['Revenue',I.rev],['Cost of sales',-cos],['Wages and overtime',-wages],['Other operating costs',-other],['Depreciation',-dep]].map(x=>`<tr><td>${x[0]}</td><td class="n">${acc(x[1])}</td></tr>`).join('')+`<tr class="tot"><td>Budgeted net income</td><td class="n">${acc(I.net)}</td></tr>`;
     const C=r.cash;
-    $('budcf').innerHTML=[['Opening cash',C.open],['Operating',C.operating],['Investing',C.investing],['Credit line',C.financing]].map(x=>`<tr><td>${x[0]}</td><td class="n">${acc(x[1])}</td></tr>`).join('')+`<tr class="tot"><td>Budgeted closing cash</td><td class="n">${acc(C.close)}</td></tr>`;
+    $('budcf').innerHTML=[['Opening cash',C.open],['Operating',C.operating],['Investing',C.investing],['Financing',C.financing]].map(x=>`<tr><td>${x[0]}</td><td class="n">${acc(x[1])}</td></tr>`).join('')+`<tr class="tot"><td>Budgeted closing cash</td><td class="n">${acc(C.close)}</td></tr>`;
   }
 
   /* ---------- month-end and year-end statements ---------- */
   function renderStatements(){
     const m=s.month,sel=$('per');
-    const opts=m===0?[['0','Opening position']]:[...Array.from({length:m},(_,i)=>[String(i+1),`Month ${i+1}`]).reverse(),...(m===A.months?[['year','The year']]:[])];
-    if(m===A.months)opts.unshift(opts.pop());
+    let opts=[],html='';
+    if(m===0){opts=[['0','Opening position']];html='<option value="0">Opening position</option>';}
+    else for(let y=yr(m);y>=1;y--){
+      const g=[];
+      if(y*Y<=m)g.push([`y${y}`,`Year ${y}, annual`]);
+      for(let k=Math.min(m,y*Y);k>(y-1)*Y;k--)g.push([String(k),`Year ${y}, month ${mo(k)}`]);
+      opts.push(...g);
+      html+=`<optgroup label="Year ${y}">`+g.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')+'</optgroup>';
+    }
     const want=ui.per&&opts.some(o=>o[0]===ui.per)?ui.per:opts[0][0];
-    sel.innerHTML=opts.map(o=>`<option value="${o[0]}"${o[0]===want?' selected':''}>${o[1]}</option>`).join('');
-    const p=want==='year'?'year':+want;
+    sel.innerHTML=html;sel.value=want;
+    const p=want[0]==='y'?want:+want;
     const row=(l,v,cls)=>`<tr${cls?` class="${cls}"`:''}><td${cls==='ind'?' class="ind"':''}>${esc(l)}</td>${v.map(x=>`<td class="n">${x}</td>`).join('')}</tr>`;
     if(p===0){
       $('fsnote').textContent='No month has closed yet. This is the position you inherit; statements for each month appear when it closes.';
@@ -400,9 +556,9 @@
       position(s.ledger.report(0,0).position,null,'Opening','');
       return;
     }
-    const year=p==='year',{r,b,bn}=incomeOf(p),I=r.income;
-    $('fsnote').textContent=year?'Annual statements after the year-end close. The budget column adds up the twelve monthly budgets you approved.':`Prepared at the close of month ${p} from the month’s recognised events, after the adjusting entry for depreciation. Variance is the effect on net income: positive is favourable.`;
-    $('ish').textContent=year?'Income statement, the year':`Income statement, month ${p}`;
+    const year=typeof p==='string',yn=year?+p.slice(1):0,{r,b,bn}=incomeOf(p),I=r.income;
+    $('fsnote').textContent=year?`Annual statements for year ${yn} after the year-end close. The budget column adds up the twelve monthly budgets you approved.`:`Prepared at the close of ${lab(p)} from the month’s recognised events, after the adjusting entry for depreciation. Variance is the effect on net income: positive is favourable.`;
+    $('ish').textContent=year?`Income statement, year ${yn}`:`Income statement, ${lab(p)}`;
     const vcell=(f)=>Math.abs(f)<5?'–':`<span class="${f>=0?'fav':'unf'}">${f>=0?'':'('}${fmt.n(Math.abs(f)/100,1)}${f>=0?'':')'}</span>`;
     let h='';
     for(const [a,v] of I.revenue)h+=row(a,[acc(v),acc(b[a]||0),vcell(v-(b[a]||0))]);
@@ -413,7 +569,8 @@
     h+=row('Total expenses',[acc(-I.exp),acc(-be),vcell(be-I.exp)],'tot');
     h+=row('Net income',[acc(I.net),acc(bn),vcell(I.net-bn)],'tot');
     $('is').innerHTML=h;
-    position(r.position,r.prior,year?'Year end':`Month ${p}`,year?'Opening':p===1?'Opening':`Month ${p-1}`);
+    if(year)position(r.position,r.prior,`Year ${yn} end`,yn===1?'Opening':`Year ${yn-1} end`);
+    else position(r.position,r.prior,short(p),p===1?'Opening':short(p-1));
     const C=r.cash;let c='';
     for(const [sec,label] of [['operating','Operating activities'],['investing','Investing activities'],['financing','Financing activities']]){
       const L=C.lines[sec].filter(x=>x[1]);
@@ -421,7 +578,7 @@
       c+=`<tr class="sub"><td colspan="2">${label}</td></tr>`+L.map(([l,v])=>row(l,[acc(v)],'ind')).join('')+row('Net '+sec,[acc(C[sec])],'tot');
     }
     c+=row('Change in cash',[acc(C.net)],'tot')+row('Opening cash',[acc(C.open)])+row('Closing cash',[acc(C.close)],'tot');
-    $('cfh').textContent=year?'Year':`Month ${p}`;
+    $('cfh').textContent=year?`Year ${yn}`:short(p);
     $('cfs').innerHTML=c;
   }
   function position(P,Q,h1,h0){
@@ -429,7 +586,7 @@
     const pick=(k,a)=>{const x=(Q?Q.lines[k]:[]).find(y=>y[0]===a);return x?x[1]:0;};
     const row=(l,v,w,cls)=>`<tr${cls&&cls!=='ind'?` class="${cls}"`:''}><td${cls==='ind'?' class="ind"':''}>${esc(l)}</td><td class="n">${v}</td><td class="n">${Q?w:''}</td></tr>`;
     let h='';
-    for(const [k,label,tot,sign] of [['asset','Assets','Total assets',1],['liability','Liabilities','Total liabilities',1],['equity','Equity','Total equity',1]]){
+    for(const [k,label,tot] of [['asset','Assets','Total assets'],['liability','Liabilities','Total liabilities'],['equity','Equity','Total equity']]){
       h+=`<tr class="sub"><td colspan="3">${label}</td></tr>`;
       for(const [a,v] of P.lines[k]){const w=pick(k,a);if(Math.abs(v)<5&&Math.abs(w)<5)continue;h+=row(a,acc(v),acc(w),'ind');}
       const T={asset:'assets',liability:'liabilities',equity:'equity'}[k];
@@ -439,40 +596,49 @@
     $('bs').innerHTML=h;
   }
 
-  /* ---------- debrief ---------- */
+  /* ---------- debrief, at the end of the game ---------- */
   function debrief(){
     const box=$('debrief');box.hidden=false;
-    const sm=B.summary(s),H=s.history,y=incomeOf('year');
-    const last=H.slice(-3),avg={};for(const k of B.stations)avg[k]=last.reduce((t,x)=>t+x.util[k],0)/last.length;
+    const sm=B.summary(s),H=s.history,E=s.ended,run=decisions.filter(d=>d.offer!=='accept');
+    let bn=0;for(let m=1;m<=s.month;m++)if(s.budgets[m])bn+=s.budgets[m].report.income.net;
+    const last=H.slice(-3),avg={};for(const k of B.stations)avg[k]=last.reduce((t,x)=>t+x.util[k],0)/Math.max(1,last.length);
     const con=B.stations.reduce((a,b)=>avg[b]>avg[a]?b:a);
-    const outs=decisions.reduce((t,d)=>t+d.outsource,0),bays=decisions.filter(d=>d.bay).length,otm=decisions.filter(d=>d.overtime!=='none');
-    const hired=decisions.reduce((t,d)=>t+d.hire,0),laid=decisions.reduce((t,d)=>t+d.layoff,0),raised=decisions.filter(d=>d.raise).map(d=>d.raise);
-    $('verdict').textContent=`You delivered ${sm.delivered} aircraft, ${pct(sm.onTimeRate)} on time, for ${money(sm.net)} of net income against ${money(y.bn/100)} budgeted, with ${sm.lateOpen} aircraft late at year end.`;
+    const outs=run.reduce((t,d)=>t+d.outsource,0),bays=run.filter(d=>d.bay).length,exts=run.filter(d=>d.expand).length,otm=run.filter(d=>d.overtime!=='none');
+    const hired=run.reduce((t,d)=>t+d.hire,0),laid=run.reduce((t,d)=>t+d.layoff,0),raised=run.filter(d=>d.raise).map(d=>d.raise);
+    const exc=s.years.filter(y=>y.excellent).length,offers=s.years.filter(y=>y.offer).length;
+    $('verdict').textContent=`Over ${tenure(s.month)} you delivered ${sm.delivered} aircraft, ${pct(sm.onTimeRate)} on time, for ${big(sm.net)} of net income against ${big(bn/100)} budgeted. ${E.type==='sold'?`You sold the firm for ${big(E.price)}.`:`The firm defaulted in ${lab(E.m)}.`}`;
     const ls=[];
-    ls.push(`<h3>Where the constraint ended up</h3><p>Over the last three months <b>${con}</b> ran hottest, at ${pct(avg[con])}. ${con==='Wing hall'?'The wing hall stayed the constraint all year. Every month it was not elevated, the backlog grew by roughly the gap between 150 a year of orders and about 131 of capacity.':'You elevated the wing hall and the constraint moved. That is step five of the Theory of Constraints: once a constraint is broken, go back to step one, or inertia becomes the constraint.'}</p>`);
+    ls.push(`<h3>The owners’ scorecard</h3><p>${s.years.length?(exc?`${plural(exc,'excellent year')} out of ${s.years.length}${offers>1?`, and ${offers} offers for the firm`:''}. `:`None of your ${plural(s.years.length,'full year')} passed the owners’ four tests. `):'You did not finish a full year. '}${E.type==='sold'?'Two excellent years in a row is rare: on-time delivery, returns, labour peace and a clean balance sheet all at once, year after year.':s.years.length?`The last full year fell short on ${list(shortfalls(s.years[s.years.length-1]))||'nothing'}. Then the cash ran out.`:'The cash ran out before the first annual review.'}</p>`);
+    ls.push(`<h3>Where the constraint ended up</h3><p>Over the last three months <b>${con}</b> ran hottest, at ${pct(avg[con])}. ${con==='Wing hall'?'The wing hall was still the constraint at the end. Every month it is not elevated, the backlog grows by the gap between orders and its capacity.':'The constraint moved off the wing hall. That is step five of the Theory of Constraints: once a constraint is broken, go back to step one, or inertia becomes the constraint.'}</p>`);
     const idle=H.reduce((t,x)=>t+Math.max(0,x.bays-x.crews),0);
-    if(bays||hired||laid)ls.push(`<h3>Machines and people</h3><p>${bays?`You built ${bays} wing bay${bays>1?'s':''} for ${money(bays*A.bayCost)} of cash; the income statement saw only ${money(H.reduce((t,x)=>t+Math.max(0,x.bays-A.baseBays),0)*A.bayCost/A.bayLife)} of depreciation this year. `:''}${hired?`You hired ${hired} crew${hired>1?'s':''}. `:''}${laid?`You laid off ${laid}, which cost ${money(laid*A.severance)} in severance and pushed union support up. `:''}${idle?`Bays stood idle for ${idle} bay-month${idle>1?'s':''} without a crew: capacity needs the machine and the people together.`:'Every bay you built had a crew to run it.'}</p>`);
+    if(bays||exts||hired||laid)ls.push(`<h3>Machines and people</h3><p>${bays?`You built ${plural(bays,'wing bay')} for ${money(bays*A.bayCost)} of cash. `:''}${exts?`You extended ${plural(exts,'line')} for ${money(exts*A.lineCost)}. `:''}${bays||exts?'Capital spending is cash today and depreciation over ten years. ':''}${hired?`You hired ${plural(hired,'crew')}. `:''}${laid?`You laid off ${laid}, which cost ${money(laid*A.severance)} in severance and pushed union support up. `:''}${idle?`Bays stood idle for ${plural(idle,'bay-month')} without a crew: capacity needs the machine and the people together.`:'Every bay you built had a crew to run it.'}</p>`);
     const U=s.union;
-    ls.push(`<h3>The union</h3><p>${U.status==='contract'?`You ended the year under contract at a wage index of ${fmt.n(s.wage,3)}.`:U.status==='bargaining'?'The union was certified and you never settled.':U.status==='lapsed'?'The organising drive lapsed.':`The drive ended the year at ${pct(U.support)} support, short of certification.`} ${s.strikes?`It struck ${s.strikes} time${s.strikes>1?'s':''}, and each strike halved every station for the month.`:'There were no strikes.'}${raised.length?` Raises of ${raised.join('% and ')}% lifted morale and cooled support, at a permanent cost.`:''} Morale finished at ${pct(s.morale)}.</p>`);
+    ls.push(`<h3>The union</h3><p>${U.status==='contract'?`You ended under contract at a wage index of ${fmt.n(s.wage,3)}, against a market index of ${fmt.n(s.market,3)}.`:U.status==='bargaining'?'The union was certified and bargaining at the end.':U.status==='lapsed'?'The organising drive lapsed.':`The drive ended at ${pct(U.support)} support, short of certification.`} ${s.strikes?`It struck ${plural(s.strikes,'time')}, and each strike halved every station for the month.`:'There were no strikes.'}${raised.length?` You gave ${plural(raised.length,'raise')}, which lifted morale and cooled support at a permanent cost.`:''} Morale finished at ${pct(s.morale)}.</p>`);
     if(outs)ls.push(`<h3>Make or buy</h3><p>You bought ${outs} wing sets for ${money(outs*A.outPremium)} in premiums. ${s.q.wingDone>3?`${s.q.wingDone} finished wing sets are still waiting at final assembly, so some of that premium bought inventory, not deliveries.`:'They reached final assembly and became deliveries.'}</p>`);
-    if(otm.length)ls.push(`<h3>Overtime</h3><p>${otm.length} month${otm.length>1?'s':''} of overtime cost ${money(otm.length*A.otCost)} in premiums, and each month of it wore on morale and union support. Overtime pays only at the station that is the constraint that month; anywhere else it buys idle capacity.</p>`);
-    ls.push(`<h3>Budget against actual</h3><p>The twelve budgets you approved added up to ${money(y.bn/100)}; the year came in at ${money(sm.net)}. Budgets used expected orders and breakdowns, so the gap is mostly luck; the counterfactuals show how much.${sm.peakDraw?` At the worst point you owed ${money(sm.peakDraw)} on the credit line: work in progress ties up cash.`:''}</p>`);
-    ls.push(`<h3>Try next</h3><p>Replay the same seed with a different plan, or give a class one seed so everyone faces the same breakdowns, orders and union.</p><div class="row"><button type="button" id="again">Replay this seed</button></div>`);
-    $('lessons').innerHTML=ls.join('');
-    $('again').addEventListener('click',()=>{decisions=[];ui=Object.assign({},UI0,{pops:ui.pops});rebuild();clearPops();popMonth(0);scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'});});
-    const check=B.play(seed,decisions);const fp=B.fingerprint(check);
+    if(otm.length)ls.push(`<h3>Overtime</h3><p>${plural(otm.length,'month')} of overtime cost about ${money(otm.length*A.otCost)} in premiums, and each month of it wore on morale and union support. Overtime pays only at the station that is the constraint that month; anywhere else it buys idle capacity.</p>`);
+    ls.push(`<h3>Budget against actual</h3><p>The ${plural(Object.keys(s.budgets).length,'monthly budget')} you approved added up to ${money(bn/100)}; you made ${money(sm.net)}. Budgets used expected orders and breakdowns, so the gap is mostly luck; the counterfactuals show how much.${sm.peakDraw?` At the worst point you owed ${money(sm.peakDraw)} on the credit line: work in progress ties up cash.`:''}</p>`);
+    ls.push(`<h3>Try next</h3><p>Replay the same seed with a different plan, or give a class one seed so everyone faces the same breakdowns, orders, market and union.</p><div class="row"><button type="button" id="again">Replay this seed</button></div>`);
+    $('lessons').innerHTML=ls.map(x=>`<div>${x}</div>`).join('');
+    $('again').addEventListener('click',replay);
+    const check=B.play(seed,decisions,decisions.length);const fp=B.fingerprint(check);
     $('replay').textContent=`Replay check: seed ${seed} with your ${decisions.length} decisions recomputes to fingerprint ${fp}${fp===sm.hash?', identical to the game you played':', which differs from the game you played'}.`;
     counterfactuals();
   }
+  const runsFor=n=>Math.max(30,Math.min(200,Math.round(2400/Math.max(Y,n))));
+  function outcome(x,n){return x.ended?(x.ended.type==='sold'?`Sold, ${short(x.ended.m)}`:`Default, ${short(x.ended.m)}`):`Running after ${short(n)}`;}
   function showCF(res,where){
+    const n=res[0].months,runs=runsFor(n);
     const lo=Math.min(...res.map(r=>r.p10)),hi=Math.max(...res.map(r=>r.p90)),sp=hi-lo||1,pos=v=>(v-lo)/sp*100;
     const best=Math.max(...res.map(r=>r.same.net));
-    $('cf').innerHTML=res.map(r=>`<tr${r.name==='Your decisions'?' style="font-weight:700"':''}><td>${esc(r.name)}</td><td class="n">${money(r.same.net)}${r.same.net===best?' ★':''}</td><td class="n">${r.same.delivered}</td><td class="n">${pct(r.same.onTimeRate)}</td><td class="n">${pct(r.strikeRate)}</td><td><div class="range" title="P10 ${money(r.p10)}, median ${money(r.p50)}, P90 ${money(r.p90)}"><i style="left:${pos(r.p10)}%;width:${pos(r.p90)-pos(r.p10)}%"></i><b style="left:calc(${pos(r.p50)}% - 1px)"></b></div><span class="mute" style="font-size:13px">${money(r.p10)} to ${money(r.p90)}, median ${money(r.p50)}</span></td></tr>`).join('');
-    $('cfnote').textContent=`Each policy replays this exact year, then 200 other years, to separate luck from judgement. Computed ${where}. ★ marks the best result this year.`;
+    $('cf').innerHTML=res.map(r=>`<tr${r.name==='Your decisions'?' style="font-weight:700"':''}><td>${esc(r.name)}</td><td class="n">${money(r.same.net)}${r.same.net===best?' ★':''}</td><td class="n">${r.same.delivered}</td><td class="n">${pct(r.same.onTimeRate)}</td><td>${outcome(r.same,n)}</td><td class="n">${pct(r.soldRate)} / ${pct(r.bustRate)}</td><td><div class="range" title="P10 ${money(r.p10)}, median ${money(r.p50)}, P90 ${money(r.p90)}"><i style="left:${pos(r.p10)}%;width:${pos(r.p90)-pos(r.p10)}%"></i><b style="left:calc(${pos(r.p50)}% - 1px)"></b></div><span class="mute" style="font-size:13px">${money(r.p10)} to ${money(r.p90)}, median ${money(r.p50)}</span></td></tr>`).join('');
+    $('cfh5').textContent=`Sold / failed in ${runs} other runs`;
+    $('cfnote').textContent=`Each policy replays your seed for up to ${tenure(n)}, then ${runs} other seeds, to separate luck from judgement. The named policies accept any offer; a sale or a default ends a run early, so its net income covers fewer months. Computed ${where}. ★ marks the most net income on your seed.`;
   }
   function counterfactuals(){
-    const my=++job,msg={seed,runs:200,mine:decisions};
-    const local=()=>setTimeout(()=>{if(my===job)showCF(B.compare(seed,200,decisions),'on the main thread (no worker available)');},0);
+    const n=decisions.filter(d=>d.offer!=='accept').length,runs=runsFor(n);
+    const my=++job,msg={seed,runs,mine:decisions};
+    $('cf').innerHTML='<tr><td colspan="7" class="mute">Running the alternatives…</td></tr>';
+    const local=()=>setTimeout(()=>{if(my===job)showCF(B.compare(seed,runs,decisions),'on the main thread (no worker available)');},0);
     try{
       if(!worker){worker=new Worker('assets/sim-worker.js');}
       worker.onmessage=e=>{if(my!==job)return;if(e.data.ok)showCF(e.data.res,`in a Web Worker in ${e.data.ms} ms`);else local();};
@@ -482,21 +648,35 @@
   }
 
   /* ---------- controls ---------- */
+  const fresh=()=>Object.assign({},UI0,{pops:ui.pops});
+  function replay(){decisions=[];ui=fresh();rebuild();clearPops();popMonth(0);scrollTo({top:0,behavior:reduced.matches?'auto':'smooth'});}
+  function undo(){decisions.pop();ui.declined=false;rebuild();clearPops();}
+  function newGame(){seed=1+Math.floor(Math.random()*999999);decisions=[];ui=fresh();rebuild();clearPops();popMonth(0);}
+  const toEnding=()=>$('ending').scrollIntoView({behavior:reduced.matches?'auto':'smooth',block:'start'});
   $('run').addEventListener('click',()=>{
-    if(s.month>=A.months)return;
+    if(s.ended)return;
     const d=current();
     decisions.push(d);B.step(s,d,{budget:true});
-    Object.assign(ui,{bay:false,hire:0,lay:0,raise:0,per:null});
-    render();save();popMonth(s.month);
-    if(s.month>=A.months)$('debrief').scrollIntoView({behavior:reduced.matches?'auto':'smooth'});
+    Object.assign(ui,{bay:false,ext:'',hire:0,lay:0,raise:0,per:null,declined:false});
+    render();save();clearPops();
+    if(s.ended){popFarewell();toEnding();}else popMonth(s.month);
   });
-  $('undo').addEventListener('click',()=>{decisions.pop();rebuild();clearPops();});
-  $('new').addEventListener('click',()=>{seed=1+Math.floor(Math.random()*999999);decisions=[];ui=Object.assign({},UI0,{pops:ui.pops});rebuild();clearPops();popMonth(0);});
-  $('seed').addEventListener('change',e=>{const v=Math.floor(+e.target.value);if(v>=1&&v<=4294967295){seed=v;decisions=[];rebuild();clearPops();popMonth(0);}else e.target.value=seed;});
+  $('accept').addEventListener('click',()=>{
+    if(!s.offer||s.ended)return;
+    const d=B.norm({offer:'accept'});
+    decisions.push(d);B.step(s,d,{budget:true});
+    render();save();clearPops();popFarewell();toEnding();
+  });
+  $('decline').addEventListener('click',()=>{ui.declined=true;render();save();});
+  $('reconsider').addEventListener('click',()=>{ui.declined=false;render();save();});
+  $('undo').addEventListener('click',undo);$('endundo').addEventListener('click',undo);
+  $('new').addEventListener('click',newGame);$('endnew').addEventListener('click',newGame);$('endreplay').addEventListener('click',replay);
+  $('seed').addEventListener('change',e=>{const v=Math.floor(+e.target.value);if(v>=1&&v<=4294967295){seed=v;decisions=[];ui=fresh();rebuild();clearPops();popMonth(0);}else e.target.value=seed;});
   const upd=()=>{budget();save();};
   $('ot').addEventListener('change',e=>{ui.ot=e.target.value;render();save();});
   $('pm').addEventListener('change',e=>{ui.pm=e.target.checked;upd();});
   $('bay').addEventListener('change',e=>{ui.bay=e.target.checked;upd();});
+  $('ext').addEventListener('change',e=>{ui.ext=e.target.value;render();save();});
   $('raise').addEventListener('change',e=>{ui.raise=+e.target.value;upd();});
   for(const r of document.querySelectorAll('input[name=union]'))r.addEventListener('change',e=>{ui.union=e.target.value;upd();});
   const stepper=(id,key,max)=>{
@@ -507,8 +687,8 @@
   $('per').addEventListener('change',e=>{ui.per=e.target.value;renderStatements();save();});
   $('popsOn').addEventListener('change',e=>{ui.pops=e.target.checked;if(!ui.pops)clearPops();save();});
 
-  window.claude?.hot?.snapshot?.(()=>({v:2,seed,decisions,ui}));
-  const start=data=>{load(data);rebuild();popMonth(s.month);};
+  window.claude?.hot?.snapshot?.(()=>({v:3,seed,decisions,ui}));
+  const start=data=>{load(data);rebuild();if(s.ended)popFarewell();else popMonth(s.month);};
   window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
 }
 </script>

@@ -2,3 +2,6 @@ work/
 __pycache__/
 *.blend1
 output/Particle_Car.glb
+output/sim/*.glb
+output/*/sim/*.glb
+output/*/Particle_Car.glb

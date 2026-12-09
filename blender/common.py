@@ -4,7 +4,7 @@ import numpy as np
 import bpy
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "output")
+OUT = os.environ.get("CAR_OUT", os.path.join(ROOT, "output"))
 WORK = os.environ.get("CAR_WORK", os.path.join(ROOT, "work"))
 os.makedirs(OUT, exist_ok=True)
 os.makedirs(WORK, exist_ok=True)

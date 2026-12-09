@@ -1,0 +1,34 @@
+[
+  {
+    "file": "particle_car.glb",
+    "bytes": 13443324,
+    "triangles": {
+      "wheel_FL": 9648,
+      "wheel_FR": 9648,
+      "wheel_RL": 9648,
+      "wheel_RR": 9648,
+      "body": 507445
+    },
+    "total_triangles": 546037,
+    "materials": 28,
+    "wheel_radius_m": 0.386,
+    "skin_ratio": 0.08,
+    "seconds": 10.0
+  },
+  {
+    "file": "concept_car.glb",
+    "bytes": 12640868,
+    "triangles": {
+      "wheel_FL": 9648,
+      "wheel_FR": 9648,
+      "wheel_RL": 9648,
+      "wheel_RR": 9648,
+      "body": 330954
+    },
+    "total_triangles": 369546,
+    "materials": 28,
+    "wheel_radius_m": 0.387,
+    "skin_ratio": 1.0,
+    "seconds": 2.1
+  }
+]

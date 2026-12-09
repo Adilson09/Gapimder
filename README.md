@@ -11,6 +11,8 @@ This project builds a complete SUV in **Blender 5.3** from the *Grand Cherokee�
 
 ![convergence](output/renders/Particle_Convergence.png)
 
+**Drive it:** `sim/index.html` is a browser driving simulator, also published as a Claude artifact. It has both cars (the particle-built one and the original concept), a kerbed circuit, cones, lap timing and four cameras, plus a tab with the cloud-infrastructure pro forma. **Rebuild it:** one command, `tools/build_car.py --profile preview|standard|detailed`. The rules behind every stage are in [HEURISTICS.md](HEURISTICS.md), and the repo's Claude Code skill `particle-car` (`.claude/skills/particle-car/`) runs it all.
+
 ## Deliverables (`output/`)
 
 | File | What it is |
@@ -86,10 +88,23 @@ Paid add-ons on the list (MACHIN3tools, HardOps, KIT OPS, Geo-Scatter, …) were
 ## Rebuild
 
 ```bash
-python3 -m venv venv && venv/bin/pip install bpy==5.3.0      # Blender as a Python module
+python3 -m venv venv && venv/bin/pip install bpy==5.3.0 numpy scipy scikit-image numba
+export PY=venv/bin/python BLENDER_USER_SCRIPTS=$PWD/work/blender_scripts
 export CAR_SOURCE_BLEND=/path/to/Grand_Cherokee_3D_Model_Pack/output/Grand_Cherokee_Inspired_Neural_Concept.blend
-PY=venv/bin/python tools/run_all.sh                          # ≈ 15 min on 4 CPU cores, renders excluded
+PY=$PY tools/fetch_addons.sh "$BLENDER_USER_SCRIPTS"
+$PY tools/build_car.py --profile standard                  # or preview (minutes) / detailed (output/detailed/)
+$PY tools/build_car.py --profile standard --steps skin,assemble   # redo only some stages
+$PY blender/sim_export.py                                  # game-ready GLBs for the simulator
 ```
+
+`build_car.py` runs each stage as its own process, times it and writes `<out>/build_log.json`. Presets live in its `PROFILES` table; `--set KEY=VALUE` overrides one knob. `tools/run_all.sh` still runs the plain standard pipeline.
+
+## Driving simulator (`sim/`)
+
+- **Cars.** `sim_export.py` flattens a car into one merged body and four wheels pivoted at their hubs, in a common frame. On the particle car the skin is decimated to 8 % and the polish bevels are left off, giving 546k triangles in 13 MB. The original concept GLB is loaded unchanged. The page finds wheels by name and infers which way a car faces from the wheel positions, so any GLB with `Wheel_FL`-style nodes drops in.
+- **Physics.** A dynamic bicycle model at 240 Hz: 2,200 kg, 2.91 m wheelbase, 220 kW, linear tyre slip with friction limits. Grass grip is 0.5 against 1.0 on tarmac, and the handbrake lowers rear grip for drifts. Below 2.5 m/s it switches to a kinematic model, where slip angles are undefined. The body pitches and rolls with acceleration.
+- **Track.** A closed Catmull-Rom circuit, 14 m wide, with kerbs, a start gantry and 27 cones that can be knocked over. Lap timing with a halfway checkpoint, a minimap, and chase, cockpit, orbit and top cameras. Touch pedals appear on phones.
+- **Pro forma tab** (`#proforma`). `cloud_infrastructure_proforma.xlsx` with its formulas recomputed live (CapEx totals, OpEx, EBITDA, depreciation = CapEx ÷ 3, EBIT). Every input can be edited.
 
 Tunables (environment variables): `CAR_VOXEL` (target voxel, default 0.010 m), `CAR_N0` (seed particles), `CAR_MOL_FRAMES`, `CAR_SURF_SPACING`, `CAR_SKIN_VOXEL`, `CAR_SKIN_MEAN`, `CAR_SKIN_FILLET` and `CAR_SAMPLES`.
 

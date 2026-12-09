@@ -1,0 +1,17 @@
+{
+  "profile": "detailed",
+  "steps": {
+    "target": {
+      "seconds": 83.1,
+      "ok": true
+    }
+  },
+  "knobs": {
+    "CAR_VOXEL": "0.006",
+    "CAR_N0": "12000",
+    "CAR_SURF_SPACING": "0.005",
+    "CAR_SKIN_VOXEL": "0.0035",
+    "CAR_POLISH_CUTOFF": "0.25",
+    "CAR_SAMPLES": "64"
+  }
+}

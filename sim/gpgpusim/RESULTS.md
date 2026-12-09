@@ -1,25 +1,35 @@
 # gpgpu-sim results
 
-Runs that finished with every result checked against the CPU (`check=ok`). Kernels: stream triad (4 M elements), tiled 16 × 16 SGEMM (512 × 512), shared-memory reduction (4 M); the 50 MHz ATC-1 test chips ran 8 K / 64 × 64 / 8 K. Bandwidth and FLOP rates are simulated cycles converted at the core clock.
+All 63 runs (9 designs and 12 reference GPUs, three kernels each) finished with every result checked against the CPU (`check=ok`). Kernels: stream triad (4 M elements), tiled 16 × 16 SGEMM (512 × 512), shared-memory reduction (4 M); the 50 MHz ATC-1 test chips ran 8 K / 64 × 64 / 8 K. Rates are simulated cycles converted at the core clock.
 
-| Configuration | Triad GB/s | SGEMM GFLOP/s | Reduce GB/s | Triad cycles |
-|---|---:|---:|---:|---:|
-| atc1_cgpu_revA | 0.24 | 0.62 | 0.10 | 20,835 |
-| atc1c_cgpu2_revB | 0.19 | 0.44 | 0.08 | 25,429 |
-| cgpu_sec7 | 1,109.45 | 3,625.27 | 934.29 | 113,416 |
-| game_edge_module | 240.69 | 443.96 | 166.75 | 313,671 |
-| game_gaming_flagship | 1,351.24 | 3,941.12 | 1,123.14 | 100,571 |
-| game_gaming_mid_range | 851.20 | 3,299.86 | 804.57 | 147,825 |
-| game_index_g1_opening_product | 527.44 | 1,818.08 | 487.80 | 200,395 |
-| game_workstation | 1,335.24 | 3,352.49 | 1,070.84 | 86,698 |
-| ref_SM2_GTX480 | 88.96 | 201.63 | 84.94 | 396,067 |
-| ref_SM3_KEPLER_TITAN | 235.83 | 248.55 | 156.31 | 178,636 |
-| ref_SM6_TITANX | 366.53 | 914.38 | 401.13 | 194,579 |
-| ref_SM75_RTX2060 | 308.65 | 702.35 | 282.53 | 222,591 |
-| ref_SM75_RTX2060_S | 429.87 | 1,231.91 | 387.14 | 223,049 |
-| ref_SM7_GV100 | 722.27 | – | 699.27 | 100,835 |
-| ref_SM7_QV100 | 710.63 | – | 658.39 | 80,176 |
+| Configuration | Peak GB/s | Triad GB/s | Triad % of peak | SGEMM GFLOP/s | Reduce GB/s |
+|---|---:|---:|---:|---:|---:|
+| ATC-1 CGPU, revision A (4 clusters x 8 lanes) | 0.1 | 0.24 | – | 0.6 | 0.10 |
+| ATC-1C CGPU-2, revision B (2 clusters x 8 lanes) | 0.1 | 0.19 | – | 0.4 | 0.08 |
+| CGPU section 7 reference (128 x 128 lanes, 2.5 GHz) | 1,152.0 | 1,109.45 | 96 % | 3,625.3 | 934.29 |
+| Game: Index G1 (opening product) (N7, GDDR6) | 576.0 | 527.44 | 92 % | 1,818.1 | 487.80 |
+| Game: Gaming, mid-range (N5, GDDR7) | 960.0 | 851.20 | 89 % | 3,299.9 | 804.57 |
+| Game: Gaming, flagship (N3, GDDR7) | 1,440.0 | 1,351.24 | 94 % | 3,941.1 | 1,123.14 |
+| Game: Workstation (N5, GDDR7) | 1,440.0 | 1,335.24 | 93 % | 3,352.5 | 1,070.84 |
+| Game: Data-centre accelerator (N3, HBM3E) | 9,600.0 | 10,132.65 | 106 % | 7,822.2 | 2,968.70 |
+| Game: Edge module (N7, GDDR6) | 288.0 | 240.69 | 84 % | 444.0 | 166.75 |
+| SM2_GTX480 | – | 88.96 | – | 201.6 | 84.94 |
+| SM3_KEPLER_TITAN | – | 235.83 | – | 248.6 | 156.31 |
+| SM6_TITANX | – | 366.53 | – | 914.4 | 401.13 |
+| SM75_RTX2060 | – | 308.65 | – | 702.4 | 282.53 |
+| SM75_RTX2060_S | – | 429.87 | – | 1,231.9 | 387.14 |
+| SM7_GV100 | – | 722.27 | – | 2,135.5 | 699.27 |
+| SM7_QV100 | – | 710.63 | – | 1,670.6 | 658.39 |
+| SM7_TITANV | – | 362.74 | – | 1,771.5 | 403.05 |
+| SM80_A100 | – | 1,951.91 | – | 1,976.8 | 1,301.35 |
+| SM86_RTX3070 | – | 397.71 | – | 977.5 | 335.50 |
+| SM90_H100 | – | 3,815.92 | – | 5,573.7 | 1,586.38 |
+| SM90_H200 | – | 4,317.13 | – | 5,565.8 | 1,590.87 |
 
-Not yet complete: the game data-centre accelerator (its first runs crashed because the Hopper crossbar template is sized for 212 nodes; `designs.py` now sizes `k` to clusters + memory sub-partitions = 544), the TITAN V, A100, RTX 3070, H100 and H200 references, and SGEMM on GV100 and QV100.
+Notes:
 
-The ATC-1 test chips report more triad bandwidth than their modelled 0.1 GB/s SDR memory; the cause is not yet resolved. ADAPT is not SIMT and cannot be modelled in gpgpu-sim.
+- The naive tiled SGEMM is far from vendor-library speed on every GPU: compare configurations with each other, not with peak.
+- The data-centre design's triad touches about 50 MB, less than its 80 MB L2, so the figure above its HBM peak most likely reflects cache rather than HBM bandwidth.
+- The two 50 MHz ATC-1 test chips report more triad bandwidth than their modelled 0.1 GB/s SDR memory; the cause (caching in the small run or the memory model) is not yet resolved.
+- The data-centre design first crashed in the interconnect: the Hopper crossbar template has 212 nodes; `designs.py` now sizes `k` to clusters + memory sub-partitions (544).
+- ADAPT is a dataflow machine, not SIMT, and cannot be modelled in gpgpu-sim.

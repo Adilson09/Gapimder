@@ -17,7 +17,7 @@ import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 # Problem sizes: large enough to fill every SM of the big designs; the 50 MHz test chip gets small ones.
-SIZES = {"large": {"triad": 1 << 20, "sgemm": 512, "reduce": 1 << 20},
+SIZES = {"large": {"triad": 1 << 22, "sgemm": 512, "reduce": 1 << 22},
          "small": {"triad": 1 << 13, "sgemm": 64, "reduce": 1 << 13}}
 
 
@@ -27,7 +27,9 @@ def core_mhz(cfg):
 
 def run_one(cfg_dir, kernel, size, lib, binary, timeout):
     log = cfg_dir / f"{kernel}.log"
-    env = {**os.environ, "LD_LIBRARY_PATH": f"{lib}:{os.environ.get('LD_LIBRARY_PATH', '')}"}
+    # CUOBJDUMP_SIM_FILE skips a legacy section-pruning step that finds no PTX in CUDA 12 binaries;
+    # PTX is still loaded from the files cuobjdump extracts.
+    env = {**os.environ, "CUOBJDUMP_SIM_FILE": "jj", "LD_LIBRARY_PATH": f"{lib}:{os.environ.get('LD_LIBRARY_PATH', '')}"}
     t0 = time.time()
     try:
         p = subprocess.run([binary, kernel, str(size)], cwd=cfg_dir, env=env, capture_output=True, text=True, timeout=timeout)

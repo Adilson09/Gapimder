@@ -13,7 +13,7 @@
 ```bash
 sudo apt-get install nvidia-cuda-toolkit flex bison libglu1-mesa-dev xutils-dev zlib1g-dev   # CUDA 12.0 on Ubuntu 24.04
 (cd third_party/gpgpu-sim_distribution && export CUDA_INSTALL_PATH=/usr && source setup_environment release && make -j4)
-nvcc -O2 -cudart shared -gencode arch=compute_70,code=compute_70 -o build/kernels sim/gpgpusim/kernels.cu
+nvcc -O2 -cudart shared -Xfatbin=-compress=false -gencode arch=compute_70,code=compute_70 -o build/kernels sim/gpgpusim/kernels.cu
 python3 sim/gpgpusim/designs.py build/configs
 python3 sim/gpgpusim/run_all.py --gpgpusim-lib <gpgpu-sim>/lib/<config> --kernels build/kernels --configs build/configs
 ```

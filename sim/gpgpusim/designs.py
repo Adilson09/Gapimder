@@ -101,9 +101,9 @@ def make_config(dsg):
         for key in ("ptx_opcode_initiation_fp", "ptx_opcode_initiation_int"):
             t = set_opt(t, key, ",".join(str(int(x) * k) for x in get_opt(t, key).split(",")))
         t = set_opt(t, "gpgpu_shmem_size", dsg["shmem_kib"] * 1024)
-        t = set_opt(t, "gpgpu_shmem_size_default", dsg["shmem_kib"] * 1024)
         t = set_opt(t, "gpgpu_shader_core_pipeline", "256:32")
         t = set_opt(t, "gpgpu_shader_cta", 1)
+        t = set_opt(t, "gpgpu_sub_core_model", 0)   # one scheduler: no per-scheduler sub-cores
     # memory: channels x bytes x DRAM clock x data/command ratio reproduces the design's bandwidth
     if m["kind"] == "gddr":
         n_mem, bus_b, ratio, dram = m["bus_bits"] // 16, 2, 4, m["gbps"] * 1000 / 4

@@ -1,0 +1,80 @@
+id,system,name,x_mm,y_mm,z_mm,notes
+REF-0,Reference,Vehicle origin,0,0,0,Front axle ground projection
+REF-1,Reference,Front axle centre,0,0,351.5,Axle centreline
+REF-2,Reference,Rear axle centre,2920,0,351.5,Axle centreline
+REF-3,Reference,CG target,1550,0,535,Preliminary curb-mass target
+O1,Occupant,Driver H-point,830,380,615,Front left seat
+O2,Occupant,Front passenger H-point,830,-380,615,Front right seat
+O3,Occupant,Rear left H-point,1940,390,650,Rear outboard
+O4,Occupant,Rear centre H-point,1940,0,650,Rear centre
+O5,Occupant,Rear right H-point,1940,-390,650,Rear outboard
+O6,Occupant,Driver eye point,760,380,1190,Nominal 50th-percentile reference
+O7,Occupant,Front passenger eye point,760,-380,1190,Nominal 50th-percentile reference
+O8,Occupant,Rear left eye point,1900,390,1200,Nominal eye reference
+O9,Occupant,Rear right eye point,1900,-390,1200,Nominal eye reference
+B1,Battery,Battery front-left-lower,350,750,165,Preliminary package datum
+B2,Battery,Battery front-right-lower,350,-750,165,Preliminary package datum
+B3,Battery,Battery rear-left-lower,2620,750,165,Preliminary package datum
+B4,Battery,Battery rear-right-lower,2620,-750,165,Preliminary package datum
+B5,Battery,Battery front-left-upper,350,750,315,Preliminary package datum
+B6,Battery,Battery front-right-upper,350,-750,315,Preliminary package datum
+B7,Battery,Battery rear-left-upper,2620,750,315,Preliminary package datum
+B8,Battery,Battery rear-right-upper,2620,-750,315,Preliminary package datum
+B9,Battery,HV service disconnect,2450,0,340,Preliminary package datum
+B10,Battery,Charge inlet datum,3350,-870,790,Preliminary package datum
+F1,Front suspension,FL wheel centre,0,820,351.5,Track datum
+F2,Front suspension,FL upper arm front inboard,-55,420,590,Chassis bracket centre
+F3,Front suspension,FL upper arm rear inboard,170,430,590,Chassis bracket centre
+F4,Front suspension,FL upper ball joint,20,770,560,Knuckle joint centre
+F5,Front suspension,FL lower arm front inboard,-125,380,250,Chassis bracket centre
+F6,Front suspension,FL lower arm rear inboard,175,400,240,Chassis bracket centre
+F7,Front suspension,FL lower ball joint,15,795,265,Knuckle joint centre
+F8,Front suspension,FL tie-rod inner,120,350,365,Steering rack joint
+F9,Front suspension,FL tie-rod outer,80,785,365,Knuckle steering arm
+F10,Front suspension,FL damper upper,80,500,760,Body tower centre
+F11,Front suspension,FL damper lower,35,720,300,Lower clevis centre
+F12,Front suspension,FL anti-roll bar chassis,-60,300,260,Bar bushing centre
+F13,Front suspension,FL anti-roll link lower,-25,700,330,Link-to-arm joint
+R1,Rear suspension,RL wheel centre,2920,817.5,351.5,Track datum
+R2,Rear suspension,RL upper camber link inboard,2850,450,590,Subframe bracket centre
+R3,Rear suspension,RL upper camber link outboard,2910,780,560,Knuckle joint centre
+R4,Rear suspension,RL lower lateral link inboard,2900,420,260,Subframe bracket centre
+R5,Rear suspension,RL lower lateral link outboard,2920,790,275,Knuckle joint centre
+R6,Rear suspension,RL toe link inboard,3060,450,360,Subframe bracket centre
+R7,Rear suspension,RL toe link outboard,3000,785,350,Knuckle steering point
+R8,Rear suspension,RL trailing link inboard,2600,500,280,Body/subframe bracket centre
+R9,Rear suspension,RL trailing link outboard,2910,785,300,Knuckle joint centre
+R10,Rear suspension,RL forward lateral link inboard,2800,430,310,Subframe bracket centre
+R11,Rear suspension,RL forward lateral link outboard,2860,790,310,Knuckle joint centre
+R12,Rear suspension,RL damper upper,2870,510,730,Body tower centre
+R13,Rear suspension,RL damper lower,2950,700,300,Knuckle/lower arm joint
+R14,Rear suspension,RL spring upper,2800,540,650,Body spring seat centre
+R15,Rear suspension,RL spring lower,2820,650,280,Lower arm spring seat centre
+F1R,Front suspension,FR wheel centre,0,-820,351.5,Track datum; mirrored from left
+F2R,Front suspension,FR upper arm front inboard,-55,-420,590,Chassis bracket centre; mirrored from left
+F3R,Front suspension,FR upper arm rear inboard,170,-430,590,Chassis bracket centre; mirrored from left
+F4R,Front suspension,FR upper ball joint,20,-770,560,Knuckle joint centre; mirrored from left
+F5R,Front suspension,FR lower arm front inboard,-125,-380,250,Chassis bracket centre; mirrored from left
+F6R,Front suspension,FR lower arm rear inboard,175,-400,240,Chassis bracket centre; mirrored from left
+F7R,Front suspension,FR lower ball joint,15,-795,265,Knuckle joint centre; mirrored from left
+F8R,Front suspension,FR tie-rod inner,120,-350,365,Steering rack joint; mirrored from left
+F9R,Front suspension,FR tie-rod outer,80,-785,365,Knuckle steering arm; mirrored from left
+F10R,Front suspension,FR damper upper,80,-500,760,Body tower centre; mirrored from left
+F11R,Front suspension,FR damper lower,35,-720,300,Lower clevis centre; mirrored from left
+F12R,Front suspension,FR anti-roll bar chassis,-60,-300,260,Bar bushing centre; mirrored from left
+F13R,Front suspension,FR anti-roll link lower,-25,-700,330,Link-to-arm joint; mirrored from left
+R1R,Rear suspension,RR wheel centre,2920,-817.5,351.5,Track datum; mirrored from left
+R2R,Rear suspension,RR upper camber link inboard,2850,-450,590,Subframe bracket centre; mirrored from left
+R3R,Rear suspension,RR upper camber link outboard,2910,-780,560,Knuckle joint centre; mirrored from left
+R4R,Rear suspension,RR lower lateral link inboard,2900,-420,260,Subframe bracket centre; mirrored from left
+R5R,Rear suspension,RR lower lateral link outboard,2920,-790,275,Knuckle joint centre; mirrored from left
+R6R,Rear suspension,RR toe link inboard,3060,-450,360,Subframe bracket centre; mirrored from left
+R7R,Rear suspension,RR toe link outboard,3000,-785,350,Knuckle steering point; mirrored from left
+R8R,Rear suspension,RR trailing link inboard,2600,-500,280,Body/subframe bracket centre; mirrored from left
+R9R,Rear suspension,RR trailing link outboard,2910,-785,300,Knuckle joint centre; mirrored from left
+R10R,Rear suspension,RR forward lateral link inboard,2800,-430,310,Subframe bracket centre; mirrored from left
+R11R,Rear suspension,RR forward lateral link outboard,2860,-790,310,Knuckle joint centre; mirrored from left
+R12R,Rear suspension,RR damper upper,2870,-510,730,Body tower centre; mirrored from left
+R13R,Rear suspension,RR damper lower,2950,-700,300,Knuckle/lower arm joint; mirrored from left
+R14R,Rear suspension,RR spring upper,2800,-540,650,Body spring seat centre; mirrored from left
+R15R,Rear suspension,RR spring lower,2820,-650,280,Lower arm spring seat centre; mirrored from left

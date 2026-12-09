@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borealis S1 · Aurivane</title>
+<meta name="description" content="Borealis S1, Aurivane's second car design: a dual-motor electric fastback whose rolling chassis is rebuilt from particles placed by its hard-point schedule and general-arrangement drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="css/aurivane.css">
+<style>
+/* VOICE   an engineering release: the package is the authority, the render is a picture of intent
+   IDEA    hard points become particles; the particles become the chassis you can drive
+   PICTURE the skateboard settling out of a cloud on the dark build plate, the drawing beside it
+   COLOUR  fjord-night stage, ice for the battery and live figures, Laurentian red for dampers and the primary action
+   TYPE    Archivo expanded bold for names and figures, normal width for text and tables
+   LAYOUT  desktop: stage with readouts beside it; phones: title, stage, controls, readouts */
+[hidden] { display: none !important; }
+.sub-nav { border-bottom: 1px solid var(--line); padding: 0 var(--gutter); }
+.sub-nav .wrap { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; }
+.sub-nav a { flex: none; min-height: 44px; display: flex; align-items: center; padding: 6px 12px; color: var(--muted); text-decoration: none; font-size: 15px; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.sub-nav a:hover { color: var(--ink); }
+.sub-nav a[aria-current=page] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.intro { padding-bottom: 18px; }
+.intro .lede { font-size: 18px; color: var(--muted); max-width: 66ch; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--red-ink); font-weight: 600; margin: 0 0 8px; }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 0; border-top: 1px solid var(--line); margin-top: 18px; }
+.figs div { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--line); }
+.figs b { display: block; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; }
+.figs span { font-size: 13px; color: var(--muted); }
+.build { padding: 0 max(var(--gutter), env(safe-area-inset-left, 0px)) clamp(28px, 4vw, 56px); }
+.build-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; align-items: start; }
+.b-stage { height: clamp(380px, 68vh, 720px); border-radius: var(--radius); }
+.b-stage canvas { cursor: grab; }
+.stage-phase { position: absolute; left: 14px; top: 12px; margin: 0; padding: 4px 10px; border-radius: 6px; background: #0b0e10b3; color: #cfe9f3; font-size: 14px; pointer-events: none; }
+.stage-hint { position: absolute; left: 14px; bottom: 12px; margin: 0; color: #a3acb2; font-size: 13px; pointer-events: none; }
+.legend { position: absolute; right: 12px; top: 12px; margin: 0; padding: 6px 10px; border-radius: 6px; background: #0b0e10b3; color: #cfd6da; font-size: 12.5px; display: grid; gap: 2px; pointer-events: none; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 0 0; }
+.controls .btn[aria-pressed=true] { box-shadow: inset 0 0 0 1px var(--ink); background: var(--panel-2); }
+.readouts h2 { font-size: 18px; letter-spacing: -0.01em; margin-bottom: 10px; }
+.readouts dl { margin: 0; }
+.readouts .row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.readouts .row:last-child { border-bottom: 0; }
+.readouts dt { font-size: 14px; color: var(--muted); }
+.readouts dd { margin: 0; text-align: right; font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readouts dd small { font-family: var(--text); font-stretch: 100%; font-weight: 400; font-size: 12.5px; }
+.readouts .phase dd { color: var(--ice); white-space: normal; }
+.parts { font-size: 13.5px; color: var(--muted); columns: 2 14em; column-gap: 24px; padding-left: 1.1em; margin: 8px 0 0; }
+.ga { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; }
+.ga svg { width: 100%; height: auto; display: block; }
+.ga .plan, .ga .side, .ga .front { fill: none; stroke: var(--ink); stroke-width: 9; }
+.ga .batt { fill: color-mix(in srgb, var(--ice) 18%, transparent); stroke: var(--ice); stroke-width: 7; }
+.ga .axle { stroke: var(--muted); stroke-width: 6; stroke-dasharray: 40 24; }
+.ga .wheel { fill: none; stroke: var(--graphite); stroke-width: 8; }
+.ga .occ { fill: var(--red); }
+.ga .hp { fill: var(--ice); }
+.ga text { fill: var(--muted); font: 600 78px var(--text); }
+.ga .dim { stroke: var(--muted); stroke-width: 4; }
+.ga .dimt { fill: var(--ink); font: 700 70px var(--display); font-stretch: 125%; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin: 14px 0 10px; }
+.filters input { flex: 1 1 14em; }
+#hp td.n, #hp th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#hp td.id { font-weight: 600; white-space: nowrap; }
+.sheet img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); display: block; }
+.diff td:first-child { font-weight: 600; }
+.diff .gov { color: var(--good); font-weight: 600; }
+.downloads { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 960px) { .build-grid { grid-template-columns: minmax(0, 1fr); } .b-stage { height: clamp(320px, 60vh, 540px); } }
+@media (max-width: 600px) { .intro .lede { font-size: 16px; } .stage-hint, .legend { display: none; } .controls .btn { flex: 1 1 auto; } }
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.181.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.181.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="site-nav">
+  <a class="brand" href="index.html" aria-label="Aurivane home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 29 27h-6.5L16 14.5 9.5 27H3z" fill="currentColor"/><path d="M3.5 20.5h25" stroke="currentColor" stroke-width="2.4"/></svg><span>Aurivane</span></a>
+  <nav aria-label="Sections">
+    <a href="index.html">Factory</a>
+    <a href="saguenay.html">Saguenay</a>
+    <a href="drive.html">Drive</a>
+    <a href="bespoke.html">Bespoke Canada</a>
+    <a href="notes.html">WebGPU notes</a>
+    <a href="borealis.html" aria-current="page">Borealis S1</a>
+    <a href="drivelab.html">Drive Lab</a>
+    <a href="../index.html">Index</a>
+  </nav>
+</header>
+<nav class="sub-nav" aria-label="Borealis S1 pages"><div class="wrap">
+  <a href="borealis.html" aria-current="page">Design and particle chassis</a>
+  <a href="#drawing">General arrangement</a>
+  <a href="#schedule">Hard points</a>
+  <a href="drivelab.html?car=borealis#drive">Drive it</a>
+</div></nav>
+
+<main>
+<section class="band intro"><div class="wrap">
+  <p class="eyebrow">New car design · package revision P0</p>
+  <h1>Borealis S1</h1>
+  <p class="lede">Aurivane’s second car: a dual-motor, all-wheel-drive electric fastback on a dedicated skateboard. Below, its rolling chassis is rebuilt from particles. Every particle is placed from the engineering package: the hard-point schedule and the general-arrangement drawing, read by this page as you open it.</p>
+  <div class="figs" aria-label="Package dimensions">
+    <div><b>4,750</b><span>mm overall length</span></div>
+    <div><b>1,900</b><span>mm overall width</span></div>
+    <div><b>1,455</b><span>mm overall height</span></div>
+    <div><b>2,920</b><span>mm wheelbase</span></div>
+    <div><b>1,640 / 1,635</b><span>mm track, front / rear</span></div>
+    <div><b>155</b><span>mm ground clearance</span></div>
+    <div><b>2,270 × 1,500 × 150</b><span>mm battery envelope</span></div>
+    <div><b>245/45 R19</b><span>tyres, 351.5 mm radius</span></div>
+  </div>
+</div></section>
+
+<section class="build" aria-labelledby="build-h">
+  <div class="build-grid">
+    <div>
+      <div class="stage b-stage" id="stage">
+        <div class="loading" id="loading"><div><p id="load-text">Reading the package…</p><div class="bar"><i id="load-bar"></i></div></div></div>
+        <p class="stage-phase" id="phase" hidden></p>
+        <p class="legend" id="legend" hidden><span><i style="background:#8fd3ea"></i>Battery enclosure</span><span><i style="background:#d4dadd"></i>Subframes and sills</span><span><i style="background:#eef1f2"></i>Links, rack, knuckles</span><span><i style="background:#c81e2c"></i>Dampers and springs</span><span><i style="background:#c9cdd1"></i>Wheels</span><span><i style="background:#9aa7b5"></i>Body envelope</span></p>
+        <p class="stage-hint">Drag to turn, scroll or pinch to zoom</p>
+      </div>
+      <div class="controls">
+        <button class="btn primary" id="rebuild" type="button">Rebuild from particles</button>
+        <button class="btn" id="tog-body" type="button" aria-pressed="true">Body envelope</button>
+        <button class="btn" id="tog-hp" type="button" aria-pressed="true">Hard points</button>
+        <a class="btn" href="drivelab.html?car=borealis#drive">Drive it in the Drive Lab</a>
+      </div>
+    </div>
+    <aside class="readouts panel" aria-live="polite">
+      <h2 id="build-h">Particle rebuild</h2>
+      <dl>
+        <div class="row phase"><dt>Phase</dt><dd id="r-phase">Waiting</dd></div>
+        <div class="row"><dt>Particles</dt><dd id="r-n">–</dd></div>
+        <div class="row"><dt>Locked to the surface</dt><dd id="r-lock">–</dd></div>
+        <div class="row"><dt>Mean distance to target</dt><dd id="r-mean">–</dd></div>
+        <div class="row"><dt>Worst distance to target</dt><dd id="r-max">–</dd></div>
+        <div class="row"><dt>Simulated settle time</dt><dd id="r-t">–</dd></div>
+        <div class="row"><dt>Hard points used</dt><dd id="r-hp">–</dd></div>
+      </dl>
+      <p class="note" style="margin-top:12px">Each particle is given one sample of a part’s surface and settles onto it on a damped spring at a fixed 120 Hz, locking within 0.5 mm. The figures are read from the running simulation on this device.</p>
+    </aside>
+  </div>
+  <div class="wrap" style="max-width:1400px;margin-top:22px">
+    <h3>What the particles build</h3>
+    <ul class="parts" id="parts"><li>Loading…</li></ul>
+    <p class="note" style="margin-top:12px">Links, dampers and springs run between the scheduled hard points, mirrored about y = 0 as the package instructs. Subframes are boxes spanning each axle’s inboard brackets, and the sills join them along the battery edge. Neither appears in the schedule, so both are this page’s inference. The body envelope is lofted from the drawing’s plan, side and front outlines. The package has no motors, brakes or body structure, so none are drawn.</p>
+  </div>
+</section>
+
+<section class="band" id="drawing" aria-labelledby="ga-h"><div class="wrap">
+  <h2 id="ga-h">General arrangement</h2>
+  <p>Drawn by this page from <code>Borealis_S1_General_Arrangement.dxf</code>: plan view, side elevation and front elevation, in millimetres. Red dots are the occupant H-points; blue dots are the suspension hard points; the blue box is the battery envelope.</p>
+  <div class="ga" id="ga" role="img" aria-label="General arrangement of the Borealis S1: plan, side and front views"><p class="small">Loading the drawing…</p></div>
+</div></section>
+
+<section class="band" id="schedule" aria-labelledby="hp-h" style="padding-top:0"><div class="wrap">
+  <h2 id="hp-h">Hard-point schedule</h2>
+  <p>Origin at the front axle projected to the ground; x rearward, y to the vehicle’s left, z up; millimetres.</p>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="System" id="sys"></div>
+    <input type="search" id="q" placeholder="Search by ID or name" aria-label="Search hard points">
+  </div>
+  <div class="scroll"><table id="hp" class="stack"><thead><tr><th>ID</th><th>System</th><th>Name</th><th class="n">x</th><th class="n">y</th><th class="n">z</th><th>Notes</th></tr></thead><tbody></tbody></table></div>
+  <p class="small" id="hp-count"></p>
+</div></section>
+
+<section class="band" aria-labelledby="sheet-h" style="padding-top:0"><div class="wrap sheet">
+  <h2 id="sheet-h">Presentation sheet and the package</h2>
+  <p>The presentation sheet shows the intent; the engineering package governs. Where they disagree, this site follows the package and keeps the sheet’s other figures only as targets.</p>
+  <img src="data/borealis/Borealis_S1_Presentation.png" alt="Borealis S1 presentation sheet: renders of the car, dimension views, the electric platform, an exploded view, key specifications and component details" loading="lazy" width="1401" height="1123">
+  <div class="scroll" style="margin-top:16px"><table class="diff">
+    <thead><tr><th>Item</th><th>Engineering package (P0)</th><th>Presentation sheet</th><th>Used here</th></tr></thead>
+    <tbody>
+      <tr><td>Body</td><td>Electric fastback</td><td>Three-row SUV</td><td class="gov">Package</td></tr>
+      <tr><td>Overall length</td><td>4,750 mm</td><td>5,050 mm</td><td class="gov">Package</td></tr>
+      <tr><td>Seats</td><td>5 H-points (2 + 3)</td><td>7</td><td class="gov">Package</td></tr>
+      <tr><td>Wheels</td><td>245/45 R19</td><td>22-inch</td><td class="gov">Package</td></tr>
+      <tr><td>Battery</td><td>90 kWh usable, 800 V class</td><td>120 kWh (NMC)</td><td class="gov">Package</td></tr>
+      <tr><td>Power, torque, 0–100 km/h</td><td>Not given</td><td>500 kW, 820 N·m, 3.8 s</td><td>Sheet, as a target for the Drive Lab preset</td></tr>
+      <tr><td>Range, charging, towing</td><td>Not given</td><td>620 km WLTP, 350 kW, 2,500 kg</td><td>Not used</td></tr>
+    </tbody>
+  </table></div>
+  <h3 style="margin-top:22px">Package files</h3>
+  <div class="downloads">
+    <a class="btn" href="data/borealis/Borealis_S1_Preliminary_CAD_Blueprint.pdf">Blueprint, 9 sheets (PDF)</a>
+    <a class="btn" href="data/borealis/Borealis_S1_General_Arrangement.dxf" download>General arrangement (DXF)</a>
+    <a class="btn" href="data/borealis/Borealis_S1_Hardpoints.csv" download>Hard points (CSV)</a>
+    <a class="btn" href="data/borealis/Borealis_S1_Hardpoints.json" download>Hard points (JSON)</a>
+  </div>
+  <p class="builder-note" style="margin-top:16px"><strong>Concept only.</strong> As its package states, the Borealis S1 is preliminary packaging data, not for construction or road use. Suspension, battery, occupant and crash work all remain to be done.</p>
+</div></section>
+</main>
+
+<footer class="site-foot"><div class="wrap"><span>Aurivane is a fictional company. The Saguenay and the Borealis S1 are concepts; figures are concept values.</span><span><a href="notes.html">How this was built</a></span></div></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { loadPackage, chassisTargets, toScene, settle } from './js/borealis/chassis.js';
+
+const $ = id => document.getElementById(id), fmt = (v, d = 0) => Number(v).toLocaleString('en-CA', { maximumFractionDigits: d, minimumFractionDigits: d });
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let pkg;
+try { pkg = await loadPackage(); } catch (e) { $('load-text').textContent = 'Could not read the package: ' + e.message; throw e; }
+$('load-bar').style.width = '40%';
+
+// ---------- schedule table ----------
+{
+  const H = pkg.hp.hardpoints, systems = ['All', ...new Set(H.map(h => h.system))];
+  let sys = 'All';
+  $('sys').innerHTML = systems.map(s => `<button type="button" data-s="${s}" aria-pressed="${s === 'All'}">${s}</button>`).join('');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const draw = () => {
+    const q = $('q').value.trim().toLowerCase(), rows = H.filter(h => (sys === 'All' || h.system === sys) && (!q || (h.id + ' ' + h.name).toLowerCase().includes(q)));
+    $('hp').tBodies[0].innerHTML = rows.map(h => `<tr><td class="id" data-l="ID">${esc(h.id)}</td><td data-l="System">${esc(h.system)}</td><td data-l="Name">${esc(h.name)}</td><td class="n" data-l="x">${fmt(h.x_mm, 1).replace(/\.0$/, '')}</td><td class="n" data-l="y">${fmt(h.y_mm, 1).replace(/\.0$/, '')}</td><td class="n" data-l="z">${fmt(h.z_mm, 1).replace(/\.0$/, '')}</td><td data-l="Notes">${esc(h.notes)}</td></tr>`).join('');
+    $('hp-count').textContent = `${rows.length} of ${H.length} hard points`;
+  };
+  $('sys').onclick = e => { const b = e.target.closest('button'); if (!b) return; sys = b.dataset.s; $('sys').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); };
+  $('q').oninput = draw; draw();
+}
+
+// ---------- general arrangement from the DXF ----------
+{
+  const E = pkg.dxf, xs = [], ys = [];
+  E.forEach(e => { if (e.pts) e.pts.forEach(p => { xs.push(p[0]); ys.push(p[1]); }); if (e.x !== undefined) { xs.push(e.x); ys.push(e.y); } });
+  const x0 = Math.min(...xs) - 200, x1 = Math.max(...xs) + 200, y0 = Math.min(...ys) - 260, y1 = Math.max(...ys) + 160;
+  const Y = y => y1 + y0 - y; // DXF y is up, SVG y is down
+  const cls = { BODY_PLAN: 'plan', BODY_SIDE: 'side', BODY_FRONT: 'front', BATTERY: 'batt', AXLES: 'axle', WHEELS: 'wheel', OCCUPANT: 'occ', HARDPOINTS: 'hp' };
+  let s = '';
+  for (const e of E) {
+    const c = cls[e.layer] || '';
+    if (e.type === 'LWPOLYLINE') s += `<path class="${c}" d="M${e.pts.map(p => p[0] + ' ' + Y(p[1])).join('L')}${e.closed ? 'Z' : ''}"/>`;
+    else if (e.type === 'LINE') s += `<line class="${c}" x1="${e.x}" y1="${Y(e.y)}" x2="${e.x2}" y2="${Y(e.y2)}"/>`;
+    else if (e.type === 'CIRCLE') s += `<circle class="${c}" cx="${e.x}" cy="${Y(e.y)}" r="${e.layer === 'HARDPOINTS' ? 22 : e.layer === 'OCCUPANT' ? 40 : e.r}"/>`;
+    else if (e.type === 'TEXT') s += `<text x="${e.x}" y="${Y(e.y)}">${e.text.replace(/[<&]/g, '')}</text>`;
+  }
+  // overall dimensions under the side and front elevations
+  const dim = (xa, xb, y, label) => `<line class="dim" x1="${xa}" y1="${Y(y)}" x2="${xb}" y2="${Y(y)}"/><line class="dim" x1="${xa}" y1="${Y(y + 60)}" x2="${xa}" y2="${Y(y - 60)}"/><line class="dim" x1="${xb}" y1="${Y(y + 60)}" x2="${xb}" y2="${Y(y - 60)}"/><text class="dimt" x="${(xa + xb) / 2}" y="${Y(y) - 22}" text-anchor="middle">${label}</text>`;
+  s += dim(890, 3810, -2140, '2,920 wheelbase') + dim(0, 4750, -2360, '4,750 overall') + dim(5250, 7150, -2140, '1,900 overall width');
+  const top = Y(y1) - 40, bottom = Y(-2360) + 60;
+  $('ga').innerHTML = `<svg viewBox="${x0} ${top} ${x1 - x0} ${bottom - top}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+// ---------- 3D: the particle rebuild ----------
+const stage = $('stage'), R = new THREE.WebGLRenderer({ antialias: true });
+R.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(R.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e10);
+const cam = new THREE.PerspectiveCamera(40, 1, 0.05, 100); cam.position.set(4.6, 2.6, 4.4);
+const ctl = new OrbitControls(cam, R.domElement); ctl.target.set(0, 0.45, 0); ctl.enableDamping = true; ctl.minDistance = 1.5; ctl.maxDistance = 14;
+// build plate ruled with fine ice lines
+{ const g = new THREE.GridHelper(8, 32, 0x2a4a57, 0x16262d); g.position.y = 0; scene.add(g); }
+
+const COL = { battery: 0x8fd3ea, frame: 0xd4dadd, link: 0xeef1f2, damper: 0xc81e2c, wheel: 0xc9cdd1, body: 0x9aa7b5 };
+let build = null, bodyOn = true, hpOn = true;
+const hpPts = (() => { const a = []; pkg.hp.hardpoints.forEach(h => { if (/suspension/i.test(h.system)) a.push(...toScene([h.x_mm, h.y_mm, h.z_mm])); }); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x8fd3ea, size: 0.05, sizeAttenuation: true })); scene.add(m); return m; })();
+
+function make() {
+  if (build) { scene.remove(build.obj); build.obj.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+  const T = chassisTargets(pkg, { density: 9000, body: true }), wb = T.wheelbase;
+  // flatten every group into one target array with one colour each
+  const groups = [];
+  T.parts.forEach(p => groups.push({ kind: p.kind, pts: p.pts }));
+  T.wheels.forEach(w => groups.push({ kind: 'wheel', pts: w.pts.map(p => [w.centre[0] + p[0], w.centre[1] + (w.id.endsWith('R') ? -p[1] : p[1]), w.centre[2] + p[2]]) }));
+  if (T.shell) groups.push({ kind: 'body', pts: T.shell.pts });
+  const n = groups.reduce((s, g) => s + g.pts.length, 0), tgt = new Float32Array(n * 3), col = new Float32Array(n * 3), isBody = new Uint8Array(n);
+  let k = 0;
+  for (const g of groups) { const c = new THREE.Color(COL[g.kind]); for (const p of g.pts) { tgt.set(toScene(p, wb), k * 3); col.set([c.r, c.g, c.b], k * 3); isBody[k] = g.kind === 'body' ? 1 : 0; k++; } }
+  const sim = settle(tgt, { seed: (Math.random() * 1e9) | 0 });
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(sim.P, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  // body particles fade so the chassis reads through them
+  const mat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { body: { value: 1 }, px: { value: R.getPixelRatio() } },
+    vertexShader: 'attribute vec3 color; attribute float isBody; varying vec3 vC; varying float vA; uniform float body; uniform float px; void main(){ vC=color; vA=isBody>0.5?0.35*body:1.0; vec4 mv=modelViewMatrix*vec4(position,1.0); gl_Position=projectionMatrix*mv; gl_PointSize=(isBody>0.5?2.0:2.6)*px*(3.0/max(0.5,-mv.z)); }',
+    fragmentShader: 'varying vec3 vC; varying float vA; void main(){ vec2 d=gl_PointCoord-0.5; if(dot(d,d)>0.25||vA<0.01) discard; gl_FragColor=vec4(vC,vA); }' });
+  geo.setAttribute('isBody', new THREE.BufferAttribute(new Float32Array(isBody), 1));
+  const obj = new THREE.Points(geo, mat); obj.frustumCulled = false; scene.add(obj);
+  build = { obj, sim, geo, mat, done: false, acc: 0 };
+  mat.uniforms.body.value = bodyOn ? 1 : 0;
+  $('r-n').textContent = fmt(n);
+  $('r-hp').textContent = pkg.hp.hardpoints.length;
+  const names = T.parts.map(p => p.name).concat(['Four wheels, 245/45 R19 on 19-inch rims'], T.shell ? ['Body envelope lofted from the drawing (sparse)'] : []);
+  $('parts').innerHTML = names.map(s => `<li>${s.replace(/[<&]/g, '')}</li>`).join('');
+  if (reduced) { while (!sim.step(1 / 120)); }
+}
+
+function readouts() {
+  if (!build) return;
+  const s = build.sim, r = s.residual(), all = s.locked === s.n;
+  $('r-phase').textContent = all ? 'Every particle locked' : s.t < 0.1 ? 'Cloud released' : 'Settling onto the surfaces';
+  $('r-lock').innerHTML = `${(s.locked / s.n * 100).toFixed(1)} <small>%</small>`;
+  $('r-mean').innerHTML = `${r.mean < 10 ? r.mean.toFixed(2) : fmt(r.mean)} <small>mm</small>`;
+  $('r-max').innerHTML = `${r.max < 10 ? r.max.toFixed(2) : fmt(r.max)} <small>mm</small>`;
+  $('r-t').innerHTML = `${s.t.toFixed(2)} <small>s</small>`;
+  $('phase').hidden = false; $('phase').textContent = all ? 'Chassis rebuilt' : 'Particles settling';
+}
+
+$('rebuild').onclick = () => make();
+$('tog-body').onclick = e => { bodyOn = !bodyOn; e.currentTarget.setAttribute('aria-pressed', bodyOn); if (build) build.mat.uniforms.body.value = bodyOn ? 1 : 0; };
+$('tog-hp').onclick = e => { hpOn = !hpOn; e.currentTarget.setAttribute('aria-pressed', hpOn); hpPts.visible = hpOn; };
+
+function resize() { const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); if (w < 600) cam.position.setLength(8.2); }
+new ResizeObserver(resize).observe(stage); resize();
+
+make();
+$('load-bar').style.width = '100%'; $('loading').remove(); $('legend').hidden = false;
+let last = performance.now(), roT = 0;
+R.setAnimationLoop(now => {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  if (build && build.sim.locked < build.sim.n) {
+    build.acc += dt; const h = 1 / 120; let k = 0;
+    while (build.acc >= h && k < 8) { build.sim.step(h); build.acc -= h; k++; }
+    build.geo.attributes.position.needsUpdate = true;
+  }
+  roT += dt; if (roT > 0.2) { roT = 0; readouts(); }
+  ctl.update(); R.render(scene, cam);
+});
+readouts();
+window.__borealis = { get state() { const s = build.sim; return { n: s.n, locked: s.locked, t: s.t, ...s.residual() }; } };
+</script>
+</body>
+</html>

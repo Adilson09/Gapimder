@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f8ff">
+<title>The Republic · Mathematical Index</title>
+<meta name="description" content="A budget game on a computable general equilibrium economy, played under eight democratic constitutions with the same voters, parties and economy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../type.css">
+<style>
+:root{--ink:#151a24;--muted:#56606e;--brass:#1f3a8a;--cobalt:#1f3fbf;--ruby:#c2384d;--line:rgba(31,58,138,.18);--plate:#fff;--serif:"Cormorant Garamond",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f8ff;color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--cobalt);text-underline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0 0 .4em;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,68px)}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:24px}
+p{max-width:72ch;margin:0 0 .8em}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{padding:26px 0 8px}
+.eyebrow{font:500 12px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 8px}
+.muted{color:var(--muted)}
+nav.crumbs{font:13px var(--mono);margin-bottom:14px}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 22px;position:sticky;top:0;background:#f8f8ff;z-index:5;padding-top:6px}
+nav.tabs button{border:1px solid transparent;border-bottom:none;background:none;color:var(--muted);font:500 14px var(--sans);padding:9px 14px;border-radius:4px 4px 0 0;cursor:pointer}
+nav.tabs button[aria-selected=true]{color:var(--ink);background:#fff;border-color:var(--line);margin-bottom:-1px}
+button{font:600 14px/1.3 var(--sans);cursor:pointer;border:1px solid var(--brass);background:linear-gradient(180deg,#3454b4,#1f3a8a);color:#fff;padding:10px 16px;border-radius:3px}
+button.secondary{background:rgba(31,58,138,.06);color:var(--ink);border-color:var(--line);font-weight:500}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2a6a92;outline-offset:2px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+svg.building{width:100%;height:auto;display:block;border-radius:4px;border:1px solid var(--line);background:#f8f8ff}
+.caption{font:12px var(--mono);color:var(--muted);margin-top:6px}
+.polities{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:14px}
+.polity{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:400}
+.polity b{font:600 19px var(--serif)}.polity span{font-size:13px}.polity small{font:11px var(--mono);color:var(--muted)}
+.polity.on{border-color:var(--brass);box-shadow:inset 0 0 0 1px var(--brass);background:#f2f5fc}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.chip{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 9px;background:#fbfbff}
+ol.stages{margin:8px 0;padding-left:22px;font-size:14px}ol.stages li{margin:2px 0}
+dl dt{font-weight:600;margin-top:6px}dl dd{margin:0 0 0 12px;font-size:14px;color:var(--muted)}
+label.field{display:block;margin:10px 0;font-size:14px}label.field select{display:block;margin-top:4px;font:15px var(--sans);padding:7px;width:100%;max-width:520px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.bar{display:grid;grid-template-columns:170px 1fr 70px;gap:8px;align-items:center;font-size:13px;margin:3px 0}
+.bar i{position:relative;height:9px;background:#eef0f7;border-radius:5px;overflow:hidden}.bar em{position:absolute;inset:0 auto 0 0;background:var(--brass);border-radius:5px}
+.bar u{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ruby);text-decoration:none}
+.bar b{font:500 12.5px var(--mono);text-align:right}
+.econ{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.econ div{border:1px solid var(--line);border-radius:4px;padding:6px 9px}.econ span{display:block;font-size:12px;color:var(--muted)}.econ b{font:600 18px var(--mono)}
+.chambers{display:flex;flex-wrap:wrap;gap:10px}.chambers figure{margin:0;flex:1 1 230px}.chambers figcaption{font:12px var(--mono);color:var(--muted)}
+svg.hemi{width:100%;height:auto;display:block}
+.lands{display:flex;flex-wrap:wrap;gap:3px}.lands span{display:inline-grid;place-items:center;width:30px;height:30px;color:#fff;font:600 12px var(--mono);border-radius:3px;text-shadow:0 1px 1px rgba(0,0,0,.5)}
+.status{font:13px var(--mono);color:var(--brass);min-height:1.4em}
+#log{list-style:none;margin:0;padding:0;max-height:640px;overflow:auto;font-size:14px}
+#log li{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:6px 4px;border-bottom:1px solid #eef0f7}
+#log li .yr{font:11px var(--mono);color:var(--muted);padding-top:3px}
+#log li.k-session{background:#f2f5fc;font-weight:600}
+#log li.k-election,#log li.k-govt{background:#fbf8ef}
+#log li.k-outcome{font-weight:600}
+#log .gt,#log svg.mini{grid-column:2;font:12px var(--mono);color:#2a4fa8}
+#log svg.mini{width:100%;max-width:360px;height:auto}
+.choice{border:2px solid var(--brass);background:#f7f9ff}
+label.slider{display:grid;grid-template-columns:210px 1fr 72px;gap:10px;align-items:center;font-size:14px;margin:4px 0}
+label.slider output{font:500 13px var(--mono);text-align:right}
+.preview{margin:10px 0;padding:10px;background:#fff;border:1px solid var(--line);border-radius:4px;font-size:13px}
+.warn{color:#b3261e;font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button.move{display:block;width:100%;text-align:left;margin:4px 0}
+table.data{border-collapse:collapse;width:100%;font-size:13px}
+table.data th,table.data td{border-bottom:1px solid #eef0f7;padding:5px 6px;text-align:left;vertical-align:top}
+table.data td.num{font-family:var(--mono);text-align:right}
+table.data tr.no td{color:var(--muted)}
+table.small{font-size:12px}
+.scroll{overflow:auto}
+#dimTable td{font:12.5px var(--mono);text-align:center}#dimTable td.inv{color:#fff}
+#distTable td{font:12.5px var(--mono);text-align:center}
+.seatcell{display:flex;height:18px;min-width:90px;padding:0!important;margin:5px 0}.seatcell span{display:block;height:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:0}.card b{font:600 19px var(--serif);display:block;margin-bottom:4px}.card p{font-size:14px}
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:8px 0}.score div{border:1px solid var(--line);border-radius:4px;padding:8px;text-align:center}.score span{display:block;font-size:12px;color:var(--muted)}.score b{font:600 26px var(--serif)}
+.concepts{columns:2 330px;column-gap:28px}.concepts article{break-inside:avoid;margin-bottom:14px}.concepts b{font-family:var(--serif);font-size:19px}
+.concepts p{font-size:14px;margin:2px 0}
+code{font:13px var(--mono);background:#eef0f7;padding:1px 4px;border-radius:3px}
+ol.refs{font-size:14px;padding-left:22px}ol.refs li{margin:4px 0}
+footer{padding:30px 0;font-size:13px;color:var(--muted)}
+@media (max-width:640px){label.slider,.bar{grid-template-columns:1fr}.score,.econ{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <nav class="crumbs"><a href="../index.html">← Mathematical Index</a></nav>
+  <p class="eyebrow">A game of constitutions, budgets and equilibrium</p>
+  <h1>The Republic</h1>
+  <p>Five parties, one electorate and one economy, governed under eight constitutions. Every year the government must pass a budget. Parties judge each bill by what a computable general equilibrium model says it does to workers, owners, output, emissions and debt, seen through their own beliefs. They draft, debate, amend and vote under the rules of the constitution in force, and game theory decides what each one does.</p>
+  <p class="muted">Normalized: the votes, the geography of support, the parties and the benchmark economy are identical everywhere. Differentiated: only the institutions change, so every difference you see is the constitution’s doing.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button data-tab="playTab" aria-selected="true">Play</button>
+  <button data-tab="compare" aria-selected="false">Democracies compared</button>
+  <button data-tab="lab" aria-selected="false">Electoral laboratory</button>
+  <button data-tab="theory" aria-selected="false">Game theory</button>
+  <button data-tab="model" aria-selected="false">The economy</button>
+  <button data-tab="sources" aria-selected="false">Sources</button>
+</nav>
+
+<section id="playTab" class="tabpanel">
+  <div id="setup">
+    <div class="grid2">
+      <div>
+        <svg id="building" class="building" role="img" aria-label="The parliament building of the chosen polity"></svg>
+        <p class="caption" id="buildingCaption"></p>
+      </div>
+      <div class="panel">
+        <h3>Choose a constitution</h3>
+        <div class="polities" id="polityGrid"></div>
+        <div id="polityDetail"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <label class="field">Your party<select id="playerParty"></select></label>
+      <label class="field">Your declared objective (scored at the end)<select id="objective"></select></label>
+      <p class="muted">Eight sessions, one budget each. When your party holds the agenda you draft the budget; in every session you speak in the debate, may move one amendment and whip your members on final passage. Everyone else is played by the engine.</p>
+      <button id="startBtn">Convene the first session</button>
+    </div>
+  </div>
+
+  <div id="play" hidden>
+    <div class="grid2">
+      <div>
+        <svg id="playBuilding" class="building" role="img" aria-label="The parliament building; lit windows mean the house is sitting"></svg>
+        <div class="panel" style="margin-top:14px">
+          <p class="eyebrow" id="yearBadge"></p>
+          <h2 id="playTitle"></h2>
+          <p id="playSub" class="muted"></p>
+          <p><b id="govt"></b></p>
+          <div class="row"><button id="nextBtn">Open the next session</button><button class="secondary" id="restartBtn">Choose another constitution</button></div>
+          <p class="status" id="status" aria-live="polite"></p>
+        </div>
+        <div class="panel choice" id="choice" hidden aria-live="polite"></div>
+        <div class="panel" id="final" hidden></div>
+        <div class="panel"><h3>Chambers</h3><div class="chambers" id="chambers"></div></div>
+      </div>
+      <div>
+        <div class="panel"><h3>Record of proceedings</h3><ol id="log"></ol></div>
+        <div class="panel"><h3>Budget in force</h3><p class="muted" style="font-size:13px">Red tick: the benchmark budget.</p><div id="policy"></div></div>
+        <div class="panel"><h3>The economy</h3><div class="econ" id="economy"></div><p class="muted" id="economyNote" style="font-size:13px;margin-top:8px"></p></div>
+        <div class="panel"><h3>Opinion</h3><div id="shares"></div><p class="muted" style="font-size:13px">Moves with retrospective voting on the economy, persuasion in debate and, under plurality rule, Duverger’s squeeze on small parties.</p></div>
+      </div>
+    </div>
+    <div class="panel scroll"><h3>Sessions</h3><table class="data" id="history"></table></div>
+    <div class="panel scroll"><h3>Public ledger (Resource–Event–Agent)</h3><p class="muted" id="ledgerNote"></p><table class="data" id="ledger"></table></div>
+  </div>
+</section>
+
+<section id="compare" class="tabpanel" hidden>
+  <h2>Kinds of democracy</h2>
+  <p>Democracy is a family of rules, not one rule. The cards separate the ideas that are often run together: who decides (citizens or representatives), how votes become seats, how the executive relates to the legislature, how power is divided between levels and chambers, and whether the people can override their representatives.</p>
+  <div class="cards" id="types"></div>
+  <h2 style="margin-top:30px">Normalized, then differentiated</h2>
+  <p>Each constitution is scored on eight dimensions between 0 and 1. Proportionality and fragmentation are measured, not assumed: they come from electing each lower chamber from the same national vote. The rest are the game’s own codings of the cited provisions.</p>
+  <div class="panel scroll"><table class="data" id="dimTable"></table></div>
+  <div class="grid2">
+    <div class="panel"><h3>Lijphart’s two dimensions</h3><svg id="lijphart" role="img" aria-label="Polities placed on the executives–parties and federal–unitary dimensions" style="width:100%;height:auto"></svg><p class="muted" style="font-size:13px">Composite of the normalized dimensions, after Lijphart, <i>Patterns of Democracy</i> (2012). Placement is this game’s calculation.</p></div>
+    <div class="panel scroll"><h3>Institutional distance</h3><table class="data" id="distTable"></table><p class="muted" style="font-size:13px">Euclidean distance over the eight dimensions.</p></div>
+  </div>
+  <div class="panel">
+    <h3>Play every constitution at once</h3>
+    <p>The engine plays four budget sessions in each polity with the same seed and no human player.</p>
+    <button id="runCompare" disabled>Run the comparison</button>
+    <div id="compareOut" class="scroll"></div>
+  </div>
+</section>
+
+<section id="lab" class="tabpanel" hidden>
+  <h2>Electoral laboratory</h2>
+  <p>Set the national vote. Every lower chamber is elected from it with its own formula and the same geography of support: first past the post with strategic desertion, the alternative vote, two rounds with withdrawal agreements, mixed-member proportional with a 5% threshold, cantonal D’Hondt lists and an Assembly where every citizen votes.</p>
+  <div class="panel" id="labControls"></div>
+  <div class="cards" id="labGrid"></div>
+</section>
+
+<section id="theory" class="tabpanel" hidden>
+  <h2>The game theory at work</h2>
+  <div class="concepts">
+    <article><b>Prospect theory</b><p>Each party’s utility from a bill is U = Σ w·v(x) − C: v is Kahneman and Tversky’s value function (α = β = 0.88, λ = 2.25) applied to the perceived change in each outcome from the status quo, C the cost of breaking pledges. Losses weigh more than gains, so the status quo is sticky.</p></article>
+    <article><b>Agenda setting</b><p>Romer and Rosenthal: whoever proposes picks the bill they like best among those every veto player prefers to the reversion point. The drafter searches the budget space and dry-runs every stage of the constitution before tabling.</p></article>
+    <article><b>Veto players</b><p>Tsebelis: the more actors who must agree, and the further apart they are, the smaller the set of bills that can beat the status quo. Compare how far budgets move in the United States and Switzerland with the United Kingdom.</p></article>
+    <article><b>Coalition formation</b><p>Riker’s minimal winning coalitions, Axelrod’s minimal connected coalitions, and Nash bargaining over a joint programme: the coalition agreement maximizes the product of partners’ gains over their ideal budgets. Cabinet posts follow Gamson’s law.</p></article>
+    <article><b>Power indices</b><p>Shapley–Shubik and Banzhaf measure how often a party is pivotal; Baron–Ferejohn gives the expected share of a legislative bargaining game with recognition by seat share. A small party can hold far more power than seats.</p></article>
+    <article><b>Sophisticated voting</b><p>Farquharson: amendments are voted by backward induction. Government parties see through killer amendments, valuing a text that a later veto player would reject at the status quo.</p></article>
+    <article><b>Cheap talk</b><p>Crawford and Sobel: an unverifiable claim is credible only in proportion to how close speaker and listener are. Evidence from the model moves beliefs; bare claims are discounted and cost trust.</p></article>
+    <article><b>Censure under Article 49.3</b><p>An assurance game between left and right oppositions: the government falls only if both camps join, which each does only if the bill hurts them more than voting with their opponents costs.</p></article>
+    <article><b>Repeated games and discipline</b><p>Members follow the whip because defection is punished in later rounds; partners in government add the value of office to every confidence vote. Rebellion grows as discipline falls.</p></article>
+    <article><b>Duverger and Downs</b><p>Under plurality rule voters desert hopeless candidates and small parties shrink; parties in government are judged retrospectively on the economy.</p></article>
+    <article><b>Bicameral bargaining</b><p>Conference committees in Washington, the Mediation Committee in Berlin, the differences procedure in Bern and the National Assembly’s last word in Paris: each is a different rule for splitting the gains between two chambers.</p></article>
+    <article><b>Referendum threats</b><p>In Switzerland any group can force a vote with 50,000 signatures, so the Federal Council drafts bills the median citizen accepts; a VAT increase needs a double majority of people and cantons.</p></article>
+  </div>
+  <h3 style="margin-top:20px">Power in each lower chamber, elected from the opening vote</h3>
+  <div class="cards" id="theoryLive"></div>
+</section>
+
+<section id="model" class="tabpanel" hidden>
+  <h2>The economy every polity shares</h2>
+  <div class="panel">
+    <p>A recursive-dynamic computable general equilibrium model: three sectors (primary, manufacturing, services) with Cobb–Douglas technologies, labour and capital, two households (workers and owners) and a government. Within a year every market clears; between years capital, infrastructure and public debt accumulate. The wage is the numéraire, and Walras’ law is checked every year: the labour market residual is zero to machine precision when the budget is feasible.</p>
+    <p>Eight instruments are open to legislation: tax rates on wages, capital income and value added, a carbon tax, a manufacturing subsidy, transfers to workers, public services and infrastructure investment. The deficit is financed from national savings and crowds out private investment one for one; a budget whose deficit exceeds national savings is infeasible and costs fiscal points.</p>
+    <p>Households value public services as 9.3·√G, split 60:40 between workers and owners, so services matter but with diminishing returns. Parties look four years ahead, since capital responds slowly. Budgets are incremental: a bill moves each instrument at most four steps from last year, as Wildavsky observed of real budgets.</p>
+    <p class="muted">The equilibrium is a counterfactual from these equations, not a forecast. The parameters are illustrative, calibrated to a steady state with GDP ≈ 100 and debt at 60% of GDP.</p>
+  </div>
+</section>
+
+<section id="sources" class="tabpanel" hidden>
+  <h2>Sources</h2>
+  <ol class="refs">
+    <li>Aristotle, <i>Constitution of the Athenians</i> 43–45; M. H. Hansen, <i>The Athenian Democracy in the Age of Demosthenes</i> (1991).</li>
+    <li>Parliament Act 1911, s.1 (money bills); Erskine May, <i>Parliamentary Practice</i>, on the Crown’s financial initiative.</li>
+    <li>Constitution Act 1867, ss. 53–54 (Canada); Constitution of Australia ss. 53–57.</li>
+    <li>Constitution of the United States, Art. I §7; Congressional Budget Act 1974, s.313 (the Byrd rule).</li>
+    <li>Constitution of 4 October 1958, Arts. 40, 45, 47, 49, 61.</li>
+    <li>Basic Law for the Federal Republic of Germany, Arts. 50–52, 77, 93, 105, 109, 115.</li>
+    <li>Federal Constitution of the Swiss Confederation (1999), Arts. 140–142, 156, 159, 175, 196 (Transitional provision to Art. 130).</li>
+    <li>A. Lijphart, <i>Patterns of Democracy</i>, 2nd ed. (2012); G. Tsebelis, <i>Veto Players</i> (2002).</li>
+    <li>M. Gallagher, “Proportionality, disproportionality and electoral systems”, <i>Electoral Studies</i> 10 (1991); M. Laakso and R. Taagepera, “Effective number of parties”, <i>Comparative Political Studies</i> 12 (1979).</li>
+    <li>M. Duverger, <i>Political Parties</i> (1951); G. Cox, <i>Making Votes Count</i> (1997); A. Downs, <i>An Economic Theory of Democracy</i> (1957); M. Fiorina, <i>Retrospective Voting</i> (1981).</li>
+    <li>W. Riker, <i>The Theory of Political Coalitions</i> (1962); R. Axelrod, <i>Conflict of Interest</i> (1970); W. Gamson, “A theory of coalition formation” (1961).</li>
+    <li>L. Shapley and M. Shubik (1954); J. Banzhaf (1965); D. Baron and J. Ferejohn, “Bargaining in legislatures”, <i>APSR</i> 83 (1989); J. Nash, “The bargaining problem” (1950).</li>
+    <li>T. Romer and H. Rosenthal, “Political resource allocation, controlled agendas and the status quo”, <i>Public Choice</i> 33 (1978); R. Farquharson, <i>Theory of Voting</i> (1969); K. Arrow, <i>Social Choice and Individual Values</i> (1951).</li>
+    <li>V. Crawford and J. Sobel, “Strategic information transmission”, <i>Econometrica</i> 50 (1982); R. Axelrod, <i>The Evolution of Cooperation</i> (1984).</li>
+    <li>D. Kahneman and A. Tversky, “Prospect theory” (1979); A. Tversky and D. Kahneman, “Advances in prospect theory” (1992); A. Tversky, “Elimination by aspects” (1972).</li>
+    <li>A. Wildavsky, <i>The Politics of the Budgetary Process</i> (1964).</li>
+    <li>W. McCarthy, “The REA accounting model”, <i>The Accounting Review</i> 57 (1982).</li>
+    <li>J. Shoven and J. Whalley, <i>Applying General Equilibrium</i> (1992).</li>
+  </ol>
+  <p class="muted">The five parties are fictional. The constitutional rules follow the cited provisions in simplified form; numeric codings are the game’s own.</p>
+</section>
+
+<footer>The Republic · part of the <a href="../index.html">Mathematical Index</a>.</footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

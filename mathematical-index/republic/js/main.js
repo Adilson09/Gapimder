@@ -5,6 +5,23 @@ import * as E from './electoral.js';
 import * as R from './engine.js';
 import { PARTIES, PARTY, POLITIES, POLITY, OPENING_SHARES, DEMOCRACY_TYPES, DIMENSIONS } from './polities.js';
 import { drawBuilding, drawChamber, setClock, LAYOUT, STYLE } from './building.js';
+import { createGlobe } from './globe.js';
+import { createParliament3D, webglAvailable } from './parliament3d.js';
+
+const inscriptionFor = id => ({ usa: 'E PLURIBUS UNUM', germany: 'DEM DEUTSCHEN VOLKE', switzerland: 'CURIA CONFOEDERATIONIS HELVETICAE' }[id] || '');
+// ---------- The house: WebGL where available, the SVG elevation otherwise ----------
+let P3D = null, p3dWhere = null, p3dKey = '';
+try { if (webglAvailable()) P3D = createParliament3D(document.querySelector('#stageSetup')); p3dWhere = '#stageSetup'; } catch (e) { console.warn('WebGL parliament unavailable', e); P3D = null; }
+document.body.classList.toggle('gl-on', !!P3D);
+for (const b of document.querySelectorAll('[data-view]')) b.addEventListener('click', () => P3D?.view(b.dataset.view));
+function house(where, polityId, { lit = false, colour = '#1f3a8a', party = '' } = {}) {
+  const svg = where === '#stageSetup' ? '#building' : '#playBuilding';
+  if (!P3D) { drawBuilding(document.querySelector(svg), polityId, { lit, colour, inscription: inscriptionFor(polityId) }); return; }
+  if (p3dWhere !== where) { P3D.moveTo(document.querySelector(where)); p3dWhere = where; }
+  const key = polityId + '|' + colour + '|' + party;
+  if (key !== p3dKey) { const r = P3D.show(polityId, { lit, colour, party }); p3dKey = key; const g = document.querySelector(where === '#stageSetup' ? '#guardCaption' : '#guardCaptionPlay'); if (g) g.textContent = 'Honour guard: ' + r.guard; }
+  else P3D.setLit(lit);
+}
 
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v); } for (const k of kids.flat()) if (k !== null && k !== undefined) e.append(k.nodeType ? k : document.createTextNode(k)); return e; };
@@ -38,17 +55,25 @@ function renderSetup() {
     h('div', { class: 'chips' }, P.classes.map(c => h('span', { class: 'chip' }, c))),
     h('ol', { class: 'stages' }, P.stages.map(s => h('li', {}, s.label))),
     h('details', {}, h('summary', {}, 'Constitutional provisions used'), h('dl', {}, P.articles.map(([a, t]) => [h('dt', {}, a), h('dd', {}, t)]))));
-  drawBuilding($('#building'), chosenPolity, { lit: false, colour: '#1f3a8a', inscription: chosenPolity === 'usa' ? 'E PLURIBUS UNUM' : chosenPolity === 'germany' ? 'DEM DEUTSCHEN VOLKE' : chosenPolity === 'switzerland' ? 'CURIA CONFOEDERATIONIS HELVETICAE' : '' });
+  house('#stageSetup', chosenPolity, { lit: false });
+  globe?.select(chosenPolity);
   $('#buildingCaption').textContent = STYLE[chosenPolity].name;
 }
 const partySel = $('#playerParty');
 partySel.append(h('option', { value: '' }, 'Watch: every party played by the engine'), ...PARTIES.map(p => h('option', { value: p.id }, `${p.name} (opening vote ${pct(OPENING_SHARES[p.id], 0)})`)));
 const objSel = $('#objective'); objSel.append(...R.OBJECTIVES.map(o => h('option', { value: o.id }, o.label)));
 $('#startBtn').addEventListener('click', startGame);
+// the globe: choose a constitution by clicking its country
+let globe = null;
 renderSetup();
+if (window.d3 && window.topojson) createGlobe($('#globe'), {
+  labels: Object.fromEntries(POLITIES.map(P => [P.id, P.id === 'athens' ? 'Athens' : P.name])),
+  onHover: h => { $('#globeInfo').textContent = h ? (h.polity ? `${h.name}: ${POLITY[h.polity].headline}. Click to choose.` : `${h.name}: not modelled in this game.`) : 'Drag to turn the globe, scroll to zoom, click a glowing country.'; },
+  onSelect: s => { if (s.polity && s.polity !== chosenPolity) { chosenPolity = s.polity; renderSetup(); } },
+}).then(g => { globe = g; g.select(chosenPolity, { animate: false }); }).catch(e => { $('#globeInfo').textContent = 'The globe could not load: ' + e.message; });
+else $('#globeInfo').textContent = 'The globe needs d3 and topojson, which did not load.';
 
 // ---------- Play ----------
-const inscriptionFor = id => ({ usa: 'E PLURIBUS UNUM', germany: 'DEM DEUTSCHEN VOLKE', switzerland: 'CURIA CONFOEDERATIONIS HELVETICAE' }[id] || '');
 async function startGame() {
   const seed = Math.floor(Math.random() * 1e6);
   game = R.newGame({ polityId: chosenPolity, playerParty: partySel.value || null, objective: objSel.value, seed });
@@ -61,7 +86,7 @@ async function startGame() {
 $('#nextBtn').addEventListener('click', async () => {
   if (!game) return;
   $('#nextBtn').disabled = true; $('#status').textContent = 'The house is sitting: drafting, debating and voting…';
-  drawBuilding($('#playBuilding'), game.polity.id, { lit: true, colour: govtColour(), inscription: inscriptionFor(game.polity.id) }); setClock($('#playBuilding'), 14.5 + game.year * 0.7);
+  house('#stagePlay', game.polity.id, { lit: true, colour: govtColour(), party: govtParty() }); if (!P3D) setClock($('#playBuilding'), 14.5 + game.year * 0.7);
   await tick();
   logEntry({ year: game.year + 1, kind: 'session', text: `Session ${game.year + 1} opens.` });
   const rec = await R.playSession(game, io);
@@ -71,6 +96,7 @@ $('#nextBtn').addEventListener('click', async () => {
 });
 $('#restartBtn').addEventListener('click', () => { $('#setup').hidden = false; $('#play').hidden = true; game = null; renderSetup(); });
 const govtColour = () => { const m = game?.govt?.members?.[0] || game?.president; return m ? PARTY[m].colour : '#1f3a8a'; };
+const govtParty = () => { const m = game?.govt?.members?.[0] || game?.president; return m ? PARTY[m].short : ''; };
 
 function logEntry(e) {
   const box = $('#log');
@@ -89,7 +115,7 @@ function chamberGroups(chId) {
 
 function renderState(rec) {
   if (!game) return;
-  drawBuilding($('#playBuilding'), game.polity.id, { lit: false, colour: govtColour(), inscription: inscriptionFor(game.polity.id) }); setClock($('#playBuilding'), 18 + game.year);
+  house('#stagePlay', game.polity.id, { lit: false, colour: govtColour(), party: govtParty() }); if (!P3D) setClock($('#playBuilding'), 18 + game.year);
   $('#yearBadge').textContent = `Session ${Math.min(game.year + 1, R.SESSIONS)} of ${R.SESSIONS}`;
   $('#govt').textContent = game.govt?.label || 'The first election opens session 1.';
   // chambers

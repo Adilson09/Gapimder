@@ -1,0 +1,107 @@
+# Appended to build.py: the NandtoTetris topic, listed in the index next to Transistors.
+SITE = 'https://mathematical-index.ample.run/'
+nsteps = [
+ s('2026', 'This index · the NandtoTetris section',
+   'Climbs from one NAND gate to a graphics processor: gate counts, die area and yield, a chronological index of GPU theory, designs run through the gpgpu-sim simulator, and a month-by-month company game. It needs every entry below.',
+   SITE + 'nandtotetris/index.html',
+   [('GPU theory index', SITE + 'nandtotetris/theory.html'), ('Index Manufacturing game', SITE + 'nandtotetris/game/game.html')]),
+ s('2024', 'Shimon Schocken and Noam Nisan · ACM',
+   'Nand to Tetris: Building a Modern Computer System from First Principles reviews two decades of the course: one primitive gate, twelve projects, and a working computer that runs a game at the end.',
+   D('10.1145/3626513')),
+ s('2021', 'Noam Nisan and Shimon Schocken · MIT Press, second edition',
+   'The second edition of The Elements of Computing Systems keeps the climb (gates, ALU, memory, CPU, assembler, virtual machine, compiler, operating system) and rewrites the software half.',
+   'https://www.nand2tetris.org/'),
+ s('2019', 'John Hennessy and David Patterson · Communications of the ACM',
+   'A New Golden Age for Computer Architecture: with Dennard scaling over, performance must come from domain-specific architectures such as GPUs and tensor processors. It is the reason this section climbs past the CPU to a GPU.',
+   D('10.1145/3282307')),
+ s('2009', 'Shimon Schocken, Noam Nisan and Michal Armoni · SIGCSE',
+   'A Synthesis Course in Hardware Architecture, Compilers, and Software Engineering reports the course in the classroom: students build each layer themselves, tested against the layer above.',
+   D('10.1145/1539024.1509021')),
+ s('2005', 'Noam Nisan and Shimon Schocken · MIT Press',
+   'The Elements of Computing Systems: Building a Modern Computer from First Principles. Begin with NAND as the only given, build every other gate, then the Hack computer and its software.',
+   'https://www.nand2tetris.org/'),
+ s('2004', 'Shimon Schocken and Noam Nisan · Frontiers in Education',
+   'From NAND to Tetris in 12 Easy Steps, the first public account of the course and the source of its name.',
+   D('10.1109/FIE.2004.1408798')),
+ s('1980', 'Carver Mead and Lynn Conway · Addison-Wesley',
+   'Introduction to VLSI Systems lets a designer lay out a whole chip from simple rules, so that the layers from gate to processor can be designed by one person or one class.',
+   ''),
+ s('1966', 'MIT Instrumentation Laboratory · Apollo Guidance Computer, Block II',
+   'A flight computer built almost entirely from one kind of integrated circuit, a dual three-input NOR gate. NOR, like NAND, is enough for everything. Eldon Hall tells the story.',
+   D('10.2514/4.868023')),
+ s('1949', 'Claude Shannon · Bell System Technical Journal',
+   'The Synthesis of Two-Terminal Switching Circuits shows that almost every Boolean function needs about 2ⁿ/n switches. A computer is possible because the functions we want are the rare cheap ones, built in layers.',
+   D('10.1002/j.1538-7305.1949.tb03624.x')),
+ s('1946', 'Arthur Burks, Herman Goldstine and John von Neumann · Institute for Advanced Study',
+   'Preliminary Discussion of the Logical Design of an Electronic Computing Instrument specifies a binary, parallel, stored-program machine in enough detail to build. The Hack computer of Nand to Tetris is a small descendant.',
+   D('10.1007/978-3-642-61812-3_32')),
+ s('1945', 'John von Neumann · First Draft of a Report on the EDVAC',
+   'Program and data share one memory, and the machine is described in idealised logical elements rather than tubes. Design by layers of abstraction starts here.',
+   D('10.1109/85.238389')),
+ s('1943', 'Warren McCulloch and Walter Pitts · Bulletin of Mathematical Biophysics',
+   'A Logical Calculus of the Ideas Immanent in Nervous Activity models a neuron as a threshold gate and shows that nets of them compute logical expressions. Von Neumann borrowed their notation for the EDVAC.',
+   D('10.1007/BF02478259')),
+ s('1938', 'Claude Shannon · Transactions of the AIEE',
+   'A Symbolic Analysis of Relay and Switching Circuits: circuits of switches obey Boole’s algebra, and any logical function can be built from switches. NAND is one such circuit.',
+   D('10.1109/T-AIEE.1938.5057767'),
+   [('Transistors · the full trail from Shannon', SITE + '#t-transistors')]),
+ s('1936', 'Alan Turing · Proceedings of the London Mathematical Society',
+   'On Computable Numbers defines the machine that every layer of the climb implements: a finite control reading and writing a memory. A universal machine can run any other, which is why the top of the stack is software.',
+   D('10.1112/plms/s2-42.1.230')),
+ s('1913', 'Henry Sheffer · Transactions of the American Mathematical Society',
+   'A Set of Five Independent Postulates for Boolean Algebras shows that a single operation, “not both”, now written NAND and called the Sheffer stroke, is enough to define all of Boolean algebra. The first step of Nand to Tetris is this theorem.',
+   D('10.2307/1988701')),
+]
+ntopic = {
+ 'title': 'NandtoTetris',
+ 'aliases': ['Nand to Tetris', 'nand2tetris', 'NAND', 'NAND gate', 'Sheffer stroke', 'Hack computer', 'The Elements of Computing Systems', 'Nisan', 'Schocken',
+             'computer architecture', 'from first principles', 'GPU', 'graphics processor', 'ADAPT', 'CGPU', 'gpgpu-sim', 'Index Manufacturing'],
+ 'coverage': 'This trail follows one idea: a single kind of gate is enough to build a whole computer. Nisan and Schocken’s course starts from NAND and climbs through the ALU, memory, CPU, assembler, virtual machine, compiler and operating system. This index’s NandtoTetris section continues the climb to a graphics processor and to the company that sells it. Read backwards, each entry names what it rests on, ending at Sheffer’s 1913 proof that “not both” defines the whole of Boolean algebra. Charles Peirce had found the same fact in 1880 but did not publish it. The physical gate has its own trail, under Transistors.',
+ 'exhibits': [
+   {'label': 'Open the NandtoTetris section', 'url': 'nandtotetris/index.html', 'note': 'One NAND gate to a GPU, with the engineering numbers and the simulator results.'},
+   {'label': 'GPU theory index', 'url': 'nandtotetris/theory.html', 'note': 'The architecture papers, the ADAPT dataflow model and the CGPU layers.'},
+   {'label': 'Index Manufacturing · the company game', 'url': 'nandtotetris/index.html#game', 'note': 'Run the firm that makes the chips, month by month, with full financial statements.'},
+   {'label': 'Transistors · the switch under the gate', 'url': '#t-transistors', 'note': 'From Shannon’s switching algebra to the gate-all-around transistor.'},
+ ],
+ 'steps': nsteps,
+ 'readings': [
+   {'label': 'Nand to Tetris, course site and free materials', 'url': 'https://www.nand2tetris.org/'},
+   {'label': 'Boole, An Investigation of the Laws of Thought (1854), Project Gutenberg', 'url': 'https://www.gutenberg.org/ebooks/15114'},
+ ],
+}
+nexplain = {
+ 'figure': 'stack',
+ 'lead': 'One gate is enough. From NAND alone you can build every other gate, then a processor, then the software that runs on it.',
+ 'body': [
+   'NAND outputs 0 only when both inputs are 1. Tie its two inputs together and it is NOT. Follow it with NOT and it is AND. Put NOT on both inputs and it is OR, by De Morgan’s law. Since AND, OR and NOT express every truth table, NAND does too. Sheffer proved this in 1913; the book’s chapter on algebraic systems explains how one operation can generate a whole algebra.',
+   'The climb then repeats one move: take a layer as given, build the next from it, and test it before going on. Gates make an adder and an ALU, flip-flops make memory, and these make a CPU. An assembler, a virtual machine, a compiler and an operating system follow, until a game runs. Nothing is taken on trust except NAND itself.',
+   'This index carries the climb one step further, to a graphics processor: thousands of simple cores that run the same instruction on different data. It then asks what such a chip costs to make and sell. Read the trail backwards and each layer reduces to the one below, the same direction as the rest of this index.'
+ ],
+ 'method': 'Take one primitive as given, build each layer from the one below, and test it before climbing.',
+ 'book': [
+   ['XX', 'how one operation generates an algebraic system'],
+   ['XIV', 'the logical design of a computing machine, from elements to arithmetic'],
+   ['I', 'abstraction as the step from one layer to the next'],
+ ],
+}
+A['topics'] = [t for t in A['topics'] if t['title'] != 'NandtoTetris'] + [ntopic]
+if 'NandtoTetris' not in A['order']: A['order'].append('NandtoTetris')
+A['explain']['NandtoTetris'] = nexplain
+nd = [int(x['date']) for x in nsteps]; assert nd == sorted(nd, reverse=True), nd
+json.dump(A, open(OUT + 'data/additions.json', 'w'), ensure_ascii=False, indent=1)
+
+FIG2 = r"""  stack(c, w, h) { const L8 = ['NAND', 'gates', 'ALU · memory', 'CPU', 'assembler · VM', 'compiler · OS', 'Tetris', 'GPU'], n = L8.length, rh = (h - 40) / n, bw = Math.min(w * .62, 260), x0 = (w - bw) / 2;
+    L8.forEach((s, i) => { const y = h - 18 - (i + 1) * rh, last = i === n - 1, first = !i; c.fillStyle = first ? 'rgba(226,88,106,.28)' : last ? 'rgba(134,187,216,.22)' : `rgba(111,143,224,${.1 + i * .035})`; c.fillRect(x0 + (last ? 18 : 0), y + 2, bw - (last ? 36 : 0), rh - 4);
+      txt(c, s, w / 2, y + rh / 2 + 4, first ? RUBY : last ? STEEL : INK, 11, 'center'); });
+    txt(c, 'built upward ↑', 8, 14, DIM, 10, 'left');     txt(c, 'read downward ↓', w - 8, h - 4, DIM, 10, 'right'); },
+"""
+js = open(OUT + 'index.js').read()
+if 'stack(c, w, h)' not in js: js = js.replace('  // sda:fig-begin\n', FIG2 + '  // sda:fig-begin\n')
+open(OUT + 'index.js', 'w').write(js)
+
+H = open(SRC + 'index.html').read()
+for a, b in [('Visitors search sixteen topic records', 'Visitors search eighteen topic records'), ('<h2>Sixteen topics, one record shape</h2>', '<h2>Eighteen topics, one record shape</h2>'),
+             ('Ten are the original records, unchanged. Six are new.', 'Ten are the original records, unchanged. Eight are new, the latest Transistors and NandtoTetris.')]:
+    assert H.count(a) == 1, a; H = H.replace(a, b)
+open(OUT + 'index.html', 'w').write(H)
+print(len(nsteps), 'NandtoTetris steps;', A['order'][-3:])

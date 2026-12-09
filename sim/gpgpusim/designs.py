@@ -124,6 +124,11 @@ def make_config(dsg):
     if dsg.get("small"):   # the test chip has no L2: the smallest cache gpgpu-sim accepts (one set)
         sets = 1
     t = set_opt(t, "gpgpu_cache:dl2", f"{tl2.group(1)}:{sets}:{tl2.group(3)}:{tl2.group(4)}{tl2.group(5)}")
+    # gpgpu-sim's IPOLY hash supports only 16, 32 or 64 banks: use linear indexing elsewhere
+    if n_mem not in (16, 32, 64):
+        t = set_opt(t, "gpgpu_memory_partition_indexing", 0)
+    if sets not in (16, 32, 64):
+        t = re.sub(r"^(-gpgpu_cache:dl2 [A-Z]:\d+:\d+:\d+,[A-Z]:[A-Z]:[a-z]:[A-Z]:)[A-Z]", r"\1L", t, count=1, flags=re.M)
     t = set_opt(t, "power_simulation_enabled", 0)
     t = set_opt(t, "gpgpu_ptx_force_max_capability", get_opt(t, "gpgpu_ptx_force_max_capability") or 86)
     l2_mb = sets * int(tl2.group(3)) * int(tl2.group(4)) * n_mem * sub / 2**20

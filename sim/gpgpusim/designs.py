@@ -156,6 +156,8 @@ def main():
         dd = out / ("ref_" + tdir.name)
         dd.mkdir(exist_ok=True)
         cfg = set_opt((tdir / "gpgpusim.config").read_text(), "power_simulation_enabled", 0)
+        # options these older tested configs still carry but the current simulator rejects
+        cfg = re.sub(r"^\s*-(gpuwattch_xml_file|smem_latency)\b.*$", r"# (removed, not accepted by this gpgpu-sim) \g<0>", cfg, flags=re.M)
         (dd / "gpgpusim.config").write_text(cfg)
         for f in tdir.glob("*.icnt"):
             shutil.copy(f, dd / f.name)

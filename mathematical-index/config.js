@@ -9,7 +9,7 @@ window.MKI_CONFIG = {
   newsletter: 'https://mathindex-mail.ample.run/subscribe_form.html?token=799babcdc037',
   /* Stripe Payment Links in Canadian dollars. once and monthly map an amount to its link, e.g. once: { 5: 'https://buy.stripe.com/…' }.
      donateUrl and monthlyUrl are fallbacks used for any amount without its own link. */
-  stripe: { donateUrl: '', monthlyUrl: '', once: {}, monthly: {} },
+  stripe: { donateUrl: 'https://buy.stripe.com/9B66oz7jAdqhbTd7hb6Vq02', monthlyUrl: '', once: {}, monthly: {} },
   /* Simulator modules. Each is its own page that exports start(canvas, onState) from a script. Add the next model here. */
   simulators: [
     { title: 'Steel Works · Andrew Carnegie Foundry Simulator', href: 'steelworks.html' },

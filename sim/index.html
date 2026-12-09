@@ -68,7 +68,7 @@ kbd{font:600 13px var(--font);border:1px solid var(--line);border-bottom-width:2
 #tower{left:16px;top:14px;min-width:190px}#tower div{display:flex;justify-content:space-between;gap:14px;line-height:1.5}#tower em{font-style:normal;color:#a3acb2}#tower span{font-weight:600}
 #tower div:nth-child(2) span{font:700 22px/1.2 var(--font);font-stretch:125%;letter-spacing:-.02em}
 #tower div:nth-child(4) span{color:#8fd3ea}
-#speed{left:16px;top:auto;bottom:174px;text-align:left;min-width:0;padding:8px 18px 12px;border-radius:12px}
+#speed{left:16px;top:auto;bottom:206px;text-align:left;min-width:0;padding:8px 18px 12px;border-radius:12px}
 #speed b{display:block;font:700 54px/1 var(--font);font-stretch:125%;letter-spacing:-.03em}
 #speed span{color:#a3acb2;font-size:13px}#speed #gear{font:800 15px var(--font);font-stretch:125%;color:#8fd3ea}
 #mini{left:auto;right:16px;top:14px;bottom:auto;transform:none;pointer-events:auto;padding:8px;border:1px solid #ffffff22}
@@ -77,21 +77,41 @@ kbd{font:600 13px var(--font);border:1px solid var(--line);border-bottom-width:2
 #mini .tabs button[aria-pressed=true]{border-color:#8fd3ea;box-shadow:inset 0 0 0 1px #8fd3ea;color:#8fd3ea}
 #mini canvas{display:block;width:100%;border-radius:6px;background:var(--scene)}
 #miniTxt{font:500 13px/1.4 var(--font);white-space:pre;color:#c3ccd1}
-.joy{position:absolute;z-index:2;left:18px;bottom:18px;width:132px;height:132px;border-radius:50%;background:#ffffff0d;border:1px solid #ffffff33;backdrop-filter:blur(6px);touch-action:none}
-.joy::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:2px;background:#ffffff22}
-.joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#1f2a31;border:2px solid #8fd3ea;box-shadow:0 4px 14px #0008;transition:transform .08s}
-.joy span{position:absolute;inset:auto 0 -22px;text-align:center;color:#a3acb2;font:500 12px var(--font)}
-#pedals{position:absolute;z-index:2;right:18px;bottom:18px;display:flex;gap:10px;align-items:flex-end}
-#pedals button{touch-action:none;border-radius:12px;color:#eef1f2;font:700 16px var(--font);font-stretch:125%;border:1px solid #ffffff2e;background:#0b0e10b3;backdrop-filter:blur(6px);box-shadow:none}
-#gas{width:84px;height:118px}#brk{width:84px;height:90px}#hb{width:64px;height:56px;font-size:13px!important;font-stretch:100%!important}
-#gas.on{background:#c81e2c99;border-color:#c81e2c}#brk.on{background:#8fd3ea33;border-color:#8fd3ea}#hb.on{background:#ffc36b33;border-color:#ffc36b}
-#pedals button.on{transform:translateY(2px)}
+/* driving controls: solid enough to read over the dark dashboard in the driver's seat */
+.joy{position:absolute;z-index:3;left:18px;bottom:30px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,#1a2227e6 0 58%,#0b0e10d9 59%);border:2px solid #eef1f2b3;box-shadow:0 6px 22px #0009,inset 0 0 0 6px #ffffff0d;backdrop-filter:blur(6px);touch-action:none;cursor:grab}
+.joy::before{content:"";position:absolute;left:16px;right:16px;top:50%;height:2px;margin-top:-1px;background:#eef1f240}
+.joy i{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffffff,#cfd6da 70%);border:3px solid #8fd3ea;box-shadow:0 4px 14px #000a;transition:transform .08s}
+.joy span{position:absolute;inset:auto 0 -24px;text-align:center;color:#eef1f2;font:600 12px var(--font);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 3px #000}
+#pedals{position:absolute;z-index:3;right:18px;bottom:30px;display:flex;gap:10px;align-items:flex-end}
+#pedals button{touch-action:none;border-radius:12px;font:700 16px var(--font);font-stretch:125%;box-shadow:0 6px 18px #0009;backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 0 12px;gap:6px;background-image:repeating-linear-gradient(0deg,#ffffff14 0 3px,transparent 3px 11px)}
+#pedals button::before{content:"";display:block;width:28px;height:28px;background:currentColor;opacity:.9;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#gas{width:86px;height:128px;background-color:#c81e2c;border:2px solid #ff6b74;color:#fff;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4 20 14h-5v6H9v-6H4z'/%3E%3C/svg%3E")}
+#brk{width:86px;height:100px;background-color:#eef1f2;border:2px solid #ffffff;color:#101417;--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20 4 10h5V4h6v6h5z'/%3E%3C/svg%3E")}
+#hb{width:66px;height:64px;background-color:#0b0e10d9;border:2px solid #ffc36b;color:#ffc36b;font-size:12px!important;font-stretch:100%!important;padding-bottom:8px!important}
+#hb::before{display:none!important}
+#gas.on{background-color:#e0303f;transform:translateY(3px) scale(.98)}#brk.on{background-color:#8fd3ea;border-color:#8fd3ea;transform:translateY(3px) scale(.98)}#hb.on{background-color:#ffc36b;color:#1b1206}
+/* gear lever: a gated shifter, P R N D M, with + and − for manual */
+#shift{position:absolute;z-index:3;right:296px;bottom:30px;display:flex;gap:8px;align-items:flex-end;touch-action:none;user-select:none}
+#shift .gate{position:relative;display:flex;flex-direction:column;gap:2px;padding:6px;border-radius:14px;background:#0b0e10d9;border:2px solid #eef1f2b3;box-shadow:0 6px 18px #0009;backdrop-filter:blur(6px);cursor:grab}
+#shift .gate::before{content:"";position:absolute;left:50%;top:18px;bottom:18px;width:4px;margin-left:-2px;border-radius:2px;background:#000;box-shadow:inset 0 0 0 1px #ffffff26}
+#shift .gate button{position:relative;z-index:1;width:40px;height:26px;min-height:26px;padding:0;border:0;border-radius:6px;background:transparent;color:#a3acb2;font:700 14px var(--font);font-stretch:125%;box-shadow:none}
+#shift .gate button[aria-checked=true]{color:#fff}
+#shift .gate button:hover{color:#eef1f2;background:#ffffff12}
+#lever{position:absolute;z-index:0;left:6px;top:6px;width:40px;height:26px;border-radius:13px;background:radial-gradient(circle at 40% 30%,#ff6b74,#c81e2c 55%,#7d0f18);box-shadow:0 3px 10px #000c,0 0 0 2px #eef1f2;transition:transform .12s ease-out;pointer-events:none}
+#shift .seq{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:14px;background:#0b0e10d9;border:2px solid #eef1f2b3;box-shadow:0 6px 18px #0009}
+#shift .seq button{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:#1a2227;color:#eef1f2;border:1px solid #ffffff40;font:700 22px/1 var(--font)}
+#shift .seq button:hover{background:#263037}
+#shift .seq b{font:800 20px/1 var(--font);font-stretch:125%;color:#8fd3ea;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+#shift.no .gate{animation:nope .25s}
+@keyframes nope{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#shift>span{position:absolute;left:0;right:0;bottom:-24px;text-align:center;color:#eef1f2;font:600 12px var(--font);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 3px #000}
+@media(max-width:860px){#shift{right:18px;bottom:182px;flex-direction:row;align-items:center}#shift .gate{flex-direction:row}#shift .gate::before{left:18px;right:18px;top:50%;bottom:auto;width:auto;height:4px;margin:-2px 0 0}#shift .gate button{width:32px;height:34px;min-height:34px}#lever{width:32px;height:34px;border-radius:10px}#shift .seq{flex-direction:row}#shift .seq button{width:40px;height:40px;min-height:40px}#shift>span{display:none}}
 #load{position:absolute;inset:0;display:grid;place-items:center;background:var(--scene);color:#cfd6da;font:500 15px var(--font);z-index:5;text-align:center;padding:20px}
 #load .p{width:min(260px,60vw);height:3px;background:#ffffff22;border-radius:3px;margin:12px auto 0;overflow:hidden}#load i{display:block;height:100%;width:0;background:var(--red);transition:width .2s}
 .tool{display:flex;flex-wrap:wrap;gap:6px;padding:10px max(4vw,16px);border-bottom:1px solid var(--line);align-items:center;background:var(--bg)}
 .tool .mut{margin-left:auto;font-size:13px}
 .tool #cam,.tool #rst{border-radius:999px}
-@media(max-width:700px){#speed b{font-size:40px}#speed{bottom:150px}#tower{font-size:13px;min-width:140px}#tower div:nth-child(2) span{font-size:18px}#mini{top:auto;bottom:auto;top:14px;max-width:46vw}.joy{width:116px;height:116px}#gas{width:70px;height:100px}#brk{width:70px;height:78px}}
+@media(max-width:700px){#speed b{font-size:40px}#speed{bottom:186px}#tower{font-size:13px;min-width:140px}#tower div:nth-child(2) span{font-size:18px}#mini{top:auto;bottom:auto;top:14px;max-width:46vw}.joy{width:116px;height:116px}#gas{width:72px;height:108px}#brk{width:72px;height:86px}}
 /* configure */
 .cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:18px;align-items:start}
 @media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}}
@@ -175,10 +195,11 @@ table.t thead th,table.t th{font-weight:600;color:var(--mut);font-size:13px}
     <div class="hud" id="speed"><b id="kmh">0</b><span>km/h · <span id="gear">N</span> · <span id="rpm">0</span> rpm</span></div>
     <div class="hud" id="mini"><div class="tabs" role="group" aria-label="Screen app"><button data-mini="map" aria-pressed="true">Map</button><button data-mini="vision" aria-pressed="false">Vision</button><button data-mini="tele" aria-pressed="false">Telemetry</button><button data-mini="media" aria-pressed="false">Media</button></div><canvas id="miniMap" width="520" height="300"></canvas><div id="miniTxt" hidden></div></div>
     <div class="joy" id="joy" role="slider" aria-label="Steering joystick" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="knob"></i><span>Steer</span></div>
-    <div id="pedals"><button id="hb" aria-label="Handbrake">Hand&shy;brake</button><button id="brk" aria-label="Brake">Brake</button><button id="gas" aria-label="Gas">Gas</button></div>
+    <div id="shift"><div class="gate" id="gate" role="radiogroup" aria-label="Gear lever"><i id="lever"></i><button data-g="P" role="radio" aria-checked="false" aria-label="Park">P</button><button data-g="R" role="radio" aria-checked="false" aria-label="Reverse">R</button><button data-g="N" role="radio" aria-checked="false" aria-label="Neutral">N</button><button data-g="D" role="radio" aria-checked="true" aria-label="Drive">D</button><button data-g="M" role="radio" aria-checked="false" aria-label="Manual">M</button></div><div class="seq"><button id="shUp" aria-label="Shift up">+</button><b id="shGear" aria-live="polite">D</b><button id="shDn" aria-label="Shift down">−</button></div><span>Gear</span></div>
+    <div id="pedals"><button id="hb" aria-label="Handbrake">Hand&shy;brake</button><button id="brk" aria-label="Brake">Brake</button><button id="gas" aria-label="Accelerate">Gas</button></div>
   </div>
   <section class="band"><div class="grid">
-    <div class="card"><h3>Controls</h3><p>Drag the <b>joystick</b> to steer; hold <b>Gas</b> and <b>Brake</b> (hold Brake when stopped to reverse). Keyboard: <kbd>W</kbd><kbd>S</kbd> or <kbd>↑</kbd><kbd>↓</kbd>, <kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd>, <kbd>Space</kbd> handbrake, <kbd>C</kbd> camera (driver's seat by default, then chase, bonnet, orbit, top), <kbd>V</kbd> look back, drag the view to look around, <kbd>R</kbd> reset. Controller: left stick steers, right stick looks around, right trigger gas, left trigger brake, A handbrake, Y camera, Start reset.</p></div>
+    <div class="card"><h3>Controls</h3><p>Drag the <b>joystick</b> to steer; hold <b>Gas</b> to accelerate and <b>Brake</b> to slow down. The <b>gear lever</b> has P, R, N, D and M: drag it or tap a position; in M the <b>+</b> and <b>−</b> buttons shift up and down (in D, holding Brake when stopped still backs up). Keyboard: <kbd>W</kbd><kbd>S</kbd> or <kbd>↑</kbd><kbd>↓</kbd>, <kbd>A</kbd><kbd>D</kbd> or <kbd>←</kbd><kbd>→</kbd>, <kbd>Space</kbd> handbrake, <kbd>E</kbd> shift up and <kbd>Q</kbd> shift down (moves the lever, or changes gear in M), <kbd>C</kbd> camera (driver's seat by default, then chase, bonnet, orbit, top), <kbd>V</kbd> look back, drag the view to look around, <kbd>R</kbd> reset. Controller: left stick steers, right stick looks around, right trigger gas, left trigger brake, A handbrake, right and left bumpers shift up and down, Y camera, Start reset.</p></div>
     <div class="card"><h3>What you are driving</h3><p class="mut" id="carinfo">Loading…</p></div>
     <div class="card"><h3>Vehicle model</h3><p class="mut">Dynamic bicycle model at 240 Hz with axle load transfer, a friction circle per axle, driven-axle traction, differential yaw locking, roll-stiffness grip balance, ABS and traction control. Every number comes from the Configure tab.</p></div>
   </div></section>
@@ -342,7 +363,9 @@ function details(c,label){const P=derive(c),pf=perf(P),gp=gpu(c),b=bom(c),unit=b
   compute:{peak_tflops:+gp.peak.toFixed(2),load_pct:Math.round(gp.util*100),map_hz:+gp.mapHz.toFixed(1),vision_fps:Math.round(gp.visFps),module_w:Math.round(gp.watts),
    workloads:gp.W.map(w=>({name:w.n,demand_tflops:+w.d.toFixed(4),intensity_flop_per_byte:w.I,roofline_cap_tflops:+w.bound.toFixed(3),share_pct:+(w.u*100).toFixed(1)})),fictional:true},
   bill_of_materials:{currency:'CAD',illustrative:true,rows:b.map(r=>({item:r[0],choice:r[1],cost:r[2]})),unit_cost:unit}}}
-return{G,F,DEF,ENG,PRESETS,GR,RAD,L,TRACK,g,fmt,fv,opt,derive,driveForce,perf,gpu,bom,sanitize,validate,details};
+function driveForceAt(v,P,n){v=Math.abs(v);const i=Math.max(0,Math.min(P.gears.length-1,n-1)),gr=P.gears[i],r=v/RAD*gr*P.final*60/(2*Math.PI),Ft=P.torque*gr*P.final*.9/RAD,Fp=P.power*.9/Math.max(v,.5);
+  return{F:r>P.redline?0:Math.min(Ft,Fp),gear:i+1,rpm:Math.min(P.redline*1.02,Math.max(r,P.bev?0:850))}}
+return{G,F,DEF,ENG,PRESETS,GR,RAD,L,TRACK,g,fmt,fv,opt,derive,driveForce,driveForceAt,perf,gpu,bom,sanitize,validate,details};
 })();
 </script>
 <script>
@@ -561,7 +584,7 @@ const S={x:0,z:0,h:0,vx:0,vy:0,r:0,steer:0,spin:0,idx:0,lap:0,t0:null,last:null,
 const reset=()=>{const k=S.idx;Object.assign(S,{x:P[k].x,z:P[k].z,h:Math.atan2(T[k].x,T[k].z),vx:0,vy:0,r:0,steer:0})};
 const kb={},IN={steer:0,thr:0,brk:0,hb:0},joy={x:0,on:false},btn={gas:0,brake:0,hb:0};
 const map={KeyW:'gas',ArrowUp:'gas',KeyS:'brake',ArrowDown:'brake',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'hb'};
-addEventListener('keydown',e=>{if(LAB.view!=='drive'||/INPUT|SELECT/.test(e.target.tagName))return;if(map[e.code]){kb[map[e.code]]=1;e.preventDefault()}if(e.code==='KeyR')reset();if(e.code==='KeyC')cycleCam();audio()});
+addEventListener('keydown',e=>{if(LAB.view!=='drive'||/INPUT|SELECT/.test(e.target.tagName))return;if(map[e.code]){kb[map[e.code]]=1;e.preventDefault()}if(e.code==='KeyR')reset();if(e.code==='KeyC')cycleCam();if(e.code==='KeyE'&&!e.repeat)shiftSeq(1);if(e.code==='KeyQ'&&!e.repeat)shiftSeq(-1);audio()});
 addEventListener('keyup',e=>{if(map[e.code])kb[map[e.code]]=0});
 {const J=$('joy'),K=$('knob');const mv=e=>{const r=J.getBoundingClientRect(),R0=r.width/2,dx=e.clientX-r.left-R0,dy=e.clientY-r.top-R0,d=Math.hypot(dx,dy),s=Math.min(1,(R0-12)/Math.max(d,1e-6)),kx=dx*Math.min(1,s),ky=dy*Math.min(1,s);
   K.style.transform=`translate(${kx}px,${ky}px)`;joy.x=Math.max(-1,Math.min(1,kx/(R0-12)));J.setAttribute('aria-valuenow',Math.round(joy.x*100))};
@@ -570,11 +593,26 @@ addEventListener('keyup',e=>{if(map[e.code])kb[map[e.code]]=0});
  J.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){joy.x=-1}else if(e.key==='ArrowRight'){joy.x=1}});J.addEventListener('keyup',()=>{joy.x=0});
  [['gas','gas'],['brk','brake'],['hb','hb']].forEach(([id,k])=>{const b=$(id);b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);btn[k]=1;b.classList.add('on');audio()});
   ['pointerup','pointercancel','lostpointercapture'].forEach(t=>b.addEventListener(t,()=>{btn[k]=0;b.classList.remove('on')}));b.addEventListener('contextmenu',e=>e.preventDefault())})}
+// gear lever: P R N D M; + and − change gear in M, otherwise move the lever one gate
+const SH={pos:'D',man:1},POS=['P','R','N','D','M'];
+function drawShift(){const g=$('gate');g.querySelectorAll('[data-g]').forEach(b=>{const on=b.dataset.g===SH.pos;b.setAttribute('aria-checked',on);if(on)$('lever').style.transform=`translate(${b.offsetLeft-6}px,${b.offsetTop-6}px)`});
+ $('shGear').textContent=SH.pos==='M'?'M'+SH.man:SH.pos;const many=LAB.P&&LAB.P.gears.length>1;g.querySelector('[data-g=M]').disabled=!many}
+function nope(){const s=$('shift');s.classList.remove('no');void s.offsetWidth;s.classList.add('no')}
+function setPos(p){if(p==='M'&&!(LAB.P&&LAB.P.gears.length>1))return nope();if(p===SH.pos)return;
+ if((p==='P'||p==='R')&&S.vx>1.5||(p==='P'||p==='D'||p==='M')&&S.vx<-1.5)return nope();
+ if(p==='M')SH.man=Math.max(1,LAB.tel.gn||1);SH.pos=p;drawShift();audio()}
+function shiftSeq(d){if(SH.pos==='M'){const n=Math.max(1,Math.min(LAB.P.gears.length,SH.man+d));if(n===SH.man)nope();SH.man=n;drawShift()}else{const i=POS.indexOf(SH.pos)+d;if(i>=0&&i<POS.length&&!(POS[i]==='M'&&!(LAB.P.gears.length>1)))setPos(POS[i]);else nope()}}
+{const g=$('gate');let held=false;const pick=e=>{let best=null,bd=1e9;g.querySelectorAll('[data-g]').forEach(b=>{const r=b.getBoundingClientRect(),d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));if(d<bd){bd=d;best=b}});if(best)setPos(best.dataset.g)};
+ g.addEventListener('pointerdown',e=>{held=true;g.setPointerCapture(e.pointerId);pick(e);e.preventDefault()});g.addEventListener('pointermove',e=>{if(held)pick(e)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>g.addEventListener(t,()=>{held=false}));
+ g.addEventListener('keydown',e=>{const d={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[e.key];if(d){e.preventDefault();e.stopPropagation();shiftSeq(d)}});
+ g.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',e=>{if(e.detail===0)setPos(b.dataset.g)}));
+ $('shUp').onclick=()=>shiftSeq(1);$('shDn').onclick=()=>shiftSeq(-1);addEventListener('resize',drawShift);addEventListener('labresize',drawShift);setTimeout(drawShift,0)}
 let padPrev={},padName='';addEventListener('gamepadconnected',e=>{padName=e.gamepad.id});addEventListener('gamepaddisconnected',()=>{padName=''});
 function readInputs(){let pad=null;try{pad=[...(navigator.getGamepads?navigator.getGamepads():[])].find(p=>p&&p.connected)}catch(e){}
  let ps=0,pt=0,pb=0,ph=0;if(pad){const a=pad.axes[0]||0;ps=Math.abs(a)>.12?-(a-Math.sign(a)*.12)/.88:0;pt=pad.buttons[7]?.value||0;pb=pad.buttons[6]?.value||0;ph=pad.buttons[0]?.pressed?1:0;
   const rx=Math.abs(pad.axes[2]||0)>.15?pad.axes[2]:0,ry=Math.abs(pad.axes[3]||0)>.15?pad.axes[3]:0;if(!lk.drag){if(rx||ry){lk.yaw=-rx*1.6;lk.pitch=-ry*.5;lk.pad=true}else lk.pad=false}
-  const ed=i=>pad.buttons[i]?.pressed&&!padPrev[i];if(ed(3))cycleCam();if(ed(9))reset();padPrev={};pad.buttons.forEach((b,i)=>padPrev[i]=b.pressed);if(pt||pb)audio()}
+  const ed=i=>pad.buttons[i]?.pressed&&!padPrev[i];if(ed(3))cycleCam();if(ed(9))reset();if(ed(5))shiftSeq(1);if(ed(4))shiftSeq(-1);padPrev={};pad.buttons.forEach((b,i)=>padPrev[i]=b.pressed);if(pt||pb)audio()}
  const ks=(kb.left?1:0)-(kb.right?1:0);IN.steer=joy.x?-joy.x:Math.abs(ps)>0?ps:ks;IN.thr=Math.max(kb.gas||0,btn.gas,pt);IN.brk=Math.max(kb.brake||0,btn.brake,pb);IN.hb=Math.max(kb.hb||0,btn.hb,ph);
  const src=[pad?'controller':null,joy.on||btn.gas||btn.brake?'touch':null,Object.values(kb).some(Boolean)?'keyboard':null].filter(Boolean);
  $('inputSrc').textContent=`Input: ${src.join(' + ')||'idle'} · ${pad?'controller: '+pad.id.slice(0,40):'no controller (press any button on one to connect)'}`}
@@ -586,7 +624,9 @@ function step(dt){const Pp=LAB.P,M=Pp.mass,L=LAB.L,a=L*(1-Pp.wf),b=L*Pp.wf,tarma
  const v=Math.hypot(S.vx,S.vy),lockEff=Pp.lock/(1+v/Pp.steerFade)*(LAB.cfg.lock/34)**0,want=IN.steer*LAB.cfg.lock*Math.PI/180/(1+v/Pp.steerFade);S.steer+=Math.max(-Pp.steerRate*dt,Math.min(Pp.steerRate*dt,want-S.steer));
  const dN=M*S.axF*Pp.h/L;let Nf=Math.max(.15*M*G,M*G*Pp.wf-dN),Nr=Math.max(.15*M*G,M*G*(1-Pp.wf)+dN);
  const lt=M*Math.abs(S.ayF)*Pp.h/LAB.TRACK,muF=mu*Math.max(.55,1-.3*(lt*Pp.rf/Nf)**2),muR=mu*Math.max(.55,1-.3*(lt*(1-Pp.rf)/Nr)**2);
- const rev=IN.brk>.1&&IN.thr<.05&&S.vx<.6;const df=LAB.driveForce(S.vx,Pp);let Fd=rev?-IN.brk*4200:IN.thr*df.F;
+ const pos=SH.pos;if(pos==='M'&&Pp.gears.length<2){SH.pos='D';drawShift()}if(SH.man>Pp.gears.length){SH.man=Pp.gears.length;drawShift()}
+ const rev=pos==='D'&&IN.brk>.1&&IN.thr<.05&&S.vx<.6,man=pos==='M',df=man?LABCORE.driveForceAt(S.vx,Pp,SH.man):pos==='R'?LABCORE.driveForceAt(S.vx,Pp,1):LAB.driveForce(S.vx,Pp);
+ let Fd=rev?-IN.brk*4200:pos==='R'?(S.vx>-8.3?-IN.thr*Math.min(5200,df.F):0):(pos==='D'||man)?IN.thr*df.F:0;if(pos==='P'){S.vx*=Math.max(0,1-12*dt);S.vy*=Math.max(0,1-12*dt);if(Math.abs(S.vx)<.05)S.vx=0}
  let FdF=Fd*Pp.fs,FdR=Fd*(1-Pp.fs),tcOn=false;
  if(Pp.tc){const cf=.95*muF*Nf,cr=.95*muR*Nr;if(Math.abs(FdF)>cf){FdF=Math.sign(FdF)*cf;tcOn=true}if(Math.abs(FdR)>cr){FdR=Math.sign(FdR)*cr;tcOn=true}}
  const sv=Math.sign(S.vx)||1,Fb=rev?0:IN.brk*Pp.brakeMax;let FbF=Fb*Pp.bias,FbR=Fb*(1-Pp.bias),lockF=false,lockR=false,absOn=false;
@@ -607,7 +647,7 @@ function step(dt){const Pp=LAB.P,M=Pp.mass,L=LAB.L,a=L*(1-Pp.wf),b=L*Pp.wf,tarma
  const[i]=nearest(S.x,S.z,S.idx);if(i>N*.45&&i<N*.55)S.half=true;const now=performance.now();if(S.t0===null&&Math.abs(S.vx)>1)S.t0=now;
  if(S.idx>N-30&&i<30&&S.half&&S.t0!==null){S.last=(now-S.t0)/1000;S.best=S.best===null?S.last:Math.min(S.best,S.last);S.lap++;S.t0=now;S.half=false}
  S.idx=i;$('sf').textContent=tarmac?'tarmac':'grass';assist=[tcOn?'TC':'',absOn?'ABS':'',lockF||lockR&&!IN.hb?'lock':'',IN.hb?'handbrake':''].filter(Boolean).join(' ')||'–';
- Object.assign(LAB.tel,{v:Math.abs(S.vx),gear:S.vx<-.3?'R':Math.abs(S.vx)<.3&&!IN.thr?'N':(LAB.P.bev?'D':String(df.gear)),rpm:df.rpm,thr:IN.thr,brk:IN.brk,steer:S.steer,ax:S.axF,ay:S.ayF,r:S.r,nf:Nf,nr:Nr,
+ Object.assign(LAB.tel,{v:Math.abs(S.vx),gear:pos==='P'||pos==='N'?pos:pos==='R'||rev||S.vx<-.3?'R':man?'M'+df.gear:LAB.P.bev?'D':'D'+df.gear,gn:df.gear,rpm:pos==='P'||pos==='N'?(Pp.bev?0:850)+IN.thr*(Pp.redline*.7-(Pp.bev?0:850)):df.rpm,thr:IN.thr,brk:IN.brk,steer:S.steer,ax:S.axF,ay:S.ayF,r:S.r,nf:Nf,nr:Nr,
   uf:Math.min(1.5,Math.hypot(FxF,Fyf)/(muF*Nf)),ur:Math.min(1.5,Math.hypot(FxR,Fyr)/(muR*Nr)),assist,pose:{x:S.x,z:S.z,h:S.h}});
  for(const k of cones){const m=k.m;for(const o of[-1.7,0,1.7]){const cx=S.x+s*o,cz=S.z+c*o,dx=m.position.x-cx,dz=m.position.z-cz,dd=Math.hypot(dx,dz);
    if(dd<1.25&&dd>1e-3){const vx=s*S.vx+c*S.vy,vz=c*S.vx-s*S.vy,sp=Math.max(2,Math.hypot(vx,vz));k.v.set(dx/dd*sp+vx*.6,0,dz/dd*sp+vz*.6);k.w=6+Math.random()*6;if(!k.hit){k.hit=true;S.hits++;$('cn').textContent=S.hits}}}

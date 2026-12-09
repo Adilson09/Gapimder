@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy/vm.sh {start|stop|status}
+# deploy/gcp/vm.sh {start|stop|status}
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 load_config
 require gcloud

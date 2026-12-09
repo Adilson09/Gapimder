@@ -3,15 +3,18 @@
 # and a written report. Run it from inside a git repository on the worker.
 #
 #   threshold-agent "Fix the failing FooTest and add a regression test"
-#   threshold-agent -t 30m -m google-vertex/gemini-3.5-flash "..."
+#   threshold-agent -t 30m -m azure/<deployment> "..."     (or google-vertex/<model> on GCP)
 #   threshold-agent --interactive          # open the OpenCode TUI on a new branch instead
 #   threshold-agent --doctor [--live]      # check the installation (--live sends one tiny prompt)
 set -euo pipefail
 
-DEFAULTS=/opt/threshold/defaults.env
+PREFIX="${THRESHOLD_PREFIX:-/opt/threshold}"
+DEFAULTS="$PREFIX/defaults.env"
 # shellcheck disable=SC1090
 [[ -f "$DEFAULTS" ]] && source "$DEFAULTS"
+CLOUD="${CLOUD:-gcp}"
 MODEL="${AGENT_MODEL:-google-vertex/gemini-3.5-flash}"
+IMDS="${IMDS_ENDPOINT:-http://169.254.169.254}"
 TIMEOUT="${RUN_TIMEOUT:-2h}"
 RUNS_DIR="${THRESHOLD_RUNS_DIR:-$HOME/threshold-runs}"
 OPENCODE="${OPENCODE_BIN:-opencode}"
@@ -36,16 +39,42 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
+# First run for this user: install the agent instructions and, on Azure, connect OpenCode to
+# Azure through the VM's managed identity (az login --identity; no keys are stored anywhere).
+setup_user() {
+  local dest="$HOME/.config/opencode/AGENTS.md"
+  if [[ ! -f "$dest" && -f "$PREFIX/AGENTS.md" ]]; then
+    install -d "$(dirname "$dest")" && install -m 0644 "$PREFIX/AGENTS.md" "$dest"
+  elif [[ -f "$PREFIX/AGENTS.md" ]] && ! cmp -s "$PREFIX/AGENTS.md" "$dest"; then
+    echo "threshold-agent: note: $dest differs from $PREFIX/AGENTS.md" >&2
+  fi
+  if [[ "$CLOUD" == azure ]] && ! "$OPENCODE" auth list --standalone 2>/dev/null | grep -qi '^ *azure'; then
+    echo "threshold-agent: connecting OpenCode to Azure with the VM's managed identity" >&2
+    az account show --output none 2>/dev/null \
+      || az login --identity --allow-no-subscriptions --output none \
+      || die "az login --identity failed (is a managed identity assigned to this VM?)"
+    "$OPENCODE" auth login azure --method azure-cli --standalone >/dev/null \
+      || die "opencode auth login azure failed"
+  fi
+}
+
 doctor() {
   local rc=0
   check() { if "$@" >/dev/null 2>&1; then echo "  ok    $DESC"; else echo "  FAIL  $DESC"; rc=1; fi; }
-  echo "threshold-agent doctor"
+  echo "threshold-agent doctor ($CLOUD)"
   DESC="opencode installed ($("$OPENCODE" --version 2>/dev/null || echo missing))"; check "$OPENCODE" --version
-  DESC="system policy /etc/opencode/opencode.jsonc"; check test -r /etc/opencode/opencode.jsonc
-  DESC="global AGENTS.md"; check test -r "$HOME/.config/opencode/AGENTS.md"
-  DESC="VM service account attached"; check curl -sf -H 'Metadata-Flavor: Google' \
-    http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/email
-  DESC="model $MODEL is in the catalog"; check bash -c "\"$OPENCODE\" models --standalone 2>/dev/null | grep -qF -- \"${MODEL#*/}\""
+  DESC="system policy /etc/opencode/opencode.json"; check test -r /etc/opencode/opencode.json
+  DESC="agent instructions ~/.config/opencode/AGENTS.md"; check test -r "$HOME/.config/opencode/AGENTS.md"
+  if [[ "$CLOUD" == azure ]]; then
+    DESC="VM managed identity"; check curl -sf --max-time 5 -H Metadata:true \
+      "$IMDS/metadata/identity/oauth2/token?api-version=2018-02-01&resource=https%3A%2F%2Fcognitiveservices.azure.com%2F"
+    DESC="azure-cli ($(az version --query '"azure-cli"' -o tsv 2>/dev/null || echo missing))"; check az version
+    DESC="OpenCode connected to Azure"; check bash -c "\"$OPENCODE\" auth list --standalone 2>/dev/null | grep -qi '^ *azure'"
+  else
+    DESC="VM service account attached"; check curl -sf --max-time 5 -H 'Metadata-Flavor: Google' \
+      http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/email
+  fi
+  DESC="model $MODEL is listed"; check bash -c "\"$OPENCODE\" models --standalone 2>/dev/null | grep -qiF -- \"$MODEL\""
   DESC="blender (headless)"; check blender --background --factory-startup --python-expr 'import bpy'
   if [[ "$LIVE" == 1 ]]; then
     DESC="live call to $MODEL"
@@ -53,13 +82,18 @@ doctor() {
   else
     echo "  skip  live model call (add --live; it costs a few tokens)"
   fi
+  if [[ "$rc" != 0 ]]; then
+    echo "Models OpenCode can see:"
+    "$OPENCODE" models --standalone 2>/dev/null | grep -iE "^(azure|google-vertex)/" | head -20 || true
+  fi
   return "$rc"
 }
 
+command -v "$OPENCODE" >/dev/null || die "opencode not found"
+setup_user
 if [[ "$DOCTOR" == 1 ]]; then doctor; exit $?; fi
 [[ "$INTERACTIVE" == 1 || -n "$TASK" ]] || usage 2
 
-command -v "$OPENCODE" >/dev/null || die "opencode not found"
 ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || die "run inside a git repository"
 cd "$ROOT"
 if [[ "$ALLOW_DIRTY" != 1 && -n "$(git status --porcelain)" ]]; then

@@ -48,7 +48,9 @@ class H(BaseHTTPRequestHandler):
         req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         msgs = req.get("messages", [])
         with open(LOG, "a") as f:
-            f.write(json.dumps({"path": self.path, "messages": msgs}) + "\n")
+            f.write(json.dumps({"path": self.path, "authorization": self.headers.get("Authorization"),
+                                "api_key": self.headers.get("api-key") or self.headers.get("x-api-key"),
+                                "messages": msgs}) + "\n")
         tool_results = [m for m in msgs if m.get("role") == "tool"]
         tool = shell_tool(req.get("tools"))
         if tool_results or tool is None or state["next"] >= len(COMMANDS):

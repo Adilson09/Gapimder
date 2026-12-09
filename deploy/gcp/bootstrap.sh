@@ -2,8 +2,8 @@
 # Create (or converge) the private Threshold worker VM and the minimum infrastructure around it.
 # Idempotent: re-running skips resources that already exist.
 #
-#   DRY_RUN=1 deploy/bootstrap.sh     # print every mutating command, change nothing
-#   deploy/bootstrap.sh               # apply (asks once before creating billable resources)
+#   DRY_RUN=1 deploy/gcp/bootstrap.sh     # print every mutating command, change nothing
+#   deploy/gcp/bootstrap.sh               # apply (asks once before creating billable resources)
 #
 # Creates: APIs, a dedicated service account with roles/aiplatform.user only, Cloud Router + NAT
 # (egress without a public IP), an IAP-only SSH firewall rule, an optional nightly stop schedule,
@@ -123,7 +123,7 @@ fi
 cat >&2 <<EOF
 
 Done. Next:
-  deploy/connect.sh install     # copy worker/ + tools/ to the VM and run the installer
-  deploy/connect.sh ssh         # open a shell over IAP
-  deploy/vm.sh stop             # stop when idle (disk and NAT still bill while stopped)
+  deploy/gcp/connect.sh install     # copy worker/ + tools/ to the VM and run the installer
+  deploy/gcp/connect.sh ssh         # open a shell over IAP
+  deploy/gcp/vm.sh stop             # stop when idle (disk and NAT still bill while stopped)
 EOF

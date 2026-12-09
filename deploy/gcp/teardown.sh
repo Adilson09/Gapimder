@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Delete everything bootstrap.sh created. The VM's boot disk (and anything on it that you have
 # not pushed or copied off) is destroyed. Asks for the project ID to be typed back.
-#   DRY_RUN=1 deploy/teardown.sh   # print the commands only
+#   DRY_RUN=1 deploy/gcp/teardown.sh   # print the commands only
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 load_config
 [[ "${DRY_RUN:-0}" == 1 ]] || require gcloud

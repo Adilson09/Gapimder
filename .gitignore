@@ -1,4 +1,5 @@
-deploy/config.env
+deploy/gcp/config.env
+deploy/azure/config.env
 __pycache__/
 *.pyc
 .pytest_cache/

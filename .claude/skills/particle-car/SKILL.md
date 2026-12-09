@@ -46,7 +46,7 @@ $PY blender/sim_export.py                           # <out>/sim/particle_car.glb
 $PY blender/sim_export.py --blend <out>/Particle_Car.blend --out <out>/sim/x.glb --skin-ratio 0.08
 ```
 
-The simulator is `sim/index.html` (three.js, bicycle-model physics, laps, cones, 4 cameras). It finds wheels by name (`wheel_FL`, `Wheel_FL`, `Wheel.Ft.L`) and infers each
+The simulator is `sim/index.html`, the Drive Lab: tabs Drive / Configure / Console / Firm sharing `window.LAB` (config in localStorage). To add a configurable option, add a field to `G` in the classic script (`o` options carry [id, label, cost, mass]); feed it to physics in `derive()` and, if visual, in `look()` in the module script. Keep the classic script free of three.js so Configure, Console and Firm work even when WebGL or the CDN is unavailable. It finds wheels by name (`wheel_FL`, `Wheel_FL`, `Wheel.Ft.L`) and infers each
 car's facing from the wheel positions, so **any** car exported by `sim_export.py`, or any GLB
 with those wheel nodes, drops in by adding one entry to `CARS`.
 

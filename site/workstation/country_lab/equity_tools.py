@@ -118,10 +118,22 @@ def simulate(f,start,sale,shares,trades,commission,exchange,sec,rule):
     ledger.append([str(sell_date.date()),'Sell',units,sell.prccd,fee,net])
     return {'ledger':ledger,'outflow':outflow,'net_sale':net,'profit':net-outflow,'holding_period_return':net/outflow-1,
             'gross_reinvested_return':gross_tr/sum(-x[5]-x[4] for x in ledger[:-1])-1 if has_tr else None}
+def _relations(kind,gvkey,iid,currency,start,end,run,prices_fn):
+    """Competitors and industry baskets for the trade simulation or validation; never blocks the main result."""
+    if gvkey=='DEMO':return {'error':'Competitors are unavailable for the simulated demonstration issue.'}
+    try:
+        from . import simulation_relations as sr
+        return (sr.trade if kind=='trade' else sr.validation)(gvkey,iid,currency,start,end,run,prices_fn)
+    except Exception as e:
+        return {'error':'Competitor and industry data unavailable: '+str(e)[:160]}
 def backtest(request):
     try:
         g=request.GET
         result=simulate(frame(request),g['start'],g['sale'],int(g['shares']),int(g['trades']),float(g['commission']),float(g['exchange']),float(g['sec']),g['strategy'])
+        if g.get('relations')=='only':
+            files=partitions(request);cur=g.get('currency','USD')
+            run_rule=lambda gv,ii:simulate(prices(files,gv,ii,cur),g['start'],g['sale'],int(g['shares']),int(g['trades']),float(g['commission']),float(g['exchange']),float(g['sec']),g['strategy'])
+            return JsonResponse({'relations':_relations('trade',g.get('gvkey',''),g.get('iid',''),cur,g['start'],g['sale'],run_rule,lambda gv,ii,c:prices(files,gv,ii,c))})
         return JsonResponse(result)
     except (ValueError,TypeError,KeyError,OverflowError) as e:return JsonResponse({'error':str(e)},status=400)
 
@@ -131,5 +143,10 @@ def validation(request):
     try:
         g=request.GET
         c=adjusted(frame(request)).close.loc[g.get('start') or None:g.get('end') or None]
-        return JsonResponse(validate(c,int(g.get('horizon',10)),float(g.get('barrier',3))/100))
+        result=validate(c,int(g.get('horizon',10)),float(g.get('barrier',3))/100)
+        if g.get('relations')=='only':
+            files=partitions(request);cur=g.get('currency','USD')
+            run=lambda gv,ii:validate(adjusted(prices(files,gv,ii,cur)).close.loc[g.get('start') or None:g.get('end') or None],int(g.get('horizon',10)),float(g.get('barrier',3))/100)
+            return JsonResponse({'relations':_relations('validation',g.get('gvkey',''),g.get('iid',''),cur,g.get('start'),g.get('end'),run,lambda gv,ii,c:prices(files,gv,ii,c))})
+        return JsonResponse(result)
     except (ValueError,KeyError,TypeError) as e:return JsonResponse({'error':str(e)},status=400)

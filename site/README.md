@@ -166,3 +166,41 @@ in 2.6 s including the first shard download; daily, weekly, Heikin-Ashi, log and
 and two trade marks; CSV with 522 rows; SIC 7372 daily (close only, bar plots
 disabled) and monthly candles; an index history monthly and quarterly; phone width
 without overflow; zero console errors.
+
+## Competitors and industry relations in every simulation (built 2026-12-13, deployment pending)
+
+Data, built by `tools/build_industry_relations.py` (tests: `tests/test_relations.py`, nine accounting checks):
+
+- **Competitors**: each company's latest fiscal year (2023 to 2026) from the Compustat annual statements,
+  grouped by four-digit SIC and reporting currency; revenue share, rank and HHI within the group, widening to
+  three- and two-digit SIC when fewer than three rivals exist. 42,614 company-currency rows, 455 SIC codes.
+  Revenues in different currencies are never added. Implied borrowing rate (trailing four quarters of interest
+  over latest debt, from the snapshot) for 29,309 rows.
+- **Industry relations**: the OECD 2025 national input-output tables packaged with the CGE Observatory
+  (80 economies, 50 ISIC Rev.4 industries, 2022). Domestic coefficients under the proportional-import
+  assumption, Leontief inverse precomputed, supplier and customer shares, final-demand shares, output
+  multipliers. A SIC-to-ISIC concordance places 42,333 of 42,614 rows in an industry (SIC 9995 to 9998 stay
+  unclassified). Companies take their country-of-incorporation table, else headquarters, else the US table
+  (flagged and excluded from national company lists).
+
+Simulations changed:
+
+| Simulation | Competitors | Industry relations |
+|---|---|---|
+| Statement forecasts (firm, industry) | rivals projected with their own fitted growth and a separate competitor shock; share and HHI paths | supplier and customer industries; scenario revenue change carried upstream through the Leontief inverse |
+| Statement forecasts (economy) | HHI and leader by industry | output multipliers, listed revenue against national output |
+| Equity trade simulation | same rule, dates and fees on the largest priced rivals; buy and hold | baskets of the two strongest supplier and customer industries |
+| Machine-learning validation | same purged validation on rivals | links listed |
+| Portfolio Monte Carlo, goals, stress, backtest, performance | rivals per holding, competitors held together, competitor-basket rerun of the simulations | link matrix between holdings' industries; adjustable industry demand shock propagated to holdings |
+| CGE Equilibrium Atlas | listed companies per industry and economy, shares, HHI, estimated revenue effect of a solved scenario | suppliers, customers and their solved output changes |
+| CGE pilot runs (equity page) | listed companies in the three pilot sectors with the run's effect | aggregate sector mapping |
+| Atlas of Financial Theory: Markowitz, Kelly, CAPM, APT, random walk, Vasicek, delta hedging, Kyle, Glosten-Milgrom, Avellaneda-Stoikov, pairs trading, backtest overfitting, Beta Suite | parameters calibrated from the chosen company and its rivals; rivals drawn in each model's axes; pairs trading uses the most correlated rival | supplier and customer industry portfolios drawn and tabulated; industry median borrowing rates on the yield curve |
+
+Files: Lambda `portal/relations.py`, `portal/market_relations.py` (`/relations`, signed-in), `portal/research-relations.js`,
+`portal/research.html`, `handler.py`; workstation `workstation/` (installer `workstation/install_relations.sh`, guarded
+by the hashes of the files it replaces). Browser checks: `tests/relations.workstation.test.js` and
+`tests/relations.research.test.js`, zero console errors locally on 2026-12-13.
+
+Deployment is blocked until AWS access is renewed: the AWS MCP server asked for a new sign-in and the CLI token
+was rejected (InvalidClientTokenId). Before deploying, confirm the live Lambda still runs `research-beta4.zip`
+(CodeSha256 `EWsBl5KVrVjrpHtmmf+oUmRB8jzMvs1upapQ6JQmCA4=`) and rebuild on the live package if not.

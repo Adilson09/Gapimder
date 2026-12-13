@@ -96,7 +96,7 @@ function renderChart(series,{scatter=false,xlabel='Date',ylabel='',height=240,pa
    const crosshair=techan.plot.crosshair().xScale(x).yScale(y).xAnnotation(xAnn).yAnnotation(yAnn)
     .on('move',c=>{const target=isDate?+c.x:c.x;show(nearest(target,isDate?null:c.y),false)})
     .on('out',()=>{if(document.activeElement!==svg.node())hide()});
-   crosshairG.datum([]).call(crosshair);
+   crosshairG.call(crosshair);
    if(selected!=null)show(selected,true);
   }
   const px=v=>isDate?x(new Date(v)):x(v);

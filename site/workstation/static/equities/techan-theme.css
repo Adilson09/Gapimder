@@ -31,3 +31,9 @@
 .techan-legend span{display:inline-flex;align-items:center;gap:5px}.techan-legend i{display:inline-block;width:12px;height:3px;border-radius:2px}
 .mini-viz.techan .axis text{fill:#c7dad4}.mini-viz.techan .grid line{stroke:#85a9a24d}.mini-viz.techan .axis path,.mini-viz.techan .axis line{stroke:#85a9a2}
 .plot-host{margin:10px 0}
+/* Competitors and industry relations panels (investment_relations.js) */
+.relations{margin:22px 0;padding-top:12px;border-top:1px solid #c7d2cd}.relations h3{margin:4px 0 8px}.relations h4{margin:16px 0 6px;font-size:.95rem}
+.relations-note{font-size:.86rem;color:#4d6560;margin:6px 0;max-width:72rem}.relations-table{overflow-x:auto;margin:8px 0}.relations-table table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:.86rem}
+.relations-table th,.relations-table td{padding:5px 9px;border-bottom:1px solid #dbe3df;text-align:right;vertical-align:top}.relations-table th:first-child,.relations-table td:first-child{text-align:left}.relations-table th{background:#eef3ef;font-weight:650}
+.relations-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:8px 0}.relations-controls label{display:grid;gap:3px;font-size:.8rem;font-weight:600}.relations-controls select,.relations-controls input{width:auto;min-width:9rem}
+.relations details summary{cursor:pointer;font-weight:600;margin:10px 0 4px}

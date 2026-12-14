@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Conductor</title>
+<meta name="description" content="Conduct a virtual orchestra with your mouse, finger or camera. Tempo follows your beat, dynamics follow the size of your gesture.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand" title="Digital Conductor">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path d="M5 27 L25 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="5.5" cy="26.5" r="3.2" fill="var(--ember)"/></svg>
+    <span>Digital&nbsp;Conductor</span>
+  </div>
+
+  <label class="field">
+    <span class="lbl">Piece</span>
+    <select id="piece"></select>
+  </label>
+
+  <div class="seg" id="edition" role="group" aria-label="Edition">
+    <button data-v="full">Full</button><button data-v="short">Short</button>
+  </div>
+
+  <div class="transport">
+    <button id="ready" class="btn primary" title="Ready (Enter)">● Ready</button>
+    <button id="stop" class="btn" title="Stop (Esc)">■</button>
+  </div>
+
+  <div class="readouts">
+    <div class="ro"><span class="lbl">Tempo</span><b id="ro-bpm">—</b><i>bpm</i></div>
+    <div class="ro"><span class="lbl">Bar</span><b id="ro-bar">1.1</b></div>
+    <div class="ro"><span class="lbl">Dynamic</span><b id="ro-dyn" class="dynmark">mf</b></div>
+    <div class="ro state"><span class="lbl">Orchestra</span><b id="ro-state">Stopped</b></div>
+  </div>
+
+  <div class="seg" id="source" role="group" aria-label="Baton source">
+    <button data-v="pointer" title="Conduct with mouse, pen or finger">Hand</button>
+    <button data-v="auto" title="The baton conducts itself from the score">Auto</button>
+    <button data-v="camera" title="Conduct in front of your webcam">Camera</button>
+  </div>
+  <button id="help" class="btn ghost" title="How to conduct (?)">?</button>
+</header>
+
+<main class="workspace">
+  <section class="main">
+    <nav class="tabs" id="main-tabs">
+      <button data-tab="stage" class="on">Stage <kbd>⇧C</kbd></button>
+      <button data-tab="nodes">Nodes <kbd>⇧N</kbd></button>
+    </nav>
+    <div class="pane on" id="pane-stage">
+      <canvas id="stage"></canvas>
+      <video id="cam" playsinline muted></video>
+      <div class="card" id="howto">
+        <h2>How to conduct</h2>
+        <ol>
+          <li>Press <b>Ready</b> (Enter). The orchestra raises its instruments.</li>
+          <li>Give a <b>preparatory beat</b>: move the baton down and let it bounce. Use the mouse, a finger, or your hand in front of the camera.</li>
+          <li>The orchestra comes in on your <b>next</b> beat. The time between your beats sets the tempo.</li>
+          <li><b>Bigger</b> gestures play louder. <b>Point</b> at a section to bring it forward.</li>
+          <li>Stop beating and the orchestra <b>holds</b> the note (a fermata) until you go on.</li>
+        </ol>
+        <p class="muted">You can also tap, or press <kbd>Space</kbd> on each beat. Choose <b>Auto</b> to watch the baton conduct the score by itself.</p>
+        <button class="btn primary" id="howto-ok">Got it</button>
+      </div>
+    </div>
+    <div class="pane" id="pane-nodes">
+      <div class="nodecanvas" id="nodecanvas">
+        <div class="nc-inner" id="nc-inner">
+          <svg class="cables" id="cables"></svg>
+        </div>
+      </div>
+      <div class="legend">
+        <span class="lg" style="--c:var(--t-trigger)">trigger</span>
+        <span class="lg" style="--c:var(--t-control)">control</span>
+        <span class="lg" style="--c:var(--t-notes)">notes</span>
+        <span class="lg" style="--c:var(--t-audio)">audio</span>
+        <span class="lg" style="--c:var(--t-video)">video</span>
+        <span class="muted">Drag nodes by their title · drag the background to pan · dashed = mod route off</span>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <nav class="tabs" id="side-tabs">
+      <button data-tab="session" class="on">Session <kbd>⇧S</kbd></button>
+      <button data-tab="mixer">Mixer <kbd>⇧X</kbd></button>
+      <button data-tab="matrix">Mod Matrix <kbd>⇧M</kbd></button>
+    </nav>
+    <div class="pane on" id="pane-session">
+      <div class="piece-info" id="piece-info"></div>
+      <div class="session" id="session"></div>
+      <p class="muted small">Launching a scene waits for the next bar line on your beat (1-bar quantise).</p>
+    </div>
+    <div class="pane" id="pane-mixer"><div class="mixer" id="mixer"></div></div>
+    <div class="pane" id="pane-matrix">
+      <table class="matrix" id="matrix"></table>
+      <div class="perf" id="perf"></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="timeline">
+  <canvas id="timeline"></canvas>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/scores.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

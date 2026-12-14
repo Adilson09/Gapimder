@@ -38,7 +38,7 @@
   function undo() { if (!S.undo.length) return; S.redo.push(snapshot()); setProject(JSON.parse(S.undo.pop()), true); render(); renderSide(); schedule(); save(); }
   function redo() { if (!S.redo.length) return; S.undo.push(snapshot()); setProject(JSON.parse(S.redo.pop()), true); render(); renderSide(); schedule(); save(); }
   let saveT = 0;
-  function save() { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('cppbp:v1', JSON.stringify({ proj: clean(S.proj), sample: S.sample })); } catch (e) { /* storage full or blocked */ } }, 600); }
+  function save() { if (/[?&]embed=1/.test(location.search)) return; clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem('cppbp:v1', JSON.stringify({ proj: clean(S.proj), sample: S.sample })); } catch (e) { /* storage full or blocked */ } }, 600); }
   let compT = 0;
   function schedule() { clearTimeout(compT); compT = setTimeout(compileNow, 200); }
 
@@ -95,7 +95,7 @@
     gN.selectAll('.db').on('click', (ev, d) => { ev.stopPropagation(); editDefault(d.n, d.k, ev.currentTarget); });
     $('#crumb').innerHTML = esc(g.name) + '<small>' + esc(g.kind === 'file' ? 'declarations, in order' : g.kind === 'lambda' ? 'closure body' : (ownerFunc(g) ? sigOf(ownerFunc(g)) : '')) + '</small>';
     $('#mark').textContent = KIND[g.kind] || 'BLUEPRINT';
-    renderTabs();
+    renderTabs(); drawMini();
   }
   function drawNode(s, n, linked) {
     const pins = n._pins, cat = T[n.t].cat;
@@ -161,7 +161,7 @@
     })
     .on('end', () => { if (dragSnap) { S.undo.push(dragSnap); S.redo = []; dragSnap = null; save(); } });
   function select(id, add) { if (!add) S.sel.clear(); if (id) { if (add && S.sel.has(id)) S.sel.delete(id); else S.sel.add(id); } markSel(); renderSide(); highlightCode(); }
-  const markSel = () => gN.selectAll('g.nd').classed('sel', (n) => S.sel.has(n.id));
+  const markSel = () => { gN.selectAll('g.nd').classed('sel', (n) => S.sel.has(n.id)); drawMini(); };
   svg.on('click', (ev) => { if (ev.target === svg.node() && !ev.defaultPrevented) select(null); });
   svg.on('dblclick', (ev) => { if (ev.target === svg.node()) openPalette(ev.clientX, ev.clientY, null); });
   svg.on('contextmenu', (ev) => { ev.preventDefault(); if (ev.target === svg.node()) openPalette(ev.clientX, ev.clientY, null); });
@@ -566,7 +566,7 @@
   });
   $('#msgs').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const [g, n] = b.dataset.go.split('|'); if (n) navigate(g, n); else openGraph(g); });
   const btabs = [...document.querySelectorAll('.bottom [data-b]')];
-  const showBottom = (k) => { btabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.b === k)); ['code', 'msgs', 'imp', 'out'].forEach((x) => { $('#b-' + x).hidden = x !== k; }); };
+  const showBottom = (k) => { btabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.b === k)); ['code', 'msgs', 'imp', 'out', 'dbg'].forEach((x) => { $('#b-' + x).hidden = x !== k; }); };
   btabs.forEach((b) => b.addEventListener('click', () => showBottom(b.dataset.b)));
   $('#compile').addEventListener('click', () => { compileNow(); showBottom(S.compiled.msgs.some((m) => m.lvl === 'error') ? 'msgs' : 'code'); });
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(S.compiled ? S.compiled.code : ''); $('#copy').textContent = 'Copied'; } catch (e) { $('#copy').textContent = 'Copy blocked'; } setTimeout(() => { $('#copy').textContent = 'Copy C++'; }, 1500); });
@@ -598,16 +598,19 @@
   $('#sample').innerHTML = BP.SAMPLES.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('') + '<option value="custom">Your project</option>';
   $('#sample').addEventListener('change', (e) => { if (e.target.value !== 'custom') loadSample(e.target.value); });
 
-  // ---- simulate ---------------------------------------------------------------------------------------
+  // ---- simulate and debug -----------------------------------------------------------------------------
   let anim = 0;
-  $('#simulate').addEventListener('click', () => {
-    clearInterval(anim);
-    const r = BP.simulate(S.proj);
+  function printRun(r) {
     const out = $('#simout'); out.textContent = '';
     const add = (s, c) => { const sp = document.createElement('span'); if (c) sp.className = c; sp.textContent = s; out.append(sp); };
     add(r.out);
     if (r.error) add((r.out && !r.out.endsWith('\n') ? '\n' : '') + r.error.text + '\n', 'err');
     add(`\n${r.steps.toLocaleString()} node steps${r.error ? '' : ', main returned ' + r.ret}. The simulator runs a subset of C++ in the browser; Compile gives the real program.`, 'dim');
+  }
+  $('#simulate').addEventListener('click', () => {
+    clearInterval(anim);
+    const r = BP.simulate(S.proj);
+    printRun(r);
     showBottom('out');
     if (r.error && r.error.node) navigate(r.error.g, r.error.node);
     if (reduce) return;
@@ -619,6 +622,82 @@
       s.classed('hot', true); setTimeout(() => s.classed('hot', false), 220);
     }, 45);
   });
+  // The debugger records a run with a variable snapshot at every executed statement, then lets you scrub it.
+  const D = { run: null, i: 0 };
+  $('#debug').addEventListener('click', () => {
+    clearInterval(anim);
+    D.run = BP.simulate(S.proj, { debug: true, maxTrace: 20000 });
+    printRun(D.run);
+    const pos = $('#dPos'); pos.max = Math.max(0, D.run.trace.length - 1);
+    showBottom('dbg');
+    showStep(D.run.error && D.run.trace.length ? D.run.trace.length - 1 : 0);
+  });
+  function showStep(i) {
+    if (!D.run || !D.run.trace.length) { $('#dInfo').textContent = D.run ? 'Nothing ran. ' + (D.run.error ? D.run.error.text : '') : 'Press Debug to record a run.'; return; }
+    const tr = D.run.trace; i = Math.max(0, Math.min(tr.length - 1, i)); D.i = i;
+    const st = tr[i], prev = tr[i - 1], g = graphById(st.g);
+    $('#dPos').value = i;
+    const last = i === tr.length - 1;
+    $('#dInfo').textContent = `Step ${i + 1} of ${tr.length}${tr.length >= 20000 ? '+' : ''} · ${g ? g.name : '?'}${last && D.run.error ? ' · stopped: ' + D.run.error.text : last ? ' · finished' : ''}`;
+    const old = new Map(prev && prev.g === st.g ? prev.vars : []);
+    $('#dVars').innerHTML = (st.vars || []).map(([k, v]) => `<tr class="${old.has(k) && old.get(k) !== v ? 'chg' : ''}"><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('') || '<tr><td colspan="2">No variables in scope</td></tr>';
+    $('#dOut').textContent = D.run.out.slice(0, st.out) || '(no output yet)';
+    if (st.g !== S.cur) openGraph(st.g);
+    gN.selectAll('g.nd').classed('cur', (n) => n.id === st.n);
+    const n = nodeOf(st.n);
+    if (n) {
+      const W = canvas.clientWidth, H = canvas.clientHeight, sx = tf.applyX(n.x + n.w / 2), sy = tf.applyY(n.y + n.h / 2);
+      if (sx < 40 || sx > W - 40 || sy < 40 || sy > H - 40) svg.call(zoom.transform, d3.zoomIdentity.translate(W / 2 - tf.k * (n.x + n.w / 2), H / 2 - tf.k * (n.y + n.h / 2)).scale(tf.k));
+    }
+  }
+  const stepOver = () => { if (!D.run) return; const tr = D.run.trace, here = tr[D.i]; let j = D.i + 1; while (j < tr.length && tr[j].g !== here.g) j++; showStep(j < tr.length ? j : tr.length - 1); };
+  $('#dPos').addEventListener('input', (e) => showStep(+e.target.value));
+  $('#dFirst').addEventListener('click', () => showStep(0));
+  $('#dPrev').addEventListener('click', () => showStep(D.i - 1));
+  $('#dNext').addEventListener('click', () => showStep(D.i + 1));
+  $('#dOver').addEventListener('click', stepOver);
+  $('#dLast').addEventListener('click', () => D.run && showStep(D.run.trace.length - 1));
+
+  // ---- minimap ---------------------------------------------------------------------------------------
+  const mini = d3.select('#mini'), miniG = mini.append('g'), miniV = mini.append('rect').attr('class', 'v');
+  let miniBox = null;
+  function drawMini() {
+    const g = S.proj && G(); if (!g || !g.nodes.length) { miniG.selectAll('*').remove(); return; }
+    const [ax, ay] = tf.invert([0, 0]), [bx, by] = tf.invert([canvas.clientWidth, canvas.clientHeight]);
+    const x0 = Math.min(ax, d3.min(g.nodes, (n) => n.x) - 40), x1 = Math.max(bx, d3.max(g.nodes, (n) => n.x + n.w) + 40), y0 = Math.min(ay, d3.min(g.nodes, (n) => n.y) - 40), y1 = Math.max(by, d3.max(g.nodes, (n) => n.y + n.h) + 40);
+    const W = 180, H = 120, k = Math.min(W / (x1 - x0), H / (y1 - y0));
+    miniBox = { x0, y0, k, ox: (W - k * (x1 - x0)) / 2, oy: (H - k * (y1 - y0)) / 2 };
+    miniG.attr('transform', `translate(${miniBox.ox},${miniBox.oy}) scale(${k}) translate(${-x0},${-y0})`);
+    miniG.selectAll('rect').data(g.nodes, (n) => n.id).join('rect').attr('class', (n) => 'n' + (S.sel.has(n.id) ? ' s' : ''))
+      .attr('x', (n) => n.x).attr('y', (n) => n.y).attr('width', (n) => n.w).attr('height', (n) => n.h).attr('rx', 6);
+    miniView();
+  }
+  function miniView() {
+    if (!miniBox) return;
+    const [ax, ay] = tf.invert([0, 0]), [bx, by] = tf.invert([canvas.clientWidth, canvas.clientHeight]), b = miniBox;
+    miniV.attr('x', b.ox + (ax - b.x0) * b.k).attr('y', b.oy + (ay - b.y0) * b.k).attr('width', (bx - ax) * b.k).attr('height', (by - ay) * b.k);
+  }
+  function miniJump(ev) {
+    if (!miniBox) return;
+    const [mx, my] = d3.pointer(ev, mini.node()), b = miniBox;
+    const gx = b.x0 + (mx - b.ox) / b.k, gy = b.y0 + (my - b.oy) / b.k;
+    svg.call(zoom.transform, d3.zoomIdentity.translate(canvas.clientWidth / 2 - tf.k * gx, canvas.clientHeight / 2 - tf.k * gy).scale(tf.k));
+  }
+  mini.on('pointerdown', (ev) => { ev.stopPropagation(); miniJump(ev); mini.on('pointermove', (e) => { if (e.buttons) miniJump(e); }); });
+  zoom.on('zoom.mini', drawMini);
+
+  // ---- embedded mode: a host page (the Blueprint Canvas) sends C++ in and takes it back --------------
+  const EMBED = /[?&]embed=1/.test(location.search);
+  if (EMBED) {
+    document.body.classList.add('embed');
+    $('#apply').hidden = false;
+    addEventListener('message', (e) => {
+      if (e.source !== parent || !e.data || e.data.type !== 'load') return;
+      const go = () => { importSource(String(e.data.src || '')); if (e.data.title) $('.brand').firstChild.textContent = e.data.title; const f = S.proj.graphs.find((g) => g.kind === 'func' && !/^main$/.test(g.name)); if (f) openGraph(f.id); };
+      if (S.parser) go(); else { const t = setInterval(() => { if (S.parser) { clearInterval(t); go(); } }, 100); }
+    });
+    $('#apply').addEventListener('click', () => { compileNow(); parent.postMessage({ type: 'apply', code: S.compiled.code }, '*'); $('#apply').textContent = 'Applied'; setTimeout(() => { $('#apply').textContent = 'Apply to node'; }, 1200); });
+  }
 
   // ---- toolbar and keys ------------------------------------------------------------------------------
   const app = $('#app');
@@ -642,13 +721,15 @@
     else if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); delSelection(); }
     else if (e.key === 'f' || e.key === 'F' || e.key === 'Home') frame([...S.sel].map(nodeOf).filter(Boolean));
     else if (e.key === 'Escape') { closePalette(); select(null); }
+    else if (e.key === '.' && D.run) showStep(D.i + 1);
+    else if (e.key === ',' && D.run) showStep(D.i - 1);
   });
   new ResizeObserver(() => { if (S.proj && !S.views[S.cur]) frame(); }).observe(canvas);
 
   // ---- start -----------------------------------------------------------------------------------------
   let stored = null;
   try { stored = JSON.parse(localStorage.getItem('cppbp:v1') || 'null'); } catch (e) { stored = null; }
-  if (stored && stored.proj && stored.proj.graphs) {
+  if (stored && stored.proj && stored.proj.graphs && !/[?&]embed=1/.test(location.search)) {
     try { S.sample = stored.sample || 'custom'; setProject(stored.proj); const s = BP.SAMPLES.find((x) => x.id === S.sample); $('#src').value = s ? s.src : ''; $('#sample').value = s ? S.sample : 'custom'; afterLoad(); }
     catch (e) { loadSample('run'); }
   } else { loadSample('run'); $('#sample').value = 'run'; }
@@ -661,5 +742,6 @@
       $('#doImport').disabled = false; $('#doImport').textContent = 'Convert to blueprint';
     } catch (e) { $('#doImport').textContent = 'Parser unavailable'; $('#impinfo').textContent = 'The C++ parser could not load (' + e.message + '). Editing and compiling still work.'; }
   })();
-  window.__bp = { S, importSource, loadSample, compileNow };
+  window.__bp = { S, D, importSource, loadSample, compileNow, showStep };
+  if (EMBED && parent !== window) parent.postMessage({ type: 'ready' }, '*');
 })();

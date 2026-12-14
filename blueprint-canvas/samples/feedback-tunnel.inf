@@ -1,0 +1,83 @@
+# Feedback tunnel: A ring feeds back into itself through zoom, rotation and hue shift, then kaleidoscope and bloom.
+infinite-patch 1
+rev 2
+transport 120 4 4 C Major
+resolution 960 540
+node 1 Source Shape
+  pos 60 60
+  flags 1 0 1 0
+  i shapeType Ring
+  f sizeX 0.25
+  f sizeY 0.25
+  f cornerRadius 0.05
+  i sides 5
+  f innerRatio 0.85
+  f rotation 0
+  f posX 0.5
+  f posY 0.5
+  c fillColor 0.4 0.8 1
+  f fillOpacity 1
+  f strokeWidth 0
+  c strokeColor 0 0 0
+  f feather 0.005
+  c bgColor 0 0 0
+  f bgOpacity 0
+end
+node 2 Effects Feedback
+  pos 320 60
+  flags 1 0 1 0
+  f decay 0.94
+  f zoom 1.03
+  f rotation 2
+  f shiftX 0
+  f shiftY 0
+  f hueShift 0.01
+  f mix 1
+end
+node 3 Effects Kaleidoscope
+  pos 580 60
+  flags 1 0 1 0
+  f segments 6
+  f rotation 0
+  f zoom 1
+end
+node 4 Effects Bloom
+  pos 840 60
+  flags 1 0 1 0
+  f threshold 0.6
+  f radius 18
+  f intensity 0.9
+end
+node 5 Utility Output
+  pos 1100 60
+  flags 1 0 1 0
+  b active 1
+end
+node 6 Modulators LFO
+  pos 60 350
+  flags 1 0 1 0
+  i shape Triangle
+  i rateMode Synced
+  f rateBeats 8
+  f rateHz 1
+  f phase 0
+  f low 0
+  f high 1
+  f seed 0
+end
+node 7 Modulators Random
+  pos 320 350
+  flags 1 0 1 0
+  f rateBeats 1
+  f smooth 0.8
+  f seed 1
+  f low 0
+  f high 1
+end
+cable 2 0 1
+cable 3 0 2
+cable 4 0 3
+cable 5 0 4
+mod 2 rotation 6 0 0 1 0 -4 4 1
+mod 1 sizeX 7 0 0 1 0 0.12 0.35 1
+mod 1 sizeY 7 0 0 1 0 0.12 0.35 1

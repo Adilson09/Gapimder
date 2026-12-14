@@ -1,0 +1,165 @@
+# Synth groove: Drums and a bassline through a filter swept by an LFO, delay and reverb; the audio level pulses a shape. Press Start Audio.
+infinite-patch 1
+rev 2
+transport 112 4 4 A Minor
+resolution 960 540
+node 1 Synths Drum Machine
+  pos 60 60
+  flags 1 0 1 0
+  s kick x...x...x...x.x.
+  s snare ....x.......x...
+  s hat ..x...x...x...xx
+  s clap ............x...
+  f rateBeats 0.25
+  f kickTune 0.5
+  f decay 0.5
+  f level 0.8
+  f swing 0
+end
+node 2 Notes Note Sequencer
+  pos 60 350
+  flags 1 0 1 0
+  s pattern A1 - A2 - C2 - A1 G1 - A1 - E2 - D2 - C2 -
+  f rateBeats 0.25
+  f gate 0.5
+  i velocity 100
+  i transpose 0
+  f swing 0
+end
+node 3 Synths Oscillator
+  pos 320 350
+  flags 1 0 1 0
+  i wave Triangle
+  f detune 8
+  f attackMs 8
+  f decayMs 220
+  f sustain 0.35
+  f releaseMs 120
+  f cutoff 0.35
+  f resonance 0.4
+  f envToCutoff 0.4
+  f freq 110
+  f gain 0.35
+  i octave 0
+end
+node 4 AudioEffects Filter
+  pos 580 350
+  flags 1 0 1 0
+  i filterType Lowpass
+  f cutoff 0.5
+  f resonance 0.3
+  f gainDb 0
+end
+node 5 AudioEffects Delay
+  pos 840 350
+  flags 1 0 1 0
+  f timeBeats 0.75
+  f feedback 0.35
+  f tone 0.6
+  f mix 0.25
+end
+node 6 Notes Random Note Generator
+  pos 60 640
+  flags 1 0 1 0
+  f rateBeats 0.5
+  f density 0.35
+  i octave 4
+  i range 7
+  f gate 0.5
+  i velocity 96
+  f velocitySpread 0.25
+  f seed 3
+  i loopSteps 16
+end
+node 7 Code Field Synth
+  pos 320 640
+  flags 1 0 1 0
+  s code // Field Synth: runs once per audio sample, per voice. freq, gate, sr, t.\nparam float bright = 0.4 [0.0, 1.0]\nparam float release = 0.9995 [0.99, 0.99995]\nstate float ph = 0\nstate float env = 0\nstate float lp = 0\nph = fract(ph + freq / sr)\nenv = if(gate > 0.5, env + (1.0 - env) * 0.01, env * release)\nfloat saw = ph * 2.0 - 1.0\nfloat sq = if(ph < 0.5, 1.0, -1.0)\nfloat x = mix(sin(ph * 6.2831853), mix(saw, sq, 0.3), bright)\nlp = lp + (x - lp) * (0.05 + bright * 0.4)\nout = lp * env * 0.3
+  f gain 0.25
+  f f_bright 0.4
+  f f_release 0.9995
+end
+node 8 AudioEffects Reverb
+  pos 580 640
+  flags 1 0 1 0
+  f size 0.7
+  f brightness 0.5
+  f mix 0.4
+end
+node 9 AudioEffects Mixer
+  pos 1100 350
+  flags 1 0 1 0
+  f level1 0.9
+  f level2 0.8
+  f level3 0.6
+  f level4 0.8
+  f pan1 0
+  f pan2 0
+  f pan3 0
+  f pan4 0
+end
+node 10 Utility Audio Out
+  pos 1360 350
+  flags 1 0 1 0
+  f volume 0.7
+  b mute 0
+end
+node 11 Modulators LFO
+  pos 320 60
+  flags 1 0 1 0
+  i shape Sine
+  i rateMode Synced
+  f rateBeats 8
+  f rateHz 1
+  f phase 0
+  f low 0
+  f high 1
+  f seed 0
+end
+node 12 Modulators Audio Analyze
+  pos 1360 60
+  flags 1 0 1 0
+  f gain 1.5
+  f smooth 0.6
+  f onsetThreshold 0.12
+end
+node 13 Source Shape
+  pos 1620 60
+  flags 1 0 1 0
+  i shapeType Circle
+  f sizeX 0.35
+  f sizeY 0.35
+  f cornerRadius 0.05
+  i sides 5
+  f innerRatio 0.5
+  f rotation 0
+  f posX 0.5
+  f posY 0.5
+  c fillColor 0.4 0.6 1
+  f fillOpacity 1
+  f strokeWidth 0
+  c strokeColor 0 0 0
+  f feather 0.005
+  c bgColor 0 0 0
+  f bgOpacity 0
+end
+node 14 Utility Output
+  pos 1880 60
+  flags 1 0 1 0
+  b active 1
+end
+note 3 0 2
+aud 4 0 3
+aud 5 0 4
+note 7 0 6
+aud 8 0 7
+aud 9 0 1
+aud 9 1 5
+aud 9 2 8
+aud 10 0 9
+aud 12 0 9
+cable 14 0 13
+mod 4 cutoff 11 0 0 1 0 0.25 0.8 1
+mod 13 sizeX 12 1 0 1 0 0.15 0.6 1
+mod 13 sizeY 12 1 0 1 0 0.15 0.6 1
+mod 13 feather 12 3 0 1 0 0 0.2 1

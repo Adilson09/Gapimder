@@ -1,0 +1,51 @@
+# Shape and LFO: Infinite's own modulation test patch, laid out: an LFO drives the Shape's width and an expression spins it.
+infinite-patch 1
+rev 2
+transport 120 4 4 C Major
+resolution 960 540
+node 1 Modulators LFO
+  pos 60 60
+  flags 1 0 1 0
+  i shape Sine
+  i rateMode Synced
+  f rateBeats 2
+  f rateHz 1
+  f phase 0
+  f low 0
+  f high 1
+  f seed 0
+end
+node 2 Source Shape
+  pos 320 60
+  flags 1 0 1 0
+  i shapeType Star
+  f sizeX 0.35
+  f sizeY 0.5
+  f cornerRadius 0.05
+  i sides 5
+  f innerRatio 0.5
+  f rotation 0
+  f posX 0.5
+  f posY 0.5
+  c fillColor 1 0.55 0.2
+  f fillOpacity 1
+  f strokeWidth 0
+  c strokeColor 0 0 0
+  f feather 0.005
+  c bgColor 0 0 0
+  f bgOpacity 0
+end
+node 3 Utility Output
+  pos 580 60
+  flags 1 0 1 0
+  b active 1
+end
+node 4 Utility Comment
+  pos 60 437
+  flags 1 0 1 0
+  s text Drag the orange dot on the LFO onto any knob to bind it. The rotation knob runs an expression: sin(t) * 90.
+  c color 0.98 0.79 0.35
+end
+cable 3 0 2
+mod 2 sizeX 1 0 0 1 0 0.15 0.7 1
+expr 2 rotation sin(t) * 90

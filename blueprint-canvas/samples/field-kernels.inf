@@ -1,0 +1,82 @@
+# Field kernels: Code in the Field language: a pixel kernel with its own knobs, a vertex kernel bending a torus, and a per-sample synth.
+infinite-patch 1
+rev 2
+transport 120 4 4 C Major
+resolution 960 540
+node 1 Code Field Pixel
+  pos 60 60
+  flags 1 0 1 0
+  s code // Field Pixel: runs once per pixel on the GPU. uv, col, t, res, aspect.\nparam float speed = 0.6 [0.0, 4.0];\nparam float rings = 9.0 [1.0, 40.0];\nparam float hue = 0.62 [0.0, 1.0];\nvec2 p = (uv - 0.5) * vec2(aspect, 1.0);\nfloat r = length(p);\nfloat w = sin(r * rings * 6.2831 - t * speed * 6.0) * 0.5 + 0.5;\ncol = hsv(vec3(hue + r * 0.3 + w * 0.1, 0.7, w * smoothstep(0.75, 0.0, r)));
+  f f_speed 0.6
+  f f_rings 9
+  f f_hue 0.62
+end
+node 2 Utility Output
+  pos 320 60
+  flags 1 0 1 0
+  b active 1
+end
+node 3 3D Primitive
+  pos 60 350
+  flags 1 0 1 0
+  i primType Plane
+  f size 1
+  i detail 1
+  c color 0.82 0.84 0.9
+end
+node 4 Code Field Modifier
+  pos 320 350
+  flags 1 0 1 0
+  s code // Field Modifier: runs once per vertex. P, N, Cd, uv, i, count, t.\nparam float amount = 0.15 [0.0, 1.0]\nparam float speed = 1.5 [0.0, 8.0]\nattrib float heat = 0\nP += N * sin(P.y * 9.0 + t * speed) * amount\nheat = (P.y + 0.6) * 0.8\nCd = hsv(vec3(0.55 + heat * 0.4, 0.7, 1.0))
+  f f_amount 0.15
+  f f_speed 1.5
+end
+node 5 3D Material
+  pos 580 350
+  flags 1 0 1 0
+  c color 0.3 0.8 0.7
+  f metalness 0.2
+  f roughness 0.35
+  c emissive 1 0.3 0.1
+  f emissiveIntensity 0
+  b wireframe 0
+  b flat 0
+  f opacity 1
+end
+node 6 3D Render 3D
+  pos 840 350
+  flags 1 0 1 0
+  c bgColor 0.02 0.025 0.05
+  f exposure 1
+  f fog 0
+  f ambient 0.25
+  b transparentBg 0
+end
+node 7 Code Field Primitive
+  pos 580 640
+  flags 1 0 1 0
+  s code // Field Primitive: makes count points from nothing. i, count, t -> P, Cd.\nparam float turns = 7.0 [1.0, 30.0]\nparam float radius = 1.6 [0.1, 4.0]\nfloat f = i / count\nfloat a = f * turns * 6.2831 + t * 0.4\nP = vec3(cos(a) * radius * f, (f - 0.5) * 2.5, sin(a) * radius * f)\nCd = hsv(vec3(f * 0.8 + t * 0.05, 0.75, 1.0))
+  i count 1500
+  i drawAs Points
+  f pointSize 0.05
+  f f_turns 7
+  f f_radius 1.6
+end
+node 8 Modulators LFO
+  pos 60 640
+  flags 1 0 1 0
+  i shape Sine
+  i rateMode Synced
+  f rateBeats 4
+  f rateHz 1
+  f phase 0
+  f low 0
+  f high 1
+  f seed 0
+end
+cable 2 0 1
+geo 4 0 3
+geo 5 0 4
+geo 6 0 5
+geo 6 1 7
+mod 1 f_speed 8 0 0 1 0 0.2 3 1

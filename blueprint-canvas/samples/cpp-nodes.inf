@@ -1,0 +1,87 @@
+# C++ nodes: C++ inside the patch: a C++ function modulates a shape, C++ picks the notes of a synth, and a C++ program prints. Open any of them in the C++ dock to edit it as a blueprint.
+infinite-patch 1
+rev 2
+transport 120 4 4 C Major
+resolution 960 540
+node 1 Code C++ Function
+  pos 60 60
+  flags 1 0 1 0
+  s code // value() runs every frame. Return 0..1; it drives whatever knob you bind this node to.\n// t is seconds, beat is the transport position, a and b are this node's knobs.\n#include <cmath>\n\ndouble value(double t, double beat, double a, double b) {\n    double wave = std::sin(beat * 3.14159 * a * 2);\n    return 0.5 + 0.5 * wave * b;\n}\n
+  f a 0.25
+  f b 1
+end
+node 2 Source Shape
+  pos 320 60
+  flags 1 0 1 0
+  i shapeType Hexagon
+  f sizeX 0.35
+  f sizeY 0.35
+  f cornerRadius 0.05
+  i sides 5
+  f innerRatio 0.5
+  f rotation 0
+  f posX 0.5
+  f posY 0.5
+  c fillColor 0.95 0.45 0.7
+  f fillOpacity 1
+  f strokeWidth 0
+  c strokeColor 0 0 0
+  f feather 0.005
+  c bgColor 0 0 0
+  f bgOpacity 0
+end
+node 3 Utility Output
+  pos 580 60
+  flags 1 0 1 0
+  b active 1
+end
+node 4 Code C++ Notes
+  pos 60 408
+  flags 1 0 1 0
+  s code // note() is asked for each step: return a MIDI pitch, or -1 for a rest.\n// Globals keep their values, so this walks up and down a scale.\nint scale[] = {0, 3, 5, 7, 10};\nint pos = 0;\nint dir = 1;\n\nint note(int step) {\n    if (step % 8 == 7) {\n        return -1;\n    }\n    pos = pos + dir;\n    if (pos >= 9 || pos <= 0) {\n        dir = -dir;\n    }\n    return 48 + 12 * (pos / 5) + scale[pos % 5];\n}\n
+  f rateBeats 0.25
+  f gate 0.5
+  i velocity 100
+end
+node 5 Synths Oscillator
+  pos 320 408
+  flags 1 0 1 0
+  i wave Saw
+  f detune 8
+  f attackMs 8
+  f decayMs 220
+  f sustain 0.35
+  f releaseMs 200
+  f cutoff 0.5
+  f resonance 4
+  f envToCutoff 0.25
+  f freq 110
+  f gain 0.35
+  i octave 0
+end
+node 6 AudioEffects Delay
+  pos 580 408
+  flags 1 0 1 0
+  f timeBeats 0.75
+  f feedback 0.45
+  f tone 0.6
+  f mix 0.3
+end
+node 7 Utility Audio Out
+  pos 840 408
+  flags 1 0 1 0
+  f volume 0.6
+  b mute 0
+end
+node 8 Code C++ Program
+  pos 60 756
+  flags 1 0 1 0
+  s code // A whole program: main() runs when the code changes or you press Run.\n// Its output appears on the node; its return value (0..100) is a modulator.\n#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> fib = {1, 1};\n    while (fib.size() < 12) {\n        fib.push_back(fib[fib.size() - 1] + fib[fib.size() - 2]);\n    }\n    for (int x : fib) {\n        std::cout << x << " ";\n    }\n    std::cout << "\\n";\n    return 0;\n}\n
+  b run 0
+end
+cable 3 0 2
+note 5 0 4
+aud 6 0 5
+aud 7 0 6
+mod 2 sizeX 1 0 0 1 0 0.1 0.6 1
+mod 2 rotation 1 0 0 1 0 0 180 1

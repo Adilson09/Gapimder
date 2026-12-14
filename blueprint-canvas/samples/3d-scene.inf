@@ -1,0 +1,112 @@
+# 3D scene: A ring of metal knots under two lights, rendered by three.js with tone mapping, then bloom.
+infinite-patch 1
+rev 2
+transport 120 4 4 C Major
+resolution 960 540
+node 1 3D Primitive
+  pos 60 60
+  flags 1 0 1 0
+  i primType Icosahedron
+  f size 1
+  i detail 3
+  c color 0.82 0.84 0.9
+end
+node 2 3D Array
+  pos 320 60
+  flags 1 0 1 0
+  i mode Circle
+  i count 8
+  f spacing 0.6
+  f radius 2.2
+  f twist 0
+  f scaleStep 0
+  f wave 0
+end
+node 3 3D Material
+  pos 580 60
+  flags 1 0 1 0
+  c color 0.9 0.6 0.3
+  f metalness 0.9
+  f roughness 0.25
+  c emissive 1 0.3 0.1
+  f emissiveIntensity 0
+  b wireframe 0
+  b flat 0
+  f opacity 1
+end
+node 4 3D Transform 3D
+  pos 840 60
+  flags 1 0 1 0
+  f tx 0
+  f ty 0
+  f tz 0
+  f rx 0
+  f ry 0
+  f rz 0
+  f scale 1
+  f spinY 0.2
+  f spinX 0
+end
+node 5 3D Camera
+  pos 840 350
+  flags 1 0 1 0
+  f fov 45
+  f distance 7
+  f orbit 30
+  f elevation 25
+  f targetY 0
+  f autoOrbit 0.05
+  b ortho 0
+end
+node 6 3D Light
+  pos 840 640
+  flags 1 0 1 0
+  i lightType Point
+  c color 1 0.96 0.9
+  f intensity 3
+  f x 3
+  f y 5
+  f z 4
+end
+node 7 3D Render 3D
+  pos 1100 60
+  flags 1 0 1 0
+  c bgColor 0.02 0.025 0.05
+  f exposure 1.2
+  f fog 0.04
+  f ambient 0.25
+  b transparentBg 0
+end
+node 8 Effects Bloom
+  pos 1360 60
+  flags 1 0 1 0
+  f threshold 0.6
+  f radius 18
+  f intensity 0.7
+end
+node 9 Utility Output
+  pos 1620 60
+  flags 1 0 1 0
+  b active 1
+end
+node 10 Modulators LFO
+  pos 320 350
+  flags 1 0 1 0
+  i shape Sine
+  i rateMode Synced
+  f rateBeats 16
+  f rateHz 1
+  f phase 0
+  f low 0
+  f high 1
+  f seed 0
+end
+geo 2 0 1
+geo 3 0 2
+geo 4 0 3
+geo 7 0 4
+geo 7 3 5
+geo 7 4 6
+cable 8 0 7
+cable 9 0 8
+mod 2 twist 10 0 0 1 0 0 1 1

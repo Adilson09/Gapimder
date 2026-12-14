@@ -1,0 +1,32 @@
+[
+ {
+  "file": "shape-lfo.inf",
+  "name": "Shape and LFO",
+  "about": "Infinite's own modulation test patch, laid out: an LFO drives the Shape's width and an expression spins it."
+ },
+ {
+  "file": "feedback-tunnel.inf",
+  "name": "Feedback tunnel",
+  "about": "A ring feeds back into itself through zoom, rotation and hue shift, then kaleidoscope and bloom."
+ },
+ {
+  "file": "3d-scene.inf",
+  "name": "3D scene",
+  "about": "A ring of metal knots under two lights, rendered by three.js with tone mapping, then bloom."
+ },
+ {
+  "file": "synth-groove.inf",
+  "name": "Synth groove",
+  "about": "Drums and a bassline through a filter swept by an LFO, delay and reverb; the audio level pulses a shape. Press Start Audio."
+ },
+ {
+  "file": "field-kernels.inf",
+  "name": "Field kernels",
+  "about": "Code in the Field language: a pixel kernel with its own knobs, a vertex kernel bending a torus, and a per-sample synth."
+ },
+ {
+  "file": "cpp-nodes.inf",
+  "name": "C++ nodes",
+  "about": "C++ inside the patch: a C++ function modulates a shape, C++ picks the notes of a synth, and a C++ program prints. Open any of them in the C++ dock to edit it as a blueprint."
+ }
+]

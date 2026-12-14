@@ -8,6 +8,7 @@ global.BP = window.BP; delete global.window;
 const P = require(path.join(NM, 'web-tree-sitter'));
 const LIST = [
   ['run', 'Runnable: primes, fib, lambda', 'run.cpp'],
+  ['classes', 'Classes: structs, operators, std::map', 'classes.cpp'],
   ['everything', 'Everything: all of C++ in one file', 'everything.cpp'],
   ['module', 'Module: export module geometry', 'module.cppm'],
 ];

@@ -138,8 +138,32 @@ pre.code span:hover{background:#1b1f26}
 .pin:hover path,.pin:hover circle{stroke-width:3}
 .ghost{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 4;pointer-events:none}
 .marquee{fill:rgba(74,163,255,.12);stroke:var(--acc);stroke-dasharray:4 3;pointer-events:none}
+.dbg{display:flex;flex-direction:column;height:100%}
+.dctl{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dctl input[type=range]{flex:1;min-width:120px;accent-color:var(--acc)}
+.dinfo{font-size:12px;color:var(--dim);min-width:220px}
+.dcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:0}
+.vars{border-collapse:collapse;font:12.5px/1.5 var(--mono);align-self:start;width:100%;overflow:auto;display:block;max-height:100%}
+.vars th{text-align:left;font:500 12px Roboto,sans-serif;color:var(--dim);padding:4px 10px;position:sticky;top:0;background:var(--panel)}
+.vars td{padding:2px 10px;border-top:1px solid #22252a;vertical-align:top;word-break:break-all}
+.vars td:first-child{color:#9fd0ff;white-space:nowrap}
+.vars tr.chg td:last-child{color:#ffd34d}
+.dout{margin:0;padding:8px 12px;font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow:auto;border-left:1px solid var(--line)}
+.nd.cur .body{stroke:#ffd34d;stroke-width:3.5}
+.mini{position:absolute;right:12px;top:52px;width:180px;height:120px;background:rgba(10,11,13,.82);border:1px solid var(--line);border-radius:4px;cursor:pointer}
+.mini rect.n{fill:#4a5260}.mini rect.n.s{fill:var(--acc)}
+.mini rect.v{fill:rgba(74,163,255,.08);stroke:var(--acc);stroke-width:1.2;vector-effect:non-scaling-stroke}
+body.embed .brand small,body.embed #sample,body.embed .meter,body.embed .hint,body.embed .mark{display:none}
+body.embed .app{grid-template-columns:190px minmax(0,1fr) 250px}
+body.embed .bottom{height:34%}
+body.embed .bottom .tabs{overflow-x:auto}
+body.embed .bar{padding:5px 8px;gap:6px}
+body.embed .right{padding:8px;font-size:13px}
+@media (max-width:1000px){body.embed .app{grid-template-columns:minmax(0,1fr) 240px;grid-template-areas:"bar bar" "main right" "bottom right"}body.embed .left{display:none}}
 @media (max-width:1100px){.app{grid-template-columns:250px minmax(0,1fr) 270px}}
 @media (max-width:860px){
+ .mini{display:none}
+ .dcols{grid-template-columns:minmax(0,1fr)}
  .app{grid-template-columns:minmax(0,1fr);grid-template-areas:"bar" "main" "bottom"}
  .left,.right{position:fixed;top:0;bottom:0;z-index:30;width:min(320px,88vw);box-shadow:0 0 30px rgba(0,0,0,.6);display:none}
  .left{left:0}.right{right:0}
@@ -161,6 +185,8 @@ pre.code span:hover{background:#1b1f26}
     <button class="only-narrow" id="tglL" type="button">Library</button>
     <button class="primary" id="compile" type="button" title="Compile the graphs to C++ (F7)">Compile</button>
     <button id="simulate" type="button" title="Run main() in the browser simulator">Simulate</button>
+    <button id="debug" type="button" title="Run main() and step through it node by node">Debug</button>
+    <button class="primary" id="apply" type="button" hidden title="Send this C++ back to the node that opened the editor">Apply to node</button>
     <button id="arrange" type="button" title="Lay out this graph again">Arrange</button>
     <button id="undo" type="button" title="Undo (Ctrl+Z)">Undo</button>
     <button id="redo" type="button" title="Redo (Ctrl+Y)">Redo</button>
@@ -195,6 +221,7 @@ pre.code span:hover{background:#1b1f26}
       <div class="crumb" id="crumb"></div>
       <div class="hud"><button id="fit" type="button" title="Frame all (F)">Frame</button></div>
       <div class="mark" id="mark">BLUEPRINT</div>
+      <svg class="mini" id="mini" aria-label="Minimap: click to move the view"></svg>
       <div class="hint">Right-click or double-click: add node · drag pins to wire · Alt-click a pin: break · Shift-drag: select</div>
     </div>
   </main>
@@ -205,6 +232,7 @@ pre.code span:hover{background:#1b1f26}
       <button role="tab" data-b="msgs" aria-selected="false" type="button">Compiler results</button>
       <button role="tab" data-b="imp" aria-selected="false" type="button">Import C++</button>
       <button role="tab" data-b="out" aria-selected="false" type="button">Output</button>
+      <button role="tab" data-b="dbg" aria-selected="false" type="button">Debugger</button>
       <span class="sp"></span>
       <button id="copy" type="button">Copy C++</button>
     </div>
@@ -221,6 +249,23 @@ pre.code span:hover{background:#1b1f26}
       </div>
     </div>
     <div class="bpane" id="b-out" hidden><pre id="simout"></pre></div>
+    <div class="bpane" id="b-dbg" hidden>
+      <div class="dbg">
+        <div class="dctl">
+          <button type="button" id="dFirst" title="First step" aria-label="First step">|&lt;</button>
+          <button type="button" id="dPrev" title="Step back (,)" aria-label="Step back">&lt;</button>
+          <input type="range" id="dPos" min="0" max="0" value="0" aria-label="Step">
+          <button type="button" id="dNext" title="Step forward (.)" aria-label="Step forward">&gt;</button>
+          <button type="button" id="dOver" title="Next step in this graph" aria-label="Step over">Over</button>
+          <button type="button" id="dLast" title="Last step" aria-label="Last step">&gt;|</button>
+          <span id="dInfo" class="dinfo">Press Debug to record a run.</span>
+        </div>
+        <div class="dcols">
+          <table class="vars"><thead><tr><th>Variable</th><th>Value</th></tr></thead><tbody id="dVars"></tbody></table>
+          <pre id="dOut" class="dout"></pre>
+        </div>
+      </div>
+    </div>
   </section>
 
   <aside class="right" id="right"></aside>

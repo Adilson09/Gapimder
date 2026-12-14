@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueprint Canvas</title>
+<meta name="claude:search" content="A node-based audiovisual workstation in the browser: wire typed cables between picture, 3D, audio and note nodes, bind modulators like LFOs onto any knob, and write code nodes in a Field shading language or in C++. Built with d3 for the node canvas, three.js for rendering and Web Audio for sound, with a C++ blueprint editor docked inside. A dark navy patching canvas with coloured nodes, live previews, a viewer, inspector, modulation matrix and built-in documentation; a visual programming environment in the style of modular synth and node-graph tools.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar">
+    <span class="brand"><i></i>Blueprint Canvas</span>
+    <button class="narrow" id="tglLib" type="button">Nodes</button>
+    <div class="menu"><button type="button" id="mFile" aria-haspopup="true" aria-expanded="false">File</button>
+      <div id="mFileBox" hidden role="menu">
+        <button type="button" data-act="new">New patch</button>
+        <button type="button" data-act="open">Open a .inf file…</button>
+        <button type="button" data-act="paste">Load from text… <small>infinite-patch 1</small></button>
+        <button type="button" data-act="save">Save as text… <small>copy</small></button>
+        <hr><div id="mSamples" style="display:flex;flex-direction:column"></div>
+      </div>
+    </div>
+    <button type="button" id="undo" title="Undo (Ctrl+Z)">Undo</button>
+    <button type="button" id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+    <span class="sep"></span>
+    <div class="tp">
+      <button type="button" id="play" class="on" title="Play / pause (Space)" aria-label="Play or pause">Pause</button>
+      <button type="button" id="rewind" title="Back to the start" aria-label="Rewind">|◀</button>
+      <label>BPM <input type="number" id="bpm" min="20" max="300" step="1" value="120"></label>
+      <label>Sig <select id="sig" aria-label="Time signature"><option>4/4</option><option>3/4</option><option>5/4</option><option>6/8</option><option>7/8</option></select></label>
+      <label>Key <select id="key" aria-label="Key"></select></label>
+      <select id="scale" aria-label="Scale"></select>
+      <span id="pos" style="font:12px var(--mono);color:var(--dim);min-width:64px">1.1.1</span>
+    </div>
+    <span class="sep"></span>
+    <button type="button" id="audio" class="audioBtn" title="Browsers play sound only after a click">Start audio</button>
+    <span class="stats" id="stats"></span>
+    <button class="narrow" id="tglSide" type="button">Inspect</button>
+  </header>
+
+  <aside class="lib" id="lib" aria-label="Node library">
+    <header><input type="search" id="libq" placeholder="Search nodes" aria-label="Search nodes"></header>
+    <div class="list" id="libList"></div>
+    <div class="tip" id="libTip">Drag a node onto the canvas, or click to add it in the middle.</div>
+  </aside>
+
+  <main class="stage" id="stage" aria-label="Patch canvas">
+    <div class="bg"></div>
+    <div class="world"></div>
+    <div class="empty" id="empty" hidden><div><b>An empty canvas</b><span>Double-click anywhere to add a node, or start from an example.</span><button type="button" class="primary" id="emptyEx">Open the examples</button></div></div>
+    <div class="hint">Double-click: add · drag pins: wire · orange ◆ onto a knob: modulate · Shift-drag: select · double-click a wire: remove</div>
+    <div class="zoomHud"><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zIn" aria-label="Zoom in">+</button><button type="button" id="zFit" title="Frame all (F)">Frame</button></div>
+  </main>
+
+  <aside class="side" id="side">
+    <div class="viewer" id="viewer">
+      <canvas id="view" width="960" height="540" aria-label="Viewer: the patch's output picture"></canvas>
+      <div class="vbar"><span id="vLabel">Output</span><button type="button" id="vFollow" title="Show the selected picture node instead of the Output">Follow selection</button><button type="button" id="vFull" title="Full screen viewer (Esc to leave)">Full</button></div>
+    </div>
+    <div class="insp" id="insp"></div>
+  </aside>
+
+  <section class="dock" id="dock">
+    <div class="tabs" role="tablist">
+      <button role="tab" type="button" data-tab="mods" aria-selected="true">Modulation</button>
+      <button role="tab" type="button" data-tab="patch" aria-selected="false">Patch file</button>
+      <button role="tab" type="button" data-tab="help" aria-selected="false">Help</button>
+      <button role="tab" type="button" data-tab="cpp" aria-selected="false">C++ Blueprint</button>
+      <span class="sp"></span>
+      <button type="button" class="ghost" id="dSize" title="Make the dock taller or shorter">▴</button>
+      <button type="button" class="ghost" id="dMin" title="Hide or show the dock">▾</button>
+    </div>
+    <div class="pane" id="t-mods"></div>
+    <div class="pane" id="t-patch" hidden><div class="patchtxt"><div class="row"><button type="button" id="pCopy">Copy</button><button type="button" id="pLoad">Load this text</button><button type="button" id="pOpen">Open a file…</button><span>The patch in Infinite's text format (infinite-patch 1). Edit it here and press Load.</span></div><textarea id="pText" spellcheck="false" aria-label="Patch text"></textarea></div></div>
+    <div class="pane" id="t-help" hidden><div class="help"><nav id="hNav"></nav><div class="md" id="hBody"></div></div></div>
+    <div class="pane" id="t-cpp" hidden></div>
+  </section>
+</div>
+<input type="file" id="file" accept=".inf,.txt,text/plain" hidden>
+<script src="vendor/d3.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

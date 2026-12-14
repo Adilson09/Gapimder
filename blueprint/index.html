@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garrison blueprint, fixed</title>
+<meta name="claude:search" content="An interactive Unreal Engine style Blueprint event graph drawn with D3, showing a garrison spawner before and after a set of fixes. Switch between the original and fixed graphs, pan, zoom and drag nodes; numbered badges tie each node to an issue and its fix. Resembles the Blueprint node editor with coloured pins and curved wires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8ebee,#0f1113);--ink:light-dark(#121416,#e9ecef);--mute:light-dark(#4d555c,#9aa3ab);--line:light-dark(#c6ccd2,#262a2e);--card:light-dark(#fff,#181b1e);--acc:#1aa7ec;--bad:#e8251a;--ok:#2fbf5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Roboto,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:24px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 "Roboto Condensed",Roboto,sans-serif;margin:0 0 8px}
+header p{margin:0 0 16px;color:var(--mute);max-width:70ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+button{font:500 16px Roboto,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hint{color:var(--mute);font-size:14px;margin-left:auto}
+#wrap{position:relative;height:min(62vh,620px);min-height:380px;border-radius:10px;overflow:hidden;border:1px solid #000;background:#1b1c1e}
+#g{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#g:active{cursor:grabbing}
+.wm{position:absolute;right:16px;bottom:8px;font:700 clamp(22px,4vw,40px) "Roboto Condensed",sans-serif;color:#ffffff22;pointer-events:none}
+.crumb{position:absolute;left:14px;top:10px;font:500 15px Roboto,sans-serif;color:#cfd4d8;pointer-events:none}
+.node text{font-family:"Roboto Condensed",Roboto,sans-serif;fill:#e6e6e6;pointer-events:none}
+.node{cursor:move}
+.node .body{fill:#141517ee;stroke:#000;stroke-width:1.5}
+.node.sel .body{stroke:#f5a623;stroke-width:2.5}
+.wire{fill:none;pointer-events:none}
+section{margin:28px 0 40px}
+h2{font:700 26px/1.1 "Roboto Condensed",sans-serif;margin:0 0 14px}
+ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+li.hi{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px Roboto,sans-serif;color:#fff}
+li b{display:block;margin-bottom:2px}
+li span{color:var(--mute);font-size:15px}
+.struct{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.struct code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:500 14px "Roboto Condensed",sans-serif}
+.note{color:var(--mute);font-size:14px;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Garrison spawner: seven fixes, one cleaner graph</h1>
+<p>BP_Geonosis16Garrison's BeginPlay graph, redrawn. Switch to <b>Original</b> to see where each problem sits, then <b>Fixed</b> to see what replaces it. Numbered badges match the list below.</p>
+<div class="bar" role="group" aria-label="Graph version">
+<button id="bFix" aria-pressed="true">Fixed</button>
+<button id="bOrig" aria-pressed="false">Original</button>
+<button id="bFit">Fit view</button>
+<button id="bReset">Reset layout</button>
+<span class="hint">Scroll or pinch to zoom · drag nodes · tap a badge</span>
+</div>
+</header>
+<main>
+<div id="wrap">
+<svg id="g" role="img" aria-label="Blueprint event graph of the garrison spawner"></svg>
+<div class="crumb" id="crumb">BP_Geonosis16Garrison › EventGraph</div>
+<div class="wm">BLUEPRINT</div>
+</div>
+<section>
+<h2 id="lh">What changed</h2>
+<ol id="list"></ol>
+<div class="struct" id="struct"></div>
+<p class="note">Spawn Units, the unit-type enum and the battlefield class come from the screenshot; their internals were not visible, so pin types for Type and the return value are assumed. For Each Loop With Delay is a custom macro: a copy of the engine's For Each Loop with a Delay node before the index increments.</p>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const T={exec:'#ffffff',bool:'#d0263a',int:'#1ee3a8',float:'#8fe33d',vec:'#f7c600',obj:'#1aa7ec',cls:'#8b47e6',enum:'#0fa58a',struct:'#3f6ff0',str:'#f04fd0'};
+const H={event:'#8c1d1d',func:'#1f5a8e',pure:'#2d6b3a',macro:'#4a4d52',cast:'#127d8f'};
+const HH=24,RH=20;
+const P=(n,t,d)=>({n,t,d});
+const X=n=>P(n,'exec');
+
+const graphs={
+orig:{
+ nodes:[
+  {id:'begin',k:'event',t:'Event BeginPlay',x:0,y:0,w:150,o:[X('')],is:[7]},
+  {id:'branch',k:'macro',t:'Branch',x:200,y:0,w:140,i:[X(''),P('Condition','bool')],o:[X('True'),X('False')],is:[2]},
+  {id:'en',k:'var',t:'Enabled',x:190,y:120,w:110,o:[P('','bool')]},
+  {id:'delay',k:'func',t:'Delay',x:390,y:0,w:150,i:[X(''),P('Duration','float')],o:[X('Completed')],is:[3]},
+  {id:'sd',k:'var',t:'Start Delay',x:385,y:120,w:120,o:[P('','float')]},
+  {id:'ga',k:'func',t:'Get Actor Of Class',x:580,y:0,w:300,i:[X(''),P('Actor Class','cls','GeonosisBattlefield')],o:[X(''),P('Return Value','obj')],is:[4]},
+  {id:'cast',k:'cast',t:'Cast To GeonosisBattlefield',x:920,y:0,w:230,i:[X(''),P('Object','obj')],o:[X(''),X('Cast Failed'),P('As Geonosis Battlefield','obj')],is:[1,2]},
+  {id:'fe',k:'macro',t:'For Each Loop',x:1190,y:0,w:180,i:[X('Exec'),P('Array','enum')],o:[X('Loop Body'),P('Array Element','enum'),P('Array Index','int'),X('Completed')],is:[5]},
+  {id:'units',k:'var',t:'Units',x:1180,y:170,w:100,o:[P('','enum')]},
+  {id:'yaws',k:'var',t:'Yaws',x:1260,y:-150,w:100,o:[P('','float')]},
+  {id:'gy',k:'pure',t:'GET Yaws',x:1430,y:-150,w:130,i:[P('Array','float'),P('Index','int')],o:[P('','float')]},
+  {id:'counts',k:'var',t:'Counts',x:1260,y:200,w:100,o:[P('','int')]},
+  {id:'gc',k:'pure',t:'GET Counts',x:1430,y:180,w:130,i:[P('Array','int'),P('Index','int')],o:[P('','int')]},
+  {id:'centres',k:'var',t:'Centres',x:1260,y:290,w:100,o:[P('','vec')]},
+  {id:'gce',k:'pure',t:'GET Centres',x:1430,y:270,w:130,i:[P('Array','vec'),P('Index','int')],o:[P('','vec')]},
+  {id:'spawn',k:'func',t:'Spawn Units',x:1640,y:0,w:220,i:[X(''),P('Target','obj'),P('Type','enum'),P('Count','int'),P('Centre','vec'),P('Yaw Degrees','float'),P('Spacing','float','170.0')],o:[X(''),P('Return Value','obj')],is:[6]}
+ ],
+ links:[
+  ['begin','',  'branch',''],['en','','branch','Condition'],['branch','True','delay',''],['sd','','delay','Duration'],
+  ['delay','Completed','ga',''],['ga','','cast',''],['ga','Return Value','cast','Object'],['cast','','fe','Exec'],
+  ['units','','fe','Array'],['fe','Loop Body','spawn',''],['cast','As Geonosis Battlefield','spawn','Target'],
+  ['fe','Array Element','spawn','Type'],
+  ['yaws','','gy','Array'],['fe','Array Index','gy','Index'],['gy','','spawn','Yaw Degrees'],
+  ['counts','','gc','Array'],['fe','Array Index','gc','Index'],['gc','','spawn','Count'],
+  ['centres','','gce','Array'],['fe','Array Index','gce','Index'],['gce','','spawn','Centre']
+ ],
+ badge:'bad',head:'What is wrong',
+ items:[
+  [1,'Redundant cast','Get Actor Of Class with GeonosisBattlefield selected already returns that type; the blue note under the cast is the compiler saying so.'],
+  [2,'Failures are silent','Cast Failed and Branch False lead nowhere. If the battlefield is missing, no units spawn and nothing is logged.'],
+  [3,'Delay used to order startup','Start Delay guesses how long the battlefield takes to exist. Too short on a slow load and the search finds nothing.'],
+  [4,'Search can miss on a 16 km map','With World Partition, an actor in an unloaded cell is invisible to Get Actor Of Class.'],
+  [5,'Four parallel arrays','Units, Counts, Centres and Yaws must stay the same length. One short array reads out of range: count 0 or a garrison at the world origin.'],
+  [6,'Everything spawns in one frame','Around 2,000 units created inside a single loop on BeginPlay causes a visible hitch.'],
+  [7,'Runs on every machine','In multiplayer, BeginPlay fires on clients too, so each client would spawn its own copy.']
+ ]
+},
+fix:{
+ nodes:[
+  {id:'begin',k:'event',t:'Event BeginPlay',x:0,y:0,w:150,o:[X('')]},
+  {id:'auth',k:'macro',t:'Switch Has Authority',x:190,y:0,w:180,i:[X('')],o:[X('Authority'),X('Remote')],is:[7]},
+  {id:'branch',k:'macro',t:'Branch',x:410,y:0,w:140,i:[X(''),P('Condition','bool')],o:[X('True'),X('False')]},
+  {id:'en',k:'var',t:'Enabled',x:400,y:120,w:110,o:[P('','bool')]},
+  {id:'iv',k:'macro',t:'Is Valid',x:600,y:0,w:180,i:[X(''),P('Input Object','obj')],o:[X('Is Valid'),X('Is Not Valid')],is:[2]},
+  {id:'bf',k:'var',t:'Battlefield',x:560,y:120,w:140,o:[P('','obj')],is:[1,3,4]},
+  {id:'print',k:'func',t:'Print String',x:840,y:200,w:260,i:[X(''),P('In String','str','Garrison: Battlefield not set')],o:[X('')]},
+  {id:'loop',k:'macro',t:'For Each Loop With Delay',x:840,y:0,w:220,i:[X('Exec'),P('Array','struct'),P('Delay','float','0.0')],o:[X('Loop Body'),P('Array Element','struct'),P('Array Index','int'),X('Completed')],is:[6]},
+  {id:'gar',k:'var',t:'Garrisons',x:640,y:250,w:130,o:[P('','struct')],is:[5]},
+  {id:'brk',k:'pure',t:'Break S_Garrison',x:1110,y:150,w:170,i:[P('S_Garrison','struct')],o:[P('Type','enum'),P('Count','int'),P('Centre','vec'),P('Yaw Degrees','float'),P('Spacing','float')]},
+  {id:'bf2',k:'var',t:'Battlefield',x:1120,y:50,w:140,o:[P('','obj')]},
+  {id:'spawn',k:'func',t:'Spawn Units',x:1340,y:0,w:220,i:[X(''),P('Target','obj'),P('Type','enum'),P('Count','int'),P('Centre','vec'),P('Yaw Degrees','float'),P('Spacing','float')],o:[X(''),P('Return Value','obj')]},
+  {id:'done',k:'func',t:'Call On Garrison Spawned',x:1340,y:240,w:220,i:[X(''),P('Target','obj','self')],o:[X('')]}
+ ],
+ links:[
+  ['begin','','auth',''],['auth','Authority','branch',''],['en','','branch','Condition'],['branch','True','iv',''],
+  ['bf','','iv','Input Object'],['iv','Is Valid','loop','Exec'],['iv','Is Not Valid','print',''],
+  ['gar','','loop','Array'],['loop','Loop Body','spawn',''],['loop','Array Element','brk','S_Garrison'],
+  ['bf2','','spawn','Target'],['brk','Type','spawn','Type'],['brk','Count','spawn','Count'],['brk','Centre','spawn','Centre'],
+  ['brk','Yaw Degrees','spawn','Yaw Degrees'],['brk','Spacing','spawn','Spacing'],['loop','Completed','done','']
+ ],
+ badge:'ok',head:'What changed',
+ items:[
+  [7,'Server only','Switch Has Authority comes first, so only the server spawns; replication sends the units to clients.'],
+  [1,'No cast','An instance-editable Battlefield variable, typed as GeonosisBattlefield, is set in the level. No cast is needed.'],
+  [3,'No startup Delay','A direct reference needs no waiting. If the battlefield sets itself up later, bind to an OnReady dispatcher on it instead of a timer.'],
+  [4,'Works with World Partition','Mark the battlefield actor Is Spatially Loaded off (always loaded) so the reference is valid at BeginPlay.'],
+  [2,'Failure is reported','Is Valid guards the reference; Is Not Valid prints which garrison is misconfigured.'],
+  [5,'One array of structs','Garrisons is an array of S_Garrison, broken into pins per entry. Lengths can no longer drift, and spacing is per garrison.'],
+  [6,'One garrison per frame','For Each Loop With Delay at 0.0 waits a tick between garrisons, spreading the cost. On Garrison Spawned fires when all are done.']
+ ],
+ struct:['Type · unit enum','Count · Integer','Centre · Vector','Yaw Degrees · Float','Spacing · Float = 170.0']
+}};
+const start=JSON.parse(JSON.stringify(graphs));
+
+const svg=d3.select('#g'),root=svg.append('g');
+const grid=svg.insert('defs',':first-child');
+grid.html('<pattern id="sm" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" fill="none" stroke="#2a2b2e" stroke-width="1"/></pattern><pattern id="lg" width="128" height="128" patternUnits="userSpaceOnUse"><rect width="128" height="128" fill="url(#sm)"/><path d="M128 0H0V128" fill="none" stroke="#0e0f10" stroke-width="2"/></pattern>');
+const bgr=root.append('rect').attr('x',-5000).attr('y',-5000).attr('width',10000).attr('height',10000).attr('fill','url(#lg)');
+const wl=root.append('g'),nl=root.append('g');
+const zoom=d3.zoom().scaleExtent([.12,2.5]).on('zoom',e=>{root.attr('transform',e.transform)});
+svg.call(zoom).on('dblclick.zoom',null);
+
+let cur='fix';
+const ht=n=>n.k==='var'?26:HH+Math.max((n.i||[]).length,(n.o||[]).length)*RH+8;
+function pos(n,side,name){
+ if(n.k==='var')return[n.x+n.w-12,n.y+13];
+ const arr=side==='i'?n.i:n.o,ix=arr.findIndex(p=>p.n===name);
+ return[side==='i'?n.x+12:n.x+n.w-12,n.y+HH+ix*RH+14];
+}
+function wpath(a,b){const dx=Math.max(50,Math.abs(b[0]-a[0])*.5);return`M${a[0]},${a[1]}C${a[0]+dx},${a[1]} ${b[0]-dx},${b[1]} ${b[0]},${b[1]}`}
+
+function draw(){
+ const g=graphs[cur],by=Object.fromEntries(g.nodes.map(n=>[n.id,n]));
+ const con=new Set();
+ g.links.forEach(([a,ap,b,bp])=>{con.add(a+'|o|'+ap);con.add(b+'|i|'+bp)});
+ const typeOf=(id,p)=>(by[id].o.find(x=>x.n===p)||{}).t;
+
+ const wires=()=>wl.selectAll('path').data(g.links).join('path').attr('class','wire')
+  .attr('stroke',d=>T[typeOf(d[0],d[1])]).attr('stroke-width',d=>typeOf(d[0],d[1])==='exec'?2.6:2)
+  .attr('d',d=>wpath(pos(by[d[0]],'o',d[1]),pos(by[d[2]],'i',d[3])));
+ wires();
+
+ const ns=nl.selectAll('g.node').data(g.nodes,d=>cur+d.id).join(enter=>{
+  const s=enter.append('g').attr('class','node');
+  s.each(function(n){
+   const e=d3.select(this),h=ht(n);
+   if(n.k==='var'){
+    e.append('rect').attr('class','body').attr('width',n.w).attr('height',26).attr('rx',13);
+    e.append('text').attr('x',14).attr('y',17).attr('font-size',13).text(n.t);
+   }else{
+    e.append('rect').attr('class','body').attr('width',n.w).attr('height',h).attr('rx',6);
+    e.append('path').attr('d',`M1.5,${HH}V7a5.5,5.5 0 0 1 5.5-5.5H${n.w-7}a5.5,5.5 0 0 1 5.5,5.5V${HH}Z`).attr('fill',H[n.k]);
+    e.append('text').attr('x',10).attr('y',16).attr('font-size',13).attr('font-weight',700).text(n.t);
+   }
+   const pin=(p,side,ix)=>{
+    const [px,py]=n.k==='var'?[n.w-12,13]:[side==='i'?12:n.w-12,HH+ix*RH+14];
+    const on=con.has(n.id+'|'+side+'|'+p.n),c=T[p.t];
+    if(p.t==='exec')e.append('path').attr('transform',`translate(${px},${py})`).attr('d','M-5,-5H1L6,0L1,5H-5Z').attr('fill',on?c:'none').attr('stroke',c).attr('stroke-width',1.4);
+    else e.append('circle').attr('cx',px).attr('cy',py).attr('r',4.5).attr('fill',on?c:'none').attr('stroke',c).attr('stroke-width',1.6);
+    if(n.k==='var'||!p.n)return;
+    const tx=e.append('text').attr('y',py+4).attr('font-size',12);
+    if(side==='i'){
+     tx.attr('x',px+12).text(p.n);
+     if(p.d&&!on){
+      const lw=p.n.length*6+px+18,bw=Math.min(p.d.length*6.2+12,n.w-lw-6);
+      e.append('rect').attr('x',lw).attr('y',py-8).attr('width',bw).attr('height',16).attr('rx',3).attr('fill','#0a0a0b').attr('stroke','#3a3c40');
+      e.append('text').attr('x',lw+6).attr('y',py+4).attr('font-size',11).attr('fill','#bfc4c8').text(p.d);
+     }
+    }else tx.attr('x',px-12).attr('text-anchor','end').text(p.n);
+   };
+   (n.i||[]).forEach((p,ix)=>pin(p,'i',ix));(n.o||[]).forEach((p,ix)=>pin(p,'o',ix));
+   (n.is||[]).forEach((num,j)=>{
+    const b=e.append('g').attr('class','badge').attr('transform',`translate(${n.w-8-j*24},-8)`).style('cursor','pointer')
+     .on('click',ev=>{ev.stopPropagation();flash(num)});
+    b.append('circle').attr('r',11).attr('fill',g.badge==='ok'?'#2fbf5b':'#e8251a').attr('stroke','#000').attr('stroke-width',1.5);
+    b.append('text').attr('text-anchor','middle').attr('y',4.5).attr('font-size',12).attr('font-weight',700).attr('fill','#fff').text(num);
+   });
+  });
+  return s;
+ });
+ ns.attr('transform',d=>`translate(${d.x},${d.y})`)
+  .call(d3.drag().on('start',function(){nl.selectAll('.node').classed('sel',false);d3.select(this).classed('sel',true).raise()})
+   .on('drag',function(e,d){d.x+=e.dx;d.y+=e.dy;d3.select(this).attr('transform',`translate(${d.x},${d.y})`);wires()}));
+
+ const list=document.getElementById('list');
+ list.innerHTML=g.items.map(([n,b,s])=>`<li id="it${n}"><span class="num" style="background:${g.badge==='ok'?'var(--ok)':'var(--bad)'}">${n}</span><div><b>${b}</b><span>${s}</span></div></li>`).join('');
+ document.getElementById('lh').textContent=g.head;
+ document.getElementById('struct').innerHTML=g.struct?'<b>S_Garrison</b>'+g.struct.map(s=>`<code>${s}</code>`).join(''):'';
+}
+function flash(n){
+ document.querySelectorAll('#list li').forEach(l=>l.classList.toggle('hi',l.id==='it'+n));
+ const el=document.getElementById('it'+n);if(el)el.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+}
+function fit(){
+ const g=graphs[cur],el=svg.node(),W=el.clientWidth,Hh=el.clientHeight;
+ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ g.nodes.forEach(n=>{x0=Math.min(x0,n.x);y0=Math.min(y0,n.y-12);x1=Math.max(x1,n.x+n.w);y1=Math.max(y1,n.y+ht(n))});
+ const pad=40,k=Math.min(2,Math.max(.12,Math.min((W-pad*2)/(x1-x0),(Hh-pad*2-30)/(y1-y0))));
+ svg.call(zoom.transform,d3.zoomIdentity.translate((W-(x1-x0)*k)/2-x0*k,30+(Hh-30-(y1-y0)*k)/2-y0*k).scale(k));
+}
+function show(v){
+ cur=v;
+ document.getElementById('bFix').setAttribute('aria-pressed',v==='fix');
+ document.getElementById('bOrig').setAttribute('aria-pressed',v==='orig');
+ nl.selectAll('*').remove();wl.selectAll('*').remove();
+ draw();fit();
+}
+document.getElementById('bFix').onclick=()=>show('fix');
+document.getElementById('bOrig').onclick=()=>show('orig');
+document.getElementById('bFit').onclick=fit;
+document.getElementById('bReset').onclick=()=>{graphs[cur].nodes.forEach((n,i)=>{n.x=start[cur].nodes[i].x;n.y=start[cur].nodes[i].y});show(cur)};
+svg.on('click',()=>nl.selectAll('.node').classed('sel',false));
+const ro=new ResizeObserver(()=>fit());ro.observe(svg.node());
+show('fix');
+}
+</script>
+</body>
+</html>

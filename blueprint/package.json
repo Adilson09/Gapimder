@@ -1,0 +1,6 @@
+{
+  "name": "blueprint-graphs",
+  "private": true,
+  "scripts": { "shot": "node tools/shot.js" },
+  "devDependencies": { "d3": "7.9.0" }
+}

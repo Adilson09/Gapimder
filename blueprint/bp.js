@@ -6,7 +6,7 @@ window.BP = (() => {
   const T = {
     exec: '#ffffff', bool: '#d0263a', byte: '#0fa58a', enum: '#0fa58a', int: '#1ee3a8', int64: '#a9e3c9',
     float: '#8fe33d', name: '#c891ff', str: '#f04fd0', text: '#e07fb4', vec: '#f7c600', rot: '#9fb4ff',
-    xform: '#f08a2e', obj: '#1aa7ec', cls: '#8b47e6', iface: '#e9f5a4', struct: '#3f6ff0', wild: '#8a8d91'
+    xform: '#f08a2e', obj: '#1aa7ec', cls: '#8b47e6', iface: '#e9f5a4', struct: '#3f6ff0', delegate: '#ff4040', wild: '#8a8d91'
   };
   // Header colours by node kind.
   const H = { event: '#8c1d1d', func: '#1f5a8e', pure: '#2d6b3a', macro: '#4a4d52', cast: '#127d8f', custom: '#8c1d1d' };
@@ -103,7 +103,7 @@ window.BP = (() => {
             const [px, py] = n.k === 'var' ? [n.w - 12, 13] : [side === 'i' ? 12 : n.w - 12, HH + ix * RH + 14];
             const on = con.has(n.id + '|' + side + '|' + p.n), c = T[p.t] || T.wild;
             if (p.t === 'exec') e.append('path').attr('transform', `translate(${px},${py})`).attr('d', 'M-5,-5H1L6,0L1,5H-5Z').attr('fill', on ? c : 'none').attr('stroke', c).attr('stroke-width', 1.4);
-            else if (p.arr) e.append('rect').attr('x', px - 5).attr('y', py - 5).attr('width', 10).attr('height', 10).attr('fill', on ? c : 'none').attr('stroke', c).attr('stroke-width', 1.4);
+            else if (p.arr || p.t === 'delegate') e.append('rect').attr('x', px - 5).attr('y', py - 5).attr('width', 10).attr('height', 10).attr('fill', on ? c : 'none').attr('stroke', c).attr('stroke-width', 1.4);
             else e.append('circle').attr('cx', px).attr('cy', py).attr('r', 4.5).attr('fill', on ? c : 'none').attr('stroke', c).attr('stroke-width', 1.6);
             if (n.k === 'var' || !p.n) return;
             const tx = e.append('text').attr('y', py + 4).attr('font-size', 12);

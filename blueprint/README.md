@@ -68,7 +68,7 @@ BP.graphs.example = {
 - Add `arr: 1` for an array pin (square): `{ ...P('Units', 'enum'), arr: 1 }`.
 - A `var` node's single output is `P('', type)`, and links refer to it as `''`.
 
-Types: `exec bool byte enum int int64 float name str text vec rot xform obj cls iface struct wild`.
+Types: `exec bool byte enum int int64 float name str text vec rot xform obj cls iface struct delegate wild`. Delegate pins draw as squares, as in the editor.
 
 A link names pins by their label, so two pins on one side of a node can't share a name. A wrong node or pin name throws an error that says which one.
 

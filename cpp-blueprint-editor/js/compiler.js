@@ -126,6 +126,8 @@
       lines.push(clean.replace(/\s+$/, ''));
     });
     for (const g of proj.graphs) for (const n of g.nodes) if (n.t === 'raw' || n.t === 'rawexpr') msg('info', g, n, 'Kept as C++ text: ' + (n.p.why || 'no dedicated node'));
-    return { code: lines.join('\n') + '\n', msgs, where };
+    // expr(g, n, key): the C++ text that flows into a node's input pin (null when nothing is wired or typed)
+    const expr = (g, n, key) => { const E = api(g, n); if (!E.has(key)) return null; const m = msgs.length, r = E.x(key, 0); msgs.length = m; return r.replace(/\u0001[^\u0002]*\u0002|\u0003[^\u0004]*\u0004|\u0008/g, ''); };
+    return { code: lines.join('\n') + '\n', msgs, where, expr, chainNodes, title, graphs };
   };
 })(window.BP = window.BP || {});

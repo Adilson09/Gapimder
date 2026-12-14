@@ -400,9 +400,16 @@
     const n = addNode({ t: 'func', p: { pre: 'int', name, params: 'int x', post: '', body: 'graph' } }, [last.x + last.w + 60, last.y], { n: last.id, side: 'out', k: 'next', kind: 'x' });
     openGraph(n.p.graph);
   });
-  const tabSel = (lib) => { $('#tabBP').setAttribute('aria-selected', !lib); $('#tabLib').setAttribute('aria-selected', lib); $('#paneBP').hidden = lib; $('#paneLib').hidden = !lib; if (lib) renderLibrary(); };
-  $('#tabBP').addEventListener('click', () => tabSel(false));
-  $('#tabLib').addEventListener('click', () => tabSel(true));
+  // left panel tabs: 'bp' (My Blueprint), 'lib' (Library), 'guide' (Guide); tabSel(true) still means Library
+  const tabSel = (which) => {
+    const k = which === true ? 'lib' : which === false ? 'bp' : which;
+    [['bp', 'BP'], ['lib', 'Lib'], ['guide', 'Guide']].forEach(([key, id]) => { $('#tab' + id).setAttribute('aria-selected', key === k); $('#pane' + id).hidden = key !== k; });
+    if (k === 'lib') renderLibrary();
+    if (k === 'guide') renderGuideList();
+  };
+  $('#tabBP').addEventListener('click', () => tabSel('bp'));
+  $('#tabLib').addEventListener('click', () => tabSel('lib'));
+  $('#tabGuide').addEventListener('click', () => tabSel('guide'));
   $('#meter').addEventListener('click', () => { tabSel(true); app.classList.add('showL'); });
 
   function renderLibrary() {
@@ -546,7 +553,7 @@
     const cov = S.analysis.covered.size, tot = BP.conceptList.length;
     $('#mfill').style.width = (100 * cov / tot).toFixed(1) + '%';
     $('#mtext').innerHTML = `<b>${cov} / ${tot}</b> C++ concepts used`;
-    highlightCode(); renderLibrary();
+    highlightCode(); renderLibrary(); if (!$('#b-guide').hidden) renderRecipe();
     if (!S.sel.size) renderSide();
   }
   function highlightCode() {
@@ -566,7 +573,7 @@
   });
   $('#msgs').addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (!b) return; const [g, n] = b.dataset.go.split('|'); if (n) navigate(g, n); else openGraph(g); });
   const btabs = [...document.querySelectorAll('.bottom [data-b]')];
-  const showBottom = (k) => { btabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.b === k)); ['code', 'msgs', 'imp', 'out', 'dbg'].forEach((x) => { $('#b-' + x).hidden = x !== k; }); };
+  const showBottom = (k) => { btabs.forEach((b) => b.setAttribute('aria-selected', b.dataset.b === k)); ['code', 'msgs', 'imp', 'out', 'dbg', 'guide'].forEach((x) => { $('#b-' + x).hidden = x !== k; }); if (k === 'guide') renderRecipe(); };
   btabs.forEach((b) => b.addEventListener('click', () => showBottom(b.dataset.b)));
   $('#compile').addEventListener('click', () => { compileNow(); showBottom(S.compiled.msgs.some((m) => m.lvl === 'error') ? 'msgs' : 'code'); });
   $('#copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(S.compiled ? S.compiled.code : ''); $('#copy').textContent = 'Copied'; } catch (e) { $('#copy').textContent = 'Copy blocked'; } setTimeout(() => { $('#copy').textContent = 'Copy C++'; }, 1500); });
@@ -597,6 +604,81 @@
   }
   $('#sample').innerHTML = BP.SAMPLES.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join('') + '<option value="custom">Your project</option>';
   $('#sample').addEventListener('change', (e) => { if (e.target.value !== 'custom') loadSample(e.target.value); });
+
+
+  // ---- guide: algorithms and data structures, and a recipe for any project ------------------------
+  const GD = BP.GUIDE || { categories: [], entries: [] };
+  const gdById = new Map(GD.entries.map((e) => [e.id, e]));
+  let gdCur = null, gdPending = null;
+  const inl = (t) => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>');
+  function renderGuideList() {
+    if ($('#paneGuide').hidden) return;
+    const q = $('#gdsearch').value.trim().toLowerCase();
+    const hit = (e) => !q || [e.title, e.category, e.summary, e.idea, e.time].join(' ').toLowerCase().includes(q);
+    $('#gdlist').innerHTML = GD.categories.map((c) => {
+      const es = GD.entries.filter((e) => e.category === c && hit(e));
+      return es.length ? `<h3>${esc(c)}</h3>` + es.map((e) => `<button type="button" data-gd="${e.id}" aria-current="${gdCur === e.id}">${esc(e.title)}<small>${esc(e.time)}</small></button>`).join('') : '';
+    }).join('') || '<p class="gdnote">Nothing matches.</p>';
+  }
+  $('#gdsearch').addEventListener('input', renderGuideList);
+  $('#gdlist').addEventListener('click', (e) => { const b = e.target.closest('[data-gd]'); if (b) openGuide(b.dataset.gd, true); });
+  const gdPick = () => `<select id="gdPick" aria-label="Choose a guide entry"><option value="">Choose an algorithm or data structure…</option>${GD.categories.map((c) => `<optgroup label="${esc(c)}">${GD.entries.filter((e) => e.category === c).map((e) => `<option value="${e.id}"${e.id === gdCur ? ' selected' : ''}>${esc(e.title)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+  function renderArticle() {
+    renderArticleBody();
+    const pick = $('#gdPick'); if (pick) pick.addEventListener('change', () => { if (pick.value) openGuide(pick.value, true); });
+  }
+  function renderArticleBody() {
+    const e = gdById.get(gdCur);
+    if (!e) {
+      $('#gdart').innerHTML = gdPick() + `<h2>Guide</h2><p>${GD.entries.length} algorithms and data structures, each a complete program you can open as a blueprint, run and take apart. Pick one above, or in the <b>Guide</b> tab on the left.</p>
+        <p>Every entry explains the idea, gives its cost, lists the steps to build it in this editor, and warns about the usual mistakes. The recipe on the right works for <b>any</b> project, including your own: it lists every node of the open blueprint in the order it runs, with what to type and what to wire.</p>
+        <h4>Categories</h4><p>${GD.categories.map((c) => `${esc(c)} (${GD.entries.filter((x) => x.category === c).length})`).join(' · ')}</p>
+        <p class="gdnote">The same material is in docs/ALGORITHMS.md, and docs/BUILDING.md explains how to build every C++ construct as nodes.</p>`;
+      return;
+    }
+    const loaded = S.sample === 'guide:' + e.id;
+    $('#gdart').innerHTML = gdPick() + `<h2>${esc(e.title)}</h2>
+      <div class="gdbadges"><span>${esc(e.category)}</span><span>Time ${esc(e.time)}</span><span>Space ${esc(e.space)}</span><span>${e.nodes} nodes in ${e.graphs} graphs</span></div>
+      <p><b>${inl(e.summary)}</b></p><p>${inl(e.idea)}</p>
+      <div class="gdbtns"><button type="button" class="primary" id="gdOpen">${loaded ? 'Reload the blueprint' : 'Open as blueprint'}</button><button type="button" id="gdRun"${loaded ? '' : ' disabled'}>Simulate</button><button type="button" id="gdDbg"${loaded ? '' : ' disabled'}>Debug step by step</button></div>
+      <h4>Build it</h4><ol>${e.steps.map((x) => `<li>${inl(x)}</li>`).join('')}</ol>
+      <h4>Pitfalls</h4><p>${inl(e.pitfalls)}</p>
+      <h4>Expected output</h4><pre>${esc(e.out)}</pre>
+      <h4>C++ concepts used</h4><div class="gdconc">${e.concepts.map((c) => `<span>${esc(c)}</span>`).join('')}</div>`;
+    $('#gdOpen').addEventListener('click', () => openGuide(e.id, true));
+    $('#gdRun').addEventListener('click', () => $('#simulate').click());
+    $('#gdDbg').addEventListener('click', () => $('#debug').click());
+  }
+  let recT = 0;
+  function renderRecipe() {
+    renderArticle();
+    clearTimeout(recT);
+    recT = setTimeout(() => {
+      try { S.recipe = BP.recipe(S.proj); $('#gdrec').innerHTML = BP.recipeHTML(S.recipe, esc); }
+      catch (err) { $('#gdrec').textContent = 'The recipe could not be made: ' + err.message; }
+    }, 30);
+  }
+  $('#gdrec').addEventListener('click', (e) => { const s = e.target.closest('[data-n]'); if (s) navigate(s.dataset.g, s.dataset.n); });
+  $('#gdCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(BP.recipeMarkdown(S.recipe || BP.recipe(S.proj))); $('#gdCopy').textContent = 'Copied'; } catch (e) { $('#gdCopy').textContent = 'Copy blocked'; }
+    setTimeout(() => { $('#gdCopy').textContent = 'Copy as text'; }, 1500);
+  });
+  $('#tall').addEventListener('click', () => { const on = $('.bottom').classList.toggle('tall'); $('#tall').setAttribute('aria-pressed', on); $('#tall').textContent = on ? 'Shorter' : 'Taller'; });
+  // load = import the entry's program as the project (needs the parser, which loads a moment after start)
+  function openGuide(id, load) {
+    const e = gdById.get(id); if (!e) return;
+    gdCur = id;
+    renderGuideList();
+    if (load) {
+      if (!S.parser) { gdPending = id; $('#gdart').innerHTML = '<p>Loading the C++ parser…</p>'; showBottom('guide'); return; }
+      importSource(e.src);
+      S.sample = 'guide:' + id; $('#sample').value = 'custom'; save();
+      $('#src').value = e.src;
+      const m = S.proj.graphs.find((g) => g.name === 'main'); if (m) { openGraph(m.id); frame(); }
+      try { history.replaceState(null, '', '#guide=' + id); } catch (err) { /* sandboxed */ }
+    }
+    showBottom('guide');
+  }
 
   // ---- simulate and debug -----------------------------------------------------------------------------
   let anim = 0;
@@ -740,8 +822,11 @@
       const lang = await TreeSitter.Language.load('vendor/tree-sitter-cpp.wasm');
       S.parser = new TreeSitter(); S.parser.setLanguage(lang);
       $('#doImport').disabled = false; $('#doImport').textContent = 'Convert to blueprint';
+      if (gdPending) { const id = gdPending; gdPending = null; openGuide(id, true); }
     } catch (e) { $('#doImport').textContent = 'Parser unavailable'; $('#impinfo').textContent = 'The C++ parser could not load (' + e.message + '). Editing and compiling still work.'; }
   })();
-  window.__bp = { S, D, importSource, loadSample, compileNow, showStep };
+  if (/^guide:/.test(S.sample || '')) gdCur = S.sample.slice(6);
+  { const m = /#guide=([\w-]+)/.exec(location.hash); if (m && gdById.has(m[1])) { tabSel('guide'); app.classList.add('showL'); openGuide(m[1], true); } else if (/#guide\b/.test(location.hash)) { tabSel('guide'); showBottom('guide'); } }
+  window.__bp = { S, D, importSource, loadSample, compileNow, showStep, openGuide };
   if (EMBED && parent !== window) parent.postMessage({ type: 'ready' }, '*');
 })();

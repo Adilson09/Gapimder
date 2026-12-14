@@ -23,7 +23,8 @@ The C++ editor has its own tests in `cpp-blueprint-editor/test/`: `roundtrip.js`
 ## Generated files
 
 - `node test/make_samples.mjs` writes the example patches in `samples/` through the graph API, so a renamed param fails loudly.
-- `node test/gen_docs.mjs` writes `docs/NODE_REFERENCE.md` from the registry.
+- `node test/gen_docs.mjs` writes `docs/NODE_REFERENCE.md` from the registry, and copies the C++ editor's generated `ALGORITHMS.md` and `BUILDING.md` into `docs/`.
+- In `cpp-blueprint-editor/`, `node test/bundle_guide.js <node_modules> --check` reads `guide/*.cpp` and writes `js/guide.js`, `docs/ALGORITHMS.md` and `docs/BUILDING.md`; `--check` builds every entry with g++ and fails if the simulator's output differs. Run it, then `gen_docs.mjs`, after changing a guide entry.
 - `node build.mjs` assembles `dist/`: the app, `vendor/` (d3, three), `docs/`, `samples/`, and `cpp/` (the C++ Blueprint editor with its d3 pointed at the local copy).
 
 ## Add a node type

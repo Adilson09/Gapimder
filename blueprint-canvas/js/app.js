@@ -337,18 +337,26 @@ function showTab(k) {
   if (k === 'mods') renderMods();
   if (k === 'patch') $('#pText').value = writePatch(g);
   if (k === 'help' && !$('#hBody').innerHTML) openDoc('README.md');
-  if (k === 'cpp') ensureCppFrame();
+  if (k === 'cpp') { ensureCppFrame(); $('#dock').classList.add('big'); $('#dSize').textContent = '▾'; }
   canvas.wireDirty = true;
 }
 tabs.forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 $('#dMin').addEventListener('click', () => { $('#dock').classList.toggle('min'); canvas.wireDirty = true; });
 $('#dSize').addEventListener('click', () => { const d = $('#dock'); d.classList.remove('min'); d.classList.toggle('big'); $('#dSize').textContent = d.classList.contains('big') ? '▾' : '▴'; canvas.wireDirty = true; });
 
-const DOCS = [['README.md', 'Overview'], ['USER_GUIDE.md', 'User guide'], ['NODES', 'Node reference'], ['FIELD.md', 'Field language'], ['CPP_BLUEPRINTS.md', 'C++ Blueprints'], ['PATCH_FORMAT.md', 'Patch format'], ['ARCHITECTURE.md', 'Architecture'], ['DEVELOPING.md', 'Developing'], ['CREDITS.md', 'Credits and licences']];
+const DOCS = [['README.md', 'Overview'], ['USER_GUIDE.md', 'User guide'], ['NODES', 'Node reference'], ['FIELD.md', 'Field language'], ['CPP_BLUEPRINTS.md', 'C++ Blueprints'], ['BUILDING.md', 'How to build anything in C++'], ['ALGORITHMS.md', 'Algorithms and data structures'], ['PATCH_FORMAT.md', 'Patch format'], ['ARCHITECTURE.md', 'Architecture'], ['DEVELOPING.md', 'Developing'], ['CREDITS.md', 'Credits and licences']];
 $('#hNav').innerHTML = DOCS.map(([f, t]) => `<button type="button" data-doc="${f}">${esc(t)}</button>`).join('');
 $('#hNav').addEventListener('click', (e) => { const b = e.target.closest('[data-doc]'); if (b) openDoc(b.dataset.doc); });
-$('#hBody').addEventListener('click', (e) => { const a = e.target.closest('a[data-doc]'); if (a) { e.preventDefault(); const [f, h] = a.dataset.doc.split('#'); openDoc(f.replace(/^.*\//, ''), h); } });
+let curDoc = null;
+$('#hBody').addEventListener('click', (e) => {
+  const a = e.target.closest('a[data-doc]'); if (!a) return;
+  e.preventDefault();
+  const [f, h] = a.dataset.doc.split('#'), file = f.replace(/^.*\//, '');
+  if (!file || file === curDoc) { const t = h && $('#hBody').querySelector('#' + CSS.escape(h)); if (t) { t.closest('details') && (t.closest('details').open = true); t.scrollIntoView(); } return; }
+  openDoc(file, h);
+});
 async function openDoc(file, hash) {
+  curDoc = file;
   document.querySelectorAll('#hNav button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.doc === file)));
   const body = $('#hBody');
   if (file === 'NODES') { body.innerHTML = markdown(nodeReference()); body.scrollTop = 0; return; }

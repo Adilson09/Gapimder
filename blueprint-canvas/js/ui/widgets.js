@@ -68,6 +68,9 @@ export function knob(p, color, { onChange, onCommit, onReset, size = 30 } = {}) 
 }
 
 /** A small Markdown renderer: headings, paragraphs, lists, tables, code blocks, quotes, inline code, links, bold, italics. */
+// GitHub-style heading anchors: "Dijkstra's shortest paths" -> "dijkstras-shortest-paths"
+export const slug = (t) => String(t).toLowerCase().replace(/<[^>]*>/g, '').replace(/[^\w\s-]/g, '').trim().replace(/\s/g, '-');
+
 export function markdown(src) {
   const inline = (s) => esc(s)
     .replace(/`([^`]+)`/g, (_, c) => `<code>${c}</code>`)
@@ -75,11 +78,29 @@ export function markdown(src) {
     .replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => (/^(https?:|#|[\w./-]+\.md)/.test(u) ? `<a href="${u}" ${/^https?:/.test(u) ? 'target="_blank" rel="noopener"' : 'data-doc="' + u + '"'}>${t}</a>` : t));
   const L = String(src).replace(/\r/g, '').split('\n'), out = [];
+  const isItem = (l) => /^\s*([-*]|\d+\.)\s+/.test(l), indentOf = (l) => /^\s*/.exec(l)[0].length;
+  // a list, with deeper-indented items nested inside the item above them
+  function list(i, base) {
+    const ord = /^\s*\d+\./.test(L[i]), items = [];
+    while (i < L.length && isItem(L[i]) && indentOf(L[i]) === base) {
+      let t = L[i++].replace(/^\s*([-*]|\d+\.)\s+/, '');
+      while (i < L.length && /^\s{2,}\S/.test(L[i]) && !isItem(L[i])) t += ' ' + L[i++].trim();
+      let inner = '';
+      while (i < L.length && isItem(L[i]) && indentOf(L[i]) > base) { const r = list(i, indentOf(L[i])); inner += r.html; i = r.i; }
+      items.push(`<li>${inline(t)}${inner}</li>`);
+    }
+    return { html: ord ? `<ol>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`, i };
+  }
   for (let i = 0; i < L.length;) {
     const l = L[i];
     if (/^```/.test(l)) { const buf = []; i++; while (i < L.length && !/^```/.test(L[i])) buf.push(L[i++]); i++; out.push(`<pre><code>${esc(buf.join('\n'))}</code></pre>`); continue; }
-    const h = /^(#{1,4})\s+(.*)$/.exec(l);
-    if (h) { const id = h[2].toLowerCase().replace(/[^a-z0-9]+/g, '-'); out.push(`<h${h[1].length} id="${id}">${inline(h[2])}</h${h[1].length}>`); i++; continue; }
+    // the only raw HTML allowed: collapsible sections
+    const det = /^<details>(?:<summary>(.*)<\/summary>)?\s*$/.exec(l);
+    if (det) { out.push('<details>' + (det[1] != null ? `<summary>${inline(det[1].replace(/<\/?b>/g, '**'))}</summary>` : '')); i++; continue; }
+    if (/^<\/details>\s*$/.test(l)) { out.push('</details>'); i++; continue; }
+    if (/^---+\s*$/.test(l)) { out.push('<hr>'); i++; continue; }
+    const h = /^(#{1,6})\s+(.*)$/.exec(l);
+    if (h) { out.push(`<h${h[1].length} id="${slug(h[2])}">${inline(h[2])}</h${h[1].length}>`); i++; continue; }
     if (/^\|/.test(l)) {
       const rows = []; while (i < L.length && /^\|/.test(L[i])) rows.push(L[i++]);
       const cells = (r) => r.replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((c) => c.trim().replace(/\\\|/g, '|'));
@@ -87,14 +108,10 @@ export function markdown(src) {
       out.push('<table>' + body.map((r, k) => '<tr>' + cells(r).map((c) => (k === 0 ? `<th>${inline(c)}</th>` : `<td>${inline(c)}</td>`)).join('') + '</tr>').join('') + '</table>');
       continue;
     }
-    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
-      const ord = /^\s*\d+\./.test(l), items = [];
-      while (i < L.length && /^\s*([-*]|\d+\.)\s+/.test(L[i])) { let t = L[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''); while (i < L.length && /^\s{2,}\S/.test(L[i]) && !/^\s*([-*]|\d+\.)\s+/.test(L[i])) t += ' ' + L[i++].trim(); items.push(`<li>${inline(t)}</li>`); }
-      out.push(ord ? `<ol>${items.join('')}</ol>` : `<ul>${items.join('')}</ul>`); continue;
-    }
+    if (isItem(l)) { const r = list(i, indentOf(l)); out.push(r.html); i = r.i; continue; }
     if (/^>\s?/.test(l)) { const buf = []; while (i < L.length && /^>\s?/.test(L[i])) buf.push(L[i++].replace(/^>\s?/, '')); out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`); continue; }
     if (!l.trim()) { i++; continue; }
-    const buf = []; while (i < L.length && L[i].trim() && !/^(#{1,4}\s|```|\||>|\s*([-*]|\d+\.)\s)/.test(L[i])) buf.push(L[i++]);
+    const buf = []; while (i < L.length && L[i].trim() && !/^(#{1,6}\s|```|\||>|<\/?details|---+\s*$|\s*([-*]|\d+\.)\s)/.test(L[i])) buf.push(L[i++]);
     if (!buf.length) { out.push(`<p>${inline(l)}</p>`); i++; continue; }
     out.push(`<p>${inline(buf.join(' '))}</p>`);
   }

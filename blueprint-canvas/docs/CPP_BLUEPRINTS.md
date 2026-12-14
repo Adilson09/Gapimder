@@ -40,18 +40,20 @@ The same editor is in `cpp/` and works on its own (open `cpp/index.html`):
 - **Simulate**: runs `main()` in the browser and animates the nodes it runs.
 - **Debug**: records the run with every variable at every statement. Scrub the slider, step with **<** **>** (or the `,` and `.` keys), **Over** jumps to the next statement in the same graph, the watch lists variables in scope (changed ones highlighted) and the output so far.
 - **Minimap** (top right of the graph): the whole graph with the view box; click or drag to move.
+- **Guide** (left tab and bottom tab): 83 algorithms and data structures in 13 categories, from *Building blocks* (variables, loops, functions, classes, maps, lambdas, exceptions) to graphs, dynamic programming and geometry. Pick an entry to read the idea, its cost, the steps to build it and its pitfalls; **Open as blueprint** loads it as nodes, ready to Simulate or Debug. The bottom tab's **recipe** lists every node of whatever project is open, in run order, with what to type and wire — so it also explains your own blueprints. Click a step to jump to its node; **Copy as text** copies the recipe. Link straight to an entry with `cpp/index.html#guide=dijkstra`.
 
 ## What the simulator runs
 
 The simulator walks the graphs themselves (no compiler, no WebAssembly). It covers:
 
 - `int`, `long`, `double`, `float`, `bool`, `char` with C++ integer division and truncation; `std::string`; enums (plain and scoped).
-- `std::vector` (`push_back`, `pop_back`, `size`, `empty`, `back`, `front`, `clear`, `resize`, `at`, indexing), C arrays, and range-for over both.
+- `std::vector` (`push_back`, `emplace_back`, `pop_back`, `size`, `empty`, `back`, `front`, `clear`, `resize`, `at`, `begin`/`end`, `insert`/`erase` at an iterator, indexing), `vector<T>(n, value)`, vectors of vectors and of structs (`{a, b}` pushed into a `vector<Edge>` becomes an `Edge`), C arrays, and range-for over all of them.
+- `std::sort` and `std::stable_sort` (with or without a comparator lambda) and `std::reverse` over `v.begin()`…`v.end()`.
 - `std::map` and `std::unordered_map`: `m[k]` (inserting a default), `at`, `count`, `contains`, `erase`, `size`, `empty`, `insert`, `insert_or_assign`, range-for with `auto& [k, v]` (a `std::map` iterates in key order).
-- Functions with overloads by arity, default arguments, reference parameters, recursion (to depth 3000), and lambdas with captures.
+- Functions with overloads (chosen by argument count, then by argument types), default arguments, reference parameters, recursion (to depth 3000), and lambdas with captures.
 - **structs and classes**: fields with initialisers, constructors with member-initializer lists, methods defined inside or outside the class (`Shape::area`), `this`, single inheritance, value copies, aggregate initialisation (`Vec2{1, 2}`), vectors of objects.
 - **operator overloading**: member operators (`a + b` calls `operator+`), free operators, and `std::ostream& operator<<` for printing objects with `std::cout`.
-- `if`, `switch` with fall-through, `while`, `do`, `for`, `break`, `continue`, `return`, `try`/`catch`/`throw`, `std::cout` and `std::endl`.
+- `if`, `switch` with fall-through, `while`, `do`, `for`, `break`, `continue`, `return`, `try`/`catch`/`throw` (standard exceptions such as `runtime_error` and `out_of_range` with `what()`, handlers matched by type through the `logic_error`/`runtime_error` hierarchy, and thrown ints, strings and objects), binary literals (`0b1011`) and 64-bit shifts, `std::cout` and `std::endl`.
 - `<cmath>`: `sqrt pow sin cos tan atan2 exp log floor ceil round fabs fmod hypot abs min max clamp`, plus `std::swap`, `std::to_string`, `stoi`, `stod`, `rand`.
 
 It stops with a clear message naming the node on pointers and `new`, structured bindings outside range-for, coroutines, and library calls it does not know. Compile the generated C++ with a real compiler for those.

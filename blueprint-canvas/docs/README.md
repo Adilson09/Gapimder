@@ -21,6 +21,8 @@ It is a browser rebuild of the core ideas of [Infinite](https://github.com/n1m21
 - [Node reference](NODE_REFERENCE.md): every node, pin and param, generated from the code (also live in the app's Help).
 - [Field language](FIELD.md): the kernel language, exactly as this app implements it.
 - [C++ Blueprints](CPP_BLUEPRINTS.md): the C++ nodes, the docked blueprint editor and the simulator.
+- [How to build anything in C++](BUILDING.md): the rules of blueprints, then every construct of the language (131 concepts) with the nodes to add and working examples.
+- [Algorithms and data structures](ALGORITHMS.md): 83 entries — sorting, searching, trees, heaps, hash tables, graphs, dynamic programming, strings, math, backtracking — each with build steps, a generated node-by-node recipe, code and checked output.
 - [Patch format](PATCH_FORMAT.md): the `.inf` text format and how it maps onto Infinite's.
 - [Architecture](ARCHITECTURE.md): how the engine, renderer, audio and UI fit together.
 - [Developing](DEVELOPING.md): running it locally, tests, adding a node type, building.

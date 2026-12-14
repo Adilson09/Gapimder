@@ -129,6 +129,17 @@
       const out = [];
       for (const d0 of ds) {
         const fd = d0.type !== 'init_declarator' && funcDeclarator(d0);
+        // "vector<int> g(n);" in a function body parses like a prototype whose parameter types are
+        // variable names. A block-scope "prototype" whose every parameter is one bare name is a variable.
+        const vq = fd && fd.type === 'function_declarator' && ts.parent && ts.parent.type === 'compound_statement' && /^\w+$/.test(text(field(fd, 'declarator'))) ? named(field(fd, 'parameters')) : [];
+        const bare = (q) => q.type === 'parameter_declaration' && !field(q, 'declarator') && /^([a-z_]\w*|[A-Z][A-Z0-9_]*)$/.test(text(q)) && !/^(int|char|bool|float|double|long|short|unsigned|signed|auto|void|size_t)$/.test(text(q));
+        const vexing = vq.length > 0 && vq.some(bare) && vq.every((q) => bare(q) || /\(/.test(text(q)));
+        if (vexing) {
+          const nm = text(field(fd, 'declarator'));
+          const n = add(g, 'var', { pre, decl: nm, name: nm, init: '()', n: vq.length });
+          vq.forEach((q, i) => feed(g, n, 'a' + i, /^(true|false|nullptr)$/.test(text(q)) ? { lit: text(q) } : bare(q) ? { node: add(g, 'get', { name: text(q) }) } : { node: add(g, 'rawexpr', { code: sq(text(q)), prec: 16, why: 'constructor argument the parser read as a type' }) }));
+          out.push(n); continue;
+        }
         if (fd && ds.length === 1) { out.push(funcNode(g, ts, fd, scope)); continue; }
         if (fd) return [raw(g, ts, 'several prototypes in one declaration')];
         const isInit = d0.type === 'init_declarator';

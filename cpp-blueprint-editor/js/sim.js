@@ -9,11 +9,17 @@
 (function (BP) {
   class F { constructor(v) { this.v = v; } }          // a double
   class Ch { constructor(c) { this.c = c; } }         // a char
+  class It { constructor(arr, i) { this.arr = arr; this.i = i; } }   // a vector iterator: begin() + k
+  class Exc { constructor(type, msg) { this.type = type; this.msg = msg; } }   // a standard exception object
+  const EXC_BASE = { logic_error: 'exception', runtime_error: 'exception', bad_alloc: 'exception', out_of_range: 'logic_error', invalid_argument: 'logic_error', length_error: 'logic_error', domain_error: 'logic_error', overflow_error: 'runtime_error', range_error: 'runtime_error', underflow_error: 'runtime_error' };
   class Ref { constructor(get, set) { this.get = get; this.set = set; } }
   class Stop { constructor(text, g, node) { this.text = text; this.g = g; this.node = node; } }
   class Obj { constructor(cls) { this.cls = cls; this.f = {}; this.t = {}; }
     clone() { const o = new Obj(this.cls); for (const k in this.f) o.f[k] = copyVal(this.f[k]); o.t = this.t; return o; } }
-  const copyVal = (v) => (v instanceof Obj ? v.clone() : Array.isArray(v) ? v.map(copyVal) : v instanceof Map ? Object.assign(new Map([...v].map(([k, x]) => [k, copyVal(x)])), { def: v.def, sorted: v.sorted }) : v);
+  // a vector remembers its element type (et), so {a, b} pushed into vector<Edge> becomes an Edge
+  const withEt = (a, et) => { if (et) Object.defineProperty(a, 'et', { value: et, writable: true }); return a; };
+  const elemOf = (ty) => { const m = /(?:vector|array|deque)<(.+)>/.exec(String(ty || '')); return m ? m[1].replace(/,\s*\d+\s*$/, '').trim() : ''; };
+  const copyVal = (v) => (v instanceof Obj ? v.clone() : Array.isArray(v) ? withEt(v.map(copyVal), v.et) : v instanceof Map ? Object.assign(new Map([...v].map(([k, x]) => [k, copyVal(x)])), { def: v.def, sorted: v.sorted }) : v);
   const num = (x) => (x instanceof F ? x.v : x instanceof Ch ? x.c.charCodeAt(0) : typeof x === 'boolean' ? +x : x);
   const isF = (x) => x instanceof F;
   const truthy = (x) => (x instanceof Obj || x instanceof Map ? true : !!num(x) || (typeof x === 'string'));
@@ -55,6 +61,7 @@
     if (/^'(\\.|[^'])'$/.test(t)) return new Ch(JSON.parse('"' + t.slice(1, -1).replace(/"/g, '\\"') + '"'));
     if (/^"/.test(t)) return JSON.parse(t.replace(/\\'/g, "'"));
     const n = t.replace(/'/g, '');
+    if (/^-?0b[01]+[uUlL]*$/i.test(n)) return parseInt(n.replace(/[uUlL]+$/, '').replace(/^(-?)0b/i, '$1'), 2);
     if (/^-?(0x[\da-f]+|\d+)[uUlL]*$/i.test(n)) return parseInt(n.replace(/[uUlL]+$/, ''), /0x/i.test(n) ? 16 : 10) * (n[0] === '-' && /0x/i.test(n) ? -1 : 1);
     if (/^-?[\d.]+(e[-+]?\d+)?[fFlL]?$/i.test(n)) return new F(parseFloat(n));
     return undefined;
@@ -123,7 +130,7 @@
       if (/^[\w:]+$/.test(t)) return /^(std::)?endl$/.test(t) ? '\n' : getVar(env, t, g, n);
       const m = /^(.+?)\s*([-+*/%]|==|!=|<=|>=|<|>)\s*([\w.:']+)$/.exec(t);
       if (m && !/[()]/.test(m[1])) return arith(m[2], textValue(m[1], env, g, n), textValue(m[3], env, g, n), g, n);
-      const call = /^([A-Za-z_][\w:]*)\s*\((.*)\)$/.exec(t);
+      const call = /^([A-Za-z_][\w:]*(?:<[^()]*>)?)\s*\((.*)\)$/.exec(t);
       if (call) return callFn(call[1], splitTop(call[2]).map((a) => textValue(a, env, g, n)), g, n);
       stop(`The simulator cannot evaluate the typed text "${d}"; wire nodes instead`, g, n);
     }
@@ -161,6 +168,11 @@
     }
     function arith(op, a, b, g, n) {
       if (a === STREAM && op === '<<') { if (b instanceof Obj) operatorCall('<<', a, b, g, n); else if (b !== STREAM) out += typeof b === 'string' ? b : fmt(b); return STREAM; }
+      if (a instanceof It) {
+        if (b instanceof It && op === '-') return a.i - b.i;
+        if (b instanceof It) return { '==': a.i === b.i, '!=': a.i !== b.i, '<': a.i < b.i }[op];
+        if (op === '+' || op === '-') return new It(a.arr, a.i + (op === '+' ? 1 : -1) * num(b));
+      }
       if (a instanceof Obj || b instanceof Obj) return operatorCall(op, a, b, g, n);
       if (typeof a === 'string' || typeof b === 'string') {
         const sa = typeof a === 'string' ? a : fmt(a), sb = typeof b === 'string' ? b : fmt(b);
@@ -181,7 +193,7 @@
         case '<': return x < y; case '>': return x > y; case '<=': return x <= y; case '>=': return x >= y;
         case '==': return x === y; case '!=': return x !== y;
         case '<=>': return x < y ? -1 : x > y ? 1 : 0;
-        case '&': return x & y; case '|': return x | y; case '^': return x ^ y; case '<<': return x << y; case '>>': return x >> y;
+        case '&': return x & y; case '|': return x | y; case '^': return x ^ y; case '<<': return Math.abs(x) < 2 ** 31 && x * 2 ** y < 2 ** 31 ? x << y : x * 2 ** y; case '>>': return Math.abs(x) < 2 ** 31 ? x >> y : Math.floor(x / 2 ** y);
       }
       stop('Operator ' + op + ' is not simulated', g, n);
     }
@@ -219,11 +231,25 @@
       if (classes.has(short) || classes.has(fname)) return makeObj(classes.has(fname) ? fname : short, args, g, n);
       const list = funcs.get(fname) || funcs.get(short) || funcs.get(fname.replace(/^.*::/, ''));
       if (list) {
-        const f = list.find((x) => x.params.length === args.length) || list.find((x) => x.params.filter((q) => q.def === undefined).length <= args.length) || list[0];
+        const fits = list.filter((x) => x.params.length >= args.length && x.params.filter((q) => q.def === undefined).length <= args.length);
+        const score = (x) => args.reduce((acc, a, i) => { const ty = (x.params[i] || {}).ty || ''; return acc + (isF(a) ? (FLT.test(ty) ? 2 : 0) : typeof a === 'string' ? (/string|char\s*\*/.test(ty) ? 2 : 0) : typeof a === 'number' ? (INT.test(ty) ? 2 : 0) : a instanceof Obj ? (baseType(ty) === a.cls ? 2 : 0) : 1); }, 0) + (x.params.length === args.length ? 1 : 0);
+        const f = fits.length ? fits.reduce((b, x) => (score(x) > score(b) ? x : b)) : list[0];
         const r = runGraph(f, args, mkEnv(globals), g, n, argRefs);
         return r === undefined ? r : coerce(f.node.p.pre, r);
       }
       if (short === 'swap' && argRefs && argRefs[0] && argRefs[1]) { const a = argRefs[0].get(); argRefs[0].set(argRefs[1].get()); argRefs[1].set(a); return; }
+      if ((short === 'sort' || short === 'reverse' || short === 'stable_sort') && args[0] instanceof It && args[1] instanceof It) {
+        const { arr } = args[0], lo = args[0].i, hi = args[1].i, part = arr.slice(lo, hi);
+        if (short === 'reverse') part.reverse();
+        else {
+          const less = args[2] ? (x, y) => truthy(callValue(args[2], [x, y], g, n)) : (x, y) => truthy(arith('<', x, y, g, n));
+          part.sort((x, y) => (less(x, y) ? -1 : less(y, x) ? 1 : 0));
+        }
+        arr.splice(lo, hi - lo, ...part);
+        return;
+      }
+      if (/^vector<.+>$/.test(fname.replace(/^std::/, ''))) return withEt(Array.from({ length: num(args[0] || 0) }, () => copyVal(args.length > 1 ? args[1] : zeroOf(elemOf(fname)))), elemOf(fname));
+      if (short === 'exception' || short in EXC_BASE) return new Exc(short, args.length ? fmt(args[0]) : 'std::' + short);
       if (BUILTIN[short]) return BUILTIN[short](...args);
       stop(`${fname}() is outside what the simulator knows`, g, n);
     }
@@ -279,10 +305,11 @@
       }
       return obj;
     }
-    const zeroOf = (ty) => (/\bvector|array\b/.test(ty) ? [] : /\bmap\b/.test(ty) ? newMap(ty) : /string/.test(ty) ? '' : /bool/.test(ty) ? false : FLT.test(ty) ? new F(0) : 0);
+    const zeroOf = (ty) => (/\bvector|array\b/.test(ty) ? withEt([], elemOf(ty)) : /\bmap\b/.test(ty) ? newMap(ty) : /string/.test(ty) ? '' : /bool/.test(ty) ? false : FLT.test(ty) ? new F(0) : 0);
     function newMap(ty) { const m = new Map(); const vt = (/map<[^,]+,\s*(.+)>/.exec(ty) || [0, 'int'])[1]; m.def = () => zeroOf(vt); m.sorted = !/unordered/.test(ty); return m; }
 
     function method(obj, m, args, g, n, box, argRefs) {
+      if (obj instanceof Exc && m === 'what') return obj.msg;
       if (obj instanceof Obj) return callMethod(obj, m, args, g, n, argRefs);
       if (obj instanceof Map) {
         const k = mapKey(args[0]);
@@ -290,23 +317,32 @@
           case 'size': return obj.size; case 'empty': return obj.size === 0; case 'clear': obj.clear(); return;
           case 'count': case 'contains': return obj.has(k) ? (m === 'count' ? 1 : true) : m === 'count' ? 0 : false;
           case 'erase': return obj.delete(k) ? 1 : 0;
-          case 'at': if (!obj.has(k)) throw { cpp: 'std::out_of_range' }; return obj.get(k);
+          case 'at': if (!obj.has(k)) throw { cpp: new Exc('out_of_range', 'map::at') }; return obj.get(k);
           case 'insert': case 'emplace': if (args.length === 2 && !obj.has(k)) obj.set(k, args[1]); return;
           case 'insert_or_assign': obj.set(k, args[1]); return;
         }
       }
       if (Array.isArray(obj)) {
         switch (m) {
-          case 'push_back': case 'emplace_back': obj.push(copyVal(args[0])); return;
+          case 'push_back': case 'emplace_back': {
+            const et = baseType(obj.et || ''), isCls = classes.has(et);
+            if (isCls && (m === 'emplace_back' ? !(args[0] instanceof Obj) : Array.isArray(args[0]))) obj.push(makeObj(et, m === 'emplace_back' ? args : args[0], g, n));
+            else obj.push(copyVal(m === 'emplace_back' && args.length > 1 ? args : args[0]));
+            return;
+          }
           case 'pop_back': obj.pop(); return;
           case 'size': return obj.length;
           case 'empty': return obj.length === 0;
           case 'back': return obj[obj.length - 1];
           case 'front': return obj[0];
           case 'clear': obj.length = 0; return;
-          case 'resize': { const k = num(args[0]); while (obj.length < k) obj.push(args.length > 1 ? copyVal(args[1]) : 0); obj.length = k; return; }
+          case 'resize': { const k = num(args[0]); while (obj.length < k) obj.push(copyVal(args.length > 1 ? args[1] : zeroOf(obj.et || 'int'))); obj.length = k; return; }
           case 'reserve': case 'shrink_to_fit': return;
-          case 'at': if (num(args[0]) >= obj.length) throw { cpp: 'std::out_of_range' }; return obj[num(args[0])];
+          case 'at': if (num(args[0]) >= obj.length) throw { cpp: new Exc('out_of_range', 'vector::_M_range_check') }; return obj[num(args[0])];
+          case 'begin': return new It(obj, 0);
+          case 'end': return new It(obj, obj.length);
+          case 'insert': if (args[0] instanceof It) { obj.splice(args[0].i, 0, copyVal(args[1])); return new It(obj, args[0].i); } break;
+          case 'erase': if (args[0] instanceof It) { obj.splice(args[0].i, args[1] instanceof It ? args[1].i - args[0].i : 1); return new It(obj, args[0].i); } break;
         }
       }
       if (typeof obj === 'string') {
@@ -345,6 +381,7 @@
         }
         case 'incdec': { const r = lvalue(g, n, 'a', env), old = r.get(), nv = isF(old) ? new F(old.v + (n.p.op === '++' ? 1 : -1)) : num(old) + (n.p.op === '++' ? 1 : -1); r.set(nv); return n.p.prefix ? r.get() : old; }
         case 'assign': { const r = lvalue(g, n, 't', env), v = input(g, n, 'v', env); r.set(n.p.op === '=' ? v : arith(n.p.op.slice(0, -1), r.get(), v, g, n)); return r.get(); }
+        case 'rawexpr': return textValue(n.p.code, env, g, n);
         case 'cond': return truthy(input(g, n, 'c', env)) ? input(g, n, 'a', env) : input(g, n, 'b', env);
         case 'member': {
           const obj = memberBase(g, n, env), nm = n.p.name;
@@ -354,7 +391,7 @@
         }
         case 'call': {
           const k = +n.p.n || 0, args = [], refs = [];
-          for (let i = 0; i < k; i++) { args.push(input(g, n, 'a' + i, env)); const s = src(g, n, 'a' + i); refs.push(s && ['get', 'var', 'member', 'index'].includes(s[0].t) ? lvalue(g, n, 'a' + i, env) : null); }
+          for (let i = 0; i < k; i++) { const s = src(g, n, 'a' + i), r = s && ['get', 'var', 'member', 'index'].includes(s[0].t) ? lvalue(g, n, 'a' + i, env) : null; refs.push(r); args.push(r ? r.get() : input(g, n, 'a' + i, env)); }
           if (n.p.method) { const s = src(g, n, 't'); const box = s && ['get', 'var', 'index', 'member'].includes(s[0].t) ? lvalue(g, n, 't', env) : null; const obj = box ? box.get() : input(g, n, 't', env); return method(obj, n.p.method, args, g, n, box, refs); }
           if (n.p.fn) {
             const e = lookup(env, n.p.fn);
@@ -372,7 +409,7 @@
         case 'construct': {
           const a = Array.from({ length: +n.p.n || 0 }, (_, i) => input(g, n, 'a' + i, env)), ty = baseType(n.p.type);
           if (classes.has(ty)) return makeObj(ty, a, g, n);
-          if (/vector|array/.test(n.p.type)) return a;
+          if (/vector|array/.test(n.p.type)) return withEt(!n.p.brace && /vector/.test(n.p.type) ? Array.from({ length: num(a[0] || 0) }, () => copyVal(a.length > 1 ? a[1] : zeroOf(elemOf(n.p.type)))) : a, elemOf(n.p.type));
           if (/\bmap\b/.test(n.p.type)) return newMap(n.p.type);
           if (/string/.test(n.p.type)) return a.length ? fmt(a[0]) : '';
           if (a.length === 1) return coerce(n.p.type, a[0]);
@@ -407,6 +444,7 @@
         const et = baseType((/(?:vector|array)<([^,>]+)/.exec(p.pre) || [0, ''])[1]);
         v = classes.has(et) ? v.map((x) => (x instanceof Obj ? x.clone() : makeObj(et, Array.isArray(x) ? x : [x], g, n))) : v.slice();
       }
+      if (Array.isArray(v) && isSeq && /vector|array|deque/.test(p.pre)) withEt(v, elemOf(p.pre));
       define(env, p.name, isSeq || isMap ? '' : p.pre, v);
     }
     function caseValue(label, env, g, n) {
@@ -491,11 +529,23 @@
             try { sig = runChain(g, m, 'try', mkEnv(env)); }
             catch (e) {
               if (e instanceof Stop || !('cpp' in e)) throw e;
-              const hs = BP.util.list(m.p.catches);
-              if (!hs.length) throw e;
-              const e2 = mkEnv(env), pm = /([A-Za-z_]\w*)\s*$/.exec(hs[0]);
-              if (pm && hs[0] !== '...') define(e2, pm[1], '', e.cpp);
-              sig = runChain(g, m, 'h0', e2);
+              const hs = BP.util.list(m.p.catches), x = e.cpp;
+              const isa = (ty, want) => { for (let t = ty; t; t = EXC_BASE[t] || (classes.get(t) || {}).base) if (t === want) return true; return false; };
+              // "const std::exception& e" -> type exception, name e; "int" -> type int, no name
+              const parse = (h) => { const tk = h.replace(/[&*]/g, ' ').trim().split(/\s+/).filter((t) => t !== 'const' && t !== 'volatile'); return tk.length >= 2 ? { ty: tk.slice(0, -1).join(' ').replace(/^std::/, ''), name: tk[tk.length - 1] } : { ty: (tk[0] || '').replace(/^std::/, ''), name: '' }; };
+              const hi = hs.findIndex((h) => {
+                if (h.trim() === '...') return true;
+                const { ty } = parse(h);
+                if (x instanceof Exc) return isa(x.type, ty);
+                if (x instanceof Obj) return isa(x.cls, ty);
+                if (typeof x === 'string') return /string|char/.test(ty);
+                if (isF(x)) return FLT.test(ty);
+                return INT.test(ty) || ty === 'char';
+              });
+              if (hi < 0) throw e;
+              const e2 = mkEnv(env), hn = hs[hi].trim() === '...' ? '' : parse(hs[hi]).name;
+              if (hn) define(e2, hn, '', x);
+              sig = runChain(g, m, 'h' + hi, e2);
             }
             break;
           }

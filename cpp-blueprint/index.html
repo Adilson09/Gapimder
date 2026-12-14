@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C++ to blueprint</title>
+<meta name="claude:search" content="An interactive converter that turns C++ source code into a node-based visual scripting graph, drawn with d3.js on blueprint-blue grid paper. Pick an example or type C++, convert it into exec and data wired nodes, drag and zoom the graph, and run it to watch execution flow through the nodes. Parts of C++ with no node equivalent, like templates, macros, pointers and goto, appear as red raw C++ blocks, with a map of which language features survive.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#123f78;--deep:#0d3263;--panel:#0b2a54;--ink:#eef5ff;--dim:#a9c3e6;--line:rgba(255,255,255,.18);--acc:#ff7a59;--raw:#c8352b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",system-ui,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px;margin-bottom:12px}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:16px 48px;align-items:end;padding-bottom:24px}
+.lede{margin:0;max-width:66ch;font-size:17px;color:var(--ink)}
+.lede b{color:var(--acc);font-weight:600}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 390px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#wrap{position:relative;height:min(76vh,760px);min-height:440px;overflow:hidden;background-color:var(--deep);
+ background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+ background-size:20px 20px,20px 20px,100px 100px,100px 100px;touch-action:none;cursor:grab}
+#g{display:block;width:100%;height:100%}
+.hud{position:absolute;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;pointer-events:none}
+.hud>*{pointer-events:auto}
+#stats{background:rgba(8,30,62,.82);padding:6px 12px;border-radius:6px;font-size:14px}
+#stats b{color:var(--acc)}
+.hint{font-size:13px;color:var(--dim);margin-left:auto;background:rgba(8,30,62,.7);padding:6px 10px;border-radius:6px}
+aside{background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 14px/1 "IBM Plex Sans",system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:#16457f;color:var(--ink);cursor:pointer}
+button:hover{background:#1d5296}
+button[aria-pressed=true]{background:var(--ink);color:#0b2a54;border-color:var(--ink)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--acc);color:#2a0d05;border-color:var(--acc);font-weight:600;min-height:44px;flex:1}
+.go:hover{background:#ff9174}
+.ghost{min-height:44px;flex:1}
+.row{display:flex;gap:8px}
+label{font-size:14px;color:var(--dim)}
+textarea{width:100%;flex:1;min-height:260px;resize:vertical;background:#081f40;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px;font:14px/1.5 "IBM Plex Mono",ui-monospace,monospace;tab-size:2;white-space:pre;overflow:auto}
+#out{margin:0;min-height:96px;max-height:200px;overflow:auto;background:#061a36;border-radius:6px;padding:10px 12px;font:13px/1.5 "IBM Plex Mono",ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+#out .warn{color:#ffb4a3}#out .err{color:var(--acc);font-weight:500}#out .dim{color:var(--dim)}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.map>header{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 48px;align-items:end;margin-bottom:8px}
+.map>header p{margin:0;color:var(--dim);max-width:66ch}
+.col{border-top:4px solid var(--c);padding-top:14px}
+.col h3 span{display:block;font:400 14px/1.3 "IBM Plex Sans",sans-serif;color:var(--dim);margin-top:6px}
+.col ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.col li{display:grid;gap:2px}
+.col li b{font-weight:600}
+.col li span{font-size:15px;color:var(--dim)}
+.foot{border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+.foot p{margin:0;max-width:80ch}
+code{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
+/* graph */
+.lx{fill:none;stroke:#fff;stroke-width:2.6;opacity:.9}
+.ld{fill:none;stroke-width:2;opacity:.85}
+.nd{cursor:move}
+.nd .body{fill:#0a1f3d;fill-opacity:.94;stroke:rgba(255,255,255,.28);stroke-width:1;transition:stroke .2s,stroke-width .2s}
+.nd .pill{fill:#0a1f3d;stroke:#4fc1e9;stroke-width:1.5;transition:stroke .2s,stroke-width .2s}
+.nd.hot .body,.nd.hot .pill{stroke:var(--acc);stroke-width:4}
+.k-raw .body{fill:url(#stripes);stroke:#ff8a7a;stroke-dasharray:6 4;stroke-width:1.5}
+.tt{font:600 13px "IBM Plex Sans",sans-serif;fill:#fff}
+.pl{font:12px "IBM Plex Sans",sans-serif;fill:#d6e6ff}
+.lb{fill:#16385f;stroke:rgba(255,255,255,.25)}
+.lt{font:12px "IBM Plex Mono",monospace;fill:#fff}
+.why{font:italic 500 12px "IBM Plex Sans",sans-serif;fill:#ffd0c6}
+.cd{font:12px "IBM Plex Mono",monospace;fill:#fff}
+@media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line)}.top,.map>header{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:minmax(0,1fr)}#wrap{height:64vh;min-height:380px}textarea{font-size:16px;min-height:240px}}
+@media(prefers-reduced-motion:reduce){.nd .body,.nd .pill{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <h1>Can all of C++ become a blueprint?</h1>
+  <p class="lede"><b>Drawable, yes. Readable, no.</b> A blueprint graph is just another notation for a program's syntax tree, so every C++ program can be drawn as nodes and wires. But the parts of C++ that run at compile time, touch raw memory or jump without structure have no meaningful node: a converter can only carry them as sealed blocks of raw C++. That's how Unreal's Blueprints work too: a curated subset, with C++ underneath.</p>
+</header>
+
+<main class="app">
+  <section id="wrap" aria-label="Blueprint graph">
+    <svg id="g" role="img" aria-label="Node graph converted from the C++ source"></svg>
+    <div class="hud">
+      <div id="stats">Loading d3…</div>
+      <button id="fit" type="button">Fit view</button>
+      <span class="hint">Drag nodes · scroll or pinch to zoom</span>
+    </div>
+  </section>
+  <aside>
+    <div class="presets" id="presets" role="group" aria-label="Examples"></div>
+    <label for="code">C++ source</label>
+    <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    <div class="row">
+      <button class="ghost" id="conv" type="button">Convert</button>
+      <button class="go" id="run" type="button">Run graph</button>
+    </div>
+    <pre id="out" aria-live="polite"></pre>
+  </aside>
+</main>
+
+<section class="band map">
+  <header>
+    <h2>What survives the trip</h2>
+    <p>Every row below can be <em>drawn</em>. The question is whether the node means anything on the graph, or is just C++ text in a box.</p>
+  </header>
+  <div id="cols" style="display:contents"></div>
+</section>
+
+<footer class="band foot">
+  <p>This converter reads a teaching subset: functions and recursion, <code>int</code>/<code>double</code>/<code>bool</code>/<code>string</code> variables, arithmetic and logic, <code>if</code>/<code>else</code>, <code>while</code>, <code>for</code>, <code>return</code>, <code>break</code>/<code>continue</code>, <code>std::cout</code> and a few <code>&lt;cmath&gt;</code> calls. Everything else becomes a red raw block, and running the graph skips it, which is the answer above in miniature. A full converter would start from a real compiler front end such as Clang's AST, and would hit the same wall.</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const PRESETS=[
+['Recursion',`#include <iostream>
+
+int fib(int n) {
+  if (n < 2) return n;
+  return fib(n - 1) + fib(n - 2);
+}
+
+int main() {
+  int total = 0;
+  for (int k = 0; k < 10; k++) {
+    int f = fib(k);
+    total += f;
+    std::cout << "fib(" << k << ") = " << f << std::endl;
+  }
+  std::cout << "sum = " << total << std::endl;
+  return 0;
+}`],
+['FizzBuzz',`#include <iostream>
+using namespace std;
+
+int main() {
+  for (int i = 1; i <= 15; i++) {
+    if (i % 15 == 0) {
+      cout << "FizzBuzz" << endl;
+    } else if (i % 3 == 0) {
+      cout << "Fizz" << endl;
+    } else if (i % 5 == 0) {
+      cout << "Buzz" << endl;
+    } else {
+      cout << i << endl;
+    }
+  }
+  return 0;
+}`],
+['Primes',`#include <iostream>
+#include <cmath>
+
+bool isPrime(int n) {
+  if (n < 2) return false;
+  int d = 2;
+  while (d * d <= n) {
+    if (n % d == 0) return false;
+    d++;
+  }
+  return true;
+}
+
+int main() {
+  int found = 0;
+  int n = 2;
+  while (found < 8) {
+    if (isPrime(n)) {
+      std::cout << n << " ";
+      found++;
+    }
+    n++;
+  }
+  std::cout << std::endl << "sqrt(97) ~ " << sqrt(97.0) << std::endl;
+  return 0;
+}`],
+['The hard parts',`#include <iostream>
+#include <vector>
+#define SQUARE(x) ((x) * (x))
+
+template <typename T>
+T twice(T v) { return v + v; }
+
+struct Point { int x, y; };
+
+int main() {
+  int a = 6;
+  int* p = &a;
+  *p = SQUARE(3);
+  std::vector<int> v = {1, 2, 3};
+  for (int x : v) a += x;
+  auto add = [&](int k) { return a + k; };
+  if (a > 10) goto done;
+  std::cout << "a = " << a << std::endl;
+done:
+  std::cout << "end" << std::endl;
+  return 0;
+}`]];
+
+const FEATURES=[
+ ['#7fe3d0','Becomes a real node','Same meaning on the graph as in C++',[
+  ['Variables and assignment','Get and Set nodes'],
+  ['Arithmetic, comparison, logic','Pure nodes wired by data'],
+  ['if / else','Branch node with True and False exec pins'],
+  ['while, for, break, continue','Loop nodes with body and completed pins'],
+  ['Functions and recursion','Function graphs with an entry node'],
+  ['Calls into a library','Call nodes, if someone exposed the function']]],
+ ['#ffd166','Needs a special node','Possible, but someone has to design the node',[
+  ['switch, do/while','Switch-on-value node, or restructured loops'],
+  ['Classes and methods','A class asset with member variables and function graphs'],
+  ['References and const','By-reference pins; const is a rule, not a node'],
+  ['Lambdas and callbacks','Delegate or event nodes that capture state'],
+  ['STL containers, range-for','Array, map and for-each nodes for a fixed set of types'],
+  ['Exceptions','No exec equivalent; usually turned into error pins']]],
+ ['#ff7a59','Only as raw C++','The graph can carry it but not see inside it',[
+  ['Templates and concepts','Code generated per type at compile time; no types exist to wire until it is instantiated'],
+  ['Preprocessor macros','They rewrite text before there is any syntax tree to draw'],
+  ['Pointers, arithmetic and casts','Raw addresses, reinterpret_cast and unions have no safe pin type'],
+  ['goto and labels','Unstructured jumps break the left-to-right exec flow'],
+  ['constexpr metaprogramming','Runs inside the compiler, not when the graph runs'],
+  ['Inline assembly, coroutines, new/delete','Below or beside the model the graph describes']]]];
+$('#cols').innerHTML=FEATURES.map(([c,h,s,items])=>`<div class="col" style="--c:${c}"><h3>${h}<span>${s}</span></h3><ul>${items.map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul></div>`).join('');
+
+/* ---------------- lexer ---------------- */
+const OPS=['<<=','>>=','...','::','->','++','--','<<','>>','<=','>=','==','!=','&&','||','+=','-=','*=','/=','%=','&=','|=','^='];
+function lex(src){
+  const t=[];let i=0,line=1;
+  const push=(k,a,b)=>t.push({k,v:src.slice(a,b),s:a,e:b,line});
+  while(i<src.length){
+    const c=src[i];
+    if(c==='\n'){line++;i++;continue}
+    if(/\s/.test(c)){i++;continue}
+    if(src.startsWith('//',i)){while(i<src.length&&src[i]!=='\n')i++;continue}
+    if(src.startsWith('/*',i)){const e=src.indexOf('*/',i+2),j=e<0?src.length:e+2;line+=(src.slice(i,j).match(/\n/g)||[]).length;i=j;continue}
+    if(c==='#'){let j=i;while(j<src.length&&src[j]!=='\n'){if(src[j]==='\\'&&src[j+1]==='\n'){j++;line++}j++}push('pp',i,j);i=j;continue}
+    if(/[A-Za-z_]/.test(c)){let j=i;while(j<src.length&&/\w/.test(src[j]))j++;push('id',i,j);i=j;continue}
+    if(/\d/.test(c)||(c==='.'&&/\d/.test(src[i+1]||''))){let j=i;while(j<src.length&&/[\w.]/.test(src[j]))j++;push('num',i,j);i=j;continue}
+    if(c==='"'||c==="'"){let j=i+1;while(j<src.length&&src[j]!==c&&src[j]!=='\n'){if(src[j]==='\\')j++;j++}push(c==='"'?'str':'chr',i,j+1);i=j+1;continue}
+    const op=OPS.find(o=>src.startsWith(o,i))||c;
+    push('op',i,i+op.length);i+=op.length;
+  }
+  t.push({k:'eof',v:'',s:src.length,e:src.length,line});
+  return t;
+}
+const unq=s=>{try{return JSON.parse('"'+s.slice(1,-1).replace(/\\'/g,"'").replace(/"/g,'\\"').replace(/\\\\"/g,'\\"')+'"')}catch(e){return s.slice(1,-1)}};
+
+/* ---------------- parser ---------------- */
+const TY=new Set(['int','long','short','unsigned','signed','float','double','bool','char','auto','const','string','size_t','static']);
+const BIN=[['||'],['&&'],['|'],['^'],['&'],['==','!='],['<','>','<=','>='],['<<','>>'],['+','-'],['*','/','%']];
+const ASG=['=','+=','-=','*=','/=','%=','<<=','>>=','&=','|=','^='];
+function parse(src){
+  const T=lex(src);let p=0;
+  const pk=(o=0)=>T[Math.min(p+o,T.length-1)];
+  const is=(v,o=0)=>{const t=pk(o);return(t.k==='op'||t.k==='id')&&t.v===v};
+  const next=()=>T[Math.min(p++,T.length-1)];
+  const bail=w=>{const e=new Error(w);e.why=w;throw e};
+  const eat=v=>{if(!is(v))bail('');return next()};
+  const text=(a,b)=>b>a?src.slice(T[a].s,T[b-1].e).replace(/\s+/g,' ').trim():'';
+  const eof=()=>pk().k==='eof';
+  function skip(){const a=p;let d=0;
+    while(!eof()){const v=pk().k==='op'?pk().v:'';
+      if(v==='}'&&d===0)break;
+      next();
+      if(v&&'{(['.includes(v))d++;
+      else if(v&&')]}'.includes(v)){d--;if(d===0&&v==='}'){if(is(';'))next();break}}
+      else if(v===';'&&d===0)break}
+    if(p===a)next()}
+  const isTy=()=>pk().k==='id'&&(TY.has(pk().v)||(pk().v==='std'&&is('::',1)&&['string','size_t'].includes(pk(2).v)));
+  function readType(){const ty=[];while(isTy()){if(is('std')){next();next()}ty.push(next().v)}return ty.filter(t=>t!=='const'&&t!=='static').join(' ')||'auto'}
+  function block(){eat('{');const b=[];while(!is('}')&&!eof())b.push(stmt());eat('}');return b}
+  function stmt(){const a=p;let r;
+    if(pk().k==='pp'){next();r={t:'raw'}}
+    else try{r=stmt0()}catch(e){p=a;skip();r={t:'raw',why:e.why}}
+    if(p===a)next();
+    r.code=text(a,p);r.line=T[a].line;return r}
+  function stmt0(){
+    if(is('{'))return{t:'block',body:block()};
+    if(is(';')){next();return{t:'empty'}}
+    if(is('if')){next();eat('(');const c=expr();eat(')');const th=stmt();let el=null;if(is('else')){next();el=stmt()}return{t:'if',c,th,el}}
+    if(is('while')){next();eat('(');const c=expr();eat(')');return{t:'while',c,body:stmt()}}
+    if(is('for')){next();eat('(');
+      let d=0;for(let j=p;T[j].k!=='eof';j++){const v=T[j].v;if(v==='('){d++}else if(v===')'){if(!d)break;d--}else if(v===':'&&T[j].k==='op'&&!d)bail('range-for')}
+      let init=null;if(!is(';')){const a=p;init=simple();init.code=text(a,p);init.line=T[a].line}eat(';');
+      const c=is(';')?null:expr();eat(';');
+      const a2=p;const step=is(')')?null:expr();const stepCode=text(a2,p);eat(')');
+      return{t:'for',init,c,step,stepCode,body:stmt()}}
+    if(is('return')){next();const v=is(';')?null:expr();eat(';');return{t:'ret',v}}
+    if(is('break')||is('continue')){const k=next().v;eat(';');return{t:k}}
+    if(pk().k==='id'&&is(':',1)&&!TY.has(pk().v)){next();next();return{t:'raw',why:'label'}}
+    if(pk().k==='id'&&['goto','switch','do','try','throw','asm','__asm__','new','delete','struct','class','union','enum','typedef','using','namespace','template','static_assert','co_await','co_return','co_yield'].includes(pk().v))bail('');
+    const s=simple();eat(';');return s}
+  function simple(){
+    if(isTy()){const ty=readType();const vars=[];
+      for(;;){if(is('*')||is('&')||is('&&'))bail('pointer');const n=next();if(n.k!=='id')bail('');
+        if(is('[')||is('('))bail('');
+        let init=null;if(is('=')){next();init=assign()}else if(is('{')){next();init=is('}')?null:assign();eat('}')}
+        vars.push({n:n.v,init});if(is(',')){next();continue}break}
+      return{t:'decl',ty,vars}}
+    if(pk().k==='id'&&pk(1).k==='id')bail('class type');
+    return{t:'expr',e:expr()}}
+  const expr=()=>assign();
+  function assign(){const l=tern();if(pk().k==='op'&&ASG.includes(pk().v)){const op=next().v;return{t:'asg',op,l,r:assign()}}return l}
+  function tern(){const c=bin(0);if(is('?')){next();const a=assign();eat(':');return{t:'sel',c,a,b:assign()}}return c}
+  function bin(lv){if(lv===BIN.length)return unary();let l=bin(lv+1);while(pk().k==='op'&&BIN[lv].includes(pk().v)){const op=next().v;l={t:'bin',op,l,r:bin(lv+1)}}return l}
+  function unary(){
+    if(pk().k==='op'&&['-','+','!','~','*','&','++','--'].includes(pk().v)){const op=next().v,a=unary();
+      if(op==='-'&&a.t==='lit'&&typeof a.val==='number')return{t:'lit',v:'-'+a.v,val:-a.val};
+      return op==='++'||op==='--'?{t:'pre',op,a}:{t:'un',op,a}}
+    if(is('(')&&pk(1).k==='id'&&TY.has(pk(1).v)&&is(')',2)){next();const to=next().v;next();return{t:'cast',to,a:unary()}}
+    if(pk().k==='id'&&['sizeof','new','delete','static_cast','reinterpret_cast','dynamic_cast','const_cast','alignof','typeid'].includes(pk().v))bail('');
+    return post(prim())}
+  function post(e){for(;;){
+    if(is('(')){next();const args=[];while(!is(')')&&!eof()){args.push(assign());if(is(','))next();else break}eat(')');e={t:'call',f:e,args}}
+    else if(is('[')){next();const i=expr();eat(']');e={t:'idx',a:e,i}}
+    else if(is('.')||is('->')){next();e={t:'mem',a:e,m:next().v}}
+    else if(is('++')||is('--'))e={t:'post',op:next().v,a:e};
+    else return e}}
+  function prim(){const t=pk();
+    if(t.k==='num'){next();return{t:'lit',v:t.v,val:Number(t.v.replace(/[uUlLfF]+$/,''))}}
+    if(t.k==='str'){next();return{t:'lit',v:t.v,val:unq(t.v)}}
+    if(t.k==='chr'){next();return{t:'lit',v:t.v,val:unq(t.v)}}
+    if(t.k==='id'){
+      if(t.v==='true'||t.v==='false'){next();return{t:'lit',v:t.v,val:t.v==='true'}}
+      let n=next().v;while(is('::')){next();n+='::'+next().v}
+      if(n.includes('::')&&is('<'))bail('template argument');
+      return{t:'var',n}}
+    if(is('(')){next();const e=expr();eat(')');return e}
+    bail('')}
+  function func(){const a=p;
+    if(['template','struct','class','union','enum','namespace','typedef'].some(k=>is(k)))bail('');
+    const s0=p;while(!(pk().k==='id'&&is('(',1))){if(eof()||is('{')||is(';')||is('='))bail('');next()}
+    if(p===s0)bail('');
+    const rt=text(s0,p).replace(/\b(static|inline|const)\b/g,'').trim(),name=next().v;eat('(');
+    const groups=[];let cur=[],d=0;
+    while(!(is(')')&&d===0)){if(eof())bail('');const t=next();if(t.v==='('||t.v==='<')d++;else if(t.v===')'||t.v==='>')d--;if(t.v===','&&!d){groups.push(cur);cur=[]}else cur.push(t)}
+    if(cur.length)groups.push(cur);next();
+    const params=groups.filter(g=>!(g.length===1&&g[0].v==='void')).map(g=>{const q=g.findIndex(t=>t.v==='=');const gg=q<0?g:g.slice(0,q);const ids=gg.filter(t=>t.k==='id');return{n:ids[ids.length-1].v,ty:ids.slice(0,-1).map(t=>t.v).filter(v=>v!=='const'&&v!=='std').join(' ')}});
+    while(pk().k==='id'&&['const','noexcept','override'].includes(pk().v))next();
+    if(is(';')){next();return{t:'proto'}}
+    return{t:'fn',name,rt,params,body:block(),line:T[a].line}}
+  const prog=[];
+  while(!eof()){const a=p;
+    if(pk().k==='pp'){next();prog.push({t:'raw',code:text(a,p),line:T[a].line});continue}
+    if(is('using')&&is('namespace',1)){skip();continue}
+    try{const f=func();if(f.t==='fn')prog.push(f)}catch(e){p=a;skip();prog.push({t:'raw',code:text(a,p),line:T[a].line})}
+  }
+  return prog;
+}
+
+const WHY=[[/^#\s*include/,'#include pastes in text'],[/^#/,'Macro rewrites text first'],[/\btemplate\b/,'Template: built at compile time'],
+ [/\b(struct|class|union|enum)\b/,'Type definition, not a node'],[/\bgoto\b|^\w+\s*:$/,'goto / label: unstructured jump'],
+ [/\[[^\]]*\]\s*\(/,'Lambda needs a delegate node'],[/\bfor\s*\([^;]*[^:]:[^:]/,'Range-for over a container'],
+ [/std::(vector|map|array|set|list|unique_ptr|shared_ptr|unordered_map)/,'STL type needs a library node'],[/\b(new|delete)\b/,'Manual memory management'],
+ [/^\*|\w\*\s*\w+\s*=|\w\s+\*\w+\s*=|=\s*&\w/,'Raw pointer / address-of'],[/\b(asm|__asm__)\b/,'Inline assembly'],[/\bswitch\b/,'switch needs a switch node'],
+ [/^do\b/,'do/while needs restructuring'],[/\b(try|catch|throw)\b/,'Exceptions have no exec pin'],[/\w\s*\[\s*\w*\s*\]/,'C array'],[/_cast\b|sizeof/,'Cast or sizeof']];
+const classify=c=>(WHY.find(([r])=>r.test(c))||[0,'Outside this converter'])[1];
+
+/* ---------------- graph builder ---------------- */
+const DW=150,PW=130,GAP=46,ROW=22;
+const OPN={'&&':'AND','||':'OR','%':'% mod','==':'==','!=':'!=','<<':'shift <<','>>':'shift >>','&':'bit AND','|':'bit OR','^':'XOR'};
+const BOOLOP=new Set(['<','>','<=','>=','==','!=','&&','||']);
+const tyOf=t=>!t?'any':/bool/.test(t)?'bool':/string|char/.test(t)?'str':/int|long|short|float|double|size_t|unsigned/.test(t)?'num':'any';
+const isInt=t=>/\b(int|long|short|unsigned|size_t|char)\b/.test(t||'')&&!/double|float/.test(t);
+const isLit=e=>e&&e.t==='lit';
+const litTy=e=>typeof e.val==='boolean'?'bool':typeof e.val==='string'?'str':'num';
+const cut=(s,n)=>s.length>n?s.slice(0,n-1)+'…':s;
+const showLit=e=>typeof e.val==='string'?(e.val==='\n'?'↵':'"'+cut(e.val.replace(/\n/g,'↵'),12)+'"'):String(e.v);
+const kidsOf=e=>({bin:[e.l,e.r],un:[e.a],sel:[e.c,e.a,e.b],call:e.args,cast:[e.a],idx:[e.a,e.i],mem:[e.a]}[e.t]||[]);
+const depth=e=>!e||isLit(e)?0:1+Math.max(0,...kidsOf(e).map(depth));
+const callee=f=>f.t==='var'?f.n:'?';
+function wrapText(s,n){const out=[];let l='';for(const w of s.split(' ')){if((l+' '+w).trim().length>n&&l){out.push(l);l=w}else l=(l+' '+w).trim()}if(l)out.push(l);return out.flatMap(x=>x.length>n?x.match(new RegExp('.{1,'+n+'}','g')):[x])}
+
+let nodes=[],links=[],uid=0,fnSig={};
+function mk(o){const n=Object.assign({id:++uid,ins:[],outs:[],xin:false,xouts:[]},o);
+  if(n.kind==='get'){n.w=Math.min(PW,Math.max(64,n.title.length*8+36));n.h=30}
+  else if(n.kind==='raw'){n.w=270;n.lines=wrapText(n.code,34).slice(0,6);if(wrapText(n.code,34).length>6)n.lines[5]=cut(n.lines[5],33)+'…';n.h=26+8+(n.xin?ROW:0)+20+n.lines.length*16+6}
+  else{const pure=!n.xin&&!n.xouts.length&&n.kind!=='entry';n.w=pure?PW:Math.max(176,n.title.length*8.2+30);
+    n.h=26+6+Math.max((n.xin?1:0)+n.ins.length,n.xouts.length+n.outs.length,1)*ROW+6}
+  nodes.push(n);return n}
+function dnode(e,cx){
+  switch(e.t){
+    case 'var':return mk({kind:'get',title:e.n,v:e.n,outs:[cx.types[e.n]||'any']});
+    case 'bin':return mk({kind:'op',op:e.op,title:OPN[e.op]||e.op,ins:[{n:'A'},{n:'B'}],outs:[BOOLOP.has(e.op)?'bool':'num'],kids:[e.l,e.r]});
+    case 'un':if(e.op==='*'||e.op==='&')return mk({kind:'partial',title:e.op==='*'?'Dereference':'Address of',ins:[{n:'ptr'}],outs:['any'],kids:[e.a]});
+      return mk({kind:'un',op:e.op,title:e.op==='!'?'NOT':e.op==='-'?'Negate':e.op,ins:[{n:'A'}],outs:[e.op==='!'?'bool':'num'],kids:[e.a]});
+    case 'sel':return mk({kind:'sel',title:'Select',ins:[{n:'if'},{n:'then'},{n:'else'}],outs:['any'],kids:[e.c,e.a,e.b]});
+    case 'call':{const nm=callee(e.f),sg=fnSig[nm];return mk({kind:'fcall',fn:nm,title:cut(nm.replace(/^std::/,''),11)+'()',ins:e.args.map((a,i)=>({n:sg?.params[i]?.n||'arg'+(i+1)})),outs:[sg?tyOf(sg.rt):'num'],kids:e.args})}
+    case 'cast':return mk({kind:'cast',to:e.to,title:'To '+e.to,ins:[{n:'value'}],outs:[tyOf(e.to)],kids:[e.a]});
+    case 'idx':return mk({kind:'partial',title:'Get element',ins:[{n:'array'},{n:'index'}],outs:['any'],kids:[e.a,e.i]});
+    case 'mem':return mk({kind:'partial',title:cut('Get .'+e.m,14),ins:[{n:'object'}],outs:['any'],kids:[e.a]});
+    default:return mk({kind:'partial',title:'Side effect',outs:['any']});
+  }}
+function attach(r,n,i){
+  if(r.lit){n.ins[i].e=r.lit;n.ins[i].lit=showLit(r.lit);n.ins[i].ty=litTy(r.lit)}
+  else{links.push({k:'d',s:r.node,t:n,sr:r.node.xouts.length,tr:(n.xin?1:0)+i,ty:r.node.outs[0]});n.ins[i].ty=r.node.outs[0]}}
+function place(e,rx,y,cx){
+  if(isLit(e))return{lit:e,h:0};
+  const n=dnode(e,cx);n.x=rx-20-n.w;n.y=y;let cy=y,any=false;
+  (n.kids||[]).forEach((k,i)=>{const r=place(k,n.x,cy,cx);attach(r,n,i);if(r.node){cy+=r.h+12;any=true}});
+  delete n.kids;
+  return{node:n,h:Math.max(n.h,any?cy-y-12:0)}}
+const connect=(prev,n)=>prev.forEach(q=>links.push({k:'x',s:q.n,t:n,sr:q.i,tr:0}));
+function xn(o,exprs,X,Y,prev,cx){
+  const D=Math.max(0,...exprs.map(depth));
+  const n=mk(Object.assign({xin:true},o));n.x=X+D*DW;n.y=Y;
+  let cy=Y+52,any=false;
+  exprs.forEach((e,i)=>{if(!e)return;const r=place(e,n.x,cy,cx);attach(r,n,i);if(r.node){cy+=r.h+12;any=true}});
+  connect(prev,n);
+  return{n,w:D*DW+n.w+GAP,h:Math.max(n.h,any?cy-Y-12:0)}}
+function printArgs(e){const a=[];let c=e;while(c.t==='bin'&&c.op==='<<'){a.unshift(c.r);c=c.l}
+  if(!(c.t==='var'&&/^(std::)?cout$/.test(c.n))||!a.length)return null;
+  return a.map(x=>x.t==='var'&&/^(std::)?endl$/.test(x.n)?{t:'lit',v:'endl',val:'\n'}:x)}
+function seq(list,X,Y,prev,cx){let x=X,h=0;for(const s of list){const r=one(s,x,Y,prev,cx);x+=r.w;h=Math.max(h,r.h);prev=r.dangle}return{w:x-X,h,dangle:prev}}
+function one(s,X,Y,prev,cx){
+  const d1=r=>Object.assign(r,{dangle:[{n:r.n,i:0}]});
+  switch(s.t){
+    case 'block':return seq(s.body,X,Y,prev,cx);
+    case 'empty':return{w:0,h:0,dangle:prev};
+    case 'decl':s.vars.forEach(v=>{cx.types[v.n]=tyOf(s.ty);cx.raw[v.n]=s.ty});
+      return seq(s.vars.map(v=>({t:'set',n:v.n,e:v.init})),X,Y,prev,cx);
+    case 'set':return d1(xn({kind:'set',title:'Set '+s.n,v:s.n,ty:cx.raw[s.n]||'',ins:[{n:'value'}],xouts:['']},[s.e||{t:'lit',v:'?',val:0}],X,Y,prev,cx));
+    case 'expr':{const e=s.e;
+      if(e.t==='asg'&&e.l.t==='var')return one({t:'set',n:e.l.n,e:e.op==='='?e.r:{t:'bin',op:e.op.slice(0,-1),l:{t:'var',n:e.l.n},r:e.r}},X,Y,prev,cx);
+      if((e.t==='pre'||e.t==='post')&&e.a.t==='var')return one({t:'set',n:e.a.n,e:{t:'bin',op:e.op[0],l:{t:'var',n:e.a.n},r:{t:'lit',v:'1',val:1}}},X,Y,prev,cx);
+      const pa=printArgs(e);
+      if(pa)return d1(xn({kind:'print',title:'Print',ins:pa.map(()=>({n:''})),xouts:['']},pa,X,Y,prev,cx));
+      if(e.t==='call'){const nm=callee(e.f),sg=fnSig[nm];return d1(xn({kind:'call',fn:nm,title:'Call '+nm,ins:e.args.map((a,i)=>({n:sg?.params[i]?.n||'arg'+(i+1)})),xouts:['']},e.args,X,Y,prev,cx))}
+      return one({t:'raw',code:s.code||'expression',line:s.line},X,Y,prev,cx)}
+    case 'if':{const r=xn({kind:'branch',title:'Branch',ins:[{n:'Condition'}],xouts:['True','False']},[s.c],X,Y,prev,cx);
+      const th=one(s.th,X+r.w,Y,[{n:r.n,i:0}],cx);let el=null,eh=0;
+      if(s.el){const y2=Y+Math.max(th.h,r.n.h)+40;el=one(s.el,X+r.w,y2,[{n:r.n,i:1}],cx);eh=y2-Y+el.h}
+      return{w:r.w+Math.max(th.w,el?el.w:0),h:Math.max(r.h,th.h,eh),dangle:[...th.dangle,...(el?el.dangle:[{n:r.n,i:1}])]}}
+    case 'while':{const r=xn({kind:'while',title:'While loop',ins:[{n:'Condition'}],xouts:['Loop body','Completed']},[s.c],X,Y,prev,cx);
+      const b=one(s.body,X+r.w,Y,[{n:r.n,i:0}],cx);return{w:r.w+b.w,h:Math.max(r.h,b.h),dangle:[{n:r.n,i:1}]}}
+    case 'for':{let x=X,h=0,pv=prev;
+      if(s.init){const i=one(s.init,x,Y,pv,cx);x+=i.w;h=i.h;pv=i.dangle}
+      const r=xn({kind:'for',title:'For loop',ins:[{n:'Condition'}],xouts:['Loop body','Step','Completed']},[s.c||{t:'lit',v:'true',val:true}],x,Y,pv,cx);
+      const b=one(s.body,x+r.w,Y,[{n:r.n,i:0}],cx);let st={w:0,h:0};
+      if(s.step){const y2=Y+Math.max(b.h,r.n.h)+40;st=one({t:'expr',e:s.step,code:s.stepCode,line:s.line},x+r.w,y2,[{n:r.n,i:1}],cx);st.h+=y2-Y}
+      return{w:x-X+r.w+Math.max(b.w,st.w),h:Math.max(h,r.h,b.h,st.h),dangle:[{n:r.n,i:2}]}}
+    case 'ret':return Object.assign(xn({kind:'ret',title:'Return',ins:s.v?[{n:'value'}]:[]},s.v?[s.v]:[],X,Y,prev,cx),{dangle:[]});
+    case 'break':case 'continue':return Object.assign(xn({kind:s.t,title:s.t==='break'?'Break':'Continue'},[],X,Y,prev,cx),{dangle:[]});
+    default:{const n=mk({kind:'raw',title:'Raw C++',why:s.why==='label'?'goto label: unstructured jump':classify(s.code||''),code:s.code||'',line:s.line,xin:true,xouts:['']});
+      n.x=X;n.y=Y;connect(prev,n);return{w:n.w+GAP,h:n.h,dangle:[{n,i:0}]}}
+  }}
+function build(prog){
+  nodes=[];links=[];uid=0;fnSig={};
+  const fns=prog.filter(f=>f.t==='fn');fns.forEach(f=>fnSig[f.name]=f);
+  let x=0,y=0,rh=0;
+  for(const t of prog.filter(f=>f.t==='raw')){
+    if(x>1000){x=0;y+=rh+30;rh=0}
+    const n=mk({kind:'raw',title:'Raw C++',why:classify(t.code),code:t.code,line:t.line});n.x=x;n.y=y;x+=n.w+30;rh=Math.max(rh,n.h)}
+  if(rh)y+=rh+90;
+  for(const f of fns){
+    const cx={types:{},raw:{}};f.params.forEach(q=>{cx.types[q.n]=tyOf(q.ty);cx.raw[q.n]=q.ty});
+    const en=mk({kind:'entry',title:f.name+'('+f.params.map(q=>q.n).join(', ')+')',fn:f.name,params:f.params,rt:f.rt,xouts:['']});
+    en.x=0;en.y=y;
+    const r=seq(f.body,en.w+GAP,y,[{n:en,i:0}],cx);
+    y+=Math.max(en.h,r.h)+110}
+}
+
+/* ---------------- interpreter: runs the graph, not the source ---------------- */
+function run(){
+  const din=new Map(),xo=new Map();
+  for(const l of links){if(l.k==='d')din.set(l.t.id+':'+(l.tr-(l.t.xin?1:0)),l.s);else xo.set(l.s.id+':'+l.sr,l.t)}
+  const ents=new Map(nodes.filter(n=>n.kind==='entry').map(n=>[n.fn,n]));
+  const out=[],trace=[];let steps=0,depth=0;
+  const fail=m=>{throw{run:m}};
+  const tick=()=>{if(++steps>2e5)fail('Stopped after 200,000 steps. Infinite loop?')};
+  const truthy=v=>!!v;
+  const num=v=>typeof v==='boolean'?+v:v;
+  const inp=(n,i,fr)=>{const s=din.get(n.id+':'+i);if(s)return ev(s,fr);const e=n.ins[i].e;return e?e.val:0};
+  const BUILT={sqrt:Math.sqrt,abs:Math.abs,fabs:Math.abs,pow:Math.pow,max:Math.max,min:Math.min,floor:Math.floor,ceil:Math.ceil,round:Math.round,sin:Math.sin,cos:Math.cos,exp:Math.exp,log:Math.log};
+  function binop(op,a,b){
+    if(typeof a!=='string'||typeof b!=='string'){a=num(a);b=num(b)}
+    switch(op){
+      case '+':return a+b;case '-':return a-b;case '*':return a*b;
+      case '/':if(b===0&&Number.isInteger(a))fail('Division by zero');return Number.isInteger(a)&&Number.isInteger(b)?Math.trunc(a/b):a/b;
+      case '%':if(b===0)fail('Modulo by zero');return a%b;
+      case '<':return a<b;case '>':return a>b;case '<=':return a<=b;case '>=':return a>=b;case '==':return a===b;case '!=':return a!==b;
+      case '&':return a&b;case '|':return a|b;case '^':return a^b;case '<<':return a<<b;case '>>':return a>>b}
+    fail('Unknown operator '+op)}
+  function ev(n,fr){tick();
+    switch(n.kind){
+      case 'get':if(!(n.v in fr))fail(`"${n.v}" is not a variable in this function`);return fr[n.v];
+      case 'op':if(n.op==='&&')return truthy(inp(n,0,fr))&&truthy(inp(n,1,fr));
+        if(n.op==='||')return truthy(inp(n,0,fr))||truthy(inp(n,1,fr));
+        return binop(n.op,inp(n,0,fr),inp(n,1,fr));
+      case 'un':{const a=inp(n,0,fr);return n.op==='!'?!a:n.op==='-'?-num(a):n.op==='~'?~a:num(a)}
+      case 'sel':return truthy(inp(n,0,fr))?inp(n,1,fr):inp(n,2,fr);
+      case 'fcall':return call(n.fn,n.ins.map((_,i)=>inp(n,i,fr)));
+      case 'cast':{const v=inp(n,0,fr);return isInt(n.to)?Math.trunc(num(v)):/bool/.test(n.to)?!!v:num(v)}
+    }
+    fail(`"${n.title}" has no meaning on the graph (raw C++)`)}
+  function call(name,args){
+    const en=ents.get(name);
+    if(!en){const b=BUILT[name.replace(/^std::/,'')];if(b)return b(...args.map(num));fail(`No graph for ${name}(): it lives outside this program`)}
+    if(++depth>400)fail('Recursion too deep');
+    const fr={};en.params.forEach((q,i)=>fr[q.n]=isInt(q.ty)?Math.trunc(num(args[i])):args[i]);
+    trace.push(en.id);
+    const s=chain(en,0,fr);depth--;
+    let v=s&&s.t==='ret'?s.v:undefined;
+    if(v!==undefined&&isInt(en.rt))v=Math.trunc(num(v));if(v!==undefined&&/bool/.test(en.rt))v=!!v;
+    return v}
+  function loop(m,fr,hasStep){for(;;){if(!truthy(inp(m,0,fr)))return null;const s=chain(m,0,fr);if(s){if(s.t==='break')return null;if(s.t==='ret')return s}if(hasStep)chain(m,1,fr)}}
+  function chain(n,i,fr){let m=xo.get(n.id+':'+i);
+    while(m){tick();trace.push(m.id);let o=0;
+      switch(m.kind){
+        case 'set':{let v=inp(m,0,fr);if(isInt(m.ty))v=Math.trunc(num(v));else if(/bool/.test(m.ty))v=!!v;fr[m.v]=v;break}
+        case 'branch':o=truthy(inp(m,0,fr))?0:1;break;
+        case 'while':{const s=loop(m,fr,false);if(s)return s;o=1;break}
+        case 'for':{const s=loop(m,fr,true);if(s)return s;o=2;break}
+        case 'ret':return{t:'ret',v:m.ins.length?inp(m,0,fr):undefined};
+        case 'break':return{t:'break'};
+        case 'continue':return{t:'continue'};
+        case 'print':out.push({s:m.ins.map((_,j)=>fmt(inp(m,j,fr))).join('')});break;
+        case 'call':call(m.fn,m.ins.map((_,j)=>inp(m,j,fr)));break;
+        case 'raw':out.push({s:`skipped raw C++, line ${m.line}: ${cut(m.code,60)}\n`,c:'warn',nl:1});break}
+      m=xo.get(m.id+':'+o)}
+    return null}
+  try{
+    if(!ents.has('main'))fail('No main() to run');
+    const r=call('main',[]);
+    out.push({s:`main returned ${fmt(r??'nothing')} after ${steps.toLocaleString()} node steps`,c:'dim',nl:1});
+  }catch(e){if(!e.run)throw e;out.push({s:e.run,c:'err',nl:1})}
+  return{out,trace}}
+function fmt(v){if(typeof v==='boolean')return v?'1':'0';if(typeof v==='number')return Number.isInteger(v)?String(v):String(Number(v.toPrecision(6)));return v===undefined?'':String(v)}
+
+/* ---------------- rendering ---------------- */
+const TC={bool:'#ff6b6b',num:'#7fe3d0',str:'#ff9ee0',any:'#a9d6ff'};
+const HC={entry:'#c8352b',ret:'#c8352b',set:'#1d84a8',call:'#2c63c9',print:'#2c63c9',branch:'#56657c',while:'#56657c',for:'#56657c',break:'#56657c',continue:'#56657c',op:'#2f7d72',un:'#2f7d72',sel:'#2f7d72',fcall:'#2c63c9',cast:'#2f7d72',partial:'#c9681f',raw:'#9e2219'};
+const PX=12;
+const pinY=(n,row)=>n.kind==='get'?n.y+n.h/2:n.kind==='raw'?n.y+26+4+ROW/2:n.y+26+6+row*ROW+ROW/2;
+const lp=l=>{const a={x:l.s.x+l.s.w-PX,y:pinY(l.s,l.sr)},b={x:l.t.x+PX,y:pinY(l.t,l.tr)};const dx=Math.max(36,Math.abs(b.x-a.x)*.5);
+  return`M${a.x},${a.y}C${a.x+dx},${a.y} ${b.x-dx},${b.y} ${b.x},${b.y}`};
+const wrap=$('#wrap'),out=$('#out'),stats=$('#stats'),codeEl=$('#code');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let svg,root,zoom,linkSel,nodeSel,anim=null;
+
+function setup(){
+  svg=d3.select('#g');
+  svg.append('defs').html('<pattern id="stripes" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="#3a1414"/><rect width="5" height="12" fill="#4a1a17"/></pattern>');
+  root=svg.append('g');
+  zoom=d3.zoom().scaleExtent([.2,2.2]).on('zoom',e=>{root.attr('transform',e.transform);const{k,x,y}=e.transform,a=20*k,b=100*k;
+    wrap.style.backgroundSize=`${a}px ${a}px,${a}px ${a}px,${b}px ${b}px,${b}px ${b}px`;wrap.style.backgroundPosition=Array(4).fill(`${x}px ${y}px`).join(',')});
+  svg.call(zoom).on('dblclick.zoom',null);
+}
+const execPin=(g,x,y,on)=>g.append('path').attr('d',`M${x-5},${y-6}h5l6,6l-6,6h-5z`).attr('fill',on?'#fff':'none').attr('stroke','#fff').attr('stroke-width',1.5);
+const dataPin=(g,x,y,c,on)=>g.append('circle').attr('cx',x).attr('cy',y).attr('r',5).attr('fill',on?c:'none').attr('stroke',c).attr('stroke-width',1.8);
+function drawNode(g,d){
+  const linkedIn=new Set(links.filter(l=>l.t===d).map(l=>l.tr)),linkedOut=new Set(links.filter(l=>l.s===d).map(l=>l.sr));
+  if(d.kind==='get'){g.append('rect').attr('class','pill').attr('width',d.w).attr('height',d.h).attr('rx',d.h/2);
+    g.append('text').attr('class','tt').attr('x',14).attr('y',d.h/2+4.5).text(cut(d.title,11));
+    dataPin(g,d.w-PX,d.h/2,TC[d.outs[0]],linkedOut.size);return}
+  g.append('rect').attr('class','body').attr('width',d.w).attr('height',d.h).attr('rx',7);
+  g.append('path').attr('d',`M0,7a7,7 0 0 1 7,-7h${d.w-14}a7,7 0 0 1 7,7v19h${-d.w}z`).attr('fill',HC[d.kind]||'#56657c');
+  g.append('text').attr('class','tt').attr('x',10).attr('y',17.5).text(d.kind==='raw'&&d.line?`Raw C++ · line ${d.line}`:d.title);
+  if(d.kind==='raw'){
+    if(d.xin){execPin(g,PX,pinY(d,0)-d.y,linkedIn.has(0));execPin(g,d.w-PX,pinY(d,0)-d.y,linkedOut.has(0))}
+    const y0=26+8+(d.xin?ROW:0)+8;
+    g.append('text').attr('class','why').attr('x',10).attr('y',y0).text(d.why);
+    d.lines.forEach((t,i)=>g.append('text').attr('class','cd').attr('x',10).attr('y',y0+20+i*16).text(t));
+    return}
+  if(d.xin)execPin(g,PX,pinY(d,0)-d.y,linkedIn.has(0));
+  d.ins.forEach((p,i)=>{const row=(d.xin?1:0)+i,y=pinY(d,row)-d.y,c=TC[p.ty||'any'];
+    dataPin(g,PX,y,c,linkedIn.has(row));
+    let x=PX+11;if(p.n){g.append('text').attr('class','pl').attr('x',x).attr('y',y+4).text(p.n);x+=p.n.length*6.6+6}
+    if(p.lit&&!linkedIn.has(row)){const w=Math.min(d.w-x-6,p.lit.length*7.3+10);
+      g.append('rect').attr('class','lb').attr('x',x).attr('y',y-9).attr('width',w).attr('height',18).attr('rx',3);
+      g.append('text').attr('class','lt').attr('x',x+5).attr('y',y+4).text(cut(p.lit,Math.floor((w-8)/7.3)))}});
+  d.xouts.forEach((nm,i)=>{const y=pinY(d,i)-d.y;execPin(g,d.w-PX,y,linkedOut.has(i));
+    if(nm)g.append('text').attr('class','pl').attr('x',d.w-PX-10).attr('y',y+4).attr('text-anchor','end').text(nm)});
+  d.outs.forEach((t,i)=>{const row=d.xouts.length+i;dataPin(g,d.w-PX,pinY(d,row)-d.y,TC[t],linkedOut.has(row))});
+}
+function render(){
+  root.selectAll('*').remove();
+  const L=root.append('g'),N=root.append('g');
+  linkSel=L.selectAll('path').data(links).join('path').attr('class',d=>d.k==='x'?'lx':'ld').attr('stroke',d=>d.k==='x'?'#fff':TC[d.ty||'any']).attr('d',lp);
+  const drag=d3.drag().on('start',function(){d3.select(this).raise()}).on('drag',function(e,d){
+    d.x+=e.dx;d.y+=e.dy;d3.select(this).attr('transform',`translate(${d.x},${d.y})`);linkSel.filter(l=>l.s===d||l.t===d).attr('d',lp)});
+  nodeSel=N.selectAll('g').data(nodes).join('g').attr('class',d=>'nd k-'+d.kind).attr('transform',d=>`translate(${d.x},${d.y})`).call(drag);
+  nodeSel.each(function(d){drawNode(d3.select(this),d)});
+}
+function fit(){
+  if(!nodes.length)return;
+  const W=wrap.clientWidth,H=wrap.clientHeight,top=58;
+  const x0=d3.min(nodes,d=>d.x),x1=d3.max(nodes,d=>d.x+d.w),y0=d3.min(nodes,d=>d.y),y1=d3.max(nodes,d=>d.y+d.h);
+  let k=Math.min(1.1,.94*Math.min(W/(x1-x0),(H-top)/(y1-y0)));
+  let t;
+  if(k<.42){k=Math.max(.42,Math.min(1,(H-top)/(y1-y0)*.94));t=d3.zoomIdentity.translate(20-k*x0,top-k*y0).scale(k)}
+  else t=d3.zoomIdentity.translate(W/2-k*(x0+x1)/2,top+(H-top)/2-k*(y0+y1)/2).scale(k);
+  svg.transition().duration(reduce?0:350).call(zoom.transform,t);
+}
+function showOut(list){
+  out.textContent='';let last='\n';
+  for(const o of list){let s=o.s;if(o.nl&&!last.endsWith('\n'))s='\n'+s;const sp=document.createElement('span');if(o.c)sp.className=o.c;sp.textContent=s;out.append(sp);last=s}
+  out.scrollTop=out.scrollHeight}
+function convert(){
+  clearInterval(anim);
+  try{build(parse(codeEl.value))}catch(e){nodes=[];links=[];showOut([{s:'Could not read this source: '+e.message,c:'err'}])}
+  render();fit();
+  const raw=nodes.filter(n=>n.kind==='raw').length,real=nodes.filter(n=>n.xin&&n.kind!=='raw').length,part=nodes.filter(n=>n.kind==='partial').length;
+  const pct=real+raw?Math.round(100*real/(real+raw)):0;
+  stats.innerHTML=`<b>${pct}%</b> of statements became real nodes · ${nodes.length} nodes · ${links.length} wires · ${raw} raw block${raw===1?'':'s'}${part?` · ${part} partial`:''}`;
+  try{localStorage.setItem('cpp-bp-code',codeEl.value)}catch(e){}
+}
+function play(trace){
+  clearInterval(anim);if(reduce)return;
+  const ids=trace.slice(0,700);let k=0;
+  anim=setInterval(()=>{if(k>=ids.length){clearInterval(anim);return}
+    const id=ids[k++],s=nodeSel.filter(d=>d.id===id);s.classed('hot',true);setTimeout(()=>s.classed('hot',false),240)},reduce?0:60);
+}
+function runIt(){convert();const{out:o,trace}=run();showOut(o);play(trace)}
+
+$('#presets').innerHTML=PRESETS.map(([n],i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(n)}</button>`).join('');
+const pick=i=>{codeEl.value=PRESETS[i][1];document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)))};
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);runIt()});
+codeEl.addEventListener('input',()=>document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed','false')));
+codeEl.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&!e.metaKey){e.preventDefault();document.execCommand?.('insertText',false,'  ')}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();runIt()}});
+$('#conv').addEventListener('click',()=>{convert();showOut([{s:'Converted. Press Run graph to execute the nodes.',c:'dim'}])});
+$('#run').addEventListener('click',runIt);
+$('#fit').addEventListener('click',fit);
+
+let saved=null;try{saved=localStorage.getItem('cpp-bp-code')}catch(e){}
+if(saved&&!PRESETS.some(p=>p[1]===saved))codeEl.value=saved;else pick(Math.max(0,PRESETS.findIndex(p=>p[1]===saved)));
+if(window.d3){setup();runIt()}else{stats.textContent='d3 could not load, so the graph cannot be drawn.'}
+}
+</script>
+</body>
+</html>

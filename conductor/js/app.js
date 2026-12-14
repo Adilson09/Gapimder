@@ -13,6 +13,10 @@
   'use strict';
   const { GROUPS, arrange, Orchestra, Transport } = window.Engine;
   const $ = s => document.querySelector(s);
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } }
+  };
   const $$ = s => Array.from(document.querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -529,7 +533,7 @@
   ];
   const nodeEls = {};
   const view = { x: 20, y: 20, z: 0.82 };
-  const savedPos = JSON.parse(localStorage.getItem('dc-nodes') || '{}');
+  const savedPos = (() => { try { return JSON.parse(store.get('dc-nodes') || '{}') || {}; } catch (e) { return {}; } })();
 
   function buildNodes() {
     const inner = $('#nc-inner');
@@ -595,7 +599,7 @@
     const mv = ev => { n.x = Math.round((ox + (ev.clientX - sx) / view.z) / 10) * 10; n.y = Math.round((oy + (ev.clientY - sy) / view.z) / 10) * 10; el.style.left = n.x + 'px'; el.style.top = n.y + 'px'; drawCables(); };
     const up = () => {
       el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up);
-      savedPos[n.id] = [n.x, n.y]; localStorage.setItem('dc-nodes', JSON.stringify(savedPos));
+      savedPos[n.id] = [n.x, n.y]; store.set('dc-nodes', JSON.stringify(savedPos));
     };
     el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up);
   }
@@ -877,8 +881,8 @@
     $('#ready').onclick = arm;
     $('#stop').onclick = stop;
     $('#help').onclick = () => $('#howto').classList.toggle('hidden');
-    $('#howto-ok').onclick = () => { $('#howto').classList.add('hidden'); localStorage.setItem('dc-howto', '1'); };
-    if (localStorage.getItem('dc-howto')) $('#howto').classList.add('hidden');
+    $('#howto-ok').onclick = () => { $('#howto').classList.add('hidden'); store.set('dc-howto', '1'); };
+    if (store.get('dc-howto')) $('#howto').classList.add('hidden');
 
     buildNodes(); buildMixer(); buildMatrix();
     setSource(new URLSearchParams(location.search).get('baton') === 'auto' ? 'auto' : 'pointer');

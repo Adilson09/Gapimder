@@ -91,3 +91,38 @@ BP.graphs.garrison = {
   ]
 };
 }
+
+// "Closer outposts": the graph as it is in the editor today, plus a chain that
+// pulls every outpost centre toward the garrison actor before Spawn Units.
+{
+  const { P } = BP;
+  const orig = BP.graphs.garrison.variants.find(v => v.key === 'orig');
+  const nodes = orig.nodes.map(n => ({ ...n, is: undefined }));
+  const spawn = nodes.find(n => n.id === 'spawn');
+  spawn.x = 2480; spawn.is = [4];
+  nodes.push(
+    { id: 'c3', k: 'comment', t: 'Pull outposts toward the garrison actor', x: 1610, y: 250, w: 840, h: 250, c: '#1aa7ec' },
+    { id: 'loc', k: 'pure', t: 'Get Actor Location', x: 1640, y: 400, w: 180, i: [P('Target', 'obj', 'self')], o: [P('Return Value', 'vec')], is: [3] },
+    { id: 'sub', k: 'pure', t: 'Subtract (Vector)', x: 1640, y: 290, w: 150, i: [P('A', 'vec'), P('B', 'vec')], o: [P('Return Value', 'vec')] },
+    { id: 'spread', k: 'var', t: 'Outpost Spread', x: 1830, y: 420, w: 140, o: [P('', 'float')], is: [1] },
+    { id: 'mul', k: 'pure', t: 'Multiply (Vector × Float)', x: 1840, y: 290, w: 190, i: [P('A', 'vec'), P('B', 'float')], o: [P('Return Value', 'vec')] },
+    { id: 'maxr', k: 'var', t: 'Max Outpost Radius', x: 2040, y: 440, w: 170, o: [P('', 'float')] },
+    { id: 'clamp', k: 'pure', t: 'Clamp Vector Size', x: 2070, y: 290, w: 170, i: [P('A', 'vec'), P('Min', 'float', '0.0'), P('Max', 'float')], o: [P('Return Value', 'vec')], is: [2] },
+    { id: 'add', k: 'pure', t: 'Add (Vector)', x: 2280, y: 290, w: 140, i: [P('A', 'vec'), P('B', 'vec')], o: [P('Return Value', 'vec')] }
+  );
+  const links = orig.links.filter(l => !(l[0] === 'gce' && l[2] === 'spawn')).concat([
+    ['gce', '', 'sub', 'A'], ['loc', 'Return Value', 'sub', 'B'], ['sub', 'Return Value', 'mul', 'A'], ['spread', '', 'mul', 'B'],
+    ['mul', 'Return Value', 'clamp', 'A'], ['maxr', '', 'clamp', 'Max'], ['clamp', 'Return Value', 'add', 'A'],
+    ['loc', 'Return Value', 'add', 'B'], ['add', 'Return Value', 'spawn', 'Centre']
+  ]);
+  BP.graphs.garrison.variants.push({
+    key: 'closer', label: 'Closer outposts', badge: 'info', head: 'How to pull outposts closer',
+    nodes, links,
+    items: [
+      [1, 'Outpost Spread scales every gap', 'New Float variable, Instance Editable, default 0.5. Each centre moves toward the pivot by this factor, so every distance between outposts shrinks by it: 0.5 halves them, 1.0 keeps them as authored. The layout keeps its shape.'],
+      [2, 'Max Outpost Radius is a hard cap', 'New Float variable in centimetres, e.g. 300000 for 3 km. No outpost ends up farther than this from the pivot, so no two outposts are more than twice this apart. Set it large to switch the cap off; 0 would stack every outpost on the pivot.'],
+      [3, 'The pivot is the garrison actor', 'Outposts gather around where BP_Geonosis16Garrison sits in the level, so place it in the middle of the battle area. If Centres are offsets from the actor rather than world positions, use a zero vector here instead of Get Actor Location.'],
+      [4, 'Spacing is not this', 'Spacing 170 is the gap between units inside one outpost (1.7 m). Leave it; it does not move outposts.']
+    ]
+  });
+}
